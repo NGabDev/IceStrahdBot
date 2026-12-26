@@ -5,3 +5,5 @@ __pycache__/
 # dados pessoais dos jogadores
 fichas/*.json
 dados/vinculos.json
+testes/test_mesa_local.py
+banco/traducao/errata_oficial.txt
