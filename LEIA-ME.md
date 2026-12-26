@@ -27,7 +27,9 @@ Use `/mestre vincular` para ligar cada jogador ao personagem. Os comandos `/mest
 
 ## Limites
 
-- As regras vêm de dois lugares: páginas do Notion do Mestre, em português (combate, disputas, dificuldades, fechaduras, errata e suplementos da mesa), e o SRD 5.1, em inglês, para o resto. Juntos, ainda não cobrem o livro inteiro.
+- As regras vêm de três lugares: 500 páginas em português conferidas (`banco/pacotes/`), páginas do Notion do Mestre e o SRD 5.1, em inglês, para o resto (quase todas as magias de 4º nível ou mais e classes que a mesa não usa). Juntos, ainda não cobrem o livro inteiro.
+- Para mudar uma página conferida, edite o arquivo em `banco/pacotes/`, rode `python ferramentas/juntar_banco.py` e reinicie o bot. Os registros da conferência estão em `banco/checagem/`.
+- Sinônimos da busca e palavras bloqueadas da campanha ficam em `icebot/sinonimos.py`.
 - As páginas do Notion são uma cópia: se mudarem lá, é preciso importar de novo (`ferramentas/importar_notion.py`). Só entram as páginas da lista fechada desse arquivo, e a importação para se achar um termo da campanha.
 - A análise não confere compra de pontos, quantidade de perícias e idiomas, magias nem equipamento inicial.
 - Bônus que dependem da situação (Fúria, Ataque Furtivo, Bênção) entram em `dano_extra` ou em `/rolar`.
