@@ -27,7 +27,9 @@ Use `/mestre vincular` para ligar cada jogador ao personagem. Os comandos `/mest
 
 ## Limites
 
-- As regras vêm de três lugares: 500 páginas em português conferidas (`banco/pacotes/`), páginas do Notion do Mestre e o SRD 5.1, em inglês, para o resto (quase todas as magias de 4º nível ou mais e classes que a mesa não usa). Juntos, ainda não cobrem o livro inteiro.
+- Tudo em português, de três lugares: 500 páginas conferidas (`banco/pacotes/`), páginas do Notion do Mestre e a tradução do SRD 5.1 (`banco/traducao/`), nessa ordem de preferência. Ainda não cobrem o livro inteiro. O original em inglês (`dados/regras.json`) só serve de fonte da tradução; o bot não o lê.
+- Para mudar uma tradução, edite `banco/traducao/prontos/` e rode `python ferramentas/juntar_traducao.py`.
+- Nomes de itens, armas e avisos do Ice5e são traduzidos em `icebot/traducao.py`; o que o jogador escreveu fica como está.
 - Para mudar uma página conferida, edite o arquivo em `banco/pacotes/`, rode `python ferramentas/juntar_banco.py` e reinicie o bot. Os registros da conferência estão em `banco/checagem/`.
 - Sinônimos da busca e palavras bloqueadas da campanha ficam em `icebot/sinonimos.py`.
 - As páginas do Notion são uma cópia: se mudarem lá, é preciso importar de novo (`ferramentas/importar_notion.py`). Só entram as páginas da lista fechada desse arquivo, e a importação para se achar um termo da campanha.
@@ -41,4 +43,4 @@ Use `/mestre vincular` para ligar cada jogador ao personagem. Os comandos `/mest
 
 ## Créditos
 
-Regras: System Reference Document 5.1, © Wizards of the Coast LLC, licença [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/legalcode), adaptado a partir dos dados de [5e-bits/5e-database](https://github.com/5e-bits/5e-database) (MIT).
+Regras: System Reference Document 5.1, © Wizards of the Coast LLC, licença [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/legalcode), traduzido e adaptado a partir dos dados de [5e-bits/5e-database](https://github.com/5e-bits/5e-database) (MIT).
