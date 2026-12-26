@@ -9,6 +9,7 @@ import discord
 from discord import app_commands
 from dotenv import load_dotenv
 
+from icebot import traducao
 from icebot.analise import NAO_CONFERIDO, analisar
 from icebot.dados import ErroDeDado, rolar, rolar_d20
 from icebot.fichas import ATRIBUTOS, MAX_BYTES, PERICIAS, Arquivo, ErroDeFicha, Ficha, com_sinal, normalizar
@@ -93,8 +94,8 @@ async def completar_arma(it: discord.Interaction, atual: str):
     if not ficha:
         return []
     nomes = [a["name"] for a in ficha.armas] + (["Ataque mágico"] if ficha.conjuracao else [])
-    return [app_commands.Choice(name=n[:100], value=n[:100]) for n in dict.fromkeys(nomes)
-            if normalizar(atual) in normalizar(n)][:25]
+    return [app_commands.Choice(name=traducao.item(n)[:100], value=n[:100]) for n in dict.fromkeys(nomes)
+            if normalizar(atual) in normalizar(f"{traducao.item(n)} {n}")][:25]
 
 
 async def completar_teste(it: discord.Interaction, atual: str):
@@ -171,11 +172,12 @@ async def cmd_ataque(it: discord.Interaction, arma: str, vantagem: int = 0, duas
     if normalizar(arma) == "ataque magico" and ficha.conjuracao:
         bonus = ficha.conjuracao[0]
     else:
-        dados_arma = ficha.arma(arma)
+        dados_arma = ficha.arma(arma) or next(
+            (a for a in ficha.armas if normalizar(traducao.item(a["name"])) == normalizar(arma)), None)
         if not dados_arma:
             raise ErroDeFicha("Essa arma não está na sua ficha. Escolha uma da lista.")
         bonus, dano = ficha.ataque(dados_arma, duas_maos)
-        arma, tipo = str(dados_arma["name"]), str(dados_arma.get("damageType") or "")
+        arma, tipo = traducao.item(dados_arma["name"]), traducao.dano(dados_arma.get("damageType"))
     if dano_extra:
         dano = f"{dano}+{dano_extra.lstrip('+ ')}" if dano else dano_extra
     r = rolar_d20(bonus, vantagem, ficha.sortudo)
@@ -183,13 +185,18 @@ async def cmd_ataque(it: discord.Interaction, arma: str, vantagem: int = 0, duas
               f"-# {r.detalhe}" + (" (desvantagem por exaustão)" if exausto else "")]
     if dano and not r.falha_critica:
         d = rolar(dano, critico=r.critico)
-        linhas += [f"**Dano: {max(0, d.total)}** {tipo}", f"-# {d.detalhe}"]
+        linhas += [f"**Dano: {max(0, d.total)}**{f' de {tipo}' if tipo else ''}", f"-# {d.detalhe}"]
     await it.response.send_message(embed=painel(f"⚔️ {ficha.nome}: {arma}", "\n".join(linhas)), ephemeral=secreto)
 
 
 # --- ficha ----------------------------------------------------------------
+def resumo(f: Ficha) -> str:
+    classes = " / ".join(f"{traducao.classe(k.get('name'))} {k.get('level')}" for k in f.classes)
+    return f"{traducao.especie(f.c['details'].get('species'))} · {classes or '?'}"
+
+
 def painel_ficha(f: Ficha) -> discord.Embed:
-    e = painel(f"📜 {f.nome}", f.resumo)
+    e = painel(f"📜 {f.nome}", resumo(f))
     pv = f.combate.get("hitPoints") or {}
     e.add_field(name="Combate", inline=False, value=(
         f"PV {pv.get('current')}/{pv.get('maximum')} · CA {f.combate.get('armorClass')} · "
@@ -204,7 +211,7 @@ def painel_ficha(f: Ficha) -> discord.Embed:
     armas = []
     for a in f.armas:
         acerto, dano = f.ataque(a)
-        armas.append(f"{a['name']}: {com_sinal(acerto)}, {dano}")
+        armas.append(f"{traducao.item(a['name'])}: {com_sinal(acerto)}, {dano} {traducao.dano(a.get('damageType'))}".rstrip())
     e.add_field(name="Armas", value=("\n".join(armas) or "Nenhuma")[:1024], inline=False)
     return e
 
@@ -253,26 +260,31 @@ async def ficha_atualizar(it: discord.Interaction, arquivo_json: discord.Attachm
     await it.followup.send("Ficha atualizada.", embed=painel_analise(nova), ephemeral=True)
 
 
+def peso(lb: float) -> str:
+    return f"{lb:g} lb ({lb * 0.45:.1f} kg)".replace(".", ",")
+
+
 @app_commands.command(name="inventario", description="Seus itens, moedas e peso (só você vê)")
 @app_commands.describe(filtro="Mostra só itens com esse texto no nome")
 async def cmd_inventario(it: discord.Interaction, filtro: str = ""):
     f = minha_ficha(it)
     linhas = []
     for i in f.itens:
-        if normalizar(filtro) not in normalizar(i["name"]):
+        nome = traducao.item(i["name"])
+        if normalizar(filtro) not in normalizar(f"{nome} {i['name']}"):
             continue
         marcas = " · equipado" * bool(i.get("equipped")) + " · sintonizado" * bool(i.get("attuned"))
-        linhas.append(f"• {i['name']} ×{i.get('quantity', 1)}{marcas}")
+        linhas.append(f"• {nome} ×{i.get('quantity', 1)}{marcas}")
         if filtro and i.get("description"):
-            linhas.append(f"> {str(i['description'])[:500]}")
+            linhas.append(f"> {traducao.descricao(i['description'])[:500]}")
     moedas = ", ".join(f"{v} {k}" for k, v in f.moedas.items()) or "nenhuma"
-    topo = f"**Moedas:** {moedas}\n**Peso dos itens:** {f.peso:g} lb\n\n"
+    topo = f"**Moedas:** {moedas}\n**Peso dos itens:** {peso(f.peso)}\n\n"
     await it.response.send_message(embed=painel(f"💰 {f.nome}", topo + ("\n".join(linhas) or "Nenhum item.")), ephemeral=True)
 
 
 # --- regras ---------------------------------------------------------------
 @app_commands.command(name="regra", description="Consulta uma regra, condição, magia ou equipamento (D&D 5e, 2014)")
-@app_commands.describe(busca="Em português ou inglês, ex.: agarrar, prone, fireball", publico="Mostrar para todos")
+@app_commands.describe(busca="Ex.: agarrar, caído, bola de fogo, quem pode usar besta", publico="Mostrar para todos")
 @app_commands.autocomplete(busca=completar_regra)
 async def cmd_regra(it: discord.Interaction, busca: str, publico: bool = False):
     if re.fullmatch(r"#\d{1,5}", busca, re.ASCII) and int(busca[1:]) < len(regras.entradas):
@@ -326,7 +338,7 @@ async def mestre_enviar(it: discord.Interaction, arquivo_json: discord.Attachmen
 @grupo_mestre.command(name="fichas", description="Lista os personagens e quem joga com cada um")
 async def mestre_fichas(it: discord.Interaction):
     dono = {k: u for u, k in arquivo.vinculos.items()}
-    linhas = [f"• **{f.nome}** ({f.resumo}): " + (f"<@{dono[k]}>" if k in dono else "sem jogador")
+    linhas = [f"• **{f.nome}** ({resumo(f)}): " + (f"<@{dono[k]}>" if k in dono else "sem jogador")
               for k, f in arquivo.fichas.items()]
     await it.response.send_message(embed=painel("Fichas da mesa", "\n".join(linhas) or "Nenhuma ficha."), ephemeral=True)
 

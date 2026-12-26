@@ -1,4 +1,5 @@
 """Conferência automática da ficha. Só aponta correções: nada de dicas nem de campanha."""
+from . import traducao
 from .fichas import ATRIBUTOS, Ficha, inteiro, normalizar
 
 MEDIA_PV = {"d6": 4, "d8": 5, "d10": 6, "d12": 7}  # decisão da mesa: média fixa
@@ -85,7 +86,7 @@ def analisar(f: Ficha) -> tuple[list[str], list[str]]:
 
     for p in f.c.get("pendingActions") or []:
         if isinstance(p, dict) and not p.get("dismissedAt") and p.get("type") not in AVISOS_IGNORADOS:
-            corrigir.append(f"Escolha pendente no Ice5e: {str(p.get('title'))[:100]}.")
+            corrigir.append(f"Escolha pendente no Ice5e: {traducao.aviso(p.get('type'), p.get('title'))}.")
 
     capacidade = inteiro(f.c["attributes"]["strength"]["score"]) * 15
     capacidade = max(capacidade, inteiro(f.c["equipment"].get("carryingCapacity")))

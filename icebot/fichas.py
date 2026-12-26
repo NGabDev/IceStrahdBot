@@ -87,11 +87,6 @@ class Ficha:
         soma = sum(inteiro(k.get("level")) for k in self.classes)
         return max(1, soma or inteiro(self.c["details"].get("level"), 1))
 
-    @property
-    def resumo(self) -> str:
-        classes = " / ".join(f"{k.get('name')} {k.get('level')}" for k in self.classes)
-        return f"{self.c['details'].get('species') or '?'} · {classes or '?'}"
-
     def tem_traco(self, nome: str, *grupos: str) -> bool:
         tracos = self.c.get("traits") or {}
         return any(isinstance(t, dict) and t.get("name") == nome
