@@ -1,0 +1,204 @@
+import asyncio
+import copy
+import json
+import random
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import AsyncMock
+
+import pytest
+
+import bot
+from icebot.analise import analisar, pv_esperado
+from icebot.dados import ErroDeDado, rolar, rolar_d20
+from icebot.fichas import ATRIBUTOS, PERICIAS, Arquivo, ErroDeFicha, Ficha
+
+RAIZ = Path(__file__).resolve().parent.parent
+
+
+def dados_ficha(nome="Teste"):
+    """Ladina Pequenina 5 inventada: Des 18 (+4), proficiência +3."""
+    notas = dict(zip(ATRIBUTOS, (10, 18, 14, 10, 12, 8)))
+    return {"character": {
+        "ruleset": "2014",
+        "details": {"name": nome, "species": "Halfling",
+                    "classes": [{"name": "Rogue", "level": 5, "hitDie": "d8", "isStartingClass": True}]},
+        "attributes": {k: {"score": v, "savingThrowProficiency": k in ("dexterity", "intelligence")} for k, v in notas.items()},
+        "skills": {k: {"proficiency": k in ("stealth", "perception"), "expertise": k == "stealth", "bonus": 0} for k in PERICIAS},
+        "combat": {"armorClass": 15, "hitPoints": {"maximum": 38, "current": 38}, "initiative": 0,
+                   "armor": [{"name": "Leather", "baseAC": 11, "type": "light", "magicBonus": 0, "equipped": True}],
+                   "weapons": [
+                       {"name": "Rapier", "damage": "1d8", "isFinesse": True, "isProficient": True, "damageType": "Piercing"},
+                       {"name": "Quarterstaff", "damage": "1d6", "properties": "Versatile", "isProficient": True}]},
+        "traits": {"species": [{"name": "Lucky"}]},
+        "equipment": {"currency": {"gold": 7}, "items": [{"name": "Carta secreta", "quantity": 2, "weight": 1.5}]},
+        "magic": {"spellcastingAbility": None}, "pendingActions": [],
+        "personality": dict.fromkeys(("traits", "ideals", "bonds", "flaws", "backstory"), "ok"),
+    }}
+
+
+@pytest.fixture
+def ficha():
+    return Ficha(dados_ficha())
+
+
+class Fixo:
+    def __init__(self, *v): self.v = list(v)
+    def randint(self, a, b): return self.v.pop(0)
+
+
+def test_dados():
+    assert rolar("2d6+3-1", rng=Fixo(4, 5)).total == 11
+    assert rolar("4d6k3", rng=Fixo(1, 6, 5, 4)).total == 15
+    assert rolar("2d20kl1", rng=Fixo(9, 3)).total == 3
+    assert rolar("1d8+4", critico=True, rng=Fixo(8, 7)).total == 19
+    assert all(3 <= rolar("1d6+2", rng=random.Random(s)).total <= 8 for s in range(200))
+
+
+@pytest.mark.parametrize("ruim", ["", "abc", "2d", "d1", "101d6", "60d6+60d6", "1d1001", "2d6k3", "2d6 3d", "1d6++2", "9" * 200])
+def test_dados_invalidos(ruim):
+    with pytest.raises(ErroDeDado):
+        rolar(ruim)
+
+
+def test_d20():
+    assert rolar_d20(5, 1, rng=Fixo(3, 17)).total == 22
+    assert rolar_d20(5, -1, rng=Fixo(3, 17)).total == 8
+    assert rolar_d20(0, 0, sortudo=True, rng=Fixo(1, 12)).natural == 12
+    assert rolar_d20(0, 0, rng=Fixo(1)).falha_critica
+    assert bot.somar_vantagem(1, True) == 0 and bot.somar_vantagem(0, True) == -1 and bot.somar_vantagem(1) == 1
+
+
+def test_bonus(ficha):
+    assert ficha.proficiencia == 3
+    assert ficha.pericia("stealth") == 10 and ficha.pericia("perception") == 4 and ficha.pericia("arcana") == 0
+    assert ficha.salvaguarda("dexterity") == 7 and ficha.salvaguarda("charisma") == -1
+    assert ficha.ataque(ficha.arma("rapier")) == (7, "1d8+4")
+    assert ficha.ataque(ficha.arma("Quarterstaff"), True) == (3, "1d8")
+    assert ficha.sortudo and ficha.peso == 3
+
+
+def test_analise(ficha):
+    assert pv_esperado(ficha) == 38 and analisar(ficha) == ([], [])
+    d = dados_ficha()
+    c = d["character"]
+    c["combat"]["hitPoints"]["maximum"] = 40
+    c["combat"]["armorClass"] = 18
+    c["attributes"]["dexterity"]["savingThrowProficiency"] = False
+    c["pendingActions"] = [{"type": "choose-expertise", "title": "Choose Expertise"}, {"type": "review-features", "title": "x"},
+                           {"type": "choose-skills", "title": "y", "dismissedAt": 1}]
+    corrigir, confirmar = analisar(Ficha(d))
+    assert len(corrigir) == 3 and len(confirmar) == 1 and "38" in corrigir[0]
+
+
+@pytest.mark.parametrize("bruto", [b"", b"[]", b"{}", b"nao", b'{"character": 3}', b"\xff\xfe", b"[" * 100000])
+def test_arquivo_ruim(bruto):
+    with pytest.raises(ErroDeFicha):
+        Ficha.de_bytes(bruto)
+
+
+def test_arquivo_e_vinculos(tmp_path):
+    a = Arquivo(tmp_path / "f", tmp_path / "v.json")
+    a.salvar(Ficha(dados_ficha("../../Fuga Ágil")))
+    assert [p.name for p in (tmp_path / "f").iterdir()] == ["fuga_agil.json"]
+    a.vincular(1, "../../Fuga Ágil")
+    a.vincular(2, "fuga agil")
+    b = Arquivo(tmp_path / "f", tmp_path / "v.json")
+    assert b.do_jogador(1) is None and b.do_jogador(2).nome == "../../Fuga Ágil"
+
+
+@pytest.mark.parametrize("busca,nome", [("caído", "Prone"), ("agarrar", "Grappling"), ("bola de fogo", "Fireball"),
+    ("ataque furtivo", "Sneak Attack"), ("descanso curto", "Short Rest"), ("ataque de oportunidade", "Opportunity Attacks"),
+    ("adaga", "Dagger"), ("prone", "Prone"), ("forma selvagem", "Wild Shape"), ("ataque desarmado", "Melee Attacks"), ("corda", "Rope"), ("concentração", "Concentration")])
+def test_busca(busca, nome):
+    assert bot.regras.entradas[bot.regras.buscar(busca)[0]]["nome"].startswith(nome)
+
+
+def test_apelidos_existem():
+    from icebot.regras import PT, normalizar
+    nomes = {n for e in bot.regras.entradas for n in e["_nomes"]}
+    assert [k for k in PT if normalizar(k) not in nomes] == []
+
+
+def test_base_sem_campanha():
+    texto = (RAIZ / "dados/regras.json").read_text("utf-8").lower()
+    for proibido in ("strahd", "barovia", "baróvia", "ravenloft", "vampire spawn", "vistani"):
+        assert proibido not in texto
+    assert all(0 < len(e["texto"]) <= 4000 for e in bot.regras.entradas)
+
+
+def interacao(usuario=1, mestre=False, guild=10):
+    return SimpleNamespace(user=SimpleNamespace(id=usuario), guild_id=guild, permissions=SimpleNamespace(manage_guild=mestre),
+                           response=SimpleNamespace(send_message=AsyncMock(), defer=AsyncMock()), followup=SimpleNamespace(send=AsyncMock()))
+
+
+@pytest.fixture
+def mesa(tmp_path, monkeypatch):
+    a = Arquivo(tmp_path / "f", tmp_path / "v.json")
+    a.salvar(Ficha(dados_ficha("Ana")))
+    a.salvar(Ficha(dados_ficha("Bia")))
+    a.vincular(1, "Ana")
+    monkeypatch.setattr(bot, "arquivo", a)
+    return a
+
+
+def test_ficha_e_inventario_sao_privados(mesa):
+    for cmd in (bot.ficha_ver, bot.ficha_analisar, bot.cmd_inventario):
+        it = interacao()
+        asyncio.run(cmd.callback(it))
+        k = it.response.send_message.call_args.kwargs
+        assert k["ephemeral"] is True and "Ana" in k["embed"].title and "Bia" not in str(k["embed"].to_dict())
+        with pytest.raises(ErroDeFicha):
+            asyncio.run(cmd.callback(interacao(usuario=99)))
+
+
+def test_rolagens(mesa):
+    it = interacao()
+    for _ in range(60):
+        asyncio.run(bot.cmd_ataque.callback(it, "Rapier", dano_extra="3d6"))
+        asyncio.run(bot.cmd_teste.callback(it, "p:stealth", 1))
+        asyncio.run(bot.cmd_teste.callback(it, "furtividade"))
+        asyncio.run(bot.cmd_salvaguarda.callback(it, "wisdom", -1))
+        asyncio.run(bot.cmd_iniciativa.callback(it))
+    with pytest.raises(ErroDeFicha):
+        asyncio.run(bot.cmd_ataque.callback(it, "Vorpal"))
+
+
+def test_nao_troca_ficha_alheia(mesa):
+    bruto = json.dumps(dados_ficha("Bia")).encode()
+    anexo = SimpleNamespace(size=len(bruto), read=AsyncMock(return_value=bruto))
+    with pytest.raises(ErroDeFicha):
+        asyncio.run(bot.ficha_atualizar.callback(interacao(), anexo))
+
+
+def test_permissoes(mesa):
+    with pytest.raises(bot.app_commands.MissingPermissions):
+        asyncio.run(bot.grupo_mestre.interaction_check(interacao()))
+    assert asyncio.run(bot.grupo_mestre.interaction_check(interacao(mestre=True)))
+    assert asyncio.run(bot.completar_personagem(interacao(), "")) == []
+
+
+def test_comandos_e_servidor():
+    async def f():
+        b = bot.Bot(10)
+        assert len([c.to_dict(b.tree) for c in b.tree.get_commands()]) == 10
+        assert await b.tree.interaction_check(interacao(guild=10))
+        assert not await b.tree.interaction_check(interacao(guild=11))
+    asyncio.run(f())
+
+
+def test_todas_as_regras_cabem_no_discord():
+    for i in range(len(bot.regras.entradas)):
+        it = interacao()
+        asyncio.run(bot.cmd_regra.callback(it, f"#{i}"))
+        assert len(it.response.send_message.call_args.kwargs["embed"]) <= 6000
+
+
+def test_fichas_reais():
+    """Usa as fichas da mesa, se estiverem neste computador."""
+    for f in Arquivo(RAIZ / "fichas", RAIZ / "nao_existe.json").fichas.values():
+        assert len(bot.painel_ficha(f)) <= 6000
+        assert all(len(c.value) <= 1024 for c in bot.painel_ficha(f).fields)
+        analisar(copy.deepcopy(f))
+        for a in f.armas:
+            rolar(f.ataque(a)[1])
