@@ -1,0 +1,1471 @@
+{
+"entradas": [
+{
+"nome": "Abrir fechaduras e forçar portas (Pick a Lock, Force Open a Door)",
+"tipo": "Regra",
+"texto": "**Resposta rápida:** abrir fechadura = **teste de Destreza com ferramentas de ladrão (thieves' tools)**, sem perícia; quem é proficiente nas ferramentas soma o bônus de proficiência. Fechadura comum do livro: **CD 15**. Forçar a porta = **teste de Força**; pé de cabra (crowbar) dá **vantagem** quando a alavanca ajuda.\n\n__Regra__\n**Abrir uma fechadura (pick a lock)**\n\n- É um dos exemplos de \"outros testes de Destreza\" que o Mestre pode pedir. Não é Prestidigitação (Sleight of Hand): essa perícia cobre truques com as mãos, como plantar ou esconder objetos e bater carteira.\n- Ferramentas de ladrão: lima, gazuas, espelhinho com cabo, tesoura de lâminas finas e alicate. Proficiência com elas permite somar o bônus de proficiência a testes para abrir fechaduras e desarmar armadilhas.\n- Fechadura (Lock), item do capítulo de equipamento: vem com chave; sem a chave, uma criatura proficiente com ferramentas de ladrão pode abri-la com sucesso num teste de Destreza CD 15. O Mestre pode ter fechaduras melhores, mais caras.\n- Algemas (Manacles): sem a chave, quem é proficiente com ferramentas de ladrão abre a fechadura com Destreza CD 15. Escapar delas: Destreza CD 20. Quebrar: Força CD 20. Têm 15 pontos de vida.\n\n**Forçar uma porta (force open a door)**\n\n- Forçar uma porta emperrada, trancada ou barrada é um dos exemplos de \"outros testes de Força\".\n- Pé de cabra: dá vantagem em testes de Força em que a alavanca do pé de cabra possa ser usada.\n- Se alguém segura a porta do outro lado, vira uma disputa (ver Disputas (Contests)): no exemplo do livro, empate = a porta continua fechada.\n\n__Exemplo__\n*Exemplo:* uma Ladina tem Destreza +3, bônus de proficiência +2 e Especialização nas ferramentas de ladrão (dobra o bônus). Ela rola 1d20 + 7 contra CD 15.\n\n__Erros comuns__\n- Pedir Prestidigitação para abrir fechadura: o livro trata como teste de Destreza com ferramentas de ladrão.\n- Esquecer a vantagem do pé de cabra ao forçar porta.\n\n__O que o texto não diz__\nNão encontrei uma regra para abrir fechadura sem ferramentas de ladrão, nem para tentar de novo depois de falhar. Fica a critério do Mestre.",
+"pdf": [
+"176–177",
+"178",
+"152"
+],
+"chaves": [
+"fechadura",
+"abrir fechadura",
+"destrancar",
+"arrombar",
+"lockpick",
+"pick a lock",
+"gazua",
+"ferramentas de ladrão",
+"thieves' tools",
+"porta trancada",
+"locked door",
+"forçar porta",
+"arrombar porta",
+"force open",
+"pé de cabra",
+"crowbar",
+"algemas",
+"manacles",
+"qual perícia abre fechadura",
+"Prestidigitação",
+"Sleight of Hand"
+],
+"origem": "notion"
+},
+{
+"nome": "Acerto crítico (Critical Hit)",
+"tipo": "Regra",
+"texto": "No acerto crítico, role todos os dados de dano do ataque duas vezes e some; depois some os modificadores normalmente (uma vez só).\n\n__Regra__\n- Acerto crítico acontece quando o d20 do ataque dá 20 (veja Jogada de ataque).\n- Role todos os dados de dano do ataque duas vezes e some. Depois some os modificadores relevantes, como sempre.\n- Para agilizar, pode rolar todos os dados de uma vez.\n- Outros dados de dano do ataque, como o Ataque Furtivo (Sneak Attack) do ladino, também são rolados duas vezes.\n- Acerto crítico em quem está a 0 PV conta como duas falhas no teste contra a morte (veja Testes contra a morte).\n\n__Exemplo__\n*Exemplo do livro:* crítico com adaga: role 2d4 em vez de 1d4 e some o modificador de atributo uma vez.\n\n__Erros comuns__\n- Dobrar o modificador.\n- Dobrar o total do dano em vez de rolar os dados duas vezes.\n- Esquecer de dobrar os dados do Ataque Furtivo.",
+"pdf": [
+"197",
+"195",
+"198"
+],
+"chaves": [
+"crítico",
+"acerto crítico",
+"20 natural",
+"dano crítico",
+"dobrar dados",
+"critical hit",
+"crit",
+"natural 20",
+"Sneak Attack"
+],
+"origem": "notion"
+},
+{
+"nome": "Agarrar e disputas em combate (Grappling, Contests in Combat)",
+"tipo": "Regra",
+"texto": "⚠️ **Correção oficial (errata):** sucesso **automático** se o alvo está incapacitado. A impressão antiga dizia: sempre faz a disputa.\n\nAgarrar substitui um ataque da ação Atacar: teste de Força (Atletismo) contra Força (Atletismo) ou Destreza (Acrobacia) do alvo, que escolhe. O alvo pode ser no máximo um tamanho maior que você e precisa estar ao seu alcance.\n\n__Regra__\n**Disputas em combate (Contests in Combat):** agarrar e empurrar são as disputas mais comuns que usam a ação; o Mestre pode usá-las de modelo para improvisar outras.\n\n**Agarrar (grapple):**\n\n- Use a ação Atacar para um ataque corpo a corpo especial; se você tem vários ataques, este substitui um deles.\n- Alvo: no máximo um tamanho maior que você e dentro do seu alcance.\n- Precisa de pelo menos uma mão livre.\n- Teste de agarrar: Força (Atletismo) (Strength (Athletics)) contra Força (Atletismo) ou Destreza (Acrobacia) (Dexterity (Acrobatics)) do alvo; o alvo escolhe.\n- Sucesso: o alvo fica com a condição agarrado (grappled), descrita no Apêndice A (PDF 291–293), que diz o que encerra a condição. Você pode soltar quando quiser, sem gastar ação.\n\n**Escapar (Escaping a Grapple):** a criatura agarrada usa a ação e faz Força (Atletismo) ou Destreza (Acrobacia) contra o seu Força (Atletismo).\n\n**Mover quem está agarrado:** você pode arrastar ou carregar a criatura, mas a sua velocidade cai pela metade, a menos que ela seja dois ou mais tamanhos menor que você.\n\n__Exemplo__\n*Exemplo:* um personagem Médio pode agarrar uma criatura Grande (um tamanho maior), mas não uma Enorme. Para arrastar a criatura Grande, anda com metade da velocidade.\n\n__Erros comuns__\n- Tratar agarrar como jogada de ataque contra CA: é uma disputa de testes.\n- Exigir ação para soltar: soltar é grátis.\n- Agarrar algo dois tamanhos maior.",
+"pdf": [
+"196"
+],
+"chaves": [
+"agarrar",
+"agarrado",
+"segurar",
+"imobilizar",
+"luta corporal",
+"escapar",
+"soltar-se",
+"disputa",
+"teste resistido",
+"grapple",
+"grappled",
+"escape grapple",
+"contest",
+"Atletismo",
+"Acrobacia"
+],
+"origem": "notion"
+},
+{
+"nome": "Ajudar (Help)",
+"tipo": "Regra",
+"texto": "Ajudar dá vantagem: ou no próximo teste de atributo de um aliado numa tarefa, ou no primeiro ataque de um aliado contra um alvo a até 5 pés de você. Vale até o início do seu próximo turno.\n\n__Regra__\n- **Numa tarefa:** a criatura ajudada tem vantagem no próximo teste de atributo para a tarefa, se fizer o teste antes do início do seu próximo turno.\n- **Num ataque:** você ajuda um aliado a atacar uma criatura a até 5 pés de você (finta, distração etc.). Se o aliado atacar esse alvo antes do seu próximo turno, a primeira jogada de ataque dele tem vantagem.\n\n__Exemplo__\n*Exemplo:* você está ao lado do lobo e usa Ajudar; o primeiro ataque do patrulheiro contra esse lobo tem vantagem.\n\n__Erros comuns__\n- Ajudar o ataque contra um alvo longe de você: o alvo tem de estar a até 5 pés de quem ajuda.\n- Dar vantagem em todos os ataques do aliado: só no primeiro.",
+"pdf": [
+"193"
+],
+"chaves": [
+"ajudar",
+"ajuda",
+"help",
+"dar vantagem",
+"flanquear",
+"fintar",
+"distrair",
+"ajudar aliado"
+],
+"origem": "notion"
+},
+{
+"nome": "Andarilho Astral (Astral Drifter) · AAG",
+"tipo": "Suplemento",
+"texto": "**Livro de origem:** Astral Adventurer's Guide (AAG, Spelljammer), regras de 2014.\n\nIntuição e Religião, dois idiomas, e o talento Iniciado em Magia (Magic Initiate) **obrigatoriamente com a lista de Clérigo**.\n\n__Regra__\n- **Perícias:** Intuição e Religião. **Idiomas:** dois à escolha.\n- **Equipamento:** roupas de viajante, diário, caneta, frasco de tinta e bolsa com 10 po.\n- **Contato Divino (Divine Contact):** o personagem encontrou uma divindade no Plano Astral e ganha Iniciado em Magia, lista de Clérigo.\n\n__Como fica num Druida__\n- São 2 truques e 1 magia de 1º nível de Clérigo, **além** das de Druida. Atributo: Sabedoria.\n- A magia do talento sai 1 vez por descanso longo (Livro do Jogador, PDF 169) e não conta no limite de magias preparadas.\n- Ela **não** usa os espaços de Druida: isso só é permitido quando a classe do talento é uma das suas classes (Sage Advice).\n- Exceção (dedução das regras): se a mesma magia também está na lista de Druida, ele pode prepará-la à parte e então usar espaços. Vale para *curar ferimentos* e, com o TCE, para *proteção contra o bem e o mal*.\n\n__Exemplo__\nDruida de nível 2: 2 truques de Druida + 2 de Clérigo.\n\n__Erros comuns__\n- Escolher truques de Druida pelo talento. *Orientação* serve, porque está nas duas listas.\n- Usar a versão de 2024 do talento, que aceita espaços.",
+"pdf": [],
+"chaves": [
+"andarilho astral",
+"astral drifter",
+"contato divino",
+"iniciado em magia",
+"magic initiate",
+"clérigo",
+"antecedente"
+],
+"origem": "notion"
+},
+{
+"nome": "Artífice, níveis 1–3 (Artificer) · TCE",
+"tipo": "Suplemento",
+"texto": "**Livro de origem:** Tasha's Cauldron of Everything (TCE); apareceu antes em Eberron (ERLW). Regras de 2014.\n\nNo nível 1: 2 truques, 2 espaços de 1º nível e magias preparadas = Int + metade do nível **para baixo**. No nível 2: 4 infusões conhecidas e 2 itens infundidos.\n\n- **1:** Espaços de 1º: 2; Truques: 2; Preparadas com Int +3: 3; Características: Engenhoca Mágica, Conjuração\n- **2:** Espaços de 1º: 2; Truques: 2; Preparadas com Int +3: 4; Características: Infundir Item (4 conhecidas, 2 itens)\n- **3:** Espaços de 1º: 3; Truques: 2; Preparadas com Int +3: 4; Características: Especialista, Ferramenta Certa para o Trabalho (**VERIFICAR** esta linha)\n\n__Conjuração__\n- O mínimo de 1 vale para o total de preparadas, não para a metade do nível.\n- Precisa ter na mão o foco: ferramentas de ladrão ou de artesão ou, a partir do 2º nível, um item infundido.\n\n__Infundir Item (Infuse Item), 2º nível__\n- Ao fim de um descanso longo, toca objetos não mágicos. Um item por infusão, uma infusão por item.\n- Se o item exigir sintonização, pode sintonizar na hora.\n- Dura por tempo indefinido. Passar do limite encerra a infusão mais antiga. Se o Artífice morrer, ela some depois de um número de dias igual ao modificador de Int.\n- Ao subir de nível, pode trocar uma infusão conhecida.\n- **Disponíveis no nível 2:** Armor of Magical Strength, Enhanced Arcane Focus, Enhanced Defense, Enhanced Weapon, Homunculus Servant, Mind Sharpener, Repeating Shot, Replicate Magic Item, Returning Weapon.\n\n__Exemplo__\nInt 16, nível 1: 3 + 0 = 3 magias preparadas. No nível 2: 3 + 1 = 4.\n\n__Erros comuns__\n- Arredondar para cima as preparadas (um guia conhecido publica isso errado).\n- Ter quatro itens infundidos no nível 2: são quatro conhecidas e dois itens.\n- Infundir um item que já é mágico.",
+"pdf": [],
+"chaves": [
+"artífice",
+"artificer",
+"infusão",
+"infundir item",
+"infuse item",
+"magias preparadas",
+"homúnculo"
+],
+"origem": "notion"
+},
+{
+"nome": "Assombrado (Haunted One) · VRGR",
+"tipo": "Suplemento",
+"texto": "**Livro de origem:** VRGR. Regras de 2014.\n\n**Duas** perícias entre Arcanismo, Investigação, Religião e Sobrevivência; **dois** idiomas, sendo um exótico; pacote de caçador de monstros.\n\n__Regra__\n- **Idiomas exóticos:** Abissal, Celestial, Dialeto Profundo, Dracônico, Infernal, Primordial, Silvestre ou Subcomum.\n- **Equipamento:** pacote de caçador de monstros, bugiganga de significado especial, roupas comuns e 1 peça de prata.\n- **Pacote:** baú, pé de cabra, martelo, 3 estacas de madeira, símbolo sagrado, frasco de água benta, algemas, espelho de aço, frasco de óleo, isqueiro e 3 tochas.\n- **Coração das Trevas (Heart of Darkness):** pessoas comuns percebem que você enfrentou um horror; são corteses e ajudam como podem, a não ser que você se mostre um perigo.\n- **Evento Angustiante (Harrowing Event):** tabela de d10 para a história.\n\n__Exemplo__\nUm Tiefling já fala Comum e Infernal. Pode escolher Abissal (exótico) e Élfico. Infernal seria repetição.\n\n__Erros comuns__\n- Dar só 1 perícia e 1 idioma: é o texto da impressão antiga.\n- Escolher dois idiomas comuns, sem nenhum exótico.",
+"pdf": [],
+"chaves": [
+"assombrado",
+"haunted one",
+"coração das trevas",
+"caçador de monstros",
+"antecedente",
+"background"
+],
+"origem": "notion"
+},
+{
+"nome": "Atacantes e alvos não vistos (Unseen Attackers and Targets)",
+"tipo": "Regra",
+"texto": "Atacar quem você não vê: desvantagem. Atacar quem não vê você: vantagem. Se estava escondido, o ataque revela onde você está.\n\n__Regra__\n- Atacar um alvo que você não consegue ver: desvantagem na jogada de ataque. Vale se está adivinhando onde ele está ou se o ouve mas não vê.\n- Se o alvo não está no local escolhido, o ataque erra automaticamente; normalmente o Mestre só diz que errou, não se o local estava certo.\n- Se uma criatura não consegue ver você, você tem vantagem nos ataques contra ela.\n- Se você está escondido (sem ser visto nem ouvido) quando ataca, revela a sua posição, acertando ou errando.\n\n__Exemplo__\n*Exemplo:* numa sala em escuridão total, o guerreiro sem visão no escuro ataca o som de passos: desvantagem; se o inimigo já tinha se mexido, erra automaticamente.\n\n__Erros comuns__\n- Dizer ao jogador que \"o inimigo não está ali\": o livro sugere só dizer que errou.\n- Esquecer a vantagem de quem ataca sem ser visto (por exemplo, um atacante invisível).",
+"pdf": [
+"195–196",
+"184"
+],
+"chaves": [
+"invisível",
+"não vejo o alvo",
+"escuridão",
+"atacar no escuro",
+"escondido",
+"atacante oculto",
+"vantagem",
+"desvantagem",
+"unseen attacker",
+"invisible",
+"hidden",
+"blind attack",
+"darkness"
+],
+"origem": "notion"
+},
+{
+"nome": "Atacar (Attack Action)",
+"tipo": "Regra",
+"texto": "A ação Atacar dá um ataque corpo a corpo ou à distância. Características como o Ataque Extra (Extra Attack) do guerreiro permitem mais de um ataque com a mesma ação.\n\n__Regra__\n- É a ação mais comum: espada, arco ou socos.\n- Com ela você faz um ataque corpo a corpo ou à distância; as regras do ataque estão em \"Jogada de ataque\".\n- Ataque Extra e outras características dão mais ataques com esta ação.\n- Agarrar e empurrar substituem um dos ataques desta ação (veja as páginas próprias).\n- Você pode se mover entre os ataques (veja Deslocamento).\n\n__Exemplo__\n*Exemplo:* um guerreiro com Ataque Extra usa a ação Atacar: ataca uma vez com a espada e, no segundo ataque, tenta empurrar o inimigo.\n\n__Erros comuns__\n- Contar conjurar uma magia de ataque como ação Atacar: é a ação Conjurar uma Magia.",
+"pdf": [
+"193"
+],
+"chaves": [
+"atacar",
+"ação de ataque",
+"attack action",
+"ataque extra",
+"extra attack",
+"quantos ataques"
+],
+"origem": "notion"
+},
+{
+"nome": "Ataque corpo a corpo, alcance e ataque desarmado (Melee Attacks)",
+"tipo": "Regra",
+"texto": "⚠️ **Correção oficial (errata):** saiu da tabela e **não conta como arma**; dano 1 + mod. de Força; todos são proficientes. A impressão antiga dizia: o ataque desarmado aparece na tabela de armas.\n\nAtaque corpo a corpo atinge um inimigo dentro do seu alcance (reach). A maioria das criaturas tem alcance de 5 pés. Sem arma, você pode dar um ataque desarmado.\n\n__Regra__\n- O ataque corpo a corpo (melee attack) atinge um inimigo ao seu alcance: arma de mão (espada, martelo de guerra, machado) ou partes do corpo de monstros (garras, chifres, dentes, tentáculos). Algumas magias também fazem ataque corpo a corpo.\n- A maioria das criaturas tem alcance de 5 pés. Algumas (em geral maiores que Médio) têm alcance maior, indicado na descrição.\n- Desarmado, você pode lutar com um ataque desarmado (unarmed strike), como mostra a tabela de armas do cap. 5.\n\n__Exemplo__\n*Exemplo:* um inimigo a 10 pés está fora do alcance de 5 pés da sua espada; você precisa se aproximar.\n\n__Erros comuns__\n- Dar a todo monstro grande alcance maior: só se a descrição disser.",
+"pdf": [
+"196"
+],
+"chaves": [
+"corpo a corpo",
+"alcance",
+"alcance de 5 pés",
+"ataque desarmado",
+"soco",
+"briga",
+"melee attack",
+"reach",
+"unarmed strike",
+"punch"
+],
+"origem": "notion"
+},
+{
+"nome": "Ataque de oportunidade (Opportunity Attack)",
+"tipo": "Regra",
+"texto": "Quando uma criatura hostil que você vê sai do seu alcance, você pode usar a sua reação para fazer um ataque corpo a corpo contra ela, logo antes de ela sair.\n\n__Regra__\n- Gatilho: uma criatura hostil que você pode ver se move para fora do seu alcance.\n- Custo: a sua reação.\n- Você faz um ataque corpo a corpo contra a criatura que provocou.\n- O ataque interrompe o deslocamento dela e acontece logo antes de ela sair do seu alcance.\n- **Não provoca:**\n  - quem usa a ação Desengajar;\n  - quem se teletransporta;\n  - quem é movido sem usar o próprio deslocamento, ação ou reação (por exemplo, arremessado por uma explosão ou caindo pela gravidade ao lado do inimigo).\n- Montaria: se a montaria provoca, o atacante escolhe atacar o cavaleiro ou a montaria (veja Combate montado).\n\n__Exemplo__\n*Exemplo:* um lobo está ao seu lado e corre para longe, saindo do seu alcance de 5 pés. Você usa a reação e ataca uma vez com a espada antes de ele sair.\n\n__Erros comuns__\n- Atacar quando o inimigo se move *dentro* do seu alcance: só provoca ao *sair* do alcance.\n- Atacar quem você não vê.\n- Fazer o ataque à distância ou com vários ataques: é um ataque corpo a corpo.\n- Fazer mais de um ataque de oportunidade por rodada: é a sua única reação.",
+"pdf": [
+"196"
+],
+"chaves": [
+"ataque de oportunidade",
+"ataque de oportunidade quando",
+"sair do alcance",
+"fugir",
+"provocar",
+"reação",
+"opportunity attack",
+"AoO",
+"attack of opportunity",
+"leaving reach",
+"disengage"
+],
+"origem": "notion"
+},
+{
+"nome": "Ataque à distância, alcance e inimigo ao lado (Ranged Attacks)",
+"tipo": "Regra",
+"texto": "Ataque à distância só contra alvos dentro do alcance. Com dois alcances (normal/longo): além do normal, desvantagem; além do longo, impossível. Com um inimigo a até 5 pés que vê você e não está incapacitado: desvantagem.\n\n__Regra__\n- Ataque à distância: arco, besta, machadinha arremessada, espinhos de monstro, muitas magias.\n- **Alcance (Range):** só é possível atacar alvos dentro do alcance indicado.\n  - Alcance único (comum em magias): não dá para atacar além dele.\n  - Dois alcances (por exemplo, arco longo e arco curto): o menor é o alcance normal, o maior o longo. Além do normal: desvantagem. Além do longo: não pode atacar.\n- **Ataque à distância em combate próximo (Ranged Attacks in Close Combat):** ao fazer um ataque à distância (arma, magia ou outro meio), você tem desvantagem se estiver a até 5 pés de uma criatura hostil que possa ver você e que não esteja incapacitada.\n\n__Exemplo__\n*Exemplo:* a arqueira atira num alvo entre o alcance normal e o longo do arco: desvantagem. Se um goblin consciente estiver ao lado dela olhando para ela, a desvantagem continua sendo uma só.\n\n__Erros comuns__\n- Esquecer que a regra do inimigo ao lado vale também para magias de ataque à distância.\n- Aplicar a desvantagem com inimigo ao lado que está incapacitado ou que não vê você.",
+"pdf": [
+"196",
+"144–163"
+],
+"chaves": [
+"ataque à distância",
+"alcance",
+"alcance normal",
+"alcance longo",
+"arco",
+"besta",
+"atirar com inimigo ao lado",
+"ranged attack",
+"range",
+"long range",
+"normal range",
+"close combat"
+],
+"origem": "notion"
+},
+{
+"nome": "Ação bônus (Bonus Action)",
+"tipo": "Regra",
+"texto": "Você só tem ação bônus se uma habilidade, magia ou outra regra disser que algo é feito \"como ação bônus\". No máximo uma por turno.\n\n__Regra__\n- Características de classe, magias e outras habilidades podem permitir uma ação extra no seu turno: a ação bônus (bonus action). Exemplo do livro: a Ação Ardilosa (Cunning Action) do ladino.\n- Sem uma regra que permita, não há ação bônus para usar.\n- Só uma ação bônus por turno; se tiver várias opções, escolha uma.\n- Você escolhe quando usá-la no turno, a não ser que a regra defina o momento.\n- Qualquer coisa que impeça você de fazer ações também impede a ação bônus.\n\n__Exemplo__\n*Exemplo:* o ladino ataca com a ação e usa a ação bônus da Ação Ardilosa para Desengajar.\n\n__Erros comuns__\n- Usar a ação bônus para fazer uma ação comum (por exemplo, atacar ou beber poção) sem uma regra que permita.\n- Fazer duas ações bônus no mesmo turno.",
+"pdf": [
+"190"
+],
+"chaves": [
+"ação bônus",
+"ação bonus",
+"ação extra",
+"bonus action",
+"quantas ações bônus",
+"Ação Ardilosa",
+"Cunning Action"
+],
+"origem": "notion"
+},
+{
+"nome": "Ações em combate e ação improvisada (Actions in Combat)",
+"tipo": "Regra",
+"texto": "Na ação do turno você escolhe: uma das ações padrão abaixo, uma ação da sua classe ou característica, ou uma ação improvisada. O Mestre diz se a improvisada é possível e que rolagem pede.\n\n__Regra__\n- Ações padrão: Atacar (Attack), Conjurar uma Magia (Cast a Spell), Disparada (Dash), Desengajar (Disengage), Esquivar (Dodge), Ajudar (Help), Esconder (Hide), Preparar (Ready), Procurar (Search), Usar um Objeto (Use an Object). Cada uma tem a sua página.\n- Muitos monstros têm ações próprias no bloco de estatísticas.\n- **Ação improvisada (Improvising an Action):** o personagem pode tentar coisas que não estão na lista (arrombar porta, intimidar, perceber fraquezas em defesas mágicas, pedir trégua). Os limites são a imaginação e os valores de atributo. O Mestre diz se é possível e qual rolagem (se houver) decide.\n\n__Tabela__\n- **Atacar:** Em uma linha: um ataque corpo a corpo ou à distância (mais com Ataque Extra); PDF: 193\n- **Conjurar uma Magia:** Em uma linha: magias com tempo de conjuração de 1 ação; PDF: 193\n- **Disparada:** Em uma linha: deslocamento extra igual à sua velocidade; PDF: 193\n- **Desengajar:** Em uma linha: seu deslocamento não provoca ataques de oportunidade neste turno; PDF: 193\n- **Esquivar:** Em uma linha: ataques contra você com desvantagem; vantagem em resistências de Destreza; PDF: 193\n- **Ajudar:** Em uma linha: vantagem para um aliado num teste ou no próximo ataque; PDF: 193\n- **Esconder:** Em uma linha: teste de Destreza (Furtividade) para se esconder; PDF: 193\n- **Preparar:** Em uma linha: agir depois, com a reação, quando um gatilho acontecer; PDF: 194\n- **Procurar:** Em uma linha: Sabedoria (Percepção) ou Inteligência (Investigação); PDF: 194\n- **Usar um Objeto:** Em uma linha: usar objeto que exige ação ou um segundo objeto; PDF: 194\n\n__Exemplo__\n*Exemplo:* um jogador quer derrubar uma estante em cima do inimigo. Não há ação pronta para isso: o Mestre decide se dá e pede, por exemplo, um teste de Força.\n\n__Erros comuns__\n- Recusar tudo que não está na lista: o livro prevê a ação improvisada.",
+"pdf": [
+"193–194"
+],
+"chaves": [
+"ações",
+"lista de ações",
+"ações em combate",
+"ação improvisada",
+"improvisar",
+"actions in combat",
+"improvising an action",
+"o que posso fazer"
+],
+"origem": "notion"
+},
+{
+"nome": "Cair a 0 PV: morte instantânea e inconsciência (Dropping to 0 Hit Points)",
+"tipo": "Regra",
+"texto": "A 0 PV, você morre na hora se o dano que sobrou for igual ou maior que o seu PV máximo. Senão, fica inconsciente até recuperar qualquer PV.\n\n__Regra__\n- **Morte instantânea (Instant Death):** quando o dano leva você a 0 PV e ainda sobra dano, você morre se o que sobrou for igual ou maior que o seu máximo de PV.\n- **Ficar inconsciente (Falling Unconscious):** se o dano leva a 0 PV e não mata, você fica inconsciente (condição do Apêndice A). A inconsciência termina se recuperar qualquer PV.\n- Enquanto estiver a 0 PV, faz testes contra a morte (veja a página própria).\n- Dano igual ou maior que o máximo de PV enquanto já está a 0 PV também mata na hora (PDF 198).\n\n__Exemplo__\n*Exemplo do livro:* clériga com 12 PV máximos e 6 atuais leva 18 de dano: chega a 0 e sobram 12. Como 12 é igual ao máximo, ela morre.\n\n__Erros comuns__\n- Comparar o dano total (18) com o máximo: compara-se só o que *sobra* depois de chegar a 0.\n- Deixar PV negativo: os PV param em 0.",
+"pdf": [
+"198"
+],
+"chaves": [
+"0 PV",
+"zero pontos de vida",
+"cair",
+"morte instantânea",
+"dano massivo",
+"inconsciente",
+"desmaiar",
+"morrer",
+"instant death",
+"massive damage",
+"unconscious",
+"dropping to 0 hit points",
+"dying"
+],
+"origem": "notion"
+},
+{
+"nome": "Caído: deitar, levantar e rastejar (Being Prone)",
+"tipo": "Regra",
+"texto": "Deitar no chão é de graça. Levantar custa metade da sua velocidade. Rastejar custa 1 pé extra por pé (3 pés por pé em terreno difícil).\n\n__Regra__\n- Quem está no chão, derrubado ou porque se jogou, está na condição caído (prone), descrita no Apêndice A (PDF 293).\n- **Deitar (drop prone):** não gasta deslocamento.\n- **Levantar (stand up):** custa deslocamento igual à metade da sua velocidade. Não pode levantar se não tiver deslocamento suficiente sobrando ou se a sua velocidade for 0.\n- **Mover-se caído:** só rastejando (crawl) ou com magia como teletransporte. Rastejar: cada pé custa 1 pé extra. Rastejar 1 pé em terreno difícil custa 3 pés.\n\n__Exemplo__\n*Exemplo do livro:* com velocidade 30 pés, levantar custa 15 pés; sobram 15 para andar.\n\n__Erros comuns__\n- Levantar com velocidade 0 (por exemplo, agarrado): não dá.\n- Cobrar ação para levantar: custa deslocamento, não ação.",
+"pdf": [
+"191–192",
+"293"
+],
+"chaves": [
+"caído",
+"derrubado",
+"no chão",
+"deitar",
+"levantar",
+"rastejar",
+"prone",
+"stand up",
+"crawl",
+"drop prone",
+"custo para levantar"
+],
+"origem": "notion"
+},
+{
+"nome": "Classes de dificuldade típicas (Typical Difficulty Classes)",
+"tipo": "Regra",
+"texto": "**Resposta rápida:** para um teste de atributo (ability check), o Mestre escolhe a CD (Classe de Dificuldade, Difficulty Class) pela dificuldade da tarefa: muito fácil 5, fácil 10, média 15, difícil 20, muito difícil 25, quase impossível 30. Na dúvida, tarefa comum = 15.\n\n__Regra__\n- Teste de atributo: role 1d20 e some o modificador do atributo certo (e o bônus de proficiência, se a perícia ou ferramenta usada for proficiente). Igual ou maior que a CD = sucesso.\n- Quem define a CD é o Mestre, conforme a dificuldade da tarefa. A tabela abaixo é a referência do livro.\n\n- **Muito fácil (Very easy):** 5\n- **Fácil (Easy):** 10\n- **Média (Medium):** 15\n- **Difícil (Hard):** 20\n- **Muito difícil (Very hard):** 25\n- **Quase impossível (Nearly impossible):** 30\n\n__Erros comuns__\n- Pedir teste sem incerteza: se a tarefa é trivial, não precisa rolar.",
+"pdf": [
+"175"
+],
+"chaves": [
+"CD",
+"classe de dificuldade",
+"DC",
+"difficulty class",
+"dificuldade",
+"teste de atributo",
+"ability check",
+"teste de habilidade",
+"valor base",
+"CD padrão",
+"qual a CD",
+"tabela de CD",
+"quanto precisa tirar"
+],
+"origem": "notion"
+},
+{
+"nome": "Cobertura (Cover)",
+"tipo": "Regra",
+"texto": "Meia cobertura: +2 na CA e em resistências de Destreza. Três quartos: +5. Cobertura total: não pode ser alvo direto de ataque nem de magia.\n\n__Regra__\n- Paredes, árvores, criaturas e outros obstáculos dão cobertura.\n- Só vale se o ataque ou efeito vem do outro lado da cobertura.\n- Com várias fontes de cobertura, vale só a mais protetora; elas não somam.\n\n__Tabela: graus de cobertura__\n- **Meia cobertura (half cover):** Quando: o obstáculo bloqueia pelo menos metade do corpo; Efeito: +2 na CA e em testes de resistência de Destreza; Exemplos de obstáculo: muro baixo, móvel grande, tronco fino, uma criatura (inimiga ou amiga)\n- **Três quartos (three-quarters cover):** Quando: cerca de três quartos coberto; Efeito: +5 na CA e em testes de resistência de Destreza; Exemplos de obstáculo: grade levadiça, seteira, tronco grosso\n- **Total (total cover):** Quando: completamente escondido pelo obstáculo; Efeito: não pode ser alvo direto de ataque ou magia; algumas magias o alcançam pela área de efeito\n\n__Exemplo__\n*Exemplo do livro:* alvo atrás de uma criatura (meia) e de um tronco grosso (três quartos) tem três quartos, não a soma.\n\n__Erros comuns__\n- Somar coberturas.\n- Esquecer que um aliado na frente do alvo dá meia cobertura a ele.",
+"pdf": [
+"197"
+],
+"chaves": [
+"cobertura",
+"meia cobertura",
+"três quartos de cobertura",
+"cobertura total",
+"atrás de parede",
+"proteção",
+"bônus de CA",
+"cover",
+"half cover",
+"three-quarters cover",
+"total cover"
+],
+"origem": "notion"
+},
+{
+"nome": "Combate com duas armas (Two-Weapon Fighting)",
+"tipo": "Regra",
+"texto": "Ao usar a ação Atacar com uma arma leve corpo a corpo numa mão, você pode usar a ação bônus para atacar com outra arma leve corpo a corpo na outra mão. Esse segundo ataque não soma o modificador de atributo ao dano (a menos que seja negativo).\n\n__Regra__\n- Condição: usar a ação Atacar e atacar com uma arma corpo a corpo leve (light) segurada numa mão.\n- Então: ação bônus para atacar com uma arma corpo a corpo leve *diferente*, na outra mão.\n- O dano do ataque bônus não recebe o modificador de atributo, a menos que ele seja negativo.\n- Se uma das armas tiver a propriedade arremesso (thrown), você pode arremessá-la em vez de atacar corpo a corpo.\n\n__Exemplo__\n*Exemplo:* com uma arma leve em cada mão e Força +2, você ataca com a primeira (dano + 2) e, com a ação bônus, com a segunda (dano sem o + 2).\n\n__Erros comuns__\n- Usar arma que não é leve (quais são leves: tabela de armas, cap. 5).\n- Somar o modificador positivo ao dano do ataque bônus.\n- Fazer o ataque extra sem ter usado a ação Atacar.",
+"pdf": [
+"196"
+],
+"chaves": [
+"duas armas",
+"combate com duas armas",
+"arma em cada mão",
+"ataque com a mão secundária",
+"two-weapon fighting",
+"dual wield",
+"off-hand attack",
+"arma leve",
+"light weapon"
+],
+"origem": "notion"
+},
+{
+"nome": "Combate montado (Mounted Combat)",
+"tipo": "Regra",
+"texto": "Montar ou desmontar custa metade da sua velocidade (uma vez por deslocamento). Montaria controlada age na sua iniciativa e só pode Disparada, Desengajar ou Esquivar. Montaria independente age como quiser.\n\n__Regra__\n- Montaria: criatura voluntária, pelo menos um tamanho maior que você e com anatomia adequada.\n\n**Montar e desmontar (Mounting and Dismounting):**\n\n- Uma vez por deslocamento, você pode montar uma criatura a até 5 pés ou desmontar. Custa metade da sua velocidade. Sem esse deslocamento sobrando, ou com velocidade 0, não dá.\n- Se um efeito move a montaria contra a vontade dela com você em cima: teste de resistência de Destreza CD 10 ou cai, ficando caído num espaço a até 5 pés dela. O mesmo teste se você for derrubado montado.\n- Se a montaria é derrubada: você pode usar a reação para desmontar e cair de pé; senão, é desmontado e fica caído a até 5 pés dela.\n\n**Controlar a montaria (Controlling a Mount):**\n\n- Duas opções: controlar a montaria ou deixá-la agir sozinha. Criaturas inteligentes, como dragões, agem sozinhas.\n- Só dá para controlar montaria treinada para cavaleiro. Cavalos, burros e animais domésticos parecidos têm esse treino.\n- **Controlada:** a iniciativa dela passa a ser a sua quando você monta; move-se como você mandar; só tem três ações: Disparada, Desengajar e Esquivar. Pode se mover e agir no turno em que você monta.\n- **Independente:** mantém a própria iniciativa e age como quiser; pode fugir, atacar ou agir contra a sua vontade.\n- Nos dois casos: se a montaria provoca ataque de oportunidade com você em cima, o atacante escolhe você ou a montaria.\n\n__Exemplo__\n*Exemplo do livro:* com velocidade 30 pés, montar custa 15; sem 15 pés sobrando, não dá para montar.\n\n__Erros comuns__\n- Deixar a montaria controlada atacar: ela só tem Disparada, Desengajar e Esquivar.\n- Esquecer o teste de Destreza CD 10 quando a montaria é empurrada.",
+"pdf": [
+"199"
+],
+"chaves": [
+"combate montado",
+"montaria",
+"cavalo",
+"montar",
+"desmontar",
+"cavaleiro",
+"cair do cavalo",
+"mounted combat",
+"mount",
+"dismount",
+"rider",
+"horse",
+"controlled mount"
+],
+"origem": "notion"
+},
+{
+"nome": "Combate subaquático (Underwater Combat)",
+"tipo": "Regra",
+"texto": "Debaixo d'água, sem deslocamento de natação: desvantagem em ataque corpo a corpo com arma, exceto adaga, azagaia, espada curta, lança ou tridente. Ataque à distância: erra além do alcance normal e tem desvantagem, exceto besta, rede ou arma arremessada como azagaia. Quem está submerso tem resistência a fogo.\n\n__Regra__\n- **Corpo a corpo com arma:** criatura sem deslocamento de natação (natural ou mágico) tem desvantagem, a menos que a arma seja adaga (dagger), azagaia (javelin), espada curta (shortsword), lança (spear) ou tridente (trident).\n- **À distância com arma:** erra automaticamente um alvo além do alcance normal da arma. Mesmo dentro do alcance normal, desvantagem, a menos que seja besta (crossbow), rede (net) ou arma arremessada como a azagaia (inclui lança, tridente e dardo).\n- Criaturas e objetos totalmente submersos têm resistência a dano de fogo.\n\n__Exemplo__\n*Exemplo:* no lago, o guerreiro (sem deslocamento de natação) ataca com machado: desvantagem. Com uma lança, sem desvantagem.\n\n__Erros comuns__\n- Usar o alcance longo debaixo d'água: além do normal, erra.\n- Esquecer a resistência a fogo de quem está submerso.",
+"pdf": [
+"199"
+],
+"chaves": [
+"subaquático",
+"debaixo d'água",
+"embaixo d'água",
+"submerso",
+"nadar",
+"lago",
+"rio",
+"underwater combat",
+"underwater",
+"swimming speed",
+"fogo debaixo d'água"
+],
+"origem": "notion"
+},
+{
+"nome": "Conjurar uma magia (Cast a Spell)",
+"tipo": "Regra",
+"texto": "Cada magia tem um tempo de conjuração: ação, reação, minutos ou horas. A maioria leva 1 ação, então o conjurador costuma usar a ação do turno para isso.\n\n__Regra__\n- Conjuradores (como magos e clérigos) e muitos monstros usam magias em combate.\n- O tempo de conjuração (casting time) diz se é preciso uma ação, uma reação, minutos ou horas. Por isso conjurar nem sempre é uma ação.\n- Regras de conjuração: capítulo 10 (PDF 202–207).\n\n__Exemplo__\n*Exemplo:* a clériga usa a ação do turno para conjurar uma magia de 1 ação.\n\n__Erros comuns__\n- Conjurar no combate uma magia de 1 minuto como se fosse de 1 ação.",
+"pdf": [
+"193"
+],
+"chaves": [
+"conjurar",
+"lançar magia",
+"usar magia",
+"tempo de conjuração",
+"cast a spell",
+"casting time",
+"magia em combate"
+],
+"origem": "notion"
+},
+{
+"nome": "Cura (Healing)",
+"tipo": "Regra",
+"texto": "PV recuperados se somam aos atuais, mas nunca passam do máximo; o excesso se perde. Quem morreu não recupera PV até ser trazido de volta à vida por magia.\n\n__Regra__\n- Dano não é permanente, a menos que mate; e até a morte pode ser revertida por magia poderosa.\n- Descanso recupera PV (cap. 8PDF 187); magias como *curar ferimentos* (cure wounds) e a *poção de cura* (potion of healing) curam na hora.\n- PV recuperados somam aos atuais, até o máximo; o que passa se perde.\n- Uma criatura morta não recupera PV até que magia, como *revivificar* (revivify), a traga de volta.\n\n__Exemplo__\n*Exemplo do livro:* o druida cura 8 PV de um patrulheiro que tem 14 de 20 PV: o patrulheiro recupera só 6.\n\n__Erros comuns__\n- Curar acima do máximo.\n- Curar um morto (precisa ser revivido antes).",
+"pdf": [
+"198",
+"273"
+],
+"chaves": [
+"cura",
+"curar",
+"recuperar PV",
+"PV máximo",
+"excesso de cura",
+"poção de cura",
+"healing",
+"regain hit points",
+"cure wounds",
+"potion of healing",
+"curar morto"
+],
+"origem": "notion"
+},
+{
+"nome": "Desengajar (Disengage)",
+"tipo": "Regra",
+"texto": "Com Desengajar, o seu deslocamento não provoca ataques de oportunidade pelo resto do turno.\n\n__Regra__\n- Ao usar a ação Desengajar, o deslocamento não provoca ataques de oportunidade até o fim do seu turno.\n\n__Exemplo__\n*Exemplo:* cercado por dois carniçais, você usa Desengajar e se afasta 30 pés sem levar ataques de oportunidade.\n\n__Erros comuns__\n- Achar que Desengajar dura até o próximo turno: vale só no resto deste turno.\n- Esquecer que custa a ação (a não ser que uma habilidade permita como ação bônus).",
+"pdf": [
+"193"
+],
+"chaves": [
+"desengajar",
+"recuar",
+"fugir do corpo a corpo",
+"sair sem levar ataque",
+"disengage",
+"retirada",
+"evitar ataque de oportunidade"
+],
+"origem": "notion"
+},
+{
+"nome": "Deslocamento: dividir, entre ataques e várias velocidades (Movement)",
+"tipo": "Regra",
+"texto": "Você pode usar toda ou parte da sua velocidade e dividir o deslocamento antes e depois da ação, e até entre ataques. Ao trocar de tipo de velocidade, desconte o que já andou.\n\n__Regra__\n- No seu turno, desloque-se até a sua velocidade, usando quanto quiser.\n- Saltar, escalar e nadar entram no deslocamento; desconte cada parte da velocidade até acabar. (Detalhes: cap. 8, \"Tipos especiais de movimento\".)\n- **Dividir o deslocamento (Breaking Up Your Move):** parte antes da ação, parte depois.\n- **Entre ataques (Moving Between Attacks):** se a ação tem mais de um ataque com arma, você pode se mover entre eles.\n- **Várias velocidades (Using Different Speeds):** pode alternar (por exemplo, caminhada e voo). A cada troca, subtraia da nova velocidade a distância já percorrida; o resultado é o que ainda pode andar. Se der 0 ou menos, não pode usar a nova velocidade neste deslocamento.\n\n__Exemplo__\n*Exemplos do livro:* com velocidade 30 pés, ande 10, ataque e ande mais 20. Um guerreiro com Ataque Extra (Extra Attack) e velocidade 25 anda 10, ataca, anda 15 e ataca de novo. Com velocidade 30 e voo 60 (magia *voo*, fly): voa 20, anda 10 e voa mais 30.\n\n__Erros comuns__\n- Somar as velocidades (caminhada + voo) em vez de descontar o que já andou.",
+"pdf": [
+"191"
+],
+"chaves": [
+"deslocamento",
+"movimento",
+"mover",
+"andar",
+"velocidade",
+"dividir movimento",
+"mover entre ataques",
+"velocidade de voo",
+"movement",
+"speed",
+"breaking up your move",
+"different speeds"
+],
+"origem": "notion"
+},
+{
+"nome": "Disparada (Dash)",
+"tipo": "Regra",
+"texto": "Disparada dá deslocamento extra igual à sua velocidade (já com modificadores) neste turno. Com velocidade 30 pés, anda até 60.\n\n__Regra__\n- Usando a ação Disparada, você ganha deslocamento extra no turno atual.\n- O aumento é igual à sua velocidade depois de aplicar os modificadores.\n- Se a sua velocidade aumenta ou diminui, o extra muda na mesma medida.\n\n__Exemplo__\n*Exemplos do livro:* velocidade 30 pés → até 60 pés com Disparada. Velocidade reduzida de 30 para 15 pés → até 30 pés com Disparada.\n\n__Erros comuns__\n- Somar a velocidade normal (30) ao extra quando a velocidade está reduzida: o extra também é reduzido.",
+"pdf": [
+"193"
+],
+"chaves": [
+"disparada",
+"correr",
+"corrida",
+"dobrar movimento",
+"dash",
+"run",
+"mover o dobro"
+],
+"origem": "notion"
+},
+{
+"nome": "Disputas (Contests)",
+"tipo": "Regra",
+"texto": "**Resposta rápida:** quando dois lados se opõem, os dois fazem testes de atributo e quem tiver o **total maior vence**. Não há CD. Empate: nada muda. Mentira: Carisma (Enganação, Deception) de quem mente contra Sabedoria (Intuição, Insight) de quem ouve.\n\n__Regra__\n- Disputa (contest) é um tipo especial de teste de atributo, usado quando os esforços de duas criaturas se opõem: as duas tentam a mesma coisa e só uma pode conseguir, ou uma tenta impedir a outra.\n- Cada lado faz o teste adequado ao que está tentando, com todos os bônus e penalidades. Em vez de comparar com uma CD, comparam-se os dois totais. O maior vence: consegue a ação ou impede o outro.\n- Empate: a situação fica como estava. Assim, um dos lados pode vencer \"por padrão\". Exemplos do livro: empate ao pegar um anel do chão = ninguém pega; empate entre quem força uma porta e quem a segura = a porta continua fechada.\n\n**Enganar alguém**\n\n- Enganação (Deception), Carisma: decide se você consegue esconder a verdade de forma convincente, por palavras ou ações (mentir, enrolar, disfarçar, manter a cara séria).\n- Intuição (Insight), Sabedoria: decide se você percebe as verdadeiras intenções de uma criatura, como detectar uma mentira, lendo linguagem corporal, jeito de falar e mudanças de comportamento.\n- Aplicação: quem mente rola Carisma (Enganação) e quem pode perceber rola Sabedoria (Intuição); compara os totais. O livro descreve as duas perícias e a regra geral de disputa; o par Enganação × Intuição é a aplicação das duas descrições, não um exemplo escrito no texto.\n\n__Exemplo__\n*Exemplo:* um personagem mente para outro. Enganação total 14, Intuição total 11: o enganado não percebe a mentira. Com 14 a 14, nada muda: a mentira não convence.\n\n__Erros comuns__\n- Usar CD numa disputa: comparam-se os dois totais.\n- Dar a vitória a quem iniciou num empate: empate mantém a situação.",
+"pdf": [
+"175",
+"179"
+],
+"chaves": [
+"disputa",
+"teste resistido",
+"teste oposto",
+"contest",
+"opposed check",
+"enganar",
+"mentir",
+"mentira",
+"Enganação",
+"Deception",
+"Intuição",
+"Insight",
+"perceber mentira",
+"jogador contra jogador",
+"PvP",
+"empate"
+],
+"origem": "notion"
+},
+{
+"nome": "Druida: círculos e lista ampliada, nível 2 (Druid Circles) · XGE e TCE",
+"tipo": "Suplemento",
+"texto": "**Livros de origem:** Xanathar's Guide to Everything (XGE) e Tasha's Cauldron of Everything (TCE), regras de 2014. **Liberados** pelo Mestre em 25/12/2026.\n\nO círculo é escolhido no **2º nível**. O Livro do Jogador traz Terra e Lua (PDF 68); os suplementos acrescentam Sonhos, Pastor, Esporos, Estrelas e Fogo Selvagem.\n\n__Lista de magias e familiar (TCE)__\n- No 1º nível, a lista de Druida ganha só *proteção contra o bem e o mal*.\n- **Companheiro Selvagem (Wild Companion), 2º nível:** gasta uma ação e 1 uso de Forma Selvagem para conjurar *encontrar familiar* sem material. O familiar é Fada e dura metade do nível de Druida em horas (1 h no nível 2).\n\n__Círculos__\n- **Sonhos (Dreams):** Livro: XGE; O que ganha no nível 2: **Balm of the Summer Court:** reserva de d6 igual ao nível de Druida, por descanso longo (**VERIFICAR** a recarga). Ação bônus: aliado visível a 36 m; gasta até metade do nível em dados, cura o total e dá 1 PV temporário por dado\n- **Pastor (Shepherd):** Livro: XGE; O que ganha no nível 2: **Speech of the Woods:** fala Silvestre e se comunica com bestas. **Spirit Totem:** ação bônus, aura de 9 m por 1 min, 1 vez por descanso curto ou longo\n- **Esporos (Spores):** Livro: TCE; O que ganha no nível 2: **Circle Spells:** truque *toque arrepiante*. **Halo of Spores:** reação contra criatura visível a 3 m que entra ou começa o turno: Constituição ou 1d4 necrótico. **Symbiotic Entity:** ação e 1 uso de Forma Selvagem, 10 min: 4 PV temporários por nível, dano do Halo rolado em dobro e +1d6 em ataques corpo a corpo com arma (**VERIFICAR** o tipo desse dano: muda entre as edições do círculo)\n- **Estrelas (Stars):** Livro: TCE; O que ganha no nível 2: **Star Map:** foco, truque *orientação* e *raio guia* preparada, com usos grátis iguais ao bônus de proficiência por descanso longo. **Starry Form:** ação bônus e 1 uso de Forma Selvagem, 10 min: Arqueiro, Cálice ou Dragão\n- **Fogo Selvagem (Wildfire):** Livro: TCE; O que ganha no nível 2: **Circle Spells:** *mãos flamejantes* e *curar ferimentos* sempre preparadas. **Summon Wildfire Spirit:** ação e 1 uso de Forma Selvagem; espírito por 1 h; ao surgir, Destreza ou 2d6 de fogo a 3 m\n\nMagias de círculo e as do Star Map não contam no limite de preparadas.\n\n__Exemplo__\nGastou um uso no familiar: sobra um uso de Forma Selvagem até o próximo descanso curto ou longo.\n\n__Erros comuns__\n- Escolher o círculo só no 3º nível: isso é de 2024.",
+"pdf": [],
+"chaves": [
+"druida",
+"círculo",
+"druid circle",
+"sonhos",
+"pastor",
+"esporos",
+"estrelas",
+"fogo selvagem",
+"companheiro selvagem",
+"familiar"
+],
+"origem": "notion"
+},
+{
+"nome": "Eladrin (Eladrin) · MPMM",
+"tipo": "Suplemento",
+"texto": "**Livro de origem:** Monsters of the Multiverse (MPMM), regras de 2014.\n\nO personagem Eladrin é **Humanoide** (e conta como elfo), **não Fada**. Pode ser alvo de *enfeitiçar pessoa* e *imobilizar pessoa*, mas tem vantagem contra ficar enfeitiçado.\n\n__Regra__\n- Médio, 9 m, visão no escuro 18 m, proficiência em Percepção.\n- Atributos: +2 em um e +1 em outro, ou +1 em três diferentes. Idiomas: Comum + um à escolha.\n- **Ancestral Feérico (Fey Ancestry):** vantagem em salvaguardas para evitar ou encerrar a condição enfeitiçado.\n- **Passo Feérico (Fey Step):** ação bônus, teleporta até 9 m para um espaço desocupado que veja. Usos = bônus de proficiência por **descanso longo** (2 no nível 2).\n- **Efeito da estação: só a partir do 3º nível.** CD 8 + proficiência + modificador de Int, Sab ou Car (escolhido ao pegar a raça).\n- **Transe (Trance):** não precisa dormir e faz o descanso longo em 4 h. Ao fim, pode trocar de estação e ganha duas proficiências em arma ou ferramenta até o próximo descanso longo (**VERIFICAR** a contagem).\n\n- **Outono:** Até 2 criaturas a 3 m: Sabedoria ou enfeitiçadas por 1 min; acaba se você ou aliados causarem dano a elas\n- **Inverno:** 1 criatura a 1,5 m, antes de teleportar: Sabedoria ou amedrontada até o fim do seu próximo turno\n- **Primavera:** Uma criatura voluntária a 1,5 m teleporta no seu lugar\n- **Verão:** Criaturas à escolha a 1,5 m sofrem dano de fogo igual ao bônus de proficiência\n\n__Erros comuns__\n- Anotar o tipo como \"Fada\": isso vale para os blocos de monstro eladrin, não para o personagem.\n- Aplicar o efeito da estação já no nível 1 ou 2.\n- Usar a versão antiga de Mordenkainen's Tome of Foes (1 uso por descanso curto).",
+"pdf": [],
+"chaves": [
+"eladrin",
+"humanoide",
+"elfo",
+"passo feérico",
+"fey step",
+"estação",
+"outono",
+"transe",
+"trance"
+],
+"origem": "notion"
+},
+{
+"nome": "Empurrar uma criatura (Shoving a Creature)",
+"tipo": "Regra",
+"texto": "⚠️ **Correção oficial (errata):** sucesso **automático** se o alvo está incapacitado. A impressão antiga dizia: sempre faz a disputa.\n\nEmpurrar substitui um ataque da ação Atacar: disputa de Força (Atletismo) contra Força (Atletismo) ou Destreza (Acrobacia) do alvo. Se vencer, derruba o alvo (caído) ou o empurra 5 pés para longe.\n\n__Regra__\n- Use a ação Atacar para um ataque corpo a corpo especial; com vários ataques, este substitui um.\n- Alvo: no máximo um tamanho maior que você e dentro do seu alcance.\n- Disputa: seu Força (Atletismo) contra Força (Atletismo) ou Destreza (Acrobacia) do alvo (ele escolhe).\n- Se vencer, escolha: derrubar o alvo (prone) ou empurrá-lo 5 pés para longe de você.\n\n__Exemplo__\n*Exemplo:* você derruba o bandido; os efeitos de estar caído estão no Apêndice A.\n\n__Erros comuns__\n- Empurrar mais de 5 pés.\n- Usar a ação inteira quando se tem Ataque Extra: só substitui um ataque.",
+"pdf": [
+"196–197"
+],
+"chaves": [
+"empurrar",
+"derrubar",
+"jogar no chão",
+"shove",
+"push",
+"knock prone",
+"Atletismo"
+],
+"origem": "notion"
+},
+{
+"nome": "Esconder (Hide)",
+"tipo": "Regra",
+"texto": "A ação Esconder é um teste de Destreza (Furtividade) seguindo as regras de esconder-se do cap. 7. Se der certo, você ganha os benefícios de \"atacante não visto\".\n\n__Regra__\n- Usando a ação Esconder, você faz um teste de Destreza (Furtividade) (Dexterity (Stealth)) para se esconder.\n- As regras de quando dá para se esconder estão no cap. 7 (PDF 174–181).\n- Sucesso: benefícios descritos em \"Atacantes e alvos não vistos\" (por exemplo, vantagem no ataque).\n\n__Exemplo__\n*Exemplo:* a ladina se esconde atrás de caixotes; no turno seguinte ataca com vantagem e revela onde está, acertando ou não.\n\n__Erros comuns__\n- Continuar escondido depois de atacar: o ataque revela a sua posição.",
+"pdf": [
+"193"
+],
+"chaves": [
+"esconder",
+"esconder-se",
+"furtividade",
+"oculto",
+"escondido",
+"hide",
+"stealth",
+"hidden"
+],
+"origem": "notion"
+},
+{
+"nome": "Esquivar (Dodge)",
+"tipo": "Regra",
+"texto": "Até o início do seu próximo turno, ataques contra você têm desvantagem (se você vê o atacante) e você tem vantagem em testes de resistência de Destreza.\n\n__Regra__\n- Usando a ação Esquivar, você se concentra só em evitar ataques.\n- Até o início do seu próximo turno: jogadas de ataque contra você têm desvantagem, se você puder ver o atacante; você faz testes de resistência de Destreza com vantagem.\n- Perde o benefício se ficar incapacitado (incapacitated; Apêndice A) ou se a sua velocidade cair a 0.\n\n__Exemplo__\n*Exemplo:* sem bom ataque contra o monstro, o bardo se esquiva para ganhar tempo até o grupo chegar.\n\n__Erros comuns__\n- Dar desvantagem a um atacante invisível ou que você não vê: só vale contra quem você vê.",
+"pdf": [
+"193"
+],
+"chaves": [
+"esquivar",
+"esquiva",
+"defesa total",
+"defender",
+"dodge",
+"desvantagem contra mim"
+],
+"origem": "notion"
+},
+{
+"nome": "Estabilizar uma criatura (Stabilizing a Creature)",
+"tipo": "Regra",
+"texto": "Use a ação para primeiros socorros: teste de Sabedoria (Medicina) CD 10. Quem está estável não faz testes contra a morte, continua inconsciente e recupera 1 PV depois de 1d4 horas.\n\n__Regra__\n- O melhor jeito de salvar quem está a 0 PV é curar. Sem cura, dá para estabilizar, para que não morra por falhas nos testes contra a morte.\n- Ação: primeiros socorros numa criatura inconsciente; exige sucesso num teste de Sabedoria (Medicina) (Wisdom (Medicine)) CD 10.\n- Criatura estável: não faz testes contra a morte, mesmo a 0 PV, mas continua inconsciente.\n- Se levar qualquer dano, deixa de estar estável e volta a fazer testes contra a morte.\n- Estável e sem cura: recupera 1 PV depois de 1d4 horas.\n\n__Exemplo__\n*Exemplo:* o ladino usa a ação, tira 11 em Medicina e estabiliza a maga caída. Ela acorda com 1 PV após 1d4 horas, se ninguém a curar antes.\n\n__Erros comuns__\n- Achar que estabilizar acorda a criatura: ela continua inconsciente.\n- Esquecer que dano tira a estabilidade.",
+"pdf": [
+"198–199"
+],
+"chaves": [
+"estabilizar",
+"estável",
+"primeiros socorros",
+"Medicina",
+"CD 10",
+"salvar aliado caído",
+"stabilize",
+"stable",
+"first aid",
+"Medicine",
+"1d4 horas"
+],
+"origem": "notion"
+},
+{
+"nome": "Estilos de luta novos (Fighting Styles) · TCE",
+"tipo": "Suplemento",
+"texto": "**Livro de origem:** Tasha's Cauldron of Everything (TCE), regras de 2014. Opcionais, **liberados** pelo Mestre em 25/12/2026.\n\nPaladino e Patrulheiro escolhem o estilo de luta no 2º nível. O TCE acrescenta estes aos do Livro do Jogador (PDF 85 e 92).\n\n- **Guerreiro Abençoado (Blessed Warrior):** Quem: Paladino; Efeito: 2 truques de Clérigo, com Carisma; pode trocar 1 ao subir de nível\n- **Guerreiro Druídico (Druidic Warrior):** Quem: Patrulheiro; Efeito: 2 truques de Druida, com Sabedoria; pode trocar 1 ao subir de nível\n- **Luta às Cegas (Blind Fighting):** Quem: os dois; Efeito: Percepção às cegas 3 m: percebe criaturas invisíveis nesse alcance, salvo se escondidas com sucesso ou atrás de cobertura total\n- **Interceptação (Interception):** Quem: Paladino; Efeito: Reação: quando uma criatura que você vê acerta outro alvo a até 1,5 m de você, reduz o dano em 1d10 + proficiência (**VERIFICAR** o valor). Exige escudo ou arma simples ou marcial na mão\n- **Arma de Arremesso (Thrown Weapon Fighting):** Quem: Patrulheiro; Efeito: Saca a arma como parte do ataque; +2 de dano em ataque à distância com arma de arremesso\n\n__Exemplo__\nPaladino de nível 2 usa Interceptação num golpe de 9 de dano: rola 6, soma 2, e o aliado sofre 1.\n\n__Erros comuns__\n- Usar Interceptação para reduzir dano em si mesmo.\n- Confundir com Proteção (Protection), do Livro do Jogador, que exige escudo.\n- Dar Interceptação ao Patrulheiro.",
+"pdf": [],
+"chaves": [
+"estilo de luta",
+"fighting style",
+"interceptação",
+"guerreiro abençoado",
+"guerreiro druídico",
+"luta às cegas",
+"arremesso",
+"paladino",
+"patrulheiro"
+],
+"origem": "notion"
+},
+{
+"nome": "Iniciativa (Initiative)",
+"tipo": "Regra",
+"texto": "No começo do combate todos fazem um teste de Destreza (Dexterity check). A ordem vai do maior para o menor e fica igual a luta toda.\n\n__Regra__\n- Cada participante faz um teste de Destreza para a iniciativa.\n- O Mestre faz uma rolagem só para um grupo de criaturas iguais; elas agem ao mesmo tempo.\n- A ordem (initiative order) vai do maior total para o menor e não muda de uma rodada para outra.\n- **Empate:** o Mestre decide a ordem entre as criaturas dele; os jogadores decidem entre os personagens deles; entre monstro e personagem, o Mestre pode decidir. Opcional: os empatados rolam um d20 e o maior vai primeiro.\n\n__Exemplo__\n*Exemplo:* seis lobos atacam. O Mestre rola uma vez para os seis, tira 14, e todos os lobos agem no 14.\n\n__Erros comuns__\n- Rolar de novo a cada rodada: a ordem é fixa.\n- Esquecer que a iniciativa é um teste de Destreza: o que vale para testes de Destreza vale para ela.",
+"pdf": [
+"190"
+],
+"chaves": [
+"iniciativa",
+"initiative",
+"ordem de iniciativa",
+"initiative order",
+"quem age primeiro",
+"empate",
+"tie",
+"teste de Destreza"
+],
+"origem": "notion"
+},
+{
+"nome": "Interagir com objetos e outras atividades no turno (Other Activity on Your Turn)",
+"tipo": "Regra",
+"texto": "No seu turno você pode falar brevemente e interagir com um objeto de graça (durante o deslocamento ou a ação). Um segundo objeto exige a ação.\n\n__Regra__\n- Comunicação: frases curtas e gestos, enquanto faz o turno.\n- Uma interação grátis com um objeto ou elemento do ambiente, durante o deslocamento ou a ação. Exemplos do livro: abrir uma porta enquanto anda, sacar a arma como parte do ataque.\n- Um segundo objeto: precisa usar a ação (Usar um Objeto, Use an Object).\n- Alguns itens mágicos e objetos especiais sempre exigem uma ação, como diz a descrição deles.\n- O Mestre pode exigir uma ação quando a tarefa pede cuidado ou é um obstáculo incomum (por exemplo, porta emperrada ou manivela de ponte levadiça).\n\n__Tabela__\nExemplos de interações que acompanham o deslocamento ou a ação (resumo da lista do livro):\n\n- **Armas e itens:** sacar ou embainhar uma espada; pegar um machado caído; tirar uma poção da mochila; entregar um item a outro personagem\n- **Portas e mecanismos:** abrir ou fechar uma porta; girar uma chave na fechadura; puxar uma alavanca; encostar o ouvido numa porta\n- **Luz:** tirar uma tocha do suporte; apagar uma chama pequena\n- **Outros:** colocar uma máscara; puxar o capuz; tirar um anel; pegar um livro numa estante ao alcance; tirar moedas da bolsa; comer algo; beber o conteúdo de uma caneca; chutar uma pedrinha; fincar um estandarte; bater no chão com uma vara de 10 pés\n\n__Exemplo__\n*Exemplo:* você saca a espada (grátis) e ataca (ação). Se quiser também pegar a tocha do suporte no mesmo turno, isso é um segundo objeto: gasta a ação.\n\n__Erros comuns__\n- Fazer várias interações grátis no mesmo turno: só a primeira é grátis; a segunda gasta a ação.\n- Itens mágicos: se a descrição do item exige uma ação, a interação grátis não serve.",
+"pdf": [
+"191"
+],
+"chaves": [
+"interagir com objeto",
+"interação grátis",
+"sacar arma",
+"abrir porta",
+"objeto",
+"falar no turno",
+"free object interaction",
+"interacting with objects",
+"draw weapon"
+],
+"origem": "notion"
+},
+{
+"nome": "Jogada de ataque, modificadores e 1 ou 20 natural (Attack Rolls)",
+"tipo": "Regra",
+"texto": "Role d20 + modificadores. Se o total for igual ou maior que a Classe de Armadura (CA) do alvo, acerta. 20 no dado sempre acerta e é crítico; 1 no dado sempre erra.\n\n__Regra__\n**Estrutura de um ataque (Making an Attack):**\n\n1. **Escolha um alvo** dentro do alcance do ataque: criatura, objeto ou local.\n2. **Determine os modificadores:** o Mestre vê se o alvo tem cobertura e se você tem vantagem ou desvantagem; magias e habilidades podem dar bônus ou penalidades.\n3. **Resolva:** faça a jogada de ataque; se acertar, role o dano (salvo regra diferente). Alguns ataques causam efeitos especiais junto ou no lugar do dano.\n\n- Se há dúvida se algo é um ataque: se você faz uma jogada de ataque, é um ataque.\n\n**Jogada de ataque (Attack Roll):** d20 + modificadores; igual ou maior que a CA (Armor Class, AC) acerta. A CA do personagem é definida na criação; a do monstro está no bloco de estatísticas.\n\n**Modificadores:**\n\n- Personagem: modificador de atributo + bônus de proficiência (proficiency bonus). Monstro: o modificador do bloco de estatísticas.\n- Atributo: Força para ataque corpo a corpo com arma; Destreza para ataque à distância com arma. Armas com a propriedade acuidade (finesse) ou arremesso (thrown) quebram essa regra (cap. 5).\n- Ataque com magia: o atributo de conjuração do conjurador (cap. 10).\n- Proficiência: some quando ataca com arma em que tem proficiência e quando ataca com magia.\n\n**Rolar 1 ou 20 (Rolling 1 or 20):**\n\n- 20 no d20: acerta, não importam modificadores nem CA, e é acerto crítico.\n- 1 no d20: erra, não importam modificadores nem CA.\n\n__Exemplo__\n*Exemplo:* guerreiro com Força +3 e proficiência +2 ataca com uma espada um inimigo de CA 8: rola 4, total 9, acerta.\n\n__Erros comuns__\n- Somar proficiência com arma sem proficiência.\n- Achar que 20 natural vale para testes de atributo ou resistência: esta regra é da jogada de ataque.",
+"pdf": [
+"194–195"
+],
+"chaves": [
+"jogada de ataque",
+"rolar ataque",
+"acertar",
+"errar",
+"CA",
+"classe de armadura",
+"bônus de proficiência",
+"modificador de ataque",
+"20 natural",
+"1 natural",
+"crítico",
+"falha automática",
+"attack roll",
+"armor class",
+"AC",
+"natural 20",
+"natural 1",
+"making an attack"
+],
+"origem": "notion"
+},
+{
+"nome": "Jogada de dano (Damage Rolls)",
+"tipo": "Regra",
+"texto": "Role os dados de dano, some os modificadores e aplique ao alvo. Com arma, some o mesmo modificador de atributo usado no ataque. Dano em vários alvos ao mesmo tempo: role uma vez só para todos.\n\n__Regra__\n- Cada arma, magia e habilidade nociva diz o dano.\n- Role o(s) dado(s), some os modificadores e aplique.\n- Armas mágicas, habilidades especiais e outros fatores podem dar bônus no dano.\n- Ataque com arma: some o modificador de atributo, o mesmo da jogada de ataque.\n- Magia: a própria magia diz que dados rolar e se soma modificador.\n- Efeito que causa dano a vários alvos ao mesmo tempo: role o dano uma vez para todos (exemplos do livro: *bola de fogo* (fireball), *coluna de chamas* (flame strike)).\n\n__Exemplo__\n*Exemplo:* a *bola de fogo* atinge quatro goblins; o mago rola o dano uma vez e esse valor vale para os quatro.\n\n__Erros comuns__\n- Rolar dano separado para cada alvo de uma magia de área.\n- Somar o modificador de atributo ao dano de magia sem a magia mandar.",
+"pdf": [
+"197"
+],
+"chaves": [
+"dano",
+"rolar dano",
+"jogada de dano",
+"modificador no dano",
+"dano em área",
+"vários alvos",
+"damage roll",
+"damage dice"
+],
+"origem": "notion"
+},
+{
+"nome": "Movimento de voo (Flying Movement)",
+"tipo": "Regra",
+"texto": "Uma criatura voando cai se for derrubada (caída), se a velocidade dela for a 0 ou se perder a capacidade de se mover, a menos que possa pairar (hover) ou esteja sustentada por magia.\n\n__Regra__\n- Voar dá mobilidade, mas traz o risco de cair.\n- A criatura voadora cai se: ficar caída (prone); tiver a velocidade reduzida a 0; ou for impedida de se mover de outro jeito.\n- Exceção: não cai se puder pairar (hover) ou se estiver no ar por magia, como a magia *voo* (fly).\n- Dano de queda: regra do cap. 8 (PDF 184).\n\n__Exemplo__\n*Exemplo:* um morcego gigante voando é derrubado (fica caído) e cai.\n\n__Erros comuns__\n- Fazer cair quem voa pela magia *voo*: essa magia sustenta a criatura.",
+"pdf": [
+"192",
+"184"
+],
+"chaves": [
+"voo",
+"voar",
+"criatura voadora",
+"cair",
+"queda",
+"pairar",
+"flying",
+"fly",
+"hover",
+"falling",
+"morcego"
+],
+"origem": "notion"
+},
+{
+"nome": "Nocautear uma criatura (Knocking a Creature Out)",
+"tipo": "Regra",
+"texto": "Quando você leva uma criatura a 0 PV com um ataque corpo a corpo, pode escolher nocauteá-la: ela fica inconsciente e estável.\n\n__Regra__\n- Só com ataque corpo a corpo (melee attack) que reduz a criatura a 0 PV.\n- A escolha é feita no instante em que o dano é causado.\n- A criatura fica inconsciente e estável.\n\n__Exemplo__\n*Exemplo:* o grupo quer capturar o bandido vivo. O golpe final da guerreira com a espada o leva a 0 PV; ela declara nocaute e ele cai inconsciente e estável.\n\n__Erros comuns__\n- Nocautear com ataque à distância ou magia que não é ataque corpo a corpo.\n- Decidir depois: a escolha é na hora do dano.",
+"pdf": [
+"199"
+],
+"chaves": [
+"nocautear",
+"nocaute",
+"deixar inconsciente",
+"capturar vivo",
+"não matar",
+"knock out",
+"nonlethal",
+"subdue"
+],
+"origem": "notion"
+},
+{
+"nome": "Opções do Tasha por classe, níveis 1–2 (Optional class features) · TCE",
+"tipo": "Suplemento",
+"texto": "**Livro de origem:** Tasha's Cauldron of Everything (TCE), regras de 2014. Características opcionais, **liberadas** pelo Mestre em 25/12/2026.\n\nBárbaro e Ladino não ganham nada do TCE até o nível 2. Patrulheiro e Paladino ganham estilos de luta; Druida, uma magia, o familiar e círculos; Bruxo, uma invocação; Mago, magias.\n\n- **Bárbaro:** Disponível até o nível 2: nada; Só mais tarde: 3º: Conhecimento Primitivo\n- **Ladino:** Disponível até o nível 2: nada; Só mais tarde: 3º: Mira Firme\n- **Mago:** Disponível até o nível 2: truques *booming blade, green-flame blade, lightning lure, mind sliver, sword burst*; 1º nível: *Tasha's caustic brew*; Só mais tarde: 3º: Fórmulas de Truques\n- **Bruxo:** Disponível até o nível 2: os mesmos truques do Mago; invocação Mente Mística; Só mais tarde: 3º: Pacto do Talismã\n- **Paladino:** Disponível até o nível 2: estilos de luta novos (2º); nenhuma magia nova de 1º nível; Só mais tarde: 3º: Canalizar para recuperar espaço\n- **Patrulheiro:** Disponível até o nível 2: Explorador Hábil, Favored Foe, foco druídico (2º), estilos novos (2º), *constrição* e *searing smite* na lista; Só mais tarde: 3º: Consciência Primitiva\n- **Druida:** Disponível até o nível 2: *proteção contra o bem e o mal*, Companheiro Selvagem (2º), círculos novos (2º); Só mais tarde: 4º: trocar truque\n\n\"Substitui\" quer dizer que a ficha não pode ter as duas características.\n\n__Patrulheiro (Ranger)__\n- **Explorador Hábil (Deft Explorer), substitui o Explorador Natural.** No 1º nível, dobra a proficiência em uma perícia que já tenha e aprende 2 idiomas.\n- **Favored Foe, substitui o Inimigo Favorito.** Ao acertar um ataque, marca o alvo por até 1 minuto, com concentração: +1d4 de dano na primeira vez em cada turno que o acertar. Usos = bônus de proficiência por descanso longo.\n\n__Bruxo (Warlock)__\n- **Mente Mística (Eldritch Mind):** vantagem em salvaguardas de Constituição para manter concentração. Sem pré-requisito. As outras invocações do TCE pedem pacto (3º nível) ou nível 5 ou mais.\n\n__Erros comuns__\n- Ter Inimigo Favorito e Favored Foe ao mesmo tempo.\n- Somar Favored Foe com *marca do caçador*: as duas pedem concentração.\n- Dar Mira Firme ao Ladino ou perícia extra ao Bárbaro no nível 2.",
+"pdf": [],
+"chaves": [
+"Tasha",
+"TCE",
+"características opcionais",
+"optional features",
+"explorador hábil",
+"favored foe",
+"mente mística",
+"mira firme"
+],
+"origem": "notion"
+},
+{
+"nome": "Ordem do combate e passo a passo (Order of Combat)",
+"tipo": "Regra",
+"texto": "O combate anda em rodadas (rounds) de cerca de 6 segundos. Em cada rodada, cada participante tem um turno, na ordem da iniciativa. A luta continua, rodada após rodada, até um lado vencer.\n\n__Regra__\nPasso a passo do combate (Combat Step by Step):\n\n1. **Determinar surpresa:** o Mestre decide se alguém está surpreso.\n2. **Definir posições:** o Mestre decide onde estão personagens e monstros (pela ordem de marcha ou pelo que os jogadores disseram) e a que distância e direção estão os inimigos.\n3. **Rolar iniciativa:** todos rolam, e isso define a ordem dos turnos.\n4. **Jogar os turnos:** cada participante age no seu turno, na ordem da iniciativa.\n5. **Começar a próxima rodada:** quando todos tiveram um turno, a rodada acaba. Repita o passo 4 até a luta acabar.\n\n__Exemplo__\n*Exemplo:* o grupo entra numa sala com zumbis. O Mestre vê se alguém foi surpreendido, posiciona todos, pede iniciativa e começa a rodada 1 pelo maior resultado.\n\n__Erros comuns__\n- Rolar iniciativa de novo a cada rodada: a ordem é a mesma a luta toda (veja Iniciativa).",
+"pdf": [
+"190"
+],
+"chaves": [
+"ordem do combate",
+"rodada",
+"round",
+"turno",
+"turn",
+"passo a passo",
+"começar combate",
+"como funciona o combate",
+"6 segundos",
+"combat step by step"
+],
+"origem": "notion"
+},
+{
+"nome": "Passar por outras criaturas (Moving Around Other Creatures)",
+"tipo": "Regra",
+"texto": "Você pode atravessar o espaço de um aliado. O de um inimigo, só se ele for pelo menos dois tamanhos maior ou menor que você. Nunca pode terminar o deslocamento no espaço de outra criatura.\n\n__Regra__\n- Espaço de criatura não hostil: pode atravessar.\n- Espaço de criatura hostil: só se ela for pelo menos dois tamanhos maior ou menor que você.\n- O espaço de outra criatura é terreno difícil para você.\n- Amiga ou inimiga, você não pode terminar o deslocamento, por vontade própria, no espaço dela.\n- Sair do alcance de uma criatura hostil provoca ataque de oportunidade.\n\n__Exemplo__\n*Exemplo:* um halfling (Pequeno) pode passar pelo espaço de um ogro (Grande) hostil, porque são dois tamanhos de diferença, pagando o custo de terreno difícil. Um humano (Médio) não pode passar pelo ogro.\n\n__Erros comuns__\n- Esquecer que atravessar o espaço de um aliado custa o dobro (terreno difícil).",
+"pdf": [
+"192"
+],
+"chaves": [
+"passar por criatura",
+"atravessar aliado",
+"atravessar inimigo",
+"espaço ocupado",
+"moving through",
+"moving around other creatures",
+"hostile creature space"
+],
+"origem": "notion"
+},
+{
+"nome": "Plasmoide (Plasmoid) · AAG",
+"tipo": "Suplemento",
+"texto": "**Livro de origem:** Astral Adventurer's Guide (AAG, Spelljammer), regras de 2014.\n\nÉ **Limo (Ooze)**, não humanoide. Resiste a ácido e veneno, prende a respiração por 1 hora e passa por frestas de 2,5 cm **só se não estiver vestindo nem carregando nada**.\n\n__Regra__\n- Médio ou Pequeno, 9 m, visão no escuro 18 m.\n- Atributos: +2 em um e +1 em outro, ou +1 em três diferentes. Idiomas: Comum + um à escolha.\n- **Amorfo (Amorphous):** passa por espaço de 2,5 cm sem nada vestido ou carregado; vantagem em testes para iniciar ou escapar de agarrão.\n- **Prender o Fôlego (Hold Breath):** 1 hora.\n- **Resiliência Natural (Natural Resilience):** resistência a dano de ácido e de veneno; vantagem em salvaguardas contra ficar envenenado.\n- **Moldar-se (Shape Self):** ação para assumir forma com cabeça, braços e pernas (usa roupas e armadura normalmente) ou voltar a ser massa. Ação bônus para criar um pseudópode de até 3 m, que manipula objetos, abre porta ou recipiente e pega objeto Miúdo. Ele não ataca, não ativa item mágico e não carrega mais de 10 lb.\n\n__Em Forma Selvagem (regra da casa)__\n**Decisão da mesa, 25/12/2026. Não é regra do livro:** não há resposta oficial sobre isso.\n\n- **Resiliência Natural:** Sim\n- **Prender o Fôlego:** Sim\n- **Amorfo, Moldar-se, pseudópode:** Não: dependem do corpo de limo\n- **Visão no escuro:** Só se a besta tiver (Livro do Jogador, PDF 68)\n\nBase: o Livro do Jogador mantém traços de raça que a nova forma seja fisicamente capaz de usar (PDF 68).\n\n__Exemplo__\nPara passar sob uma porta, o personagem deixa armadura, escudo e mochila do outro lado.\n\n__Erros comuns__\n- Passar pela fresta com o equipamento.\n- Atacar ou usar varinha com o pseudópode.\n- Achar que *imobilizar pessoa* funciona nele. *Imobilizar monstro* funciona.",
+"pdf": [],
+"chaves": [
+"plasmoide",
+"plasmoid",
+"limo",
+"gosma",
+"ooze",
+"amorfo",
+"pseudópode",
+"moldar-se",
+"forma selvagem",
+"wild shape"
+],
+"origem": "notion"
+},
+{
+"nome": "Pontos de vida e como descrever o dano (Hit Points)",
+"tipo": "Regra",
+"texto": "Pontos de vida (PV) vão do máximo até 0. Perder PV não atrapalha a criatura até ela chegar a 0.\n\n__Regra__\n- PV representam resistência física e mental, vontade de viver e sorte.\n- PV atuais (current hit points) variam do máximo (hit point maximum) até 0.\n- Dano é subtraído dos PV.\n- A perda de PV não afeta as capacidades da criatura até ela cair a 0 PV.\n- **Descrever o dano (Describing the Effects of Damage):** com metade ou mais do máximo, normalmente sem sinais de ferimento; abaixo da metade, sinais de desgaste (cortes, hematomas); o ataque que leva a 0 PV atinge em cheio (ferimento que sangra, trauma) ou só derruba inconsciente.\n\n__Exemplo__\n*Exemplo:* com 20 PV máximos e 9 atuais, o personagem luta normalmente, mas o Mestre descreve cortes e hematomas.\n\n__Erros comuns__\n- Dar penalidade por estar com poucos PV: não existe nesta regra.",
+"pdf": [
+"197"
+],
+"chaves": [
+"pontos de vida",
+"PV",
+"HP",
+"vida",
+"hit points",
+"PV máximo",
+"PV atuais",
+"descrever dano",
+"ferido",
+"sangrando",
+"bloodied"
+],
+"origem": "notion"
+},
+{
+"nome": "Pontos de vida temporários (Temporary Hit Points)",
+"tipo": "Regra",
+"texto": "PV temporários são um escudo: o dano tira deles primeiro. Não somam entre si (escolha qual manter), não são curados e duram até acabar ou até um descanso longo, se não tiverem duração.\n\n__Regra__\n- Algumas magias e habilidades dão PV temporários: não são PV de verdade, são uma reserva contra dano.\n- Ao levar dano, os PV temporários saem primeiro; o resto passa para os PV normais.\n- Podem passar do seu PV máximo: dá para estar com PV cheio e ter temporários.\n- Cura não recupera PV temporários.\n- Não se somam: se recebe novos, escolhe manter os atuais ou ficar com os novos.\n- A 0 PV, receber PV temporários não acorda nem estabiliza; eles absorvem dano, mas só cura de verdade salva.\n- Sem duração definida pela fonte, duram até acabar ou até você terminar um descanso longo.\n\n__Exemplo__\n*Exemplos do livro:* com 5 PV temporários, leva 7 de dano: perde os 5 temporários e 2 dos PV normais. Com 10 temporários, uma magia dá 12: fica com 12 ou 10, não 22.\n\n__Erros comuns__\n- Somar PV temporários de fontes diferentes.\n- Achar que PV temporários tiram alguém dos 0 PV.",
+"pdf": [
+"199"
+],
+"chaves": [
+"PV temporários",
+"pontos de vida temporários",
+"vida temporária",
+"escudo de vida",
+"temporary hit points",
+"temp HP",
+"THP",
+"somar PV temporários"
+],
+"origem": "notion"
+},
+{
+"nome": "Preparar (Ready)",
+"tipo": "Regra",
+"texto": "⚠️ **Correção oficial (errata):** agir com a reação até o **começo do seu próximo turno**. A impressão antiga dizia: agir mais tarde na mesma rodada, com a reação.\n\nVocê escolhe um gatilho que dá para perceber e uma ação (ou um deslocamento). Quando o gatilho acontece, você age com a reação. Magia preparada exige concentração.\n\n__Regra__\n1. No seu turno, use a ação Preparar.\n2. Defina uma circunstância perceptível que será o gatilho.\n3. Escolha a ação que fará em resposta, ou escolha se mover até a sua velocidade.\n4. Quando o gatilho acontecer, você pode usar a reação logo depois que o gatilho terminar, ou ignorá-lo.\n\n- Lembre: só uma reação por rodada.\n- **Magia preparada:** você conjura normalmente, mas segura a energia e a solta com a reação. A magia precisa ter tempo de conjuração de 1 ação. Segurar a magia exige concentração (cap. 10). Se a concentração quebrar, a magia se dissipa sem efeito.\n\n__Exemplo__\n*Exemplos do livro:* \"Se o sectário pisar no alçapão, puxo a alavanca\"; \"Se o goblin vier para o meu lado, eu me afasto\". Se você está concentrado em *teia* (web) e prepara *mísseis mágicos* (magic missile), a teia termina; e se levar dano antes de soltar os mísseis, a concentração pode quebrar.\n\n__Erros comuns__\n- Preparar uma magia sem concentração: segurar a magia sempre exige concentração, e preparar uma magia encerra outra que você estivesse concentrando.\n- Preparar uma magia com tempo de conjuração diferente de 1 ação.\n- Usar a reação preparada e depois outra reação na mesma rodada.",
+"pdf": [
+"194"
+],
+"chaves": [
+"preparar",
+"ação preparada",
+"esperar",
+"aguardar",
+"gatilho",
+"ready",
+"readied action",
+"trigger",
+"preparar magia",
+"segurar ação"
+],
+"origem": "notion"
+},
+{
+"nome": "Procurar (Search)",
+"tipo": "Regra",
+"texto": "Você dedica a ação a encontrar algo. O Mestre pode pedir Sabedoria (Percepção) ou Inteligência (Investigação), conforme o que se procura.\n\n__Regra__\n- Usando a ação Procurar, você concentra a atenção em achar algo.\n- Conforme a busca, o Mestre pode pedir teste de Sabedoria (Percepção) (Wisdom (Perception)) ou de Inteligência (Investigação) (Intelligence (Investigation)).\n\n__Exemplo__\n*Exemplo:* durante a luta, você usa a ação para procurar o inimigo invisível que está se escondendo: teste de Sabedoria (Percepção).\n\n__Erros comuns__\n- Procurar de graça em combate: procurar ativamente custa a ação.",
+"pdf": [
+"194"
+],
+"chaves": [
+"procurar",
+"buscar",
+"vasculhar",
+"achar escondido",
+"search",
+"Percepção",
+"Investigação"
+],
+"origem": "notion"
+},
+{
+"nome": "Reação (Reaction)",
+"tipo": "Regra",
+"texto": "Reação é uma resposta instantânea a um gatilho, no seu turno ou no de outro. Depois de usar uma, você só tem outra no início do seu próximo turno.\n\n__Regra__\n- Algumas habilidades, magias e situações permitem uma ação especial chamada reação (reaction).\n- É uma resposta imediata a um gatilho, que pode acontecer no seu turno ou no de outra criatura.\n- O tipo mais comum é o ataque de oportunidade (opportunity attack).\n- Depois de usar uma reação, você não pode usar outra até o início do seu próximo turno.\n- Se a reação interromper o turno de outra criatura, ela continua o turno logo depois.\n\n__Exemplo__\n*Exemplo:* um orc sai do seu alcance no turno dele. Você usa a reação para um ataque de oportunidade; depois o orc termina o deslocamento.\n\n__Erros comuns__\n- Fazer duas reações na mesma rodada (por exemplo, dois ataques de oportunidade).\n- Achar que a reação volta no fim da rodada: ela volta no início do seu próximo turno.",
+"pdf": [
+"191"
+],
+"chaves": [
+"reação",
+"reaction",
+"quantas reações",
+"gatilho",
+"trigger",
+"fora do turno",
+"ataque de oportunidade"
+],
+"origem": "notion"
+},
+{
+"nome": "Resistência e vulnerabilidade a dano (Damage Resistance and Vulnerability)",
+"tipo": "Regra",
+"texto": "Resistência: o dano daquele tipo cai pela metade. Vulnerabilidade: dobra. Aplique depois de todos os outros modificadores. Várias resistências ao mesmo tipo contam como uma só.\n\n__Regra__\n- Resistência (resistance) a um tipo de dano: esse dano é reduzido à metade.\n- Vulnerabilidade (vulnerability): esse dano é dobrado.\n- Ordem: primeiro todos os outros modificadores de dano; depois a resistência; depois a vulnerabilidade.\n- Várias instâncias de resistência (ou de vulnerabilidade) ao mesmo tipo contam como uma.\n- Vale para criaturas e objetos.\n\n__Exemplo__\n*Exemplos do livro:*\n\n- Criatura com resistência a concussão, dentro de uma aura que reduz todo dano em 5, leva um ataque de 25 de concussão: 25 − 5 = 20, metade = **10** de dano.\n- Criatura com resistência a fogo e também a todo dano não mágico, atingida por fogo não mágico: o dano cai pela metade, não para um quarto.\n\n__Erros comuns__\n- Dividir antes de subtrair reduções fixas.\n- Acumular resistências (½ × ½).",
+"pdf": [
+"198"
+],
+"chaves": [
+"resistência",
+"resistente",
+"vulnerabilidade",
+"vulnerável",
+"metade do dano",
+"dano dobrado",
+"dano não mágico",
+"armas prateadas",
+"damage resistance",
+"vulnerability",
+"halved",
+"doubled",
+"nonmagical damage"
+],
+"origem": "notion"
+},
+{
+"nome": "Seu turno (Your Turn)",
+"tipo": "Regra",
+"texto": "No seu turno você pode se deslocar até a sua velocidade e fazer uma ação, na ordem que quiser. Pode também não fazer nada.\n\n__Regra__\n- Deslocamento até a sua velocidade (speed; a de caminhada, walking speed, está na ficha) + uma ação.\n- Você escolhe se move antes ou depois da ação, e pode dividir o deslocamento (veja Deslocamento).\n- As ações mais comuns estão em \"Ações em combate\"; classes e outras habilidades dão opções extras.\n- Você pode abrir mão de se mover, de agir ou de fazer qualquer coisa.\n- Se não souber o que fazer, o livro sugere Esquivar (Dodge) ou Preparar (Ready).\n- Além disso: talvez uma ação bônus, uma interação grátis com objeto e falas curtas (veja as páginas próprias).\n\n__Exemplo__\n*Exemplo:* com velocidade 30 pés, você anda 30 pés até o inimigo e usa a ação Atacar.\n\n__Erros comuns__\n- Trocar a ação por um segundo deslocamento sem usar a ação Disparada (Dash).\n- Achar que todo personagem tem ação bônus: só quem tem uma habilidade que a concede.",
+"pdf": [
+"190"
+],
+"chaves": [
+"turno",
+"seu turno",
+"o que posso fazer no turno",
+"ação",
+"deslocamento",
+"movimento",
+"velocidade",
+"your turn",
+"action",
+"move",
+"speed"
+],
+"origem": "notion"
+},
+{
+"nome": "Surpresa (Surprise)",
+"tipo": "Regra",
+"texto": "Quem não percebe a ameaça no início do combate fica surpreso: no seu primeiro turno não pode se mover nem agir, e não pode usar reação até esse turno terminar.\n\n__Regra__\n- O Mestre decide quem pode ser surpreendido.\n- Se nenhum lado tenta ser furtivo, os dois se percebem automaticamente.\n- Se alguém está se escondendo, o Mestre compara o teste de Destreza (Furtividade) (Dexterity (Stealth)) de quem se esconde com a Sabedoria (Percepção) passiva (passive Wisdom (Perception)) de cada criatura do outro lado.\n- Quem não percebe a ameaça está surpreso no começo do encontro.\n- Surpreso: no primeiro turno, sem deslocamento e sem ação; sem reação até o fim desse turno.\n- Num grupo, um membro pode ser surpreendido e os outros não.\n\n__Exemplo__\n*Exemplo:* bandidos escondidos atacam o grupo na estrada. O Furtividade do líder dos bandidos supera a Percepção passiva do mago, mas não a da guerreira. Só o mago fica surpreso.\n\n__Erros comuns__\n- Achar que surpresa dá uma \"rodada extra\" ao atacante: a regra só tira ação, deslocamento e reação de quem foi surpreendido, no primeiro turno dele.\n- Surpreender o grupo inteiro de uma vez: cada criatura é avaliada separadamente.",
+"pdf": [
+"190",
+"176"
+],
+"chaves": [
+"surpresa",
+"surpreso",
+"surpreendido",
+"emboscada",
+"ataque surpresa",
+"surprise",
+"surprised",
+"ambush",
+"Percepção passiva",
+"Furtividade"
+],
+"origem": "notion"
+},
+{
+"nome": "Sátiro (Satyr) · MPMM",
+"tipo": "Suplemento",
+"texto": "**Livro de origem:** Monsters of the Multiverse (MPMM), regras de 2014.\n\nÉ **Fada**, não humanoide. Tem vantagem em salvaguardas contra **magias**, não contra todo efeito mágico.\n\n__Regra__\n- Médio, deslocamento 10,5 m.\n- Atributos: +2 em um e +1 em outro, ou +1 em três diferentes. Idiomas: Comum + um à escolha.\n- **Cabeçada (Ram):** ataque desarmado de 1d6 + Força, concussão.\n- **Resistência à Magia (Magic Resistance):** vantagem em salvaguardas contra magias.\n- **Saltos Alegres (Mirthful Leaps):** soma 1d8 pés (cada pé = 0,3 m) ao salto em distância ou altura, mesmo parado; gasta deslocamento.\n- **Folião (Reveler):** proficiência em Atuação, Persuasão e um instrumento musical.\n\n__Exemplo__\n*Bola de fogo*: vantagem na salvaguarda. Sopro de dragão: não é magia, sem vantagem.\n\n__Erros comuns__\n- Usar o texto antigo de Mythic Odysseys of Theros, que incluía outros efeitos mágicos e Cabeçada 1d4.\n- Usar Destruição Divina com a Cabeçada: ela exige ataque com arma corpo a corpo.\n- Esquecer que ser Fada também atrapalha: *círculo mágico* e *proteção contra o bem e o mal* podem ser usados contra ele.",
+"pdf": [],
+"chaves": [
+"sátiro",
+"satyr",
+"fada",
+"fey",
+"resistência à magia",
+"cabeçada",
+"folião",
+"salto"
+],
+"origem": "notion"
+},
+{
+"nome": "Tabaxi (Tabaxi) · MPMM",
+"tipo": "Suplemento",
+"texto": "**Livro de origem:** Monsters of the Multiverse (MPMM), regras de 2014.\n\nHumanoide. 9 m de caminhada **e de escalada**, visão no escuro 18 m, garras 1d6 + Força, proficiência em Percepção e Furtividade, e um arranque que dobra o deslocamento.\n\n__Regra__\n- Tamanho Médio ou Pequeno, escolhido na criação.\n- Atributos: +2 em um e +1 em outro, ou +1 em três diferentes. Idiomas: Comum + um à escolha.\n- **Agilidade Felina (Feline Agility):** ao se mover no próprio turno em combate, pode dobrar o deslocamento até o fim do turno. Só volta a usar depois de passar um turno próprio sem se mover (0 m).\n- **Garras (Cat's Claws):** ataque desarmado de 1d6 + modificador de Força, cortante.\n- **Talento Felino (Cat's Talent):** proficiência em Percepção e Furtividade.\n\n__Exemplo__\nCom 9 m de deslocamento, usa Agilidade Felina e percorre 18 m; com Disparada, chega a 36 m. Se andar 1,5 m no turno seguinte, continua sem o arranque.\n\n__Erros comuns__\n- Usar a versão antiga de Volo's Guide (Des +2/Car +1, escalada 6 m, garras 1d4).\n- Atacar com as garras usando Destreza: a regra diz Força.",
+"pdf": [],
+"chaves": [
+"tabaxi",
+"gato",
+"garras",
+"agilidade felina",
+"escalada",
+"talento felino",
+"race"
+],
+"origem": "notion"
+},
+{
+"nome": "Tamanho, espaço e espremer-se (Creature Size, Space, Squeezing)",
+"tipo": "Regra",
+"texto": "⚠️ **Correção oficial (errata):** são **quatro**. A impressão antiga dizia: o exemplo fala em **cinco** criaturas Grandes em volta de uma.\n\nO espaço é a área que a criatura controla em combate: Pequena e Média ocupam 5 por 5 pés, Grande 10 por 10. Espremer-se num espaço de um tamanho menor custa o dobro do deslocamento e dá desvantagem.\n\n__Regra__\n- O espaço (space) é a área, em pés, que a criatura controla no combate, não o tamanho físico dela. Objetos às vezes usam as mesmas categorias.\n- Uma criatura Média num vão de porta de 5 pés impede a passagem, a menos que deixe passar.\n- Limite de quem cerca: com combatentes Médios, cabem oito criaturas num raio de 5 pés em volta de outra. Se cinco criaturas Grandes cercam uma Média ou menor, sobra pouco espaço; até vinte criaturas Médias podem cercar uma Imensa.\n- **Espremer-se (squeeze):** uma criatura pode passar por um espaço que caiba uma criatura um tamanho menor. Enquanto espremida: cada pé custa 1 pé extra; desvantagem em jogadas de ataque e em testes de resistência de Destreza; ataques contra ela têm vantagem.\n\n__Tabela: categorias de tamanho (Size Categories)__\n- **Miúdo (Tiny):** 2½ por 2½ pés\n- **Pequeno (Small):** 5 por 5 pés\n- **Médio (Medium):** 5 por 5 pés\n- **Grande (Large):** 10 por 10 pés\n- **Enorme (Huge):** 15 por 15 pés\n- **Imenso (Gargantuan):** 20 por 20 pés ou mais\n\n__Exemplo__\n*Exemplo do livro:* uma criatura Grande pode se espremer por uma passagem de 5 pés de largura.\n\n__Erros comuns__\n- Tratar o espaço como o tamanho real do corpo.\n- Esquecer a vantagem dos ataques contra quem está espremido.",
+"pdf": [
+"192–193"
+],
+"chaves": [
+"tamanho",
+"espaço",
+"categoria de tamanho",
+"miúdo",
+"pequeno",
+"médio",
+"grande",
+"enorme",
+"imenso",
+"espremer",
+"passagem estreita",
+"cercar",
+"size",
+"space",
+"squeeze",
+"Tiny",
+"Small",
+"Medium",
+"Large",
+"Huge",
+"Gargantuan"
+],
+"origem": "notion"
+},
+{
+"nome": "Terreno difícil (Difficult Terrain)",
+"tipo": "Regra",
+"texto": "Cada pé (foot) de deslocamento em terreno difícil custa 1 pé extra (ou seja, o dobro). O espaço de outra criatura também é terreno difícil.\n\n__Regra__\n- Cada pé andado em terreno difícil custa 1 pé extra.\n- Vale mesmo que várias coisas no mesmo espaço sejam terreno difícil: o custo não aumenta mais.\n- Exemplos: móveis baixos, entulho, vegetação rasteira, escadas íngremes, neve, pântano raso.\n- O espaço de outra criatura, hostil ou não, conta como terreno difícil.\n- Rastejar em terreno difícil: cada pé custa 3 pés (veja Caído).\n\n__Exemplo__\n*Exemplo:* com velocidade 30 pés, você atravessa 15 pés de neve funda (15 × 2 = 30).\n\n__Erros comuns__\n- Acumular custo (neve + entulho = triplo): o custo extra é só 1 pé.",
+"pdf": [
+"191",
+"192"
+],
+"chaves": [
+"terreno difícil",
+"difficult terrain",
+"neve",
+"escombros",
+"entulho",
+"pântano",
+"escada",
+"custo de movimento",
+"metade do movimento"
+],
+"origem": "notion"
+},
+{
+"nome": "Testes de resistência contra a morte (Death Saving Throws)",
+"tipo": "Regra",
+"texto": "No início de cada turno a 0 PV, role um d20 sem modificador de atributo: 10 ou mais é sucesso. 3 sucessos = estável; 3 falhas = morte (não precisam ser seguidos). 1 no dado = 2 falhas; 20 no dado = recupera 1 PV.\n\n__Regra__\n- Sempre que começa o turno com 0 PV, você faz um teste de resistência contra a morte (death saving throw).\n- Não está ligado a nenhum atributo; só magias e características que melhoram testes de resistência ajudam.\n- Role um d20: **10 ou mais** = sucesso; menos que 10 = falha. Um resultado sozinho não faz nada.\n- **3º sucesso:** você fica estável. **3ª falha:** você morre.\n- Sucessos e falhas não precisam ser seguidos; anote os dois até juntar três iguais.\n- Os dois contadores voltam a zero quando você recupera qualquer PV ou fica estável.\n- **Rolar 1 ou 20:** 1 no d20 conta como **duas falhas**; 20 no d20 faz você **recuperar 1 PV**.\n- **Dano a 0 PV:** qualquer dano = uma falha; dano de acerto crítico = duas falhas; dano igual ou maior que o seu máximo de PV = morte instantânea.\n\n__Exemplo__\n*Exemplo:* o guerreiro cai. Turno 1: tira 12 (1 sucesso). Turno 2: tira 4 (1 falha). Um goblin o acerta: 2 falhas. Turno 3: tira 20 e volta com 1 PV, consciente; os contadores zeram.\n\n__Tabela__\n- **d20 de 10 a 19:** 1 sucesso\n- **d20 de 2 a 9:** 1 falha\n- **d20 = 1:** 2 falhas\n- **d20 = 20:** recupera 1 PV\n- **levar dano a 0 PV:** 1 falha\n- **levar acerto crítico a 0 PV:** 2 falhas\n- **dano ≥ PV máximo a 0 PV:** morte instantânea\n- **3 sucessos:** estável\n- **3 falhas:** morte\n\n__Erros comuns__\n- Somar modificador de atributo ou proficiência ao teste.\n- Exigir sucessos ou falhas seguidos.\n- Esquecer que tomar dano a 0 PV conta falha.\n- Achar que cair a 0 PV dá um nível de exaustão: não está nesta regra.",
+"pdf": [
+"198"
+],
+"chaves": [
+"testes contra a morte",
+"teste de morte",
+"salvamento contra a morte",
+"morrendo",
+"0 PV",
+"estável",
+"três falhas",
+"três sucessos",
+"death saving throw",
+"death save",
+"dying",
+"stable",
+"1 natural",
+"20 natural"
+],
+"origem": "notion"
+},
+{
+"nome": "Thri-kreen (Thri-kreen) · AAG",
+"tipo": "Suplemento",
+"texto": "**Livro de origem:** Astral Adventurer's Guide (AAG, Spelljammer), regras de 2014.\n\nÉ **Monstruosidade**, não humanoide. CA 13 + Destreza sem armadura, braços secundários para armas leves, não dorme e fala por telepatia.\n\n__Regra__\n- Médio ou Pequeno, 9 m, visão no escuro 18 m.\n- **Carapaça Camaleão (Chameleon Carapace):** CA 13 + Des sem armadura; o escudo soma. Com uma ação, muda de cor e ganha vantagem em Furtividade para se esconder no ambiente.\n- **Braços Secundários (Secondary Arms):** manipulam objetos e empunham arma **Leve**. Não dão ataque extra.\n- **Insone (Sleepless):** não precisa dormir, mas continua precisando do descanso longo.\n- **Telepatia (Thri-kreen Telepathy):** 36 m. A errata tirou a exigência de ver a criatura.\n\n__Exemplo__\nDes 16 com escudo: 13 + 3 + 2 = CA 18.\n\n__Erros comuns__\n- Contar ataque a mais por ter quatro braços.\n- Exigir que ele veja a criatura para usar a telepatia.",
+"pdf": [],
+"chaves": [
+"thri-kreen",
+"inseto",
+"monstruosidade",
+"braços secundários",
+"carapaça",
+"telepatia"
+],
+"origem": "notion"
+},
+{
+"nome": "Tipos de dano (Damage Types)",
+"tipo": "Regra",
+"texto": "São 13 tipos de dano. Eles não têm regras próprias, mas outras regras (como resistência) dependem deles.\n\n__Regra__\n- Ataques, magias e efeitos causam tipos diferentes de dano.\n- Os tipos não têm regras próprias; resistência, vulnerabilidade e outras regras usam esses tipos.\n- Os exemplos ajudam o Mestre a escolher o tipo de um efeito novo.\n\n__Tabela: os 13 tipos__\n- **ácido:** Inglês: acid; Exemplos do livro: sopro do dragão negro; enzimas do pudim negro\n- **concussão (contundente):** Inglês: bludgeoning; Exemplos do livro: golpes de impacto: martelos, queda, constrição\n- **frio:** Inglês: cold; Exemplos do livro: lança do diabo do gelo; sopro do dragão branco\n- **fogo:** Inglês: fire; Exemplos do livro: sopro do dragão vermelho; muitas magias\n- **energia:** Inglês: force; Exemplos do livro: energia mágica pura: *mísseis mágicos* (magic missile), *arma espiritual* (spiritual weapon)\n- **elétrico (relâmpago):** Inglês: lightning; Exemplos do livro: magia *relâmpago* (lightning bolt); sopro do dragão azul\n- **necrótico:** Inglês: necrotic; Exemplos do livro: certos mortos-vivos; *toque arrepiante* (chill touch); murcha a matéria e até a alma\n- **perfurante:** Inglês: piercing; Exemplos do livro: perfurar e empalar: lanças, mordidas\n- **veneno:** Inglês: poison; Exemplos do livro: ferrões venenosos; gás do dragão verde\n- **psíquico:** Inglês: psychic; Exemplos do livro: habilidades mentais, como a rajada psíquica do devorador de mentes\n- **radiante:** Inglês: radiant; Exemplos do livro: *coluna de chamas* (flame strike); arma de um anjo; queima a carne e sobrecarrega o espírito\n- **cortante:** Inglês: slashing; Exemplos do livro: espadas, machados, garras\n- **trovejante:** Inglês: thunder; Exemplos do livro: estrondo de som, como *onda trovejante* (thunderwave)\n\n__Exemplo__\n*Exemplo:* um alçapão que despeja água fervente: o Mestre escolhe o tipo comparando com os exemplos da tabela.\n\n__Erros comuns__\n- Achar que um tipo de dano tem efeito próprio: o efeito extra vem da magia ou habilidade, não do tipo.",
+"pdf": [
+"197"
+],
+"chaves": [
+"tipos de dano",
+"tipo de dano",
+"ácido",
+"concussão",
+"contundente",
+"frio",
+"fogo",
+"energia",
+"elétrico",
+"relâmpago",
+"necrótico",
+"perfurante",
+"veneno",
+"psíquico",
+"radiante",
+"cortante",
+"trovejante",
+"trovão",
+"damage types",
+"acid",
+"bludgeoning",
+"cold",
+"fire",
+"force",
+"lightning",
+"necrotic",
+"piercing",
+"poison",
+"psychic",
+"radiant",
+"slashing",
+"thunder"
+],
+"origem": "notion"
+},
+{
+"nome": "Usar um objeto (Use an Object)",
+"tipo": "Regra",
+"texto": "Use esta ação quando um objeto exigir a sua ação, ou quando quiser interagir com mais de um objeto no turno.\n\n__Regra__\n- Normalmente você interage com um objeto junto com outra coisa (por exemplo, sacar a espada como parte do ataque).\n- Quando o objeto exige a ação para ser usado, use a ação Usar um Objeto.\n- Também serve para interagir com um segundo objeto no mesmo turno.\n\n__Exemplo__\n*Exemplo:* você já abriu uma porta (interação grátis) e quer também acender o lampião: usa a ação Usar um Objeto.\n\n__Erros comuns__\n- Cobrar a ação pela primeira interação simples do turno: ela é grátis (veja Interagir com objetos).",
+"pdf": [
+"194"
+],
+"chaves": [
+"usar objeto",
+"usar item",
+"use an object",
+"segundo objeto",
+"ação de objeto",
+"item mágico"
+],
+"origem": "notion"
+},
+{
+"nome": "Variante: jogar em grade quadriculada (Playing on a Grid)",
+"tipo": "Regra",
+"texto": "Regra opcional: cada quadrado vale 5 pés. Divida a velocidade por 5 para saber quantos quadrados anda. Diagonal custa igual a um quadrado reto.\n\n__Regra__\n- **Quadrados:** cada um representa 5 pés.\n- **Velocidade:** mova quadrado a quadrado, em trechos de 5 pés; velocidade ÷ 5 = quadrados.\n- **Entrar num quadrado:** precisa de pelo menos 1 quadrado de deslocamento sobrando, mesmo na diagonal. A regra da diagonal troca realismo por agilidade; o Guia do Mestre traz uma opção mais realista (não está nos arquivos).\n- Quadrado que custa extra (terreno difícil) exige deslocamento suficiente para pagar: pelo menos 2 quadrados sobrando.\n- **Cantos:** o movimento diagonal não pode cortar o canto de uma parede, árvore grande ou outro elemento que ocupe o espaço.\n- **Distâncias:** conte a partir de um quadrado adjacente a um dos dois e pare no espaço do outro, pelo caminho mais curto.\n\n__Exemplo__\n*Exemplo do livro:* velocidade 30 pés = 6 quadrados.\n\n__Erros comuns__\n- Cobrar 1,5 quadrado pela diagonal: nesta regra, diagonal custa 1.",
+"pdf": [
+"193"
+],
+"chaves": [
+"grade",
+"grid",
+"quadriculado",
+"quadrados",
+"miniaturas",
+"mapa de batalha",
+"diagonal",
+"canto",
+"contar distância",
+"battle map",
+"squares"
+],
+"origem": "notion"
+},
+{
+"nome": "Errata: Classes e raças",
+"tipo": "Errata",
+"texto": "__Classes e raças__\n- **PV ao subir de nível (Beyond 1st Level):** PDF: 16; Impressão antiga: soma o dado e a Constituição, sem mínimo; Correção oficial: ganha no mínimo 1 PV\n- **Tiefling: Legado Infernal (Infernal Legacy):** PDF: 44; Impressão antiga: cada magia, uma vez por dia; Correção oficial: recupera ao terminar um descanso longo\n- **Drow: Magia Drow (Drow Magic):** PDF: 25; Impressão antiga: cada magia, uma vez por dia; Correção oficial: recupera ao terminar um descanso longo\n- **Paladino: Destruição Divina (Divine Smite):** PDF: 86; Impressão antiga: gasta um espaço de Paladino; +1d8 contra morto-vivo ou corruptor, sem dizer o teto; Correção oficial: gasta **qualquer** espaço de magia; com o +1d8, o máximo é **6d8**\n- **Paladino: Destruição Divina Aprimorada (Improved Divine Smite):** PDF: 86; Impressão antiga: explica que o dano se soma ao da Destruição Divina; Correção oficial: essa última frase foi apagada\n- **Druida, Círculo da Terra: truque extra (Bonus Cantrip):** PDF: 69; Impressão antiga: aprende 1 truque a mais; Correção oficial: esse truque não conta no número de truques conhecidos\n- **Patrulheiro: Companheiro (Ranger's Companion):** PDF: 94; Impressão antiga: a besta não age sem comando; Esquivar é um dos comandos; Correção oficial: sem comando, ela usa Esquivar; a reação dela não precisa de comando; se o Patrulheiro estiver incapacitado ou ausente, ela age sozinha; pode gastar Dados de Vida no descanso curto\n- **Bruxo: Pacto da Corrente (Pact of the Chain):** PDF: 108; Impressão antiga: o familiar faz um ataque próprio; Correção oficial: o familiar usa a **reação** dele para atacar\n- **Bruxo: Pacto do Tomo (Pact of the Tome):** PDF: 109; Impressão antiga: 3 truques da lista de qualquer classe; Correção oficial: podem vir de listas diferentes e contam como magias de Bruxo\n- **Bruxo: Invocações Místicas (Eldritch Invocations):** PDF: 111; Impressão antiga: não explica o pré-requisito de nível; Correção oficial: é o nível **de Bruxo**, não o total\n- **Mago: copiar magia no grimório:** PDF: 115; Impressão antiga: precisa ser de nível para o qual você tem espaços; Correção oficial: precisa ser de nível que você pode **preparar**",
+"pdf": [],
+"chaves": [
+"errata",
+"correção oficial"
+],
+"origem": "notion"
+},
+{
+"nome": "Errata: Talentos (Feats)",
+"tipo": "Errata",
+"texto": "__Talentos (Feats)__\n- **Alerta (Alert):** PDF: 166; Impressão antiga: quem está **escondido** de você não ganha vantagem; Correção oficial: quem você **não vê** não ganha vantagem\n- **Atleta (Athlete):** PDF: 166; Impressão antiga: escalar não reduz a velocidade à metade; Correção oficial: escalar não gasta deslocamento extra\n- **Especialista em Besta (Crossbow Expert):** PDF: 166; Impressão antiga: o ataque bônus pede besta de mão **carregada**; Correção oficial: a palavra \"carregada\" saiu\n- **Agarrador (Grappler):** PDF: 168; Impressão antiga: tem um terceiro benefício, sobre criaturas um tamanho maior; Correção oficial: o terceiro benefício foi removido\n- **Iniciado em Magia (Magic Initiate):** PDF: 169; Impressão antiga: depois de lançar a magia, só de novo após um descanso longo; Correção oficial: o limite de 1 vez por descanso longo vale para lançá-la **por este talento**, no nível mais baixo dela\n- **Mestre em Armas de Haste (Polearm Master):** PDF: 169; Impressão antiga: glaive, alabarda e bordão; no ataque de oportunidade, também o pique; Correção oficial: inclui a **lança**; o ataque bônus usa o mesmo atributo do ataque principal\n- **Sentinela (Sentinel):** PDF: 171; Impressão antiga: criaturas a até 5 pés (1,5 m) provocam ataque de oportunidade mesmo com Desengajar; Correção oficial: o trecho \"a até 5 pés\" saiu: vale para quem sai do seu alcance\n- **Brigão de Taverna (Tavern Brawler):** PDF: 171; Impressão antiga: proficiência em armas improvisadas e ataque desarmado; Correção oficial: só em armas improvisadas (todos já são proficientes no ataque desarmado)",
+"pdf": [],
+"chaves": [
+"errata",
+"correção oficial"
+],
+"origem": "notion"
+},
+{
+"nome": "Errata: Equipamento, exploração e descanso",
+"tipo": "Errata",
+"texto": "__Equipamento, exploração e descanso__\n- **Munição (Ammunition):** PDF: 147; Impressão antiga: sacar a munição faz parte do ataque; Correção oficial: é preciso uma **mão livre** para carregar arma de uma mão\n- **Arma pesada (Heavy):** PDF: 148; Impressão antiga: desvantagem para criatura Pequena; Correção oficial: desvantagem para Pequena **ou Miúda**\n- **Alcance (Reach):** PDF: 148; Impressão antiga: +5 pés quando você ataca com a arma; Correção oficial: vale também para o ataque de oportunidade com ela\n- **Duas mãos (Two-Handed):** PDF: 148; Impressão antiga: duas mãos para **usar**; Correção oficial: duas mãos só **ao atacar**\n- **Esconder-se (Hiding):** PDF: 178; Impressão antiga: não dá para se esconder de quem pode ver você; Correção oficial: o Mestre decide quando dá para se esconder; não dá se a criatura vê você **claramente**\n- **Salto em altura (High Jump):** PDF: 183; Impressão antiga: 3 + mod. de Força, em pés; Correção oficial: igual, com mínimo de 0\n- **Sufocar (Suffocating):** PDF: 184; Impressão antiga: ao fim das rodadas, cai a 0 PV e está morrendo; Correção oficial: também não recupera PV nem é estabilizado até voltar a respirar\n- **Área muito obscurecida (Heavily Obscured):** PDF: 184; Impressão antiga: quem está **dentro** da área fica como cego; Correção oficial: fica como cego quem tenta **ver algo naquela área**\n- **Descanso curto (Short Rest):** PDF: 187; Impressão antiga: recupera o total do dado + Constituição; Correção oficial: igual, com mínimo de 0\n- **Descanso longo (Long Rest):** PDF: 187; Impressão antiga: 8 horas dormindo ou em atividade leve; Correção oficial: 8 horas, com pelo menos **6 de sono** e até 2 de atividade leve; recupera no mínimo 1 Dado de Vida",
+"pdf": [],
+"chaves": [
+"errata",
+"correção oficial"
+],
+"origem": "notion"
+},
+{
+"nome": "Errata: Combate",
+"tipo": "Errata",
+"texto": "__Combate__\n- **Tamanho, espaço e espremer-se (Creature Size, Space, Squeezing):** PDF: 192; Impressão antiga: o exemplo fala em **cinco** criaturas Grandes em volta de uma; Correção oficial: são **quatro**\n- **Preparar (Ready):** PDF: 194; Impressão antiga: agir mais tarde na mesma rodada, com a reação; Correção oficial: agir com a reação até o **começo do seu próximo turno**\n- **Ataque corpo a corpo, alcance e ataque desarmado (Melee Attacks):** PDF: 150, 196; Impressão antiga: o ataque desarmado aparece na tabela de armas; Correção oficial: saiu da tabela e **não conta como arma**; dano 1 + mod. de Força; todos são proficientes\n- **Agarrar e disputas em combate (Grappling, Contests in Combat):** PDF: 196; Impressão antiga: sempre faz a disputa; Correção oficial: sucesso **automático** se o alvo está incapacitado\n- **Empurrar uma criatura (Shoving a Creature):** PDF: 197; Impressão antiga: sempre faz a disputa; Correção oficial: sucesso **automático** se o alvo está incapacitado",
+"pdf": [],
+"chaves": [
+"errata",
+"correção oficial"
+],
+"origem": "notion"
+},
+{
+"nome": "Errata: Magias e exaustão",
+"tipo": "Errata",
+"texto": "__Magias e exaustão__\n- **Componentes materiais (Material):** PDF: 204; Impressão antiga: mão livre para pegar os componentes; Correção oficial: mão livre para pegar os componentes **ou segurar o foco**; pode ser a mesma dos gestos\n- **Mesma magia lançada duas vezes:** PDF: 206; Impressão antiga: vale o efeito mais potente; Correção oficial: se forem iguais, vale o **mais recente**\n- **Respingo ácido* (Acid Splash):** PDF: 212; Impressão antiga: criaturas dentro do alcance; Correção oficial: criaturas que você **possa ver**\n- **Leque cromático* (Color Spray):** PDF: 223; Impressão antiga: cego até a magia acabar; Correção oficial: cego até o **fim do seu próximo turno**\n- **Praga* (Contagion):** PDF: 228; Impressão antiga: escolhe a doença no acerto; Correção oficial: o alvo fica **envenenado**; só depois de falhar em 3 salvaguardas pega a doença\n- **Desintegrar* (Disintegrate):** PDF: 234; Impressão antiga: desintegra se o dano **reduz** a 0 PV; Correção oficial: desintegra se o dano **deixa** o alvo com 0 PV\n- **Convocar familiar* (Find Familiar):** PDF: 241; Impressão antiga: não fala do que o familiar carrega; Correção oficial: ao sumir ou cair a 0 PV, ele larga o que carrega\n- **Levitação* (Levitate):** PDF: 256; Impressão antiga: uma criatura ou objeto; Correção oficial: uma criatura ou objeto **solto**\n- **Curar ferimentos em massa* e *cura completa em massa* (Mass Cure Wounds, Mass Heal):** PDF: 259; Impressão antiga: escola de conjuração; Correção oficial: escola de **evocação**\n- **Raio lunar* (Moonbeam):** PDF: 262; Impressão antiga: move o raio 60 pés; Correção oficial: move **até** 60 pés\n- **Assassino fantasmagórico* (Phantasmal Killer):** PDF: 266; Impressão antiga: salvaguarda no começo do turno do alvo; Correção oficial: salvaguarda no **fim** do turno do alvo\n- **Metamorfose* (Polymorph):** PDF: 267; Impressão antiga: não fala de alvo com 0 PV; Correção oficial: não afeta alvo com 0 PV\n- **Revivificar* (Revivify):** PDF: 273; Impressão antiga: escola de conjuração; Correção oficial: escola de **necromancia**\n- **Santuário* (Sanctuary):** PDF: 274; Impressão antiga: acaba se o protegido ataca ou lança magia que afete um inimigo; Correção oficial: acaba também se ele **causar dano** a outra criatura\n- **Exaustão (Exhaustion):** PDF: 292; Impressão antiga: o descanso longo reduz 1 nível; Correção oficial: voltar dos mortos também reduz **1 nível**",
+"pdf": [],
+"chaves": [
+"errata",
+"correção oficial"
+],
+"origem": "notion"
+},
+{
+"nome": "Errata: Animais (Forma Selvagem e montarias)",
+"tipo": "Errata",
+"texto": "__Animais (Forma Selvagem e montarias)__\n- **Urso-negro (Black Bear), mordida e garras:** PDF: 305; Bônus de ataque na impressão antiga: +3; Corrigido: **+4**\n- **Urso-pardo (Brown Bear), mordida e garras:** PDF: 305; Bônus de ataque na impressão antiga: +5; Corrigido: **+6**\n- **Cavalo de montaria (Riding Horse), cascos:** PDF: 311; Bônus de ataque na impressão antiga: +2; Corrigido: **+5**\n- **Cavalo de guerra (Warhorse), cascos:** PDF: 312; Bônus de ataque na impressão antiga: +4; Corrigido: **+6**",
+"pdf": [],
+"chaves": [
+"errata",
+"correção oficial"
+],
+"origem": "notion"
+}
+],
+"apelidos": {
+"Raise Dead": "reviver os mortos, reviver mortos, ressuscitar mortos",
+"Revivify": "revivificar",
+"Resurrection": "ressurreição",
+"Remove Curse": "remover maldição",
+"Greater Restoration": "restauração maior",
+"Lesser Restoration": "restauração menor",
+"Dispel Magic": "dissipar magia",
+"Speak with Dead": "falar com os mortos",
+"Purify Food and Drink": "purificar alimentos",
+"Bless": "bênção",
+"Spiritual Weapon": "arma espiritual",
+"Protection from Poison": "proteção contra veneno",
+"Mass Cure Wounds": "curar ferimentos em massa",
+"Charm Person": "enfeitiçar pessoa",
+"Hold Person": "imobilizar pessoa",
+"Animal Friendship": "amizade animal",
+"Hallow": "consagrar",
+"Glyph of Warding": "glifo de vigilância, glifo de proteção",
+"Antimagic Field": "campo antimagia",
+"Wish": "desejo",
+"Teleport": "teletransporte",
+"Plane Shift": "viagem planar",
+"Astral Projection": "projeção astral",
+"Daylight": "luz do dia",
+"exhaustion": "exaustão",
+"blinded": "cego",
+"deafened": "surdo",
+"incapacitated": "incapacitado",
+"paralyzed": "paralisado",
+"frightened": "amedrontado, assustado",
+"charmed": "enfeitiçado",
+"prone": "caído, derrubado",
+"surprise": "surpresa, surpreendido",
+"passive Wisdom (Perception)": "Sabedoria (Percepção) passiva, Percepção passiva",
+"short rest / long rest": "descanso curto / longo",
+"death saving throws": "testes de resistência contra a morte, testes contra a morte",
+"damage types": "tipos de dano",
+"bludgeoning": "concussão (dano), contundente",
+"piercing / slashing": "perfurante / cortante",
+"damage resistance and vulnerability": "resistência e vulnerabilidade a dano",
+"silvered weapon": "arma prateada, armas de prata",
+"material components (M)": "componentes materiais",
+"darkvision": "visão no escuro",
+"heavily obscured": "fortemente obscurecido",
+"falling": "queda",
+"round / turn": "rodada / turno",
+"initiative": "iniciativa, ordem de iniciativa",
+"action / move": "ação / deslocamento, movimento",
+"bonus action": "ação bônus",
+"reaction": "reação",
+"interact with an object": "interagir com objeto, interação grátis",
+"speed": "velocidade, velocidade de caminhada",
+"difficult terrain": "terreno difícil",
+"crawl / stand up": "rastejar / levantar",
+"hover": "pairar",
+"space / size": "espaço / tamanho",
+"Tiny": "Miúdo",
+"Small": "Pequeno",
+"Medium": "Médio",
+"Large": "Grande",
+"Huge": "Enorme",
+"Gargantuan": "Imenso",
+"squeeze": "espremer-se",
+"grid": "grade quadriculada, mapa de quadrados",
+"improvising an action": "ação improvisada",
+"Attack (action)": "Atacar",
+"Cast a Spell": "Conjurar uma Magia, lançar magia",
+"Dash": "Disparada, correr",
+"Disengage": "Desengajar, recuar",
+"Dodge": "Esquivar, esquiva",
+"Help": "Ajudar, ajuda",
+"Hide": "Esconder, esconder-se",
+"Ready": "Preparar, ação preparada",
+"Search": "Procurar, buscar",
+"Use an Object": "Usar um Objeto",
+"attack roll / Armor Class (AC)": "jogada de ataque / Classe de Armadura (CA)",
+"proficiency bonus": "bônus de proficiência",
+"unseen attacker": "atacante não visto",
+"range / normal range / long range": "alcance (distância) / alcance normal / longo",
+"reach": "alcance (corpo a corpo)",
+"unarmed strike": "ataque desarmado, soco",
+"opportunity attack": "ataque de oportunidade, AoO",
+"two-weapon fighting": "combate com duas armas, duas armas",
+"contest": "disputa (fora de combate), teste resistido, teste oposto",
+"grapple / grappled": "agarrar / agarrado",
+"shove": "empurrar, derrubar",
+"cover (half": "cobertura (meia",
+"three-quarters": "três quartos",
+"total)": "total)",
+"hit points (HP)": "pontos de vida (PV), vida",
+"damage roll": "jogada de dano",
+"critical hit": "acerto crítico, crítico",
+"healing": "cura",
+"instant death": "morte instantânea, dano massivo",
+"stabilize / stable": "estabilizar / estável, primeiros socorros",
+"knock out": "nocautear",
+"temporary hit points": "PV temporários",
+"mount / mounting / dismounting": "montaria / montar / desmontar",
+"underwater combat": "combate subaquático",
+"Difficulty Class (DC)": "Classe de Dificuldade (CD), CD padrão, valor base",
+"ability check": "teste de atributo, teste de habilidade",
+"Deception": "Enganação, mentir",
+"Insight": "Intuição, perceber mentira",
+"Sleight of Hand": "Prestidigitação",
+"thieves' tools": "ferramentas de ladrão, gazuas",
+"pick a lock": "abrir fechadura, arrombar fechadura",
+"force open a door": "forçar porta, arrombar porta",
+"crowbar": "pé de cabra",
+"lock / manacles": "fechadura / algemas, cadeado"
+}
+}

@@ -107,22 +107,24 @@ def test_arquivo_e_vinculos(tmp_path):
     assert b.do_jogador(1) is None and b.do_jogador(2).nome == "../../Fuga Ágil"
 
 
-@pytest.mark.parametrize("busca,nome", [("caído", "Prone"), ("agarrar", "Grappling"), ("bola de fogo", "Fireball"),
-    ("ataque furtivo", "Sneak Attack"), ("descanso curto", "Short Rest"), ("ataque de oportunidade", "Opportunity Attacks"),
-    ("adaga", "Dagger"), ("prone", "Prone"), ("forma selvagem", "Wild Shape"), ("ataque desarmado", "Melee Attacks"), ("corda", "Rope"), ("concentração", "Concentration")])
+@pytest.mark.parametrize("busca,nome", [("caído", "Prone"), ("agarrar", "Agarrar"), ("agarrado", "Grappled"), ("cobertura", "Cobertura"), ("dash", "Disparada"), ("fly", "Fly"),
+    ("tabaxi", "Tabaxi"), ("reviver os mortos", "Raise Dead"), ("cura", "Cura"), ("esporos", "Druida"), ("errata", "Errata"), ("bola de fogo", "Fireball"),
+    ("ataque furtivo", "Sneak Attack"), ("descanso curto", "Short Rest"), ("ataque de oportunidade", "Ataque de oportunidade"),
+    ("adaga", "Dagger"), ("prone", "Prone"), ("forma selvagem", "Wild Shape"), ("ataque desarmado", "Ataque corpo a corpo"), ("corda", "Rope"), ("concentração", "Concentration"), ("raise dead", "Raise Dead")])
 def test_busca(busca, nome):
     assert bot.regras.entradas[bot.regras.buscar(busca)[0]]["nome"].startswith(nome)
 
 
 def test_apelidos_existem():
     from icebot.regras import PT, normalizar
-    nomes = {n for e in bot.regras.entradas for n in e["_nomes"]}
+    nomes = {n for e in bot.regras.entradas for n in e["_titulos"]}
     assert [k for k in PT if normalizar(k) not in nomes] == []
 
 
 def test_base_sem_campanha():
-    texto = (RAIZ / "dados/regras.json").read_text("utf-8").lower()
-    for proibido in ("strahd", "barovia", "baróvia", "ravenloft", "vampire spawn", "vistani"):
+    texto = "".join((RAIZ / "dados" / n).read_text("utf-8").lower() for n in ("regras.json", "regras_notion.json"))
+    for proibido in ("strahd", "barovia", "baróvia", "ravenloft", "vampire spawn", "vistani", "van richten", "vampiro",
+                     "sunsword", "espada solar", "casa da morte", "aventura do mestre"):
         assert proibido not in texto
     assert all(0 < len(e["texto"]) <= 4000 for e in bot.regras.entradas)
 

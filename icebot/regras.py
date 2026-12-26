@@ -1,5 +1,6 @@
-"""Busca nas regras (SRD 5.1, 2014). Os textos são em inglês; a busca aceita português."""
+"""Busca nas regras de 2014: páginas do Notion em português e o SRD 5.1 em inglês."""
 import json
+import re
 from pathlib import Path
 
 from .fichas import normalizar
@@ -58,19 +59,58 @@ PT = {
 
 
 class Regras:
-    def __init__(self, arquivo: Path):
-        self.entradas = json.loads(Path(arquivo).read_text("utf-8"))
-        pt = {normalizar(k): v for k, v in PT.items()}
+    """Junta as páginas do Notion (português) com o SRD (inglês)."""
+
+    def __init__(self, arquivo_srd: Path, arquivo_notion: Path | None = None):
+        notion = {"entradas": [], "apelidos": {}}
+        if arquivo_notion and Path(arquivo_notion).exists():
+            notion = json.loads(Path(arquivo_notion).read_text("utf-8"))
+        self.entradas = notion["entradas"] + json.loads(Path(arquivo_srd).read_text("utf-8"))
+        pt = {normalizar(k): v for k, v in notion["apelidos"].items()}
+        for k, v in PT.items():
+            antes = pt.get(normalizar(k))
+            pt[normalizar(k)] = f"{v}, {antes}" if antes else v
         for e in self.entradas:
             base = e["nome"].split(" (")[0]  # sem "(1/2)", "(1 type)" etc.
-            e["pt"] = pt.get(normalizar(e["nome"])) or pt.get(normalizar(base), "")
-            e["_nomes"] = [normalizar(n) for n in [e["nome"], base, *e["pt"].split(",")] if n.strip()]
+            titulos = [e["nome"], base]
+            if e.get("origem") == "notion":
+                e["pt"] = ""
+                titulos += [t for g in re.findall(r"\(([^)]*)\)", e["nome"]) for t in g.split(",")]
+                apelidos = e["chaves"]
+            else:
+                e["pt"] = pt.get(normalizar(e["nome"])) or pt.get(normalizar(base), "")
+                apelidos = e["pt"].split(",")
+            e["_titulos"] = [n for n in map(normalizar, titulos) if n]
+            e["_apelidos"] = [n for n in map(normalizar, apelidos) if n]
             e["_texto"] = normalizar(e["texto"])
 
     @staticmethod
     def rotulo(e: dict) -> str:
         pt = f" · {e['pt'].split(',')[0]}" if e["pt"] else ""
-        return f"{e['nome']}{pt} [{e['tipo']}]"[:100]
+        sufixo = f"{pt} [{e['tipo']}]"
+        return e["nome"][:100 - len(sufixo)] + sufixo
+
+    @staticmethod
+    def _nota(e: dict, q: str, palavras: list[str]) -> int:
+        do_notion = e.get("origem") == "notion"
+        # em nota igual: condição primeiro, depois a página em português
+        extra = 10 if e["tipo"] == "Condição" else 5 if do_notion else 0
+        nomes = e["_titulos"] + e["_apelidos"]
+        if q in e["_titulos"]:
+            return (100 if do_notion else 104) + extra
+        if q in e["_apelidos"]:
+            if e["tipo"] == "Suplemento":  # cita muitos termos de passagem
+                return 90 + extra
+            return (95 if do_notion else 98) + extra
+        if any(n.startswith(q) for n in nomes):
+            return 75 + extra
+        if any(f" {q}" in n for n in nomes):
+            return 55 + extra
+        if all(any(p in n for n in nomes) for p in palavras):
+            return 35 + extra
+        if len(q) > 3 and f" {q} " in f" {e['_texto']} ":
+            return 10 + extra
+        return 0
 
     def buscar(self, consulta: str, limite: int = 25) -> list[int]:
         """Índices das entradas, da mais para a menos parecida."""
@@ -78,20 +118,5 @@ class Regras:
         if not q:
             return []
         palavras = [p for p in q.split() if len(p) > 2] or q.split()
-        achados = []
-        for i, e in enumerate(self.entradas):
-            nomes = e["_nomes"]
-            if q in nomes:
-                nota = 100
-            elif any(n.startswith(q) for n in nomes):
-                nota = 80
-            elif any(f" {q}" in n for n in nomes):
-                nota = 60
-            elif all(any(p in n for n in nomes) for p in palavras):
-                nota = 40
-            elif len(q) > 3 and f" {q} " in f" {e['_texto']} ":
-                nota = 10
-            else:
-                continue
-            achados.append((-nota, i))
-        return [i for _, i in sorted(achados)[:limite]]
+        notas = ((self._nota(e, q, palavras), i) for i, e in enumerate(self.entradas))
+        return [i for nota, i in sorted(notas, key=lambda x: (-x[0], x[1])) if nota][:limite]

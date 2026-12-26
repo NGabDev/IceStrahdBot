@@ -27,7 +27,8 @@ Use `/mestre vincular` para ligar cada jogador ao personagem. Os comandos `/mest
 
 ## Limites
 
-- A base de regras é o SRD 5.1, em inglês, e não tem o livro inteiro nem os suplementos. A busca em português cobre os termos mais comuns (lista em `icebot/regras.py`).
+- As regras vêm de dois lugares: páginas do Notion do Mestre, em português (combate, disputas, dificuldades, fechaduras, errata e suplementos da mesa), e o SRD 5.1, em inglês, para o resto. Juntos, ainda não cobrem o livro inteiro.
+- As páginas do Notion são uma cópia: se mudarem lá, é preciso importar de novo (`ferramentas/importar_notion.py`). Só entram as páginas da lista fechada desse arquivo, e a importação para se achar um termo da campanha.
 - A análise não confere compra de pontos, quantidade de perícias e idiomas, magias nem equipamento inicial.
 - Bônus que dependem da situação (Fúria, Ataque Furtivo, Bênção) entram em `dano_extra` ou em `/rolar`.
 - O bot não busca a ficha no Ice5e: quando ela mudar, é preciso enviar o JSON novo.
