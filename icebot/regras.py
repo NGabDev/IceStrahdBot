@@ -1,4 +1,4 @@
-"""Busca nas regras de 2014: páginas em português (Notion e banco conferido) e o SRD 5.1 em inglês."""
+"""Busca nas regras de 2014, tudo em português: Notion, banco conferido e tradução do SRD 5.1."""
 import difflib
 import json
 import math
@@ -51,7 +51,7 @@ PT = {
     "Invisibility": "invisibilidade", "Charm Person": "enfeitiçar pessoa", "Hold Person": "imobilizar pessoa",
     "Minor Illusion": "ilusão menor", "Mage Hand": "mãos mágicas", "Prestidigitation": "prestidigitação",
     "Fire Bolt": "raio de fogo", "Sacred Flame": "chama sagrada", "Guidance": "orientação", "Light": "luz",
-    "Goodberry": "bom fruto", "Entangle": "constrição", "Faerie Fire": "fogo das fadas",
+    "Goodberry": "bom fruto", "Entangle": "emaranhar, constrição", "Faerie Fire": "fogo das fadas",
     "Find Familiar": "convocar familiar", "Burning Hands": "mãos flamejantes", "Thunderwave": "onda trovejante",
     "Counterspell": "contramágica", "Dispel Magic": "dissipar magia", "Revivify": "revivificar",
     "Dagger": "adaga", "Shortsword": "espada curta", "Longsword": "espada longa", "Greatsword": "espada grande",
@@ -86,18 +86,17 @@ ACERTOS = [
 ]
 
 
-class Regras:
-    """Junta as páginas em português (Notion e banco) com o SRD (inglês)."""
+def _ler(arquivo, vazio):
+    return json.loads(Path(arquivo).read_text("utf-8")) if arquivo and Path(arquivo).exists() else vazio
 
-    def __init__(self, arquivo_srd: Path, arquivo_notion: Path | None = None,
-                 arquivo_banco: Path | None = None):
-        notion = {"entradas": [], "apelidos": {}}
-        if arquivo_notion and Path(arquivo_notion).exists():
-            notion = json.loads(Path(arquivo_notion).read_text("utf-8"))
-        banco = []
-        if arquivo_banco and Path(arquivo_banco).exists():
-            banco = json.loads(Path(arquivo_banco).read_text("utf-8"))
-        self.entradas = notion["entradas"] + banco + json.loads(Path(arquivo_srd).read_text("utf-8"))
+
+class Regras:
+    """Junta as páginas do Notion, do banco e da tradução do SRD, nessa ordem de preferência."""
+
+    def __init__(self, arquivo_notion: Path, arquivo_banco: Path, arquivo_srd: Path):
+        notion = _ler(arquivo_notion, {"entradas": [], "apelidos": {}})
+        srd = _ler(arquivo_srd, {"entradas": [], "cobertas": {}})
+        self.entradas = notion["entradas"] + _ler(arquivo_banco, []) + srd["entradas"]
         pt = {normalizar(k): v for k, v in notion["apelidos"].items()}
         for k, v in PT.items():
             antes = pt.get(normalizar(k))
@@ -105,35 +104,22 @@ class Regras:
         for k, v in MAGIAS_PT.items():
             pt[normalizar(k)] = ", ".join(filter(None, (v, pt.get(normalizar(k)))))
         jeitos = {normalizar(k): [normalizar(x) for x in v.split(",")] for k, v in JEITOS.items()}
-        errata = {}
-        for e in notion["entradas"]:
-            if e["tipo"] == "Errata":
-                for nomes, nova in re.findall(r"\(([A-Z][^)]*)\):\*\*.*?Correção oficial: (.+)", e["texto"]):
-                    errata |= {normalizar(n): nova for n in nomes.split(",")}
         for e in self.entradas:
-            for velho, novo in ACERTOS if e.get("origem") == "notion" else ():
+            for velho, novo in ACERTOS if e["origem"] == "notion" else ():
                 e["texto"], e["nome"] = velho.sub(novo, e["texto"]), velho.sub(novo, e["nome"])
-            base = e["nome"].split(" (")[0]  # sem "(1/2)", "(1 type)" etc.
-            titulos = [e["nome"], base]
-            if e.get("origem"):
-                e["pt"] = ""
-                ingles = [t for g in re.findall(r"\(([^)]*)\)", e["nome"]) for t in g.split(",")]
-                titulos += ingles + [base.removeprefix("Propriedade ").removeprefix("Escola de ")]
-                apelidos = list(e["chaves"])
-                if e["origem"] == "banco":  # herda os nomes em português já usados na mesa
-                    apelidos += [a for t in ingles for a in pt.get(normalizar(t), "").split(",")]
+            base = e["nome"].split(" (")[0]
+            if e["origem"] == "srd":  # o inglês vem inteiro: "Crossbow, light" não pode virar "light"
+                ingles = [e["nome"][len(base) + 2:-1]]
             else:
-                e["pt"] = pt.get(normalizar(e["nome"])) or pt.get(normalizar(base), "")
-                apelidos = e["pt"].split(",")
+                ingles = [t for g in re.findall(r"\(([^)]*)\)", e["nome"]) for t in g.split(",")]
+            titulos = [e["nome"], base, *ingles, base.removeprefix("Propriedade ").removeprefix("Escola de ")]
+            apelidos = list(e["chaves"]) + srd["cobertas"].get(e["nome"], [])
+            if e["origem"] != "notion":  # herda os nomes em português já usados na mesa
+                apelidos += [a for t in ingles for a in pt.get(normalizar(t), "").split(",")]
             e["_titulos"] = [n for n in map(normalizar, titulos) if n]
             e["_apelidos"] = [n for n in map(normalizar, apelidos) if n]
-            if not e.get("origem") and e["tipo"] == "Magia" and normalizar(base) in errata:
-                e["texto"] = f"⚠️ **Correção oficial (errata):** {errata[normalizar(base)]}\n\n{e['texto']}"
             e["_texto"] = normalizar(e["texto"])
             e["_jeitos"] = [j for t in e["_titulos"] for j in jeitos.get(t, [])]
-        # o original em inglês sai da busca quando já existe página em português com o mesmo título
-        cobertos = {t for e in self.entradas if e.get("origem") for t in e["_titulos"]}
-        self.entradas = [e for e in self.entradas if e.get("origem") or not cobertos & set(e["_titulos"])]
         frase = lambda t: " ".join(map(raiz, t.split()))  # noqa: E731
         vistas = Counter()
         for e in self.entradas:
@@ -148,26 +134,25 @@ class Regras:
 
     @staticmethod
     def rotulo(e: dict) -> str:
-        pt = f" · {e['pt'].split(',')[0]}" if e["pt"] else ""
-        sufixo = f"{pt} [{e['tipo']}]"
+        sufixo = f" [{e['tipo']}]"
         return e["nome"][:100 - len(sufixo)] + sufixo
 
     @staticmethod
     def _nota(e: dict, q: str, campo: str) -> int:
-        em_portugues = bool(e.get("origem"))
-        # em nota igual: condição primeiro, depois a página em português
-        extra = 10 if e["tipo"] == "Condição" else 5 if em_portugues and e["tipo"] != "Errata" else 0
+        preferida = e["origem"] != "srd"
+        # em nota igual: condição primeiro, depois a página conferida
+        extra = 10 if e["tipo"] == "Condição" else 5 if preferida and e["tipo"] != "Errata" else 0
         titulos, jeitos, apelidos = e[campo]
         if q in titulos:
-            return (110 if em_portugues else 104) + extra
+            return (110 if preferida else 104) + extra
         if q in jeitos:
             return 114
         if q in apelidos:
-            if e["tipo"] in ("Suplemento", "Errata"):  # cita muitos termos de passagem
+            if e["tipo"] in ("Suplemento", "Errata") and not (campo == "_exato" and any(t.startswith(q + " ") for t in titulos)):  # cita de passagem
                 return 70 + extra
             if any(f" {q} " in f" {t} " for t in titulos):
                 extra += 3
-            return (95 if em_portugues else 94) + extra + (e.get("origem") == "banco")
+            return (95 if preferida else 94) + extra + (e["origem"] == "banco")
         nomes = titulos + jeitos + apelidos
         if any(t.startswith(q + " ") for t in titulos):
             return 85 + extra
@@ -207,9 +192,12 @@ class Regras:
         for i, e in enumerate(self.entradas):
             nota = max(self._nota(e, t, campo) - perda if t and self._nota(e, t, campo) else 0 for t, campo, perda in tentativas)
             if nota < 75 and assunto and (parte := self._parcial(e, assunto)) >= 0.3:
-                nota = max(nota, 20 + 50 * parte + (3 if e.get("origem") else 0) - (15 if e["tipo"] == "Errata" else 0))
+                nota = max(nota, 20 + 50 * parte + (3 if e["origem"] != "srd" else 0) - (15 if e["tipo"] == "Errata" else 0))
             if not nota and len(q) > 3 and f" {q} " in f" {e['_texto']} ":
                 nota = 10
+            # característica de classe fora da mesa cede lugar às páginas conferidas e à visão geral da classe
+            if nota > 15 and e["origem"] == "srd" and e["tipo"] not in ("Magia", "Equipamento", "Regra"):
+                nota -= 8 if nota >= 75 else 15
             if nota:
                 notas.append((nota, i))
         return [i for _, i in sorted(notas, key=lambda x: (-x[0], x[1]))][:limite]

@@ -2,6 +2,7 @@ import asyncio
 import copy
 import json
 import random
+import re
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
@@ -110,18 +111,18 @@ def test_arquivo_e_vinculos(tmp_path):
 @pytest.mark.parametrize("busca,nome", [("caído", "Prone"), ("agarrar", "Agarrar"), ("agarrado", "Grappled"), ("cobertura", "Cobertura"), ("dash", "Disparada"), ("fly", "Fly"),
     ("tabaxi", "Tabaxi"), ("reviver os mortos", "Raise Dead"), ("cura", "Cura"), ("esporos", "Druida"), ("errata", "Errata"), ("bola de fogo", "Fireball"),
     ("ataque furtivo", "Sneak Attack"), ("descanso curto", "Short Rest"), ("ataque de oportunidade", "Ataque de oportunidade"),
-    ("adaga", "Armas simples"), ("prone", "Prone"), ("forma selvagem", "Wild Shape"), ("ataque desarmado", "Ataque corpo a corpo"), ("corda", "Rope"), ("concentração", "Concentration"), ("raise dead", "Raise Dead"),
+    ("adaga", "Adaga"), ("prone", "Prone"), ("forma selvagem", "Wild Shape"), ("ataque desarmado", "Ataque corpo a corpo"), ("corda", "Rope"), ("concentração", "Concentration"), ("raise dead", "Raise Dead"),
     ("vantagem", "Vantagem"), ("leve", "Propriedade Leve"), ("tocha", "Luz: tocha"), ("estilo de luta", "Estilo de Luta"), ("necromancia", "Escola de Necromancia"),
     ("furtividade", "Furtividade"), ("rajada mística", "Eldritch Blast"), ("marca do caçador", "Hunter's Mark"), ("absorver elementos", "Absorb Elements"),
     ("ray of sickness", "Ray of Sickness"), ("sortudo", "Sortudo"), ("arquifada", "A Arquifada"), ("poção de cura", "Poção de cura"), ("subir de nível", "Subir de nível"),
-    ("escudo", "Escudo"), ("descanso longo", "Long Rest"), ("percepção", "Percepção"), ("hex", "Hex"), ("ladino", "Ladino")])
+    ("escudo", "Escudo"), ("descanso longo", "Long Rest"), ("percepção", "Percepção"), ("artífice", "Artífice"), ("canalizar divindade", "Canalizar Divindade do Paladino"), ("hex", "Hex"), ("ladino", "Ladino")])
 def test_busca(busca, nome):
     def primeira(q):
         return bot.regras.entradas[bot.regras.buscar(q)[0]]["nome"]
     assert bot.regras.entradas[bot.regras.buscar(busca)[0]]["nome"].startswith(nome) or f"({nome})" in primeira(busca)
 
 
-@pytest.mark.parametrize("busca,nome", [("como funciona concentração", "Concentration"), ("quanto custa espada longa", "Armas marciais"),
+@pytest.mark.parametrize("busca,nome", [("como funciona concentração", "Concentration"), ("quanto custa espada longa", "Espada Longa"),
     ("um player quer enganar outro player, o que ele rola", "Deception"), ("para tocar um piano, o que o player rola", "Tocar um instrumento"),
     ("abrir porta trancada", "Abrir fechaduras"), ("quem pode usar besta", "Quem pode usar cada besta"), ("quanto peso posso carregar", "Carrying Capacity"),
     ("estou caído, como levanto", "Ca"), ("paralizado", "Paralyzed"), ("bolas de fogo", "Fireball"), ("persepção", "Perception"), ("muralha de fogo", "Wall of Fire"),
@@ -134,7 +135,7 @@ def test_busca_por_frase(busca, nome):
 def test_sem_bastidores():
     tudo = "".join(e["nome"] + e["texto"] for e in bot.regras.entradas if e.get("origem"))
     assert not [t for t in ("VERIFICAR", "25/12/2026", "VRGR", "8PDF") if t in tudo]
-    assert [e for e in bot.regras.entradas if e["nome"] == "Disintegrate"][0]["texto"].startswith("⚠️ **Correção oficial")
+    assert [e for e in bot.regras.entradas if "(Disintegrate)" in e["nome"]][0]["texto"].startswith("⚠️ **Correção oficial")
 
 
 @pytest.mark.parametrize("busca", ["", "   ", "#0", "#99999", "#-1", "#" + "9" * 5000, "🎲", "x" * 6000, ".*[(", "a", "como"])
@@ -144,9 +145,13 @@ def test_busca_estranha(busca):
     it.response.send_message.assert_awaited_once()
 
 
-def test_sem_original_repetido():
-    titulos = {t for e in bot.regras.entradas if e.get("origem") for t in e["_titulos"]}
-    assert not [e["nome"] for e in bot.regras.entradas if not e.get("origem") and titulos & set(e["_titulos"])]
+def test_tudo_em_portugues():
+    ingles = re.compile(r"\b(the|you|your|and|with|that|this|when|must|each|target|creature|damage|until|which|from|action|feet)\b", re.I)
+    for e in bot.regras.entradas:
+        assert e["origem"] in ("notion", "banco", "srd")
+        if e["origem"] == "srd":
+            texto = re.sub(r"\([^)]*\)|\*[^*\n]+\*", "", e["texto"])
+            assert not ingles.search(texto), e["nome"]
 
 
 @pytest.mark.parametrize("busca", ["strahd", "barovia", "ravenloft", "vampiro", "vampiros", "conde strahd", "ireena", "madame eva", "casa da morte"])
@@ -156,12 +161,12 @@ def test_busca_nao_acha_campanha(busca):
 
 def test_apelidos_existem():
     from icebot.regras import PT, normalizar
-    nomes = {n for e in bot.regras.entradas for n in e["_titulos"]}
+    nomes = {n for e in bot.regras.entradas for n in e["_titulos"] + e["_apelidos"]}
     assert [k for k in PT if normalizar(k) not in nomes] == []
 
 
 def test_base_sem_campanha():
-    texto = "".join((RAIZ / "dados" / n).read_text("utf-8").lower() for n in ("regras.json", "regras_notion.json", "regras_banco.json"))
+    texto = "".join((RAIZ / "dados" / n).read_text("utf-8").lower() for n in ("regras_notion.json", "regras_banco.json", "regras_srd.json"))
     for proibido in ("strahd", "barovia", "baróvia", "ravenloft", "vampire spawn", "vistani", "van richten", "vampiro",
                      "sunsword", "espada solar", "casa da morte", "aventura do mestre"):
         assert proibido not in texto

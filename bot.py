@@ -20,8 +20,7 @@ ROXO = 0x8A12FF
 log = logging.getLogger("icestrahdbot")
 
 arquivo = Arquivo(RAIZ / "fichas", RAIZ / "dados" / "vinculos.json")
-regras = Regras(RAIZ / "dados" / "regras.json", RAIZ / "dados" / "regras_notion.json",
-                RAIZ / "dados" / "regras_banco.json")
+regras = Regras(*(RAIZ / "dados" / f"regras_{n}.json" for n in ("notion", "banco", "srd")))
 
 VANTAGEM = [app_commands.Choice(name="Vantagem", value=1), app_commands.Choice(name="Desvantagem", value=-1)]
 TESTES = {f"p:{k}": nome for k, (nome, _) in PERICIAS.items()} | {f"a:{k}": f"{v} (atributo)" for k, v in ATRIBUTOS.items()}
@@ -293,7 +292,7 @@ async def cmd_regra(it: discord.Interaction, busca: str, publico: bool = False):
         achados = regras.buscar(busca, 6)
     if not achados:
         await it.response.send_message(
-            "Não encontrei. Tente o nome em inglês. A minha base não tem o livro inteiro, "
+            "Não encontrei. Tente com outras palavras. A minha base não tem o livro inteiro, "
             "então isso não quer dizer que a regra não existe: na dúvida, pergunte ao Mestre.", ephemeral=True)
         return
     e = regras.entradas[achados[0]]
@@ -302,7 +301,7 @@ async def cmd_regra(it: discord.Interaction, busca: str, publico: bool = False):
         p.add_field(name="Veja também", value="\n".join(regras.rotulo(regras.entradas[i]) for i in achados[1:]))
     livro = f"Livro do Jogador: PDF {', '.join(map(str, e['pdf']))} · " if e["pdf"] else ""
     origem = {"notion": "Resumo do Mestre", "banco": "Resumo em português" + ("" if e["pdf"] else f" · {e.get('fonte', '')}")
-              }.get(e.get("origem"), "SRD 5.1 (2014), Wizards of the Coast, CC-BY-4.0")
+              }.get(e["origem"], "Traduzido do SRD 5.1 (2014), Wizards of the Coast, CC-BY-4.0")
     p.set_footer(text=livro + origem)
     await it.response.send_message(embed=p, ephemeral=not publico)
 

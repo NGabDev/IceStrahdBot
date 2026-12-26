@@ -51,6 +51,7 @@ MAGIAS_PT = {
 
 # título em inglês -> outros jeitos de perguntar; valem mais que as chaves das outras páginas
 JEITOS = {
+    "Unseen Attackers and Targets": "atacar invisível, atacar inimigo invisível",
     "Prone": "levantar do chão, me levanto, levanto", "Shoving a Creature": "derrubar, derrubar inimigo, jogar no chão",
     "Unconscious": "desmaiado, desmaiar", "Critical Hit": "crítico, critar", "Dropping to 0 Hit Points": "0 pv, zero pv, zero de vida, cair a 0",
     "Damage Resistance and Vulnerability": "resistência a dano, resistência ao dano", "Passive Checks": "percepção passiva",
