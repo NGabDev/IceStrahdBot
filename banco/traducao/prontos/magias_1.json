@@ -1,0 +1,449 @@
+[
+ {
+  "id": 197,
+  "coberto_por": "Flecha Ácida de Melf (Melf's Acid Arrow)"
+ },
+ {
+  "id": 204,
+  "nome": "Formas Animais (Animal Shapes)",
+  "tipo": "Magia",
+  "texto": "*Transmutação, 8º nível*\n**Tempo:** 1 ação · **Alcance:** 30 pés (9 m)\n**Componentes:** V, S\n**Duração:** Concentração, até 24 horas\n**Classes:** Druida\n\nSua magia transforma outros em bestas. Escolha qualquer número de criaturas voluntárias que você possa ver dentro do alcance. Você transforma cada alvo na forma de uma besta Grande ou menor, com nível de desafio (ND) 4 ou menor. Nos turnos seguintes, você pode usar sua ação para transformar as criaturas afetadas em novas formas.\n\nA transformação dura, para cada alvo, até o fim da duração ou até o alvo cair a 0 PV ou morrer. Você pode escolher uma forma diferente para cada alvo. As estatísticas de jogo do alvo são substituídas pelas da besta escolhida, mas ele mantém a tendência e os valores de Inteligência, Sabedoria e Carisma. O alvo assume os PV da nova forma e, quando volta à forma normal, retorna ao número de PV que tinha antes de se transformar. Se ele voltar por ter caído a 0 PV, o dano excedente passa para a forma normal. Desde que o dano excedente não reduza a forma normal a 0 PV, a criatura não fica inconsciente. As ações que a criatura pode realizar são limitadas pela natureza da nova forma, e ela não pode falar nem lançar magias.\n\nO equipamento do alvo se funde à nova forma. Ele não pode ativar, empunhar nem se beneficiar de outra maneira de nenhum dos seus equipamentos.",
+  "chaves": [
+   "formas animais",
+   "animal shapes",
+   "transformar aliados em animais",
+   "virar animal"
+  ]
+ },
+ {
+  "id": 206,
+  "nome": "Animar Objetos (Animate Objects)",
+  "tipo": "Magia",
+  "texto": "*Transmutação, 5º nível*\n**Tempo:** 1 ação · **Alcance:** 120 pés (36 m)\n**Componentes:** V, S\n**Duração:** Concentração, até 1 minuto\n**Classes:** Bardo, Feiticeiro, Mago\n\nObjetos ganham vida ao seu comando. Escolha até dez objetos não mágicos dentro do alcance que não estejam sendo vestidos nem carregados. Alvos Médios contam como dois objetos, alvos Grandes como quatro e alvos Enormes como oito. Você não pode animar objetos maiores que Enorme. Cada alvo se anima e vira uma criatura sob seu controle até a magia acabar ou até ser reduzido a 0 PV.\n\nCom uma ação bônus, você pode comandar mentalmente qualquer criatura que criou com esta magia, se ela estiver a até 500 pés (150 m) de você. Se controlar várias, pode comandar qualquer uma ou todas ao mesmo tempo, dando a mesma ordem a cada uma. Você decide que ação a criatura vai realizar e para onde vai se mover no próximo turno dela, ou dá uma ordem geral, como vigiar uma câmara ou um corredor. Se você não der ordens, a criatura só se defende de criaturas hostis. Depois de receber uma ordem, ela continua a segui-la até concluir a tarefa.\n\n**Estatísticas do objeto animado, por tamanho**\n- **Miúdo:** PV 20, CA 18, ataque +8 para acertar, 1d4 + 4 de dano, For 4, Des 18\n- **Pequeno:** PV 25, CA 16, ataque +6 para acertar, 1d8 + 2 de dano, For 6, Des 14\n- **Médio:** PV 40, CA 13, ataque +5 para acertar, 2d6 + 1 de dano, For 10, Des 12\n- **Grande:** PV 50, CA 10, ataque +6 para acertar, 2d10 + 2 de dano, For 14, Des 10\n- **Enorme:** PV 80, CA 10, ataque +8 para acertar, 2d12 + 4 de dano, For 18, Des 6\n\nUm objeto animado é um constructo com CA, PV, ataques, Força e Destreza determinados pelo tamanho. A Constituição dele é 10, a Inteligência e a Sabedoria são 3 e o Carisma é 1. O deslocamento é 30 pés (9 m); se o objeto não tiver pernas ou outros apêndices para se locomover, ele tem, em vez disso, deslocamento de voo de 30 pés (9 m) e pode pairar. Se estiver bem preso a uma superfície ou a um objeto maior, como uma corrente chumbada numa parede, o deslocamento é 0. Ele tem percepção às cegas num raio de 30 pés (9 m) e é cego além dessa distância. Quando cai a 0 PV, volta à forma original de objeto, e o dano restante passa para essa forma.\n\nSe você mandar um objeto atacar, ele pode fazer um único ataque corpo a corpo contra uma criatura a até 5 pés (1,5 m) dele. É um ataque de pancada, com bônus de ataque e dano de concussão determinados pelo tamanho. O Mestre pode decidir que um objeto específico causa dano de corte ou de perfuração, conforme a forma dele.\n\n**Em níveis superiores:** se você lançar esta magia com um espaço de magia de 6º nível ou maior, pode animar mais dois objetos para cada nível do espaço acima do 5º.",
+  "chaves": [
+   "animar objetos",
+   "animate objects",
+   "objetos animados",
+   "dar vida a objetos"
+  ]
+ },
+ {
+  "id": 207,
+  "nome": "Concha Antivida (Antilife Shell)",
+  "tipo": "Magia",
+  "texto": "*Abjuração, 5º nível*\n**Tempo:** 1 ação · **Alcance:** Pessoal (raio de 10 pés / 3 m)\n**Componentes:** V, S\n**Duração:** Concentração, até 1 hora\n**Classes:** Druida\n\nUma barreira cintilante se estende a partir de você num raio de 10 pés (3 m), move-se com você, mantendo você no centro, e deixa do lado de fora as criaturas que não sejam mortos-vivos nem constructos. A barreira permanece pela duração.\n\nA barreira impede que uma criatura afetada passe ou estenda o corpo através dela. Uma criatura afetada pode lançar magias ou atacar com armas à distância ou de alcance através da barreira.\n\nSe você se mover de modo que uma criatura afetada seja forçada a atravessar a barreira, a magia acaba.",
+  "chaves": [
+   "concha antivida",
+   "antilife shell",
+   "barreira contra vivos",
+   "casca antivida"
+  ]
+ },
+ {
+  "id": 208,
+  "nome": "Campo Antimagia (Antimagic Field)",
+  "tipo": "Magia",
+  "texto": "*Abjuração, 8º nível*\n**Tempo:** 1 ação · **Alcance:** Pessoal (esfera de 10 pés / 3 m de raio)\n**Componentes:** V, S, M (uma pitada de ferro em pó ou limalha de ferro)\n**Duração:** Concentração, até 1 hora\n**Classes:** Clérigo, Mago\n\nUma esfera invisível de antimagia, com 10 pés (3 m) de raio, envolve você. Essa área fica isolada da energia mágica que permeia o multiverso. Dentro da esfera, magias não podem ser lançadas, criaturas invocadas desaparecem e até itens mágicos viram comuns. Até a magia acabar, a esfera se move com você, centrada em você.\n\nMagias e outros efeitos mágicos, exceto os criados por um artefato ou uma divindade, são suprimidos na esfera e não podem avançar para dentro dela. O espaço gasto para lançar uma magia suprimida é consumido. Um efeito suprimido não funciona, mas o tempo que passa suprimido conta na duração dele.\n\n**Efeitos com alvo.** Magias e outros efeitos mágicos que tenham como alvo uma criatura ou um objeto na esfera, como *mísseis mágicos* e *enfeitiçar pessoa*, não têm efeito nesse alvo.\n\n**Áreas de magia.** A área de outra magia ou efeito mágico, como *bola de fogo*, não pode se estender para dentro da esfera. Se a esfera se sobrepõe a uma área de magia, a parte coberta por ela é suprimida. Por exemplo, as chamas de uma *muralha de fogo* são suprimidas dentro da esfera, o que abre uma brecha na muralha se a sobreposição for grande o bastante.\n\n**Magias.** Qualquer magia ativa ou outro efeito mágico numa criatura ou num objeto na esfera é suprimido enquanto a criatura ou o objeto estiver nela.\n\n**Itens mágicos.** As propriedades e os poderes de itens mágicos são suprimidos na esfera. Por exemplo, uma espada longa +1 funciona ali como uma espada longa não mágica.\n\nAs propriedades e os poderes de uma arma mágica são suprimidos se ela for usada contra um alvo na esfera ou empunhada por um atacante na esfera. Se uma arma mágica ou munição mágica sair por completo da esfera (por exemplo, se você disparar uma flecha mágica ou arremessar uma lança mágica num alvo fora dela), a magia do item deixa de ser suprimida assim que ele sai.\n\n**Viagem mágica.** Teletransporte e viagem planar não funcionam na esfera, seja ela o destino ou o ponto de partida. Um portal para outro local, mundo ou plano de existência, assim como uma abertura para um espaço extradimensional, como o de *corda extradimensional*, se fecha temporariamente enquanto está na esfera.\n\n**Criaturas e objetos.** Uma criatura ou um objeto invocado ou criado por magia deixa de existir temporariamente na esfera. A criatura reaparece no mesmo instante em que o espaço que ela ocupava deixa de estar dentro da esfera.\n\n**Dissipar magia.** Magias e efeitos mágicos como *dissipar magia* não têm efeito na esfera. Da mesma forma, esferas criadas por magias *campo antimagia* diferentes não anulam umas às outras.",
+  "chaves": [
+   "campo antimagia",
+   "antimagic field",
+   "campo antimágico",
+   "anular magia",
+   "suprimir magia"
+  ]
+ },
+ {
+  "id": 209,
+  "nome": "Antipatia/Simpatia (Antipathy/Sympathy)",
+  "tipo": "Magia",
+  "texto": "*Encantamento, 8º nível*\n**Tempo:** 1 hora · **Alcance:** 60 pés (18 m)\n**Componentes:** V, S, M (um pedaço de alume embebido em vinagre para o efeito de antipatia ou uma gota de mel para o efeito de simpatia)\n**Duração:** 10 dias\n**Classes:** Druida, Mago\n\nEsta magia atrai ou repele criaturas à sua escolha. Você escolhe um alvo dentro do alcance: um objeto ou uma criatura Enorme ou menor, ou uma área não maior que um cubo de 200 pés (60 m). Depois, especifique um tipo de criatura inteligente, como dragões vermelhos, goblins ou certos mortos-vivos. Você envolve o alvo numa aura que atrai ou repele as criaturas especificadas pela duração. Escolha antipatia ou simpatia como efeito da aura.\n\n**Antipatia.** O encantamento faz as criaturas do tipo escolhido sentirem um impulso intenso de sair da área e evitar o alvo. Quando uma delas consegue ver o alvo ou chega a até 60 pés (18 m) dele, precisa ter sucesso num teste de resistência de Sabedoria ou fica amedrontada. Ela continua amedrontada enquanto puder ver o alvo ou estiver a até 60 pés (18 m) dele. Enquanto estiver amedrontada pelo alvo, a criatura precisa usar o movimento para ir ao lugar seguro mais próximo de onde não possa ver o alvo. Se ela se afastar mais de 60 pés (18 m) do alvo e não puder vê-lo, deixa de estar amedrontada, mas volta a ficar se tornar a ver o alvo ou se chegar a até 60 pés (18 m) dele.\n\n**Simpatia.** O encantamento faz as criaturas especificadas sentirem um impulso intenso de se aproximar do alvo enquanto estiverem a até 60 pés (18 m) dele ou puderem vê-lo. Quando uma delas consegue ver o alvo ou chega a até 60 pés (18 m) dele, precisa ter sucesso num teste de resistência de Sabedoria ou usar o movimento, em cada um dos turnos dela, para entrar na área ou chegar ao alcance do alvo. Depois de fazer isso, a criatura não pode se afastar do alvo por vontade própria.\n\nSe o alvo causar dano ou prejudicar de outra forma uma criatura afetada, ela pode fazer um teste de resistência de Sabedoria para encerrar o efeito, como descrito abaixo.\n\n**Encerrar o efeito.** Se uma criatura afetada terminar o turno dela sem estar a até 60 pés (18 m) do alvo e sem poder vê-lo, ela faz um teste de resistência de Sabedoria. Se tiver sucesso, deixa de ser afetada pelo alvo e reconhece que a sensação de repulsa ou atração era mágica. Além disso, uma criatura afetada pela magia pode fazer outro teste de resistência de Sabedoria a cada 24 horas enquanto a magia persistir.\n\nUma criatura que tem sucesso no teste de resistência contra este efeito fica imune a ele por 1 minuto; depois disso, pode ser afetada de novo.",
+  "chaves": [
+   "antipatia",
+   "simpatia",
+   "antipathy",
+   "sympathy",
+   "atrair criaturas",
+   "repelir criaturas"
+  ]
+ },
+ {
+  "id": 210,
+  "nome": "Olho Arcano (Arcane Eye)",
+  "tipo": "Magia",
+  "texto": "*Adivinhação, 4º nível*\n**Tempo:** 1 ação · **Alcance:** 30 pés (9 m)\n**Componentes:** V, S, M (um pouco de pelo de morcego)\n**Duração:** Concentração, até 1 hora\n**Classes:** Mago\n\nVocê cria, dentro do alcance, um olho mágico invisível que paira no ar pela duração.\n\nVocê recebe mentalmente as informações visuais do olho, que tem visão normal e visão no escuro até 30 pés (9 m). O olho pode ver em todas as direções.\n\nCom uma ação, você pode mover o olho até 30 pés (9 m) em qualquer direção. Não há limite para a distância que o olho pode se afastar de você, mas ele não pode entrar em outro plano de existência. Uma barreira sólida bloqueia o movimento do olho, mas ele pode passar por uma abertura de apenas 1 polegada (2,5 cm) de diâmetro.",
+  "chaves": [
+   "olho arcano",
+   "arcane eye",
+   "olho mágico",
+   "espiar à distância"
+  ]
+ },
+ {
+  "id": 211,
+  "nome": "Mão Arcana (Arcane Hand)",
+  "tipo": "Magia",
+  "texto": "*Evocação, 5º nível*\n**Tempo:** 1 ação · **Alcance:** 120 pés (36 m)\n**Componentes:** V, S, M (uma casca de ovo e uma luva de pele de cobra)\n**Duração:** Concentração, até 1 minuto\n**Classes:** Mago\n\nVocê cria uma mão Grande de energia cintilante e translúcida num espaço desocupado que possa ver dentro do alcance. A mão dura pela duração da magia e se move ao seu comando, imitando os movimentos da sua própria mão.\n\nA mão é um objeto com CA 20 e PV iguais ao seu máximo de PV. Se ela cair a 0 PV, a magia acaba. Ela tem Força 26 (+8) e Destreza 10 (+0). A mão não preenche o espaço que ocupa.\n\nQuando você lança a magia e, com uma ação bônus, nos seus turnos seguintes, você pode mover a mão até 60 pés (18 m) e então causar um dos efeitos abaixo com ela.\n\n**Punho Cerrado.** A mão golpeia uma criatura ou um objeto a até 5 pés (1,5 m) dela. Faça um ataque mágico corpo a corpo pela mão, usando as suas estatísticas de jogo. Se acertar, o alvo sofre 4d8 de dano de energia.\n\n**Mão Vigorosa.** A mão tenta empurrar uma criatura a até 5 pés (1,5 m) dela, na direção que você escolher. Faça um teste com a Força da mão, em disputa com o teste de Força (Atletismo) do alvo. Se o alvo for Médio ou menor, você tem vantagem no teste. Se você vencer, a mão empurra o alvo até 5 pés (1,5 m) mais um número de pés igual a cinco vezes o modificador do seu atributo de conjuração. A mão se move com o alvo para continuar a até 5 pés (1,5 m) dele.\n\n**Mão Agarradora.** A mão tenta agarrar uma criatura Enorme ou menor a até 5 pés (1,5 m) dela. Use o valor de Força da mão para resolver o agarrão. Se o alvo for Médio ou menor, você tem vantagem no teste. Enquanto a mão estiver agarrando o alvo, você pode usar uma ação bônus para fazê-la esmagar o alvo. Quando faz isso, o alvo sofre dano de concussão igual a 2d6 + o modificador do seu atributo de conjuração.\n\n**Mão Interposta.** A mão se coloca entre você e uma criatura à sua escolha até você dar outro comando a ela. A mão se move para ficar entre você e o alvo, dando a você meia cobertura contra ele. O alvo não pode atravessar o espaço da mão se o valor de Força dele for menor ou igual ao da mão. Se for maior que o da mão, o alvo pode se mover na sua direção pelo espaço dela, mas esse espaço é terreno difícil para ele.\n\n**Em níveis superiores:** quando você lança esta magia com um espaço de magia de 6º nível ou maior, o dano do Punho Cerrado aumenta em 2d8 e o dano da Mão Agarradora aumenta em 2d6 para cada nível do espaço acima do 5º.",
+  "chaves": [
+   "mão arcana",
+   "arcane hand",
+   "mão de bigby",
+   "bigby's hand",
+   "punho cerrado",
+   "mão gigante"
+  ]
+ },
+ {
+  "id": 213,
+  "nome": "Espada Arcana (Arcane Sword)",
+  "tipo": "Magia",
+  "texto": "*Evocação, 7º nível*\n**Tempo:** 1 ação · **Alcance:** 60 pés (18 m)\n**Componentes:** V, S, M (uma espada de platina em miniatura com cabo e pomo de cobre e zinco, no valor de 250 po)\n**Duração:** Concentração, até 1 minuto\n**Classes:** Bardo, Mago\n\nVocê cria um plano de energia em forma de espada, que paira dentro do alcance. Ele permanece pela duração.\n\nQuando a espada aparece, você faz um ataque mágico corpo a corpo contra um alvo à sua escolha a até 5 pés (1,5 m) da espada. Se acertar, o alvo sofre 3d10 de dano de energia. Até a magia acabar, você pode usar uma ação bônus em cada um dos seus turnos para mover a espada até 20 pés (6 m) para um ponto que possa ver e repetir esse ataque contra o mesmo alvo ou outro diferente.",
+  "chaves": [
+   "espada arcana",
+   "arcane sword",
+   "espada de mordenkainen",
+   "mordenkainen's sword"
+  ]
+ },
+ {
+  "id": 214,
+  "coberto_por": "Aura Mágica de Nystul (Nystul's Magic Aura)"
+ },
+ {
+  "id": 215,
+  "nome": "Projeção Astral (Astral Projection)",
+  "tipo": "Magia",
+  "texto": "*Necromancia, 9º nível*\n**Tempo:** 1 hora · **Alcance:** 10 pés (3 m)\n**Componentes:** V, S, M (para cada criatura afetada por esta magia, você precisa fornecer um jacinto no valor de pelo menos 1.000 po e uma barra de prata ornamentada e entalhada no valor de pelo menos 100 po, todos consumidos pela magia)\n**Duração:** Especial\n**Classes:** Bruxo, Clérigo, Mago\n\nVocê e até oito criaturas voluntárias dentro do alcance projetam seus corpos astrais no Plano Astral (a magia falha e a conjuração é desperdiçada se você já estiver nesse plano). O corpo material que fica para trás fica inconsciente e em animação suspensa; ele não precisa de comida nem de ar e não envelhece.\n\nSeu corpo astral se parece com sua forma mortal em quase tudo e reproduz suas estatísticas de jogo e seus pertences. A diferença principal é um cordão prateado que sai de entre suas omoplatas e se estende atrás de você, sumindo de vista depois de 1 pé (30 cm). Esse cordão é a sua ligação com o corpo material. Enquanto a ligação estiver intacta, você consegue achar o caminho de casa. Se o cordão for cortado, o que só acontece quando um efeito diz especificamente que faz isso, sua alma e seu corpo se separam e você morre na hora.\n\nSua forma astral pode viajar livremente pelo Plano Astral e atravessar portais que levem dali a qualquer outro plano. Se você entrar num novo plano ou voltar ao plano em que estava ao lançar a magia, seu corpo e seus pertences são transportados pelo cordão prateado, e você entra de novo no seu corpo ao chegar ao novo plano. Sua forma astral é uma encarnação separada. Dano ou outros efeitos que se apliquem a ela não afetam seu corpo físico nem persistem quando você volta a ele.\n\nA magia acaba para você e seus companheiros quando você usa sua ação para encerrá-la. Quando a magia acaba, a criatura afetada volta ao corpo físico e desperta.\n\nA magia também pode acabar antes para você ou para um dos seus companheiros. Um *dissipar magia* bem-sucedido contra um corpo astral ou físico encerra a magia para aquela criatura. Se o corpo original de uma criatura ou a forma astral dela cair a 0 PV, a magia acaba para ela. Se a magia acabar e o cordão prateado estiver intacto, ele puxa a forma astral da criatura de volta ao corpo, encerrando a animação suspensa.\n\nSe você voltar ao corpo antes da hora, seus companheiros continuam nas formas astrais e precisam achar sozinhos o caminho de volta aos próprios corpos, em geral caindo a 0 PV.",
+  "chaves": [
+   "projeção astral",
+   "astral projection",
+   "viagem astral",
+   "plano astral",
+   "cordão prateado"
+  ]
+ },
+ {
+  "id": 217,
+  "nome": "Despertar (Awaken)",
+  "tipo": "Magia",
+  "texto": "*Transmutação, 5º nível*\n**Tempo:** 8 horas · **Alcance:** Toque\n**Componentes:** V, S, M (uma ágata no valor de pelo menos 1.000 po, consumida pela magia)\n**Duração:** Instantânea\n**Classes:** Bardo, Druida\n\nDepois de passar o tempo de conjuração traçando caminhos mágicos numa pedra preciosa, você toca uma besta ou planta Enorme ou menor. O alvo precisa não ter valor de Inteligência ou ter Inteligência 3 ou menor. O alvo passa a ter Inteligência 10. Também ganha a capacidade de falar um idioma que você conheça. Se o alvo for uma planta, ganha a capacidade de mover galhos, raízes, cipós, trepadeiras e assim por diante, e ganha sentidos parecidos com os de um humano. O Mestre escolhe estatísticas apropriadas para a planta desperta, como as do arbusto desperto ou da árvore desperta.\n\nA besta ou planta desperta fica enfeitiçada por você por 30 dias ou até que você ou seus companheiros façam algo que a prejudique. Quando a condição enfeitiçado termina, a criatura desperta escolhe se continua amigável com você, com base em como você a tratou enquanto estava enfeitiçada.",
+  "chaves": [
+   "despertar",
+   "awaken",
+   "animal falante",
+   "árvore desperta",
+   "dar inteligência"
+  ]
+ },
+ {
+  "id": 219,
+  "nome": "Banimento (Banishment)",
+  "tipo": "Magia",
+  "texto": "*Abjuração, 4º nível*\n**Tempo:** 1 ação · **Alcance:** 60 pés (18 m)\n**Componentes:** V, S, M (um item que desagrade o alvo)\n**Duração:** Concentração, até 1 minuto\n**Classes:** Bruxo, Clérigo, Feiticeiro, Mago, Paladino\n\nVocê tenta mandar uma criatura que possa ver dentro do alcance para outro plano de existência. O alvo precisa ter sucesso num teste de resistência de Carisma ou é banido.\n\nSe o alvo for nativo do plano de existência em que você está, você o bane para um semiplano inofensivo. Enquanto está lá, o alvo fica incapacitado. Ele permanece lá até a magia acabar e então reaparece no espaço que deixou ou, se esse espaço estiver ocupado, no espaço desocupado mais próximo.\n\nSe o alvo for nativo de um plano de existência diferente daquele em que você está, ele é banido com um leve estalo e volta ao plano natal. Se a magia acabar antes de passar 1 minuto, o alvo reaparece no espaço que deixou ou, se esse espaço estiver ocupado, no espaço desocupado mais próximo. Caso contrário, o alvo não volta.\n\n**Em níveis superiores:** quando você lança esta magia com um espaço de magia de 5º nível ou maior, pode escolher como alvo mais uma criatura para cada nível do espaço acima do 4º.",
+  "chaves": [
+   "banimento",
+   "banir",
+   "banishment",
+   "mandar para outro plano"
+  ]
+ },
+ {
+  "id": 223,
+  "nome": "Tentáculos Negros (Black Tentacles)",
+  "tipo": "Magia",
+  "texto": "*Conjuração, 4º nível*\n**Tempo:** 1 ação · **Alcance:** 90 pés (27 m)\n**Componentes:** V, S, M (um pedaço de tentáculo de polvo gigante ou de lula gigante)\n**Duração:** Concentração, até 1 minuto\n**Classes:** Mago\n\nTentáculos negros como ébano se contorcem e enchem um quadrado de 20 pés (6 m) no chão que você possa ver dentro do alcance. Pela duração, esses tentáculos transformam o chão da área em terreno difícil.\n\nQuando uma criatura entra na área afetada pela primeira vez num turno ou começa o turno dela ali, precisa ter sucesso num teste de resistência de Destreza ou sofre 3d6 de dano de concussão e fica contida pelos tentáculos até a magia acabar. Uma criatura que começa o turno na área e já está contida pelos tentáculos sofre 3d6 de dano de concussão.\n\nUma criatura contida pelos tentáculos pode usar a ação dela para fazer um teste de Força ou de Destreza (ela escolhe) contra a CD das suas magias. Se tiver sucesso, ela se liberta.",
+  "chaves": [
+   "tentáculos negros",
+   "black tentacles",
+   "tentáculos negros de evard",
+   "evard's black tentacles",
+   "tentáculos"
+  ]
+ },
+ {
+  "id": 224,
+  "nome": "Barreira de Lâminas (Blade Barrier)",
+  "tipo": "Magia",
+  "texto": "*Evocação, 6º nível*\n**Tempo:** 1 ação · **Alcance:** 90 pés (27 m)\n**Componentes:** V, S\n**Duração:** Concentração, até 10 minutos\n**Classes:** Clérigo\n\nVocê cria uma muralha vertical de lâminas giratórias, afiadas como navalhas, feitas de energia mágica. A muralha aparece dentro do alcance e permanece pela duração. Você pode fazer uma muralha reta de até 100 pés (30 m) de comprimento, 20 pés (6 m) de altura e 5 pés (1,5 m) de espessura, ou uma muralha em anel de até 60 pés (18 m) de diâmetro, 20 pés (6 m) de altura e 5 pés (1,5 m) de espessura. A muralha dá cobertura de três quartos às criaturas atrás dela, e o espaço dela é terreno difícil.\n\nQuando uma criatura entra na área da muralha pela primeira vez num turno ou começa o turno dela ali, precisa fazer um teste de resistência de Destreza. Se falhar, sofre 6d10 de dano de corte. Se tiver sucesso, sofre metade do dano.",
+  "chaves": [
+   "barreira de lâminas",
+   "blade barrier",
+   "muralha de lâminas",
+   "parede de lâminas"
+  ]
+ },
+ {
+  "id": 226,
+  "nome": "Malogro (Blight)",
+  "tipo": "Magia",
+  "texto": "*Necromancia, 4º nível*\n**Tempo:** 1 ação · **Alcance:** 30 pés (9 m)\n**Componentes:** V, S\n**Duração:** Instantânea\n**Classes:** Bruxo, Druida, Feiticeiro, Mago\n\nEnergia necromântica banha uma criatura à sua escolha que você possa ver dentro do alcance, drenando a umidade e a vitalidade dela. O alvo precisa fazer um teste de resistência de Constituição. Ele sofre 8d8 de dano necrótico se falhar, ou metade desse dano se tiver sucesso. A magia não tem efeito em mortos-vivos nem em constructos.\n\nSe o alvo for uma criatura do tipo planta ou uma planta mágica, ele faz o teste de resistência com desvantagem, e a magia causa o dano máximo a ele.\n\nSe o alvo for uma planta não mágica que não seja uma criatura, como uma árvore ou um arbusto, ele não faz teste de resistência; simplesmente murcha e morre.\n\n**Em níveis superiores:** quando você lança esta magia com um espaço de magia de 5º nível ou maior, o dano aumenta em 1d8 para cada nível do espaço acima do 4º.",
+  "chaves": [
+   "malogro",
+   "definhar",
+   "blight",
+   "murchar planta"
+  ]
+ },
+ {
+  "id": 234,
+  "nome": "Corrente de Relâmpagos (Chain Lightning)",
+  "tipo": "Magia",
+  "texto": "*Evocação, 6º nível*\n**Tempo:** 1 ação · **Alcance:** 150 pés (45 m)\n**Componentes:** V, S, M (um pouco de pelo; um pedaço de âmbar, vidro ou um bastão de cristal; e três alfinetes de prata)\n**Duração:** Instantânea\n**Classes:** Feiticeiro, Mago\n\nVocê cria um relâmpago que salta em arco até um alvo à sua escolha que você possa ver dentro do alcance. Três raios então saltam desse alvo para até três outros alvos, cada um a até 30 pés (9 m) do primeiro alvo. Um alvo pode ser uma criatura ou um objeto e só pode ser alvo de um dos raios.\n\nCada alvo precisa fazer um teste de resistência de Destreza. Ele sofre 10d8 de dano elétrico se falhar, ou metade desse dano se tiver sucesso.\n\n**Em níveis superiores:** quando você lança esta magia com um espaço de magia de 7º nível ou maior, mais um raio salta do primeiro alvo para outro alvo para cada nível do espaço acima do 6º.",
+  "chaves": [
+   "corrente de relâmpagos",
+   "relâmpago em cadeia",
+   "chain lightning",
+   "raio em cadeia"
+  ]
+ },
+ {
+  "id": 237,
+  "nome": "Círculo da Morte (Circle of Death)",
+  "tipo": "Magia",
+  "texto": "*Necromancia, 6º nível*\n**Tempo:** 1 ação · **Alcance:** 150 pés (45 m)\n**Componentes:** V, S, M (o pó de uma pérola negra triturada no valor de pelo menos 500 po)\n**Duração:** Instantânea\n**Classes:** Bruxo, Feiticeiro, Mago\n\nUma esfera de energia negativa se expande em ondas, com 60 pés (18 m) de raio, a partir de um ponto dentro do alcance. Cada criatura nessa área precisa fazer um teste de resistência de Constituição. O alvo sofre 8d6 de dano necrótico se falhar, ou metade desse dano se tiver sucesso.\n\n**Em níveis superiores:** quando você lança esta magia com um espaço de magia de 7º nível ou maior, o dano aumenta em 2d6 para cada nível do espaço acima do 6º.",
+  "chaves": [
+   "círculo da morte",
+   "circle of death",
+   "esfera de energia negativa"
+  ]
+ },
+ {
+  "id": 239,
+  "nome": "Clone (Clone)",
+  "tipo": "Magia",
+  "texto": "*Necromancia, 8º nível*\n**Tempo:** 1 hora · **Alcance:** Toque\n**Componentes:** V, S, M (um diamante no valor de pelo menos 1.000 po e pelo menos 1 polegada cúbica (16 cm³) de carne da criatura a ser clonada, consumidos pela magia, e um recipiente no valor de pelo menos 2.000 po que tenha tampa vedável e seja grande o bastante para uma criatura Média, como uma urna enorme, um caixão, uma cavidade no solo cheia de lama ou um recipiente de cristal cheio de água salgada)\n**Duração:** Instantânea\n**Classes:** Mago\n\nEsta magia cultiva uma duplicata inerte de uma criatura viva, como garantia contra a morte. O clone se forma dentro de um recipiente lacrado e chega ao tamanho completo e à maturidade depois de 120 dias; você também pode escolher que o clone seja uma versão mais jovem da mesma criatura. Ele permanece inerte e dura indefinidamente, desde que o recipiente não seja perturbado.\n\nA qualquer momento depois que o clone amadurece, se a criatura original morrer, a alma dela se transfere para o clone, desde que a alma esteja livre e disposta a voltar. O clone é fisicamente idêntico ao original e tem a mesma personalidade, as mesmas memórias e as mesmas habilidades, mas nada do equipamento do original. Os restos físicos da criatura original, se ainda existirem, ficam inertes e não podem mais ser trazidos de volta à vida, já que a alma da criatura está em outro lugar.",
+  "chaves": [
+   "clone",
+   "clonar",
+   "duplicata",
+   "voltar da morte em clone"
+  ]
+ },
+ {
+  "id": 240,
+  "nome": "Névoa Mortal (Cloudkill)",
+  "tipo": "Magia",
+  "texto": "*Conjuração, 5º nível*\n**Tempo:** 1 ação · **Alcance:** 120 pés (36 m)\n**Componentes:** V, S\n**Duração:** Concentração, até 10 minutos\n**Classes:** Feiticeiro, Mago\n\nVocê cria uma esfera de névoa venenosa verde-amarelada, com 20 pés (6 m) de raio, centrada num ponto à sua escolha dentro do alcance. A névoa contorna cantos. Ela permanece pela duração ou até um vento forte dispersá-la, o que encerra a magia. A área dela é muito obscurecida.\n\nQuando uma criatura entra na área da magia pela primeira vez num turno ou começa o turno dela ali, precisa fazer um teste de resistência de Constituição. Ela sofre 5d8 de dano de veneno se falhar, ou metade desse dano se tiver sucesso. As criaturas são afetadas mesmo que prendam a respiração ou não precisem respirar.\n\nA névoa se afasta 10 pés (3 m) de você no começo de cada um dos seus turnos, rolando pela superfície do chão. Os vapores, mais pesados que o ar, descem até o nível mais baixo do terreno e entram até por aberturas.\n\n**Em níveis superiores:** quando você lança esta magia com um espaço de magia de 6º nível ou maior, o dano aumenta em 1d8 para cada nível do espaço acima do 5º.",
+  "chaves": [
+   "névoa mortal",
+   "nuvem mortal",
+   "cloudkill",
+   "névoa venenosa",
+   "gás venenoso"
+  ]
+ },
+ {
+  "id": 243,
+  "nome": "Comunhão (Commune)",
+  "tipo": "Magia",
+  "texto": "*Adivinhação, 5º nível (ritual)*\n**Tempo:** 1 minuto · **Alcance:** Pessoal\n**Componentes:** V, S, M (incenso e um frasco de água benta ou profana)\n**Duração:** 1 minuto\n**Classes:** Clérigo\n\nVocê contata sua divindade ou um representante divino e faz até três perguntas que possam ser respondidas com sim ou não. Você precisa fazer as perguntas antes de a magia acabar. Você recebe uma resposta correta para cada pergunta.\n\nSeres divinos não são necessariamente oniscientes, então você pode receber \"incerto\" como resposta se a pergunta tratar de algo além do conhecimento da divindade. Quando uma resposta de uma só palavra puder ser enganosa ou contrária aos interesses da divindade, o Mestre pode dar uma frase curta como resposta.\n\nSe você lançar a magia duas ou mais vezes antes de terminar seu próximo descanso longo, há uma chance cumulativa de 25 por cento, para cada conjuração depois da primeira, de você não receber resposta. O Mestre faz essa rolagem em segredo.",
+  "chaves": [
+   "comunhão",
+   "commune",
+   "perguntar à divindade",
+   "falar com deus"
+  ]
+ },
+ {
+  "id": 244,
+  "nome": "Comunhão com a Natureza (Commune With Nature)",
+  "tipo": "Magia",
+  "texto": "*Adivinhação, 5º nível (ritual)*\n**Tempo:** 1 minuto · **Alcance:** Pessoal\n**Componentes:** V, S\n**Duração:** Instantânea\n**Classes:** Druida, Patrulheiro\n\nPor um breve momento, você se une à natureza e obtém conhecimento do território ao redor. Ao ar livre, a magia dá conhecimento da terra a até 3 milhas (4,8 km) de você. Em cavernas e outros ambientes subterrâneos naturais, o raio é limitado a 300 pés (90 m). A magia não funciona onde a natureza foi substituída por construções, como em masmorras e cidades.\n\nVocê obtém na hora conhecimento de até três fatos à sua escolha sobre qualquer um dos assuntos abaixo, em relação à área:\n- terreno e corpos de água\n- plantas, minerais, animais ou povos predominantes\n- celestiais, fadas, corruptores, elementais ou mortos-vivos poderosos\n- influência de outros planos de existência\n- construções\n\nPor exemplo, você poderia descobrir onde há mortos-vivos poderosos na área, onde ficam as principais fontes de água potável segura e onde ficam as cidades próximas.",
+  "chaves": [
+   "comunhão com a natureza",
+   "commune with nature",
+   "conhecer o território",
+   "sentir a natureza"
+  ]
+ },
+ {
+  "id": 246,
+  "nome": "Compulsão (Compulsion)",
+  "tipo": "Magia",
+  "texto": "*Encantamento, 4º nível*\n**Tempo:** 1 ação · **Alcance:** 30 pés (9 m)\n**Componentes:** V, S\n**Duração:** Concentração, até 1 minuto\n**Classes:** Bardo\n\nCriaturas à sua escolha que você possa ver dentro do alcance e que possam ouvir você precisam fazer um teste de resistência de Sabedoria. O alvo tem sucesso automático nesse teste se não puder ser enfeitiçado. Se falhar, o alvo é afetado pela magia. Até a magia acabar, você pode usar uma ação bônus em cada um dos seus turnos para indicar uma direção horizontal em relação a você. Cada alvo afetado precisa usar o máximo possível do movimento dele para se mover nessa direção no próximo turno dele. Ele pode realizar a ação dele antes de se mover. Depois de se mover assim, ele pode fazer outro teste de resistência de Sabedoria para tentar encerrar o efeito.\n\nO alvo não é obrigado a entrar num perigo obviamente mortal, como fogo ou um fosso, mas provoca ataques de oportunidade para se mover na direção indicada.",
+  "chaves": [
+   "compulsão",
+   "compulsion",
+   "forçar movimento",
+   "obrigar a andar"
+  ]
+ },
+ {
+  "id": 247,
+  "nome": "Cone de Frio (Cone of Cold)",
+  "tipo": "Magia",
+  "texto": "*Evocação, 5º nível*\n**Tempo:** 1 ação · **Alcance:** Pessoal (cone de 60 pés / 18 m)\n**Componentes:** V, S, M (um pequeno cone de cristal ou de vidro)\n**Duração:** Instantânea\n**Classes:** Feiticeiro, Mago\n\nUma rajada de ar gelado irrompe das suas mãos. Cada criatura num cone de 60 pés (18 m) precisa fazer um teste de resistência de Constituição. A criatura sofre 8d8 de dano de frio se falhar, ou metade desse dano se tiver sucesso.\n\nUma criatura morta por esta magia vira uma estátua congelada até descongelar.\n\n**Em níveis superiores:** quando você lança esta magia com um espaço de magia de 6º nível ou maior, o dano aumenta em 1d8 para cada nível do espaço acima do 5º.",
+  "chaves": [
+   "cone de frio",
+   "cone gélido",
+   "cone of cold",
+   "rajada de gelo"
+  ]
+ },
+ {
+  "id": 248,
+  "nome": "Confusão (Confusion)",
+  "tipo": "Magia",
+  "texto": "*Encantamento, 4º nível*\n**Tempo:** 1 ação · **Alcance:** 90 pés (27 m)\n**Componentes:** V, S, M (três cascas de noz)\n**Duração:** Concentração, até 1 minuto\n**Classes:** Bardo, Druida, Feiticeiro, Mago\n\nEsta magia ataca e distorce a mente das criaturas, gerando delírios e provocando ações descontroladas. Cada criatura numa esfera de 10 pés (3 m) de raio, centrada num ponto à sua escolha dentro do alcance, precisa ter sucesso num teste de resistência de Sabedoria quando você lança a magia ou é afetada por ela.\n\nUm alvo afetado não pode usar reações e precisa rolar um d10 no começo de cada um dos turnos dele para determinar o comportamento naquele turno.\n\n**Resultado do d10**\n- **1:** a criatura usa todo o movimento para se mover numa direção aleatória. Para determinar a direção, role um d8 e atribua uma direção a cada face do dado. A criatura não realiza uma ação neste turno.\n- **2-6:** a criatura não se move nem realiza ações neste turno.\n- **7-8:** a criatura usa a ação para fazer um ataque corpo a corpo contra uma criatura ao alcance dela, determinada aleatoriamente. Se não houver nenhuma criatura ao alcance, ela não faz nada neste turno.\n- **9-10:** a criatura pode agir e se mover normalmente.\n\nNo fim de cada um dos turnos dele, um alvo afetado pode fazer um teste de resistência de Sabedoria. Se tiver sucesso, o efeito acaba para esse alvo.\n\n**Em níveis superiores:** quando você lança esta magia com um espaço de magia de 5º nível ou maior, o raio da esfera aumenta em 5 pés (1,5 m) para cada nível do espaço acima do 4º.",
+  "chaves": [
+   "confusão",
+   "confusion",
+   "confundir",
+   "tabela de confusão"
+  ]
+ },
+ {
+  "id": 250,
+  "nome": "Conjurar Celestial (Conjure Celestial)",
+  "tipo": "Magia",
+  "texto": "*Conjuração, 7º nível*\n**Tempo:** 1 minuto · **Alcance:** 90 pés (27 m)\n**Componentes:** V, S\n**Duração:** Concentração, até 1 hora\n**Classes:** Clérigo\n\nVocê invoca um celestial de nível de desafio (ND) 4 ou menor, que aparece num espaço desocupado que você possa ver dentro do alcance. O celestial desaparece quando cai a 0 PV ou quando a magia acaba.\n\nO celestial é amigável com você e seus companheiros pela duração. Role a iniciativa do celestial, que tem turnos próprios. Ele obedece a qualquer comando verbal que você der (sem gastar ação sua), desde que não viole a tendência dele. Se você não der nenhum comando, ele se defende de criaturas hostis, mas não realiza outras ações.\n\nO Mestre tem as estatísticas do celestial.\n\n**Em níveis superiores:** quando você lança esta magia com um espaço de magia de 9º nível, invoca um celestial de ND 5 ou menor.",
+  "chaves": [
+   "conjurar celestial",
+   "conjure celestial",
+   "invocar celestial",
+   "invocar anjo"
+  ]
+ },
+ {
+  "id": 251,
+  "nome": "Conjurar Elemental (Conjure Elemental)",
+  "tipo": "Magia",
+  "texto": "*Conjuração, 5º nível*\n**Tempo:** 1 minuto · **Alcance:** 90 pés (27 m)\n**Componentes:** V, S, M (incenso aceso para ar, argila macia para terra, enxofre e fósforo para fogo, ou água e areia para água)\n**Duração:** Concentração, até 1 hora\n**Classes:** Druida, Mago\n\nVocê chama um servo elemental. Escolha uma área de ar, terra, fogo ou água que preencha um cubo de 10 pés (3 m) dentro do alcance. Um elemental de nível de desafio (ND) 5 ou menor, apropriado à área escolhida, aparece num espaço desocupado a até 10 pés (3 m) dela. Por exemplo, um elemental do fogo sai de uma fogueira, e um elemental da terra se ergue do chão. O elemental desaparece quando cai a 0 PV ou quando a magia acaba.\n\nO elemental é amigável com você e seus companheiros pela duração. Role a iniciativa do elemental, que tem turnos próprios. Ele obedece a qualquer comando verbal que você der (sem gastar ação sua). Se você não der nenhum comando, ele se defende de criaturas hostis, mas não realiza outras ações.\n\nSe a sua concentração for quebrada, o elemental não desaparece. Em vez disso, você perde o controle dele, ele se torna hostil a você e aos seus companheiros e pode atacar. Você não pode dispensar um elemental descontrolado, e ele desaparece 1 hora depois de você tê-lo invocado.\n\nO Mestre tem as estatísticas do elemental.\n\n**Em níveis superiores:** quando você lança esta magia com um espaço de magia de 6º nível ou maior, o ND aumenta em 1 para cada nível do espaço acima do 5º.",
+  "chaves": [
+   "conjurar elemental",
+   "conjure elemental",
+   "invocar elemental",
+   "elemental descontrolado"
+  ]
+ },
+ {
+  "id": 252,
+  "nome": "Conjurar Fada (Conjure Fey)",
+  "tipo": "Magia",
+  "texto": "*Conjuração, 6º nível*\n**Tempo:** 1 minuto · **Alcance:** 90 pés (27 m)\n**Componentes:** V, S\n**Duração:** Concentração, até 1 hora\n**Classes:** Bruxo, Druida\n\nVocê invoca uma criatura do tipo fada de nível de desafio (ND) 6 ou menor, ou um espírito feérico que assume a forma de uma besta de ND 6 ou menor. Ela aparece num espaço desocupado que você possa ver dentro do alcance. A fada desaparece quando cai a 0 PV ou quando a magia acaba.\n\nA fada é amigável com você e seus companheiros pela duração. Role a iniciativa da criatura, que tem turnos próprios. Ela obedece a qualquer comando verbal que você der (sem gastar ação sua), desde que não viole a tendência dela. Se você não der nenhum comando, ela se defende de criaturas hostis, mas não realiza outras ações.\n\nSe a sua concentração for quebrada, a fada não desaparece. Em vez disso, você perde o controle dela, ela se torna hostil a você e aos seus companheiros e pode atacar. Você não pode dispensar uma fada descontrolada, e ela desaparece 1 hora depois de você tê-la invocado.\n\nO Mestre tem as estatísticas da fada.\n\n**Em níveis superiores:** quando você lança esta magia com um espaço de magia de 7º nível ou maior, o ND aumenta em 1 para cada nível do espaço acima do 6º.",
+  "chaves": [
+   "conjurar fada",
+   "conjure fey",
+   "invocar fada",
+   "espírito feérico"
+  ]
+ },
+ {
+  "id": 253,
+  "nome": "Conjurar Elementais Menores (Conjure Minor Elementals)",
+  "tipo": "Magia",
+  "texto": "*Conjuração, 4º nível*\n**Tempo:** 1 minuto · **Alcance:** 90 pés (27 m)\n**Componentes:** V, S\n**Duração:** Concentração, até 1 hora\n**Classes:** Druida, Mago\n\nVocê invoca elementais que aparecem em espaços desocupados que você possa ver dentro do alcance. Escolha uma das opções abaixo para o que aparece:\n- Um elemental de nível de desafio (ND) 2 ou menor\n- Dois elementais de ND 1 ou menor\n- Quatro elementais de ND 1/2 ou menor\n- Oito elementais de ND 1/4 ou menor\n\nUm elemental invocado por esta magia desaparece quando cai a 0 PV ou quando a magia acaba.\n\nAs criaturas invocadas são amigáveis com você e seus companheiros. Role a iniciativa das criaturas invocadas como um grupo, que tem turnos próprios. Elas obedecem a qualquer comando verbal que você der (sem gastar ação sua). Se você não der nenhum comando, elas se defendem de criaturas hostis, mas não realizam outras ações.\n\nO Mestre tem as estatísticas das criaturas.\n\n**Em níveis superiores:** quando você lança esta magia com certos espaços de magia de nível maior, escolhe uma das opções de invocação acima e aparecem mais criaturas: o dobro com um espaço de 6º nível e o triplo com um espaço de 8º nível.",
+  "chaves": [
+   "conjurar elementais menores",
+   "conjure minor elementals",
+   "invocar elementais",
+   "elementais menores"
+  ]
+ },
+ {
+  "id": 254,
+  "nome": "Conjurar Seres da Floresta (Conjure Woodland Beings)",
+  "tipo": "Magia",
+  "texto": "*Conjuração, 4º nível*\n**Tempo:** 1 ação · **Alcance:** 60 pés (18 m)\n**Componentes:** V, S, M (uma baga de azevinho para cada criatura invocada)\n**Duração:** Concentração, até 1 hora\n**Classes:** Druida, Patrulheiro\n\nVocê invoca criaturas do tipo fada que aparecem em espaços desocupados que você possa ver dentro do alcance. Escolha uma das opções abaixo para o que aparece:\n- Uma fada de nível de desafio (ND) 2 ou menor\n- Duas fadas de ND 1 ou menor\n- Quatro fadas de ND 1/2 ou menor\n- Oito fadas de ND 1/4 ou menor\n\nUma criatura invocada desaparece quando cai a 0 PV ou quando a magia acaba.\n\nAs criaturas invocadas são amigáveis com você e seus companheiros. Role a iniciativa das criaturas invocadas como um grupo, que tem turnos próprios. Elas obedecem a qualquer comando verbal que você der (sem gastar ação sua). Se você não der nenhum comando, elas se defendem de criaturas hostis, mas não realizam outras ações.\n\nO Mestre tem as estatísticas das criaturas.\n\n**Em níveis superiores:** quando você lança esta magia com certos espaços de magia de nível maior, escolhe uma das opções de invocação acima e aparecem mais criaturas: o dobro com um espaço de 6º nível e o triplo com um espaço de 8º nível.",
+  "chaves": [
+   "conjurar seres da floresta",
+   "conjure woodland beings",
+   "invocar fadas",
+   "seres da floresta"
+  ]
+ },
+ {
+  "id": 255,
+  "nome": "Contatar Outro Plano (Contact Other Plane)",
+  "tipo": "Magia",
+  "texto": "*Adivinhação, 5º nível (ritual)*\n**Tempo:** 1 minuto · **Alcance:** Pessoal\n**Componentes:** V\n**Duração:** 1 minuto\n**Classes:** Bruxo, Mago\n\nVocê contata mentalmente um semideus, o espírito de um sábio morto há muito tempo ou outra entidade misteriosa de outro plano. Contatar essa inteligência extraplanar pode abalar ou até quebrar a sua mente. Quando lançar esta magia, faça um teste de resistência de Inteligência com CD 15. Se falhar, você sofre 6d6 de dano psíquico e fica insano até terminar um descanso longo. Enquanto está insano, você não pode realizar ações, não entende o que outras criaturas dizem, não consegue ler e só fala coisas sem sentido. A magia *restauração maior* lançada em você encerra esse efeito.\n\nSe tiver sucesso, você pode fazer até cinco perguntas à entidade. Você precisa fazer as perguntas antes de a magia acabar. O Mestre responde a cada pergunta com uma palavra, como \"sim\", \"não\", \"talvez\", \"nunca\", \"irrelevante\" ou \"incerto\" (se a entidade não souber a resposta). Se uma resposta de uma só palavra puder ser enganosa, o Mestre pode dar uma frase curta como resposta.",
+  "chaves": [
+   "contatar outro plano",
+   "contato extraplanar",
+   "contact other plane",
+   "perguntar a entidade",
+   "ficar insano"
+  ]
+ },
+ {
+  "id": 256,
+  "nome": "Praga (Contagion)",
+  "tipo": "Magia",
+  "texto": "⚠️ **Correção oficial (errata):** o alvo não pega a doença logo no acerto. Primeiro fica **envenenado**; só depois de falhar em três testes de resistência pega a doença, que é escolhida nesse momento. O texto abaixo já está corrigido.\n\n*Necromancia, 5º nível*\n**Tempo:** 1 ação · **Alcance:** Toque\n**Componentes:** V, S\n**Duração:** 7 dias\n**Classes:** Clérigo, Druida\n\nSeu toque transmite doença. Faça um ataque mágico corpo a corpo contra uma criatura ao seu alcance. Se acertar, o alvo fica envenenado.\n\nNo fim de cada um dos turnos do alvo envenenado, ele precisa fazer um teste de resistência de Constituição. Se tiver sucesso em três desses testes, deixa de estar envenenado e a magia acaba. Se falhar em três desses testes, deixa de estar envenenado, e você escolhe uma das doenças abaixo: o alvo fica sujeito a ela pela duração da magia.\n\nComo esta magia provoca uma doença natural no alvo, qualquer efeito que remova uma doença ou amenize os efeitos de uma doença se aplica a ela.\n\n**Enfermidade Cegante.** A dor toma a mente da criatura, e os olhos dela ficam brancos como leite. Ela tem desvantagem em testes de Sabedoria e em testes de resistência de Sabedoria e fica cega.\n\n**Febre do Esgoto.** Uma febre violenta toma o corpo da criatura. Ela tem desvantagem em testes de Força, em testes de resistência de Força e em jogadas de ataque que usem Força.\n\n**Carne Podre.** A carne da criatura apodrece. Ela tem desvantagem em testes de Carisma e vulnerabilidade a todos os danos.\n\n**Mente Ardente.** A mente da criatura fica febril. Ela tem desvantagem em testes de Inteligência e em testes de resistência de Inteligência e, em combate, age como se estivesse sob os efeitos da magia *confusão*.\n\n**Convulsão.** A criatura é tomada por tremores. Ela tem desvantagem em testes de Destreza, em testes de resistência de Destreza e em jogadas de ataque que usem Destreza.\n\n**Perdição Viscosa.** A criatura começa a sangrar sem controle. Ela tem desvantagem em testes de Constituição e em testes de resistência de Constituição. Além disso, sempre que sofre dano, fica atordoada até o fim do próximo turno dela.",
+  "chaves": [
+   "praga",
+   "contágio",
+   "contagion",
+   "febre do esgoto",
+   "carne podre",
+   "perdição viscosa"
+  ]
+ },
+ {
+  "id": 257,
+  "nome": "Contingência (Contingency)",
+  "tipo": "Magia",
+  "texto": "*Evocação, 6º nível*\n**Tempo:** 10 minutos · **Alcance:** Pessoal\n**Componentes:** V, S, M (uma estatueta sua entalhada em marfim e decorada com gemas no valor de pelo menos 1.500 po)\n**Duração:** 10 dias\n**Classes:** Mago\n\nEscolha uma magia de 5º nível ou menor que você possa lançar, que tenha tempo de conjuração de 1 ação e que possa ter você como alvo. Você lança essa magia, chamada de magia contingente, como parte da conjuração de *contingência*, gastando os espaços de magia das duas, mas a magia contingente não entra em vigor. Em vez disso, ela entra em vigor quando ocorre uma certa circunstância. Você descreve essa circunstância quando lança as duas magias. Por exemplo, uma *contingência* lançada com *respirar na água* poderia estipular que *respirar na água* entra em vigor quando você for coberto por água ou por um líquido parecido.\n\nA magia contingente entra em vigor imediatamente depois que a circunstância ocorre pela primeira vez, quer você queira, quer não, e então *contingência* acaba.\n\nA magia contingente só afeta você, mesmo que normalmente possa ter outros alvos. Você só pode usar uma *contingência* por vez. Se lançar esta magia de novo, o efeito de outra *contingência* em você acaba. Além disso, *contingência* acaba em você se o componente material dela deixar de estar com você em algum momento.",
+  "chaves": [
+   "contingência",
+   "contingency",
+   "magia contingente",
+   "gatilho de magia"
+  ]
+ },
+ {
+  "id": 259,
+  "nome": "Controlar Água (Control Water)",
+  "tipo": "Magia",
+  "texto": "*Transmutação, 4º nível*\n**Tempo:** 1 ação · **Alcance:** 300 pés (90 m)\n**Componentes:** V, S, M (uma gota de água e uma pitada de poeira)\n**Duração:** Concentração, até 10 minutos\n**Classes:** Clérigo, Druida, Mago\n\nAté a magia acabar, você controla a água livre dentro de uma área à sua escolha, um cubo de até 100 pés (30 m) de lado. Escolha um dos efeitos abaixo ao lançar a magia. Com uma ação no seu turno, você pode repetir o mesmo efeito ou escolher outro.\n\n**Inundação.** O nível de toda a água parada na área sobe até 20 pés (6 m). Se a área incluir uma margem, a água transborda para a terra seca.\n\nSe você escolher uma área num grande corpo de água, cria em vez disso uma onda de 20 pés (6 m) de altura, que vai de um lado da área ao outro e então quebra. Veículos Enormes ou menores no caminho da onda são levados com ela para o outro lado. Veículos Enormes ou menores atingidos pela onda têm 25 por cento de chance de virar.\n\nO nível da água continua elevado até a magia acabar ou você escolher outro efeito. Se este efeito produziu uma onda, ela se repete no começo do seu próximo turno enquanto a inundação durar.\n\n**Dividir a Água.** A água na área se afasta e abre uma vala. A vala atravessa a área da magia, e a água separada forma uma parede de cada lado. A vala permanece até a magia acabar ou você escolher outro efeito. Então a água enche a vala aos poucos ao longo da rodada seguinte, até voltar ao nível normal.\n\n**Redirecionar Fluxo.** A água corrente na área se move na direção que você escolher, mesmo que precise passar por cima de obstáculos, subir paredes ou seguir outras direções improváveis. A água na área se move como você mandar, mas, ao sair da área da magia, volta a correr conforme o terreno. Ela continua na direção escolhida até a magia acabar ou você escolher outro efeito.\n\n**Redemoinho.** Este efeito exige um corpo de água de pelo menos 50 pés (15 m) de lado e 25 pés (7,5 m) de profundidade. Um redemoinho se forma no centro da área, com um vórtice de 5 pés (1,5 m) de largura na base, até 50 pés (15 m) de largura no topo e 25 pés (7,5 m) de altura. Qualquer criatura ou objeto na água e a até 25 pés (7,5 m) do vórtice é puxado 10 pés (3 m) na direção dele. Uma criatura pode nadar para longe do vórtice com um teste de Força (Atletismo) contra a CD das suas magias.\n\nQuando uma criatura entra no vórtice pela primeira vez num turno ou começa o turno dela ali, precisa fazer um teste de resistência de Força. Se falhar, sofre 2d8 de dano de concussão e fica presa no vórtice até a magia acabar. Se tiver sucesso, sofre metade do dano e não fica presa. Uma criatura presa no vórtice pode usar a ação dela para tentar nadar para longe, como descrito acima, mas tem desvantagem no teste de Força (Atletismo) para isso.\n\nNa primeira vez em cada turno que um objeto entra no vórtice, ele sofre 2d8 de dano de concussão; esse dano ocorre a cada rodada em que ele permanece no vórtice.",
+  "chaves": [
+   "controlar água",
+   "control water",
+   "redemoinho",
+   "inundação",
+   "abrir a água",
+   "dividir a água"
+  ]
+ },
+ {
+  "id": 260,
+  "nome": "Controlar o Clima (Control Weather)",
+  "tipo": "Magia",
+  "texto": "*Transmutação, 8º nível*\n**Tempo:** 10 minutos · **Alcance:** Pessoal (raio de 5 milhas / 8 km)\n**Componentes:** V, S, M (incenso aceso e pedacinhos de terra e madeira misturados em água)\n**Duração:** Concentração, até 8 horas\n**Classes:** Clérigo, Druida, Mago\n\nVocê assume o controle do clima a até 5 milhas (8 km) de você pela duração. Você precisa estar ao ar livre para lançar esta magia. Ir para um lugar de onde você não tenha um caminho livre até o céu encerra a magia antes da hora.\n\nQuando lança a magia, você muda as condições climáticas atuais, que são determinadas pelo Mestre com base no clima da região e na estação. Você pode mudar a precipitação, a temperatura e o vento. Leva 1d4 x 10 minutos para as novas condições entrarem em vigor. Depois disso, você pode mudar as condições de novo. Quando a magia acaba, o clima volta ao normal aos poucos.\n\nQuando mudar as condições climáticas, encontre a condição atual nas listas abaixo e mude o estágio dela em um, para cima ou para baixo. Ao mudar o vento, você pode mudar a direção dele.\n\n**Precipitação (estágio: condição)**\n- 1: céu limpo\n- 2: nuvens leves\n- 3: encoberto ou neblina rasteira\n- 4: chuva, granizo ou neve\n- 5: chuva torrencial, granizo pesado ou nevasca\n\n**Temperatura (estágio: condição)**\n- 1: calor insuportável\n- 2: quente\n- 3: morno\n- 4: fresco\n- 5: frio\n- 6: frio ártico\n\n**Vento (estágio: condição)**\n- 1: calmo\n- 2: vento moderado\n- 3: vento forte\n- 4: ventania\n- 5: tempestade",
+  "chaves": [
+   "controlar o clima",
+   "control weather",
+   "mudar o tempo",
+   "fazer chover",
+   "temperatura",
+   "vento"
+  ]
+ },
+ {
+  "id": 263,
+  "nome": "Criar Mortos-Vivos (Create Undead)",
+  "tipo": "Magia",
+  "texto": "*Necromancia, 6º nível*\n**Tempo:** 1 minuto · **Alcance:** 10 pés (3 m)\n**Componentes:** V, S, M (um pote de barro cheio de terra de cemitério, um pote de barro cheio de água salobra e uma pedra de ônix negro de 150 po para cada cadáver)\n**Duração:** Instantânea\n**Classes:** Bruxo, Clérigo, Mago\n\nVocê só pode lançar esta magia à noite. Escolha até três cadáveres de humanoides Médios ou Pequenos dentro do alcance. Cada cadáver vira um carniçal (ghoul) sob seu controle. (O Mestre tem as estatísticas de jogo dessas criaturas.)\n\nCom uma ação bônus em cada um dos seus turnos, você pode comandar mentalmente qualquer criatura que animou com esta magia, se ela estiver a até 120 pés (36 m) de você. Se controlar várias, pode comandar qualquer uma ou todas ao mesmo tempo, dando a mesma ordem a cada uma. Você decide que ação a criatura vai realizar e para onde vai se mover no próximo turno dela, ou dá uma ordem geral, como vigiar uma câmara ou um corredor. Se você não der ordens, a criatura só se defende de criaturas hostis. Depois de receber uma ordem, ela continua a segui-la até concluir a tarefa.\n\nA criatura fica sob seu controle por 24 horas; depois disso, deixa de obedecer a qualquer comando que você tenha dado. Para manter o controle dela por mais 24 horas, você precisa lançar esta magia na criatura antes de acabar o período atual de 24 horas. Esse uso da magia renova seu controle sobre até três criaturas que você animou com ela, em vez de animar novas.\n\n**Em níveis superiores:**\n- **Espaço de 7º nível:** você pode animar ou renovar o controle sobre quatro carniçais (ghouls).\n- **Espaço de 8º nível:** você pode animar ou renovar o controle sobre cinco carniçais, ou dois lívidos (ghasts) ou inumanos (wights).\n- **Espaço de 9º nível:** você pode animar ou renovar o controle sobre seis carniçais, três lívidos ou inumanos, ou duas múmias.",
+  "chaves": [
+   "criar mortos-vivos",
+   "create undead",
+   "carniçal",
+   "ghoul",
+   "ghast",
+   "wight",
+   "múmia",
+   "criar morto-vivo"
+  ]
+ },
+ {
+  "id": 265,
+  "nome": "Criação (Creation)",
+  "tipo": "Magia",
+  "texto": "*Ilusão, 5º nível*\n**Tempo:** 1 minuto · **Alcance:** 30 pés (9 m)\n**Componentes:** V, S, M (um pedacinho de matéria do mesmo tipo do item que você pretende criar)\n**Duração:** Especial\n**Classes:** Feiticeiro, Mago\n\nVocê puxa fiapos de matéria sombria do Plano das Sombras para criar, dentro do alcance, um objeto não vivo de matéria vegetal: tecidos, corda, madeira ou algo parecido. Você também pode usar esta magia para criar objetos minerais, como pedra, cristal ou metal. O objeto criado não pode ser maior que um cubo de 5 pés (1,5 m), e precisa ter uma forma e um material que você já tenha visto.\n\nA duração depende do material do objeto. Se o objeto for composto de vários materiais, use a menor duração:\n- **Matéria vegetal:** 1 dia\n- **Pedra ou cristal:** 12 horas\n- **Metais preciosos:** 1 hora\n- **Gemas:** 10 minutos\n- **Adamante ou mitral:** 1 minuto\n\nUsar qualquer material criado por esta magia como componente material de outra magia faz essa outra magia falhar.\n\n**Em níveis superiores:** quando você lança esta magia com um espaço de magia de 6º nível ou maior, o cubo aumenta em 5 pés (1,5 m) para cada nível do espaço acima do 5º.",
+  "chaves": [
+   "criação",
+   "creation",
+   "criar objeto",
+   "criar item temporário"
+  ]
+ }
+]

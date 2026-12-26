@@ -1,0 +1,2052 @@
+[
+ {
+  "id": 874,
+  "nome": "Porrete (Club)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Arma simples\n**Custo:** 1 pp\n**Peso:** 2 lb (0,9 kg)\n**Dano:** 1d4 de concussão\n**Propriedades:** Leve",
+  "chaves": [
+   "club",
+   "clava"
+  ]
+ },
+ {
+  "id": 875,
+  "nome": "Adaga (Dagger)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Arma simples\n**Custo:** 2 po\n**Peso:** 1 lb (0,5 kg)\n**Dano:** 1d4 de perfuração\n**Propriedades:** Acuidade, Leve, Arremesso\n**Distância:** 20/60 pés (6/18 m)",
+  "chaves": [
+   "dagger"
+  ]
+ },
+ {
+  "id": 876,
+  "nome": "Clava Grande (Greatclub)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Arma simples\n**Custo:** 2 pp\n**Peso:** 10 lb (4,5 kg)\n**Dano:** 1d8 de concussão\n**Propriedades:** Duas Mãos",
+  "chaves": [
+   "greatclub"
+  ]
+ },
+ {
+  "id": 877,
+  "nome": "Machadinha (Handaxe)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Arma simples\n**Custo:** 5 po\n**Peso:** 2 lb (0,9 kg)\n**Dano:** 1d6 de corte\n**Propriedades:** Leve, Arremesso\n**Distância:** 20/60 pés (6/18 m)",
+  "chaves": [
+   "handaxe"
+  ]
+ },
+ {
+  "id": 878,
+  "nome": "Azagaia (Javelin)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Arma simples\n**Custo:** 5 pp\n**Peso:** 2 lb (0,9 kg)\n**Dano:** 1d6 de perfuração\n**Propriedades:** Arremesso\n**Distância:** 30/120 pés (9/36 m)",
+  "chaves": [
+   "javelin"
+  ]
+ },
+ {
+  "id": 879,
+  "nome": "Martelo Leve (Light hammer)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Arma simples\n**Custo:** 2 po\n**Peso:** 2 lb (0,9 kg)\n**Dano:** 1d4 de concussão\n**Propriedades:** Leve, Arremesso\n**Distância:** 20/60 pés (6/18 m)",
+  "chaves": [
+   "light hammer"
+  ]
+ },
+ {
+  "id": 880,
+  "nome": "Maça (Mace)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Arma simples\n**Custo:** 5 po\n**Peso:** 4 lb (1,8 kg)\n**Dano:** 1d6 de concussão",
+  "chaves": [
+   "mace"
+  ]
+ },
+ {
+  "id": 881,
+  "nome": "Bordão (Quarterstaff)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Arma simples\n**Custo:** 2 pp\n**Peso:** 4 lb (1,8 kg)\n**Dano:** 1d6 de concussão\n**Duas mãos:** 1d8\n**Propriedades:** Versátil",
+  "chaves": [
+   "quarterstaff",
+   "cajado",
+   "bastão"
+  ]
+ },
+ {
+  "id": 882,
+  "nome": "Foice Curta (Sickle)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Arma simples\n**Custo:** 1 po\n**Peso:** 2 lb (0,9 kg)\n**Dano:** 1d4 de corte\n**Propriedades:** Leve",
+  "chaves": [
+   "sickle"
+  ]
+ },
+ {
+  "id": 883,
+  "nome": "Lança (Spear)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Arma simples\n**Custo:** 1 po\n**Peso:** 3 lb (1,4 kg)\n**Dano:** 1d6 de perfuração\n**Duas mãos:** 1d8\n**Propriedades:** Arremesso, Versátil\n**Distância:** 20/60 pés (6/18 m)",
+  "chaves": [
+   "spear"
+  ]
+ },
+ {
+  "id": 884,
+  "nome": "Besta Leve (Crossbow, light)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Arma simples\n**Custo:** 25 po\n**Peso:** 5 lb (2,2 kg)\n**Dano:** 1d8 de perfuração\n**Propriedades:** Munição, Recarga, Duas Mãos\n**Distância:** 80/320 pés (24/96 m)",
+  "chaves": [
+   "light crossbow"
+  ]
+ },
+ {
+  "id": 885,
+  "nome": "Dardo (Dart)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Arma simples\n**Custo:** 5 pc\n**Peso:** 0,25 lb (0,11 kg)\n**Dano:** 1d4 de perfuração\n**Propriedades:** Acuidade, Arremesso\n**Distância:** 20/60 pés (6/18 m)",
+  "chaves": [
+   "dart"
+  ]
+ },
+ {
+  "id": 886,
+  "nome": "Arco Curto (Shortbow)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Arma simples\n**Custo:** 25 po\n**Peso:** 2 lb (0,9 kg)\n**Dano:** 1d6 de perfuração\n**Propriedades:** Munição, Duas Mãos\n**Distância:** 80/320 pés (24/96 m)",
+  "chaves": [
+   "shortbow"
+  ]
+ },
+ {
+  "id": 887,
+  "nome": "Funda (Sling)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Arma simples\n**Custo:** 1 pp\n**Dano:** 1d4 de concussão\n**Propriedades:** Munição\n**Distância:** 30/120 pés (9/36 m)",
+  "chaves": [
+   "sling"
+  ]
+ },
+ {
+  "id": 888,
+  "nome": "Machado de Batalha (Battleaxe)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Arma marcial\n**Custo:** 10 po\n**Peso:** 4 lb (1,8 kg)\n**Dano:** 1d8 de corte\n**Duas mãos:** 1d10\n**Propriedades:** Versátil",
+  "chaves": [
+   "battleaxe",
+   "machado de guerra"
+  ]
+ },
+ {
+  "id": 889,
+  "nome": "Mangual (Flail)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Arma marcial\n**Custo:** 10 po\n**Peso:** 2 lb (0,9 kg)\n**Dano:** 1d8 de concussão",
+  "chaves": [
+   "flail"
+  ]
+ },
+ {
+  "id": 890,
+  "nome": "Glaive (Glaive)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Arma marcial\n**Custo:** 20 po\n**Peso:** 6 lb (2,7 kg)\n**Dano:** 1d10 de corte\n**Propriedades:** Pesada, Alcance, Duas Mãos",
+  "chaves": [
+   "glaive"
+  ]
+ },
+ {
+  "id": 891,
+  "nome": "Machado Grande (Greataxe)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Arma marcial\n**Custo:** 30 po\n**Peso:** 7 lb (3,1 kg)\n**Dano:** 1d12 de corte\n**Propriedades:** Pesada, Duas Mãos",
+  "chaves": [
+   "greataxe"
+  ]
+ },
+ {
+  "id": 892,
+  "nome": "Espada Grande (Greatsword)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Arma marcial\n**Custo:** 50 po\n**Peso:** 6 lb (2,7 kg)\n**Dano:** 2d6 de corte\n**Propriedades:** Pesada, Duas Mãos",
+  "chaves": [
+   "greatsword"
+  ]
+ },
+ {
+  "id": 893,
+  "nome": "Alabarda (Halberd)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Arma marcial\n**Custo:** 20 po\n**Peso:** 6 lb (2,7 kg)\n**Dano:** 1d10 de corte\n**Propriedades:** Pesada, Alcance, Duas Mãos",
+  "chaves": [
+   "halberd"
+  ]
+ },
+ {
+  "id": 894,
+  "nome": "Lança de Montaria (Lance)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Arma marcial\n**Custo:** 10 po\n**Peso:** 6 lb (2,7 kg)\n**Dano:** 1d12 de perfuração\n**Propriedades:** Alcance, Especial",
+  "chaves": [
+   "lance"
+  ]
+ },
+ {
+  "id": 895,
+  "nome": "Espada Longa (Longsword)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Arma marcial\n**Custo:** 15 po\n**Peso:** 3 lb (1,4 kg)\n**Dano:** 1d8 de corte\n**Duas mãos:** 1d10\n**Propriedades:** Versátil",
+  "chaves": [
+   "longsword"
+  ]
+ },
+ {
+  "id": 896,
+  "nome": "Malho (Maul)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Arma marcial\n**Custo:** 10 po\n**Peso:** 10 lb (4,5 kg)\n**Dano:** 2d6 de concussão\n**Propriedades:** Pesada, Duas Mãos",
+  "chaves": [
+   "maul"
+  ]
+ },
+ {
+  "id": 897,
+  "nome": "Maça Estrela (Morningstar)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Arma marcial\n**Custo:** 15 po\n**Peso:** 4 lb (1,8 kg)\n**Dano:** 1d8 de perfuração",
+  "chaves": [
+   "morningstar"
+  ]
+ },
+ {
+  "id": 898,
+  "nome": "Pique (Pike)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Arma marcial\n**Custo:** 5 po\n**Peso:** 18 lb (8,1 kg)\n**Dano:** 1d10 de perfuração\n**Propriedades:** Pesada, Alcance, Duas Mãos",
+  "chaves": [
+   "pike"
+  ]
+ },
+ {
+  "id": 899,
+  "nome": "Rapieira (Rapier)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Arma marcial\n**Custo:** 25 po\n**Peso:** 2 lb (0,9 kg)\n**Dano:** 1d8 de perfuração\n**Propriedades:** Acuidade",
+  "chaves": [
+   "rapier",
+   "florete"
+  ]
+ },
+ {
+  "id": 900,
+  "nome": "Cimitarra (Scimitar)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Arma marcial\n**Custo:** 25 po\n**Peso:** 3 lb (1,4 kg)\n**Dano:** 1d6 de corte\n**Propriedades:** Acuidade, Leve",
+  "chaves": [
+   "scimitar"
+  ]
+ },
+ {
+  "id": 901,
+  "nome": "Espada Curta (Shortsword)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Arma marcial\n**Custo:** 10 po\n**Peso:** 2 lb (0,9 kg)\n**Dano:** 1d6 de perfuração\n**Propriedades:** Acuidade, Leve",
+  "chaves": [
+   "shortsword"
+  ]
+ },
+ {
+  "id": 902,
+  "nome": "Tridente (Trident)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Arma marcial\n**Custo:** 5 po\n**Peso:** 4 lb (1,8 kg)\n**Dano:** 1d6 de perfuração\n**Duas mãos:** 1d8\n**Propriedades:** Arremesso, Versátil\n**Distância:** 20/60 pés (6/18 m)",
+  "chaves": [
+   "trident"
+  ]
+ },
+ {
+  "id": 903,
+  "nome": "Picareta de Guerra (War pick)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Arma marcial\n**Custo:** 5 po\n**Peso:** 2 lb (0,9 kg)\n**Dano:** 1d8 de perfuração",
+  "chaves": [
+   "war pick"
+  ]
+ },
+ {
+  "id": 904,
+  "nome": "Martelo de Guerra (Warhammer)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Arma marcial\n**Custo:** 15 po\n**Peso:** 2 lb (0,9 kg)\n**Dano:** 1d8 de concussão\n**Duas mãos:** 1d10\n**Propriedades:** Versátil",
+  "chaves": [
+   "warhammer"
+  ]
+ },
+ {
+  "id": 905,
+  "nome": "Chicote (Whip)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Arma marcial\n**Custo:** 2 po\n**Peso:** 3 lb (1,4 kg)\n**Dano:** 1d4 de corte\n**Propriedades:** Acuidade, Alcance",
+  "chaves": [
+   "whip"
+  ]
+ },
+ {
+  "id": 906,
+  "nome": "Zarabatana (Blowgun)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Arma marcial\n**Custo:** 10 po\n**Peso:** 1 lb (0,5 kg)\n**Dano:** 1 de perfuração\n**Propriedades:** Munição, Recarga\n**Distância:** 25/100 pés (7,5/30 m)",
+  "chaves": [
+   "blowgun"
+  ]
+ },
+ {
+  "id": 907,
+  "nome": "Besta de Mão (Crossbow, hand)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Arma marcial\n**Custo:** 75 po\n**Peso:** 3 lb (1,4 kg)\n**Dano:** 1d6 de perfuração\n**Propriedades:** Munição, Leve, Recarga\n**Distância:** 30/120 pés (9/36 m)",
+  "chaves": [
+   "hand crossbow"
+  ]
+ },
+ {
+  "id": 908,
+  "nome": "Besta Pesada (Crossbow, heavy)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Arma marcial\n**Custo:** 50 po\n**Peso:** 18 lb (8,1 kg)\n**Dano:** 1d10 de perfuração\n**Propriedades:** Munição, Pesada, Recarga, Duas Mãos\n**Distância:** 100/400 pés (30/120 m)",
+  "chaves": [
+   "heavy crossbow",
+   "balestra pesada"
+  ]
+ },
+ {
+  "id": 909,
+  "nome": "Arco Longo (Longbow)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Arma marcial\n**Custo:** 50 po\n**Peso:** 2 lb (0,9 kg)\n**Dano:** 1d8 de perfuração\n**Propriedades:** Munição, Pesada, Duas Mãos\n**Distância:** 150/600 pés (45/180 m)",
+  "chaves": [
+   "longbow"
+  ]
+ },
+ {
+  "id": 911,
+  "nome": "Armadura Acolchoada (Padded Armor)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Armadura\n**Custo:** 5 po\n**Peso:** 8 lb (3,6 kg)\n**CA:** 11 + Des\n**Furtividade:** desvantagem",
+  "chaves": [
+   "padded armor"
+  ]
+ },
+ {
+  "id": 912,
+  "nome": "Armadura de Couro (Leather Armor)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Armadura\n**Custo:** 10 po\n**Peso:** 10 lb (4,5 kg)\n**CA:** 11 + Des",
+  "chaves": [
+   "leather armor"
+  ]
+ },
+ {
+  "id": 913,
+  "nome": "Armadura de Couro Batido (Studded Leather Armor)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Armadura\n**Custo:** 45 po\n**Peso:** 13 lb (5,9 kg)\n**CA:** 12 + Des",
+  "chaves": [
+   "studded leather armor"
+  ]
+ },
+ {
+  "id": 914,
+  "nome": "Gibão de Peles (Hide Armor)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Armadura\n**Custo:** 10 po\n**Peso:** 12 lb (5,4 kg)\n**CA:** 12 + Des (máx. 2)",
+  "chaves": [
+   "hide armor"
+  ]
+ },
+ {
+  "id": 915,
+  "nome": "Camisão de Malha (Chain Shirt)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Armadura\n**Custo:** 50 po\n**Peso:** 20 lb (9 kg)\n**CA:** 13 + Des (máx. 2)",
+  "chaves": [
+   "chain shirt"
+  ]
+ },
+ {
+  "id": 916,
+  "nome": "Brunea (Scale Mail)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Armadura\n**Custo:** 50 po\n**Peso:** 45 lb (20,2 kg)\n**CA:** 14 + Des (máx. 2)\n**Furtividade:** desvantagem",
+  "chaves": [
+   "scale mail"
+  ]
+ },
+ {
+  "id": 917,
+  "nome": "Peitoral (Breastplate)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Armadura\n**Custo:** 400 po\n**Peso:** 20 lb (9 kg)\n**CA:** 14 + Des (máx. 2)",
+  "chaves": [
+   "breastplate"
+  ]
+ },
+ {
+  "id": 918,
+  "nome": "Meia-Armadura (Half Plate Armor)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Armadura\n**Custo:** 750 po\n**Peso:** 40 lb (18 kg)\n**CA:** 15 + Des (máx. 2)\n**Furtividade:** desvantagem",
+  "chaves": [
+   "half plate armor"
+  ]
+ },
+ {
+  "id": 919,
+  "nome": "Cota de Anéis (Ring Mail)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Armadura\n**Custo:** 30 po\n**Peso:** 40 lb (18 kg)\n**CA:** 14\n**Furtividade:** desvantagem",
+  "chaves": [
+   "ring mail"
+  ]
+ },
+ {
+  "id": 920,
+  "nome": "Cota de Malha (Chain Mail)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Armadura\n**Custo:** 75 po\n**Peso:** 55 lb (24,8 kg)\n**CA:** 16\n**Força mínima:** 13\n**Furtividade:** desvantagem",
+  "chaves": [
+   "chain mail",
+   "armadura de malha"
+  ]
+ },
+ {
+  "id": 921,
+  "nome": "Cota de Talas (Splint Armor)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Armadura\n**Custo:** 200 po\n**Peso:** 60 lb (27 kg)\n**CA:** 17\n**Força mínima:** 15\n**Furtividade:** desvantagem",
+  "chaves": [
+   "splint armor"
+  ]
+ },
+ {
+  "id": 922,
+  "nome": "Armadura de Placas (Plate Armor)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Armadura\n**Custo:** 1.500 po\n**Peso:** 65 lb (29,2 kg)\n**CA:** 18\n**Força mínima:** 15\n**Furtividade:** desvantagem",
+  "chaves": [
+   "plate armor"
+  ]
+ },
+ {
+  "id": 924,
+  "nome": "Ábaco (Abacus)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 2 po\n**Peso:** 2 lb (0,9 kg)",
+  "chaves": [
+   "abacus"
+  ]
+ },
+ {
+  "id": 927,
+  "nome": "Caixa de Esmolas (Alms box)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 0 pc (sem preço próprio)\n\nCaixinha para esmolas. Costuma vir no pacote de sacerdote.",
+  "chaves": [
+   "alms box"
+  ]
+ },
+ {
+  "id": 928,
+  "nome": "Flechas, 20 (Arrow)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 1 po\n**Peso:** 1 lb (0,5 kg)",
+  "chaves": [
+   "arrow"
+  ]
+ },
+ {
+  "id": 929,
+  "nome": "Bloco de Incenso (Block of incense)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 0 pc (sem preço próprio)\n\nBloco de incenso. Costuma vir no pacote de sacerdote.",
+  "chaves": [
+   "block of incense"
+  ]
+ },
+ {
+  "id": 930,
+  "nome": "Agulhas de Zarabatana, 50 (Blowgun needle)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 1 po\n**Peso:** 1 lb (0,5 kg)",
+  "chaves": [
+   "blowgun needle"
+  ]
+ },
+ {
+  "id": 931,
+  "nome": "Incensário (Censer)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 0 pc (sem preço próprio)\n\nIncensário. Costuma vir no pacote de sacerdote.",
+  "chaves": [
+   "censer"
+  ]
+ },
+ {
+  "id": 932,
+  "nome": "Virotes de Besta, 20 (Crossbow bolt)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 1 po\n**Peso:** 1,5 lb (0,7 kg)",
+  "chaves": [
+   "crossbow bolt"
+  ]
+ },
+ {
+  "id": 933,
+  "nome": "Balas de Funda, 20 (Sling bullet)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 4 pc\n**Peso:** 1,5 lb (0,7 kg)",
+  "chaves": [
+   "sling bullet"
+  ]
+ },
+ {
+  "id": 934,
+  "nome": "Amuleto (Amulet)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 5 po\n**Peso:** 1 lb (0,5 kg)\n\nSímbolo que representa um deus ou panteão: um amuleto, um emblema gravado no escudo ou uma caixinha com um fragmento de relíquia. Clérigo e Paladino podem usá-lo como foco de conjuração. Para isso, é preciso segurá-lo na mão, usá-lo à vista ou levá-lo no escudo.",
+  "chaves": [
+   "amulet"
+  ]
+ },
+ {
+  "id": 936,
+  "nome": "Cristal (Crystal)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 10 po\n**Peso:** 1 lb (0,5 kg)\n\nÉ um foco arcano: item feito para canalizar magia arcana, como orbe, cristal, bastão, cajado ou varinha. Feiticeiro, Bruxo e Mago podem usá-lo como foco de conjuração.",
+  "chaves": [
+   "crystal"
+  ]
+ },
+ {
+  "id": 937,
+  "nome": "Orbe (Orb)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 20 po\n**Peso:** 3 lb (1,4 kg)\n\nÉ um foco arcano: item feito para canalizar magia arcana, como orbe, cristal, bastão, cajado ou varinha. Feiticeiro, Bruxo e Mago podem usá-lo como foco de conjuração.",
+  "chaves": [
+   "orb"
+  ]
+ },
+ {
+  "id": 938,
+  "nome": "Bastão (Rod)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 10 po\n**Peso:** 2 lb (0,9 kg)\n\nÉ um foco arcano: item feito para canalizar magia arcana, como orbe, cristal, bastão, cajado ou varinha. Feiticeiro, Bruxo e Mago podem usá-lo como foco de conjuração.",
+  "chaves": [
+   "rod"
+  ]
+ },
+ {
+  "id": 939,
+  "nome": "Cajado (Staff)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 5 po\n**Peso:** 4 lb (1,8 kg)\n\nÉ um foco arcano: item feito para canalizar magia arcana, como orbe, cristal, bastão, cajado ou varinha. Feiticeiro, Bruxo e Mago podem usá-lo como foco de conjuração.",
+  "chaves": [
+   "staff"
+  ]
+ },
+ {
+  "id": 940,
+  "nome": "Varinha (Wand)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 10 po\n**Peso:** 1 lb (0,5 kg)\n\nÉ um foco arcano: item feito para canalizar magia arcana, como orbe, cristal, bastão, cajado ou varinha. Feiticeiro, Bruxo e Mago podem usá-lo como foco de conjuração.",
+  "chaves": [
+   "wand"
+  ]
+ },
+ {
+  "id": 941,
+  "nome": "Mochila (Backpack)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 2 po\n**Peso:** 5 lb (2,2 kg)",
+  "chaves": [
+   "backpack"
+  ]
+ },
+ {
+  "id": 942,
+  "nome": "Esferas de Metal, saco com 1.000 (Ball bearings (bag of 1,000))",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 1 po\n**Peso:** 2 lb (0,9 kg)\n\nCom uma ação, você espalha as esferas e cobre uma área plana quadrada de 10 pés (3 m) de lado.\n- Quem atravessa a área faz um teste de resistência de Destreza CD 10; se falhar, fica caído.\n- Quem passa com metade do deslocamento não precisa fazer o teste.",
+  "chaves": [
+   "ball bearings"
+  ]
+ },
+ {
+  "id": 943,
+  "nome": "Barril (Barrel)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 2 po\n**Peso:** 70 lb (31,5 kg)",
+  "chaves": [
+   "barrel"
+  ]
+ },
+ {
+  "id": 944,
+  "nome": "Cesto (Basket)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 4 pp\n**Peso:** 2 lb (0,9 kg)",
+  "chaves": [
+   "basket"
+  ]
+ },
+ {
+  "id": 945,
+  "nome": "Saco de Dormir (Bedroll)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 1 po\n**Peso:** 7 lb (3,1 kg)",
+  "chaves": [
+   "bedroll"
+  ]
+ },
+ {
+  "id": 946,
+  "nome": "Sino (Bell)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 1 po",
+  "chaves": [
+   "bell"
+  ]
+ },
+ {
+  "id": 947,
+  "nome": "Cobertor (Blanket)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 5 pp\n**Peso:** 3 lb (1,4 kg)",
+  "chaves": [
+   "blanket"
+  ]
+ },
+ {
+  "id": 948,
+  "nome": "Roldana e Polia (Block and tackle)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 1 po\n**Peso:** 5 lb (2,2 kg)\n\nConjunto de roldanas com cabo e gancho. Permite içar até quatro vezes o peso que você normalmente consegue erguer.",
+  "chaves": [
+   "block and tackle"
+  ]
+ },
+ {
+  "id": 949,
+  "nome": "Livro (Book)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 25 po\n**Peso:** 5 lb (2,2 kg)\n\nPode conter poesia, relatos históricos, informações de um campo de estudo, diagramas ou qualquer coisa que caiba em texto e imagem. Um livro de magias é o grimório, item à parte.",
+  "chaves": [
+   "book"
+  ]
+ },
+ {
+  "id": 950,
+  "nome": "Garrafa de Vidro (Bottle, glass)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 2 po\n**Peso:** 2 lb (0,9 kg)",
+  "chaves": [
+   "glass bottle"
+  ]
+ },
+ {
+  "id": 951,
+  "nome": "Balde (Bucket)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 5 pc\n**Peso:** 2 lb (0,9 kg)",
+  "chaves": [
+   "bucket"
+  ]
+ },
+ {
+  "id": 952,
+  "nome": "Estrepes (Caltrops)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 1 po por saco com 20 (5 pc cada)\n**Peso:** 2 lb (0,9 kg)\n\nCom uma ação, você espalha um saco de estrepes numa área quadrada de 5 pés (1,5 m) de lado.\n- Quem entra na área faz um teste de resistência de Destreza CD 15. Se falhar, para de se mover neste turno e sofre 1 de dano de perfuração.\n- Esse dano reduz o deslocamento de caminhada em 10 pés (3 m) até a criatura recuperar ao menos 1 PV.\n- Quem passa com metade do deslocamento não precisa fazer o teste.",
+  "chaves": [
+   "caltrops"
+  ]
+ },
+ {
+  "id": 953,
+  "nome": "Vela (Candle)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 1 pc\n\nPor 1 hora, emite luz plena num raio de 5 pés (1,5 m) e penumbra por mais 5 pés (1,5 m).",
+  "chaves": [
+   "candle"
+  ]
+ },
+ {
+  "id": 954,
+  "nome": "Estojo de Virotes (Case, crossbow bolt)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 1 po\n**Peso:** 1 lb (0,5 kg)\n\nEstojo de madeira para até 20 virotes de besta.",
+  "chaves": [
+   "crossbow bolt case"
+  ]
+ },
+ {
+  "id": 955,
+  "nome": "Estojo de Mapas ou Pergaminhos (Case, map or scroll)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 1 po\n**Peso:** 1 lb (0,5 kg)\n\nEstojo cilíndrico de couro para até 10 folhas de papel ou 5 de pergaminho, enroladas.",
+  "chaves": [
+   "map or scroll case"
+  ]
+ },
+ {
+  "id": 956,
+  "nome": "Corrente, 10 pés (Chain (10 feet))",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 5 po\n**Peso:** 10 lb (4,5 kg)\n\nTem 10 PV. Pode ser arrebentada com um teste de Força CD 20.",
+  "chaves": [
+   "chain"
+  ]
+ },
+ {
+  "id": 957,
+  "nome": "Giz, 1 pedaço (Chalk (1 piece))",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 1 pc",
+  "chaves": [
+   "chalk"
+  ]
+ },
+ {
+  "id": 958,
+  "nome": "Baú (Chest)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 5 po\n**Peso:** 25 lb (11,2 kg)",
+  "chaves": [
+   "chest"
+  ]
+ },
+ {
+  "id": 959,
+  "nome": "Roupas Comuns (Clothes, common)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 5 pp\n**Peso:** 3 lb (1,4 kg)",
+  "chaves": [
+   "common clothes"
+  ]
+ },
+ {
+  "id": 960,
+  "nome": "Roupas de Fantasia (Clothes, costume)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 5 po\n**Peso:** 4 lb (1,8 kg)",
+  "chaves": [
+   "costume clothes"
+  ]
+ },
+ {
+  "id": 961,
+  "nome": "Roupas Finas (Clothes, fine)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 15 po\n**Peso:** 6 lb (2,7 kg)",
+  "chaves": [
+   "fine clothes"
+  ]
+ },
+ {
+  "id": 962,
+  "nome": "Roupas de Viajante (Clothes, traveler's)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 2 po\n**Peso:** 4 lb (1,8 kg)",
+  "chaves": [
+   "traveler's clothes"
+  ]
+ },
+ {
+  "id": 964,
+  "nome": "Pé de Cabra (Crowbar)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 2 po\n**Peso:** 5 lb (2,2 kg)\n\nDá vantagem nos testes de Força em que a alavanca do pé de cabra possa ser usada.",
+  "chaves": [
+   "crowbar"
+  ]
+ },
+ {
+  "id": 965,
+  "nome": "Ramo de Visco (Sprig of mistletoe)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 1 po\n\nÉ um foco druídico: ramo de visco ou azevinho, varinha ou cetro de teixo ou outra madeira especial, cajado tirado inteiro de uma árvore viva, ou totem com penas, pelos, ossos e dentes de animais sagrados. O Druida pode usá-lo como foco de conjuração.",
+  "chaves": [
+   "sprig of mistletoe"
+  ]
+ },
+ {
+  "id": 966,
+  "nome": "Totem (Totem)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 1 po\n\nÉ um foco druídico: ramo de visco ou azevinho, varinha ou cetro de teixo ou outra madeira especial, cajado tirado inteiro de uma árvore viva, ou totem com penas, pelos, ossos e dentes de animais sagrados. O Druida pode usá-lo como foco de conjuração.",
+  "chaves": [
+   "totem"
+  ]
+ },
+ {
+  "id": 967,
+  "nome": "Cajado de Madeira (Wooden staff)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 5 po\n**Peso:** 4 lb (1,8 kg)\n\nÉ um foco druídico: ramo de visco ou azevinho, varinha ou cetro de teixo ou outra madeira especial, cajado tirado inteiro de uma árvore viva, ou totem com penas, pelos, ossos e dentes de animais sagrados. O Druida pode usá-lo como foco de conjuração.",
+  "chaves": [
+   "wooden staff"
+  ]
+ },
+ {
+  "id": 968,
+  "nome": "Varinha de Teixo (Yew wand)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 10 po\n**Peso:** 1 lb (0,5 kg)\n\nÉ um foco druídico: ramo de visco ou azevinho, varinha ou cetro de teixo ou outra madeira especial, cajado tirado inteiro de uma árvore viva, ou totem com penas, pelos, ossos e dentes de animais sagrados. O Druida pode usá-lo como foco de conjuração.",
+  "chaves": [
+   "yew wand"
+  ]
+ },
+ {
+  "id": 969,
+  "nome": "Emblema (Emblem)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 5 po\n\nSímbolo que representa um deus ou panteão: um amuleto, um emblema gravado no escudo ou uma caixinha com um fragmento de relíquia. Clérigo e Paladino podem usá-lo como foco de conjuração. Para isso, é preciso segurá-lo na mão, usá-lo à vista ou levá-lo no escudo.",
+  "chaves": [
+   "emblem"
+  ]
+ },
+ {
+  "id": 970,
+  "nome": "Equipamento de Pesca (Fishing tackle)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 1 po\n**Peso:** 4 lb (1,8 kg)\n\nInclui vara de madeira, linha de seda, boias de cortiça, anzóis de aço, pesos de chumbo, iscas de veludo e rede fina.",
+  "chaves": [
+   "fishing tackle"
+  ]
+ },
+ {
+  "id": 971,
+  "nome": "Frasco ou Caneca (Flask or tankard)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 2 pc\n**Peso:** 1 lb (0,5 kg)",
+  "chaves": [
+   "flask or tankard"
+  ]
+ },
+ {
+  "id": 972,
+  "nome": "Arpéu (Grappling hook)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 2 po\n**Peso:** 4 lb (1,8 kg)",
+  "chaves": [
+   "grappling hook",
+   "gancho de escalada"
+  ]
+ },
+ {
+  "id": 973,
+  "nome": "Martelo (Hammer)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 1 po\n**Peso:** 3 lb (1,4 kg)",
+  "chaves": [
+   "hammer"
+  ]
+ },
+ {
+  "id": 974,
+  "nome": "Marreta (Hammer, sledge)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 2 po\n**Peso:** 10 lb (4,5 kg)",
+  "chaves": [
+   "sledge hammer"
+  ]
+ },
+ {
+  "id": 976,
+  "nome": "Ampulheta (Hourglass)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 25 po\n**Peso:** 1 lb (0,5 kg)",
+  "chaves": [
+   "hourglass"
+  ]
+ },
+ {
+  "id": 977,
+  "nome": "Armadilha de Caça (Hunting trap)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 5 po\n**Peso:** 25 lb (11,2 kg)\n\nCom uma ação, você arma um anel de aço dentado que se fecha quando uma criatura pisa na placa do centro. Uma corrente pesada o prende a algo imóvel, como uma árvore ou um cravo no chão.\n- Quem pisa faz um teste de resistência de Destreza CD 13. Se falhar, sofre 1d4 de dano de perfuração e para de se mover.\n- Até se soltar, só se move até onde a corrente alcança (em geral 3 pés, 0,9 m).\n- Com uma ação, a criatura presa, ou outra que a alcance, faz um teste de Força CD 13 para soltá-la. Cada falha causa 1 de dano de perfuração na criatura presa.",
+  "chaves": [
+   "hunting trap"
+  ]
+ },
+ {
+  "id": 978,
+  "nome": "Tinta, frasco de 1 onça (Ink (1 ounce bottle))",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 10 po",
+  "chaves": [
+   "ink"
+  ]
+ },
+ {
+  "id": 979,
+  "nome": "Caneta Tinteiro (Ink pen)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 2 pc",
+  "chaves": [
+   "ink pen"
+  ]
+ },
+ {
+  "id": 980,
+  "nome": "Jarro (Jug or pitcher)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 2 pc\n**Peso:** 4 lb (1,8 kg)",
+  "chaves": [
+   "jug or pitcher"
+  ]
+ },
+ {
+  "id": 981,
+  "nome": "Kit de Escalada (Climber's Kit)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 25 po\n**Peso:** 12 lb (5,4 kg)\n\nInclui pítons especiais, ponteiras para botas, luvas e um arnês. Com uma ação, você se ancora: não cai mais de 25 pés (7,5 m) do ponto da âncora, nem consegue escalar mais de 25 pés (7,5 m) além dele sem desfazê-la.",
+  "chaves": [
+   "climber's kit"
+  ]
+ },
+ {
+  "id": 982,
+  "nome": "Kit de Disfarce (Disguise Kit)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 25 po\n**Peso:** 3 lb (1,4 kg)\n\nCosméticos, tinta de cabelo e pequenos adereços para mudar a aparência. Com proficiência neste kit, você soma o bônus de proficiência aos testes de atributo para criar um disfarce visual.",
+  "chaves": [
+   "disguise kit"
+  ]
+ },
+ {
+  "id": 983,
+  "nome": "Kit de Falsificação (Forgery Kit)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 15 po\n**Peso:** 5 lb (2,2 kg)\n\nPapéis, pergaminhos, penas, tintas, selos, cera e folhas de ouro e prata para forjar documentos. Com proficiência neste kit, você soma o bônus de proficiência aos testes de atributo para criar a falsificação física de um documento.",
+  "chaves": [
+   "forgery kit"
+  ]
+ },
+ {
+  "id": 984,
+  "nome": "Kit de Herbalismo (Herbalism Kit)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 5 po\n**Peso:** 3 lb (1,4 kg)\n\nTesouras, pilão, bolsinhas e frascos para fazer remédios e poções. Com proficiência neste kit, você soma o bônus de proficiência aos testes de atributo para identificar ou aplicar ervas. A proficiência também é exigida para criar antídoto e poções de cura.",
+  "chaves": [
+   "herbalism kit"
+  ]
+ },
+ {
+  "id": 986,
+  "nome": "Kit de Refeição (Mess Kit)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 2 pp\n**Peso:** 1 lb (0,5 kg)\n\nCaixa de lata com copo e talheres simples. Ela se prende por um fecho: um lado serve de panela e o outro de prato ou tigela rasa.",
+  "chaves": [
+   "mess kit"
+  ]
+ },
+ {
+  "id": 987,
+  "nome": "Kit de Venenos (Poisoner's Kit)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 50 po\n**Peso:** 2 lb (0,9 kg)\n\nFrascos, substâncias e equipamento para criar venenos. Com proficiência neste kit, você soma o bônus de proficiência aos testes de atributo para criar ou usar venenos.",
+  "chaves": [
+   "poisoner's kit"
+  ]
+ },
+ {
+  "id": 988,
+  "nome": "Escada de Mão, 10 pés (Ladder (10-foot))",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 1 pp\n**Peso:** 25 lb (11,2 kg)",
+  "chaves": [
+   "ladder"
+  ]
+ },
+ {
+  "id": 989,
+  "nome": "Lamparina (Lamp)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 5 pp\n**Peso:** 1 lb (0,5 kg)\n\nEmite luz plena num raio de 15 pés (4,5 m) e penumbra por mais 30 pés (9 m). Queima por 6 horas com 1 frasco de óleo (cerca de meio litro).",
+  "chaves": [
+   "lamp"
+  ]
+ },
+ {
+  "id": 990,
+  "nome": "Lanterna Furta-Fogo (Lantern, bullseye)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 10 po\n**Peso:** 2 lb (0,9 kg)\n\nEmite luz plena num cone de 60 pés (18 m) e penumbra por mais 60 pés (18 m). Queima por 6 horas com 1 frasco de óleo (cerca de meio litro).",
+  "chaves": [
+   "bullseye lantern"
+  ]
+ },
+ {
+  "id": 991,
+  "nome": "Lanterna Coberta (Lantern, hooded)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 5 po\n**Peso:** 2 lb (0,9 kg)\n\nEmite luz plena num raio de 30 pés (9 m) e penumbra por mais 30 pés (9 m). Queima por 6 horas com 1 frasco de óleo (cerca de meio litro). Com uma ação, você baixa a cobertura e a luz vira penumbra num raio de 5 pés (1,5 m).",
+  "chaves": [
+   "hooded lantern"
+  ]
+ },
+ {
+  "id": 992,
+  "nome": "Saquinho de Areia (Little bag of sand)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 0 pc (sem preço próprio)\n\nSaquinho de areia. Costuma vir no pacote de estudioso.",
+  "chaves": [
+   "little bag of sand"
+  ]
+ },
+ {
+  "id": 993,
+  "nome": "Fechadura (Lock)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 10 po\n**Peso:** 1 lb (0,5 kg)\n\nVem com a chave. Sem ela, uma criatura proficiente com ferramentas de ladrão pode abri-la com um teste de Destreza CD 15. O Mestre pode decidir que há fechaduras melhores, mais caras.",
+  "chaves": [
+   "lock"
+  ]
+ },
+ {
+  "id": 994,
+  "nome": "Lupa (Magnifying glass)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 100 po\n\nServe para ver de perto objetos pequenos e para acender fogo no lugar de pederneira: exige luz tão forte quanto a do sol, material inflamável e cerca de 5 minutos.\nDá vantagem nos testes de atributo para avaliar ou inspecionar um item pequeno ou muito detalhado.",
+  "chaves": [
+   "magnifying glass"
+  ]
+ },
+ {
+  "id": 995,
+  "nome": "Algemas (Manacles)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 2 po\n**Peso:** 6 lb (2,7 kg)\n\nPrendem uma criatura Pequena ou Média.\n- Escapar: teste de Destreza CD 20.\n- Quebrar: teste de Força CD 20. As algemas têm 15 PV.\n- Vêm com 1 chave. Sem ela, uma criatura proficiente com ferramentas de ladrão pode abri-las com um teste de Destreza CD 15.",
+  "chaves": [
+   "manacles"
+  ]
+ },
+ {
+  "id": 996,
+  "nome": "Espelho de Aço (Mirror, steel)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 5 po\n**Peso:** 0,5 lb (0,23 kg)",
+  "chaves": [
+   "steel mirror"
+  ]
+ },
+ {
+  "id": 998,
+  "nome": "Papel, uma folha (Paper (one sheet))",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 2 pp",
+  "chaves": [
+   "paper"
+  ]
+ },
+ {
+  "id": 999,
+  "nome": "Pergaminho, uma folha (Parchment (one sheet))",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 1 pp",
+  "chaves": [
+   "parchment"
+  ]
+ },
+ {
+  "id": 1000,
+  "nome": "Perfume, frasco (Perfume (vial))",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 5 po",
+  "chaves": [
+   "perfume"
+  ]
+ },
+ {
+  "id": 1001,
+  "nome": "Picareta de Minerador (Pick, miner's)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 2 po\n**Peso:** 10 lb (4,5 kg)",
+  "chaves": [
+   "miner's pick"
+  ]
+ },
+ {
+  "id": 1002,
+  "nome": "Píton (Piton)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 5 pc\n**Peso:** 0,25 lb (0,11 kg)",
+  "chaves": [
+   "piton",
+   "pitão de escalada"
+  ]
+ },
+ {
+  "id": 1003,
+  "nome": "Veneno Básico, frasco (Poison, basic (vial))",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 100 po\n\nCom uma ação, você cobre com o veneno uma arma cortante ou perfurante, ou até 3 munições. A criatura atingida faz um teste de resistência de Constituição CD 10; se falhar, sofre 1d4 de dano de veneno. Depois de aplicado, dura 1 minuto antes de secar.",
+  "chaves": [
+   "poison, basic"
+  ]
+ },
+ {
+  "id": 1004,
+  "nome": "Vara, 10 pés (Pole (10-foot))",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 5 pc\n**Peso:** 7 lb (3,1 kg)",
+  "chaves": [
+   "pole"
+  ]
+ },
+ {
+  "id": 1005,
+  "nome": "Panela de Ferro (Pot, iron)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 2 po\n**Peso:** 10 lb (4,5 kg)",
+  "chaves": [
+   "iron pot"
+  ]
+ },
+ {
+  "id": 1006,
+  "nome": "Algibeira (Pouch)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 5 pp\n**Peso:** 1 lb (0,5 kg)\n\nDe pano ou couro, leva até 20 balas de funda ou 50 agulhas de zarabatana, entre outras coisas. A versão com divisórias para componentes de magia é a bolsa de componentes, item à parte.",
+  "chaves": [
+   "pouch"
+  ]
+ },
+ {
+  "id": 1007,
+  "nome": "Aljava (Quiver)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 1 po\n**Peso:** 1 lb (0,5 kg)\n\nLeva até 20 flechas.",
+  "chaves": [
+   "quiver"
+  ]
+ },
+ {
+  "id": 1008,
+  "nome": "Aríete Portátil (Ram, portable)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 4 po\n**Peso:** 35 lb (15,8 kg)\n\nServe para derrubar portas: você recebe +4 no teste de Força. Outro personagem pode ajudar, o que lhe dá vantagem no teste.",
+  "chaves": [
+   "portable ram"
+  ]
+ },
+ {
+  "id": 1009,
+  "nome": "Rações de Viagem, 1 dia (Rations (1 day))",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 5 pp\n**Peso:** 2 lb (0,9 kg)\n\nComida seca para viagens longas: carne-seca, frutas secas, biscoito duro e castanhas.",
+  "chaves": [
+   "rations"
+  ]
+ },
+ {
+  "id": 1010,
+  "nome": "Relicário (Reliquary)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 5 po\n**Peso:** 2 lb (0,9 kg)\n\nSímbolo que representa um deus ou panteão: um amuleto, um emblema gravado no escudo ou uma caixinha com um fragmento de relíquia. Clérigo e Paladino podem usá-lo como foco de conjuração. Para isso, é preciso segurá-lo na mão, usá-lo à vista ou levá-lo no escudo.",
+  "chaves": [
+   "reliquary"
+  ]
+ },
+ {
+  "id": 1011,
+  "nome": "Robe (Robes)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 1 po\n**Peso:** 4 lb (1,8 kg)",
+  "chaves": [
+   "robes"
+  ]
+ },
+ {
+  "id": 1012,
+  "nome": "Corda de Cânhamo, 50 pés (Rope, hempen (50 feet))",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 1 po\n**Peso:** 10 lb (4,5 kg)\n\nTem 2 PV e pode ser arrebentada com um teste de Força CD 17.",
+  "chaves": [
+   "rope, hempen"
+  ]
+ },
+ {
+  "id": 1013,
+  "nome": "Corda de Seda, 50 pés (Rope, silk (50 feet))",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 10 po\n**Peso:** 5 lb (2,2 kg)\n\nTem 2 PV e pode ser arrebentada com um teste de Força CD 17.",
+  "chaves": [
+   "rope, silk"
+  ]
+ },
+ {
+  "id": 1014,
+  "nome": "Saco (Sack)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 1 pc\n**Peso:** 0,5 lb (0,23 kg)",
+  "chaves": [
+   "sack"
+  ]
+ },
+ {
+  "id": 1015,
+  "nome": "Balança de Mercador (Scale, merchant's)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 5 po\n**Peso:** 3 lb (1,4 kg)\n\nBalança pequena com pratos e pesos de até 2 lb (0,9 kg). Mede o peso exato de objetos pequenos, como metais preciosos e mercadorias, para ajudar a saber quanto valem.",
+  "chaves": [
+   "merchant's scale",
+   "balança"
+  ]
+ },
+ {
+  "id": 1016,
+  "nome": "Cera para Lacre (Sealing wax)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 5 pp",
+  "chaves": [
+   "sealing wax"
+  ]
+ },
+ {
+  "id": 1017,
+  "nome": "Pá (Shovel)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 2 po\n**Peso:** 5 lb (2,2 kg)",
+  "chaves": [
+   "shovel"
+  ]
+ },
+ {
+  "id": 1018,
+  "nome": "Apito (Signal whistle)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 5 pc",
+  "chaves": [
+   "signal whistle"
+  ]
+ },
+ {
+  "id": 1019,
+  "nome": "Anel de Sinete (Signet ring)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 5 po",
+  "chaves": [
+   "signet ring"
+  ]
+ },
+ {
+  "id": 1020,
+  "nome": "Faca Pequena (Small knife)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 0 pc (sem preço próprio)\n\nFaca pequena. Costuma vir no pacote de estudioso.",
+  "chaves": [
+   "small knife"
+  ]
+ },
+ {
+  "id": 1021,
+  "nome": "Sabão (Soap)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 2 pc",
+  "chaves": [
+   "soap"
+  ]
+ },
+ {
+  "id": 1023,
+  "nome": "Cravos de Ferro, 10 (Spike, iron)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 1 po por 10 cravos\n**Peso:** 5 lb (2,2 kg)",
+  "chaves": [
+   "iron spike"
+  ]
+ },
+ {
+  "id": 1024,
+  "nome": "Luneta (Spyglass)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 1.000 po\n**Peso:** 1 lb (0,5 kg)\n\nObjetos vistos por ela aparecem com o dobro do tamanho.",
+  "chaves": [
+   "spyglass"
+  ]
+ },
+ {
+  "id": 1025,
+  "nome": "Barbante, 10 pés (String (10 feet))",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 0 pc (sem preço próprio)\n\nBarbante de 10 pés (3 m). Costuma vir no pacote de assaltante.",
+  "chaves": [
+   "string"
+  ]
+ },
+ {
+  "id": 1026,
+  "nome": "Tenda para Duas Pessoas (Tent, two-person)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 2 po\n**Peso:** 20 lb (9 kg)\n\nAbrigo de lona simples e portátil, para duas pessoas.",
+  "chaves": [
+   "two-person tent"
+  ]
+ },
+ {
+  "id": 1027,
+  "nome": "Caixa de Fogo (Tinderbox)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 5 pp\n**Peso:** 1 lb (0,5 kg)\n\nTraz pederneira, aço e material inflamável. Acender uma tocha, ou outra coisa com bastante combustível exposto, leva uma ação. Acender qualquer outro fogo leva 1 minuto.",
+  "chaves": [
+   "tinderbox",
+   "isqueiro",
+   "pederneira"
+  ]
+ },
+ {
+  "id": 1028,
+  "nome": "Tocha (Torch)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 1 pc\n**Peso:** 1 lb (0,5 kg)\n\nQueima por 1 hora: luz plena num raio de 20 pés (6 m) e penumbra por mais 20 pés (6 m). Se você acertar um ataque corpo a corpo com ela acesa, causa 1 de dano de fogo.",
+  "chaves": [
+   "torch"
+  ]
+ },
+ {
+  "id": 1029,
+  "nome": "Vestes Religiosas (Vestments)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 0 pc (sem preço próprio)\n\nRoupa religiosa. Costuma vir no pacote de sacerdote.",
+  "chaves": [
+   "vestments"
+  ]
+ },
+ {
+  "id": 1030,
+  "nome": "Frasco Pequeno (Vial)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 1 po",
+  "chaves": [
+   "vial"
+  ]
+ },
+ {
+  "id": 1031,
+  "nome": "Odre (Waterskin)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 2 pp\n**Peso:** 5 lb (2,2 kg)",
+  "chaves": [
+   "waterskin",
+   "cantil"
+  ]
+ },
+ {
+  "id": 1032,
+  "nome": "Pedra de Amolar (Whetstone)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 1 pc\n**Peso:** 1 lb (0,5 kg)",
+  "chaves": [
+   "whetstone"
+  ]
+ },
+ {
+  "id": 1033,
+  "nome": "Pacote de Assaltante (Burglar's Pack)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 16 po\n\n**Conteúdo:** mochila, 1.000 esferas de metal, 10 pés (3 m) de barbante, sino, 5 velas, pé de cabra, martelo, 10 pítons, lanterna coberta, 2 frascos de óleo, 5 dias de rações, caixa de fogo, cantil, 50 pés (15 m) de corda de cânhamo.",
+  "chaves": [
+   "burglar's pack"
+  ]
+ },
+ {
+  "id": 1034,
+  "nome": "Pacote de Diplomata (Diplomat's Pack)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 39 po\n\n**Conteúdo:** baú, 2 estojos para mapas, roupas finas, tinta, caneta, lamparina, 2 frascos de óleo, 5 folhas de papel, perfume, cera de lacre, sabão.",
+  "chaves": [
+   "diplomat's pack"
+  ]
+ },
+ {
+  "id": 1035,
+  "nome": "Pacote de Masmorra (Dungeoneer's Pack)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 12 po\n\n**Conteúdo:** mochila, pé de cabra, martelo, 10 pítons, 10 tochas, caixa de fogo, 10 dias de rações, cantil, 50 pés de corda de cânhamo.",
+  "chaves": [
+   "dungeoneer's pack",
+   "pacote de explorador de masmorras"
+  ]
+ },
+ {
+  "id": 1036,
+  "nome": "Pacote de Artista (Entertainer's Pack)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 40 po\n\n**Conteúdo:** mochila, saco de dormir, 2 fantasias, 5 velas, 5 dias de rações, cantil, kit de disfarce.",
+  "chaves": [
+   "entertainer's pack"
+  ]
+ },
+ {
+  "id": 1037,
+  "nome": "Pacote de Aventureiro (Explorer's Pack)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 10 po\n\n**Conteúdo:** mochila, saco de dormir, kit de refeição, caixa de fogo, 10 tochas, 10 dias de rações, cantil, 50 pés de corda de cânhamo.",
+  "chaves": [
+   "explorer's pack",
+   "pacote de explorador"
+  ]
+ },
+ {
+  "id": 1038,
+  "nome": "Pacote de Sacerdote (Priest's Pack)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 19 po\n\n**Conteúdo:** mochila, cobertor, 10 velas, caixa de fogo, caixa de esmolas, 2 blocos de incenso, incensário, vestimentas, 2 dias de rações, cantil.",
+  "chaves": [
+   "priest's pack"
+  ]
+ },
+ {
+  "id": 1039,
+  "nome": "Pacote de Estudioso (Scholar's Pack)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Equipamento de aventura\n**Custo:** 40 po\n\n**Conteúdo:** mochila, livro de estudo, tinta, caneta, 10 folhas de pergaminho, saquinho de areia, faca pequena.",
+  "chaves": [
+   "scholar's pack"
+  ]
+ },
+ {
+  "id": 1040,
+  "nome": "Suprimentos de Alquimista (Alchemist's Supplies)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Ferramenta\n**Custo:** 50 po\n**Peso:** 8 lb (3,6 kg)\n\nFerramentas de um ofício. Com proficiência nelas, você soma o bônus de proficiência aos testes de atributo feitos com as ferramentas desse ofício. Cada tipo exige uma proficiência separada.",
+  "chaves": [
+   "alchemist's supplies"
+  ]
+ },
+ {
+  "id": 1041,
+  "nome": "Suprimentos de Cervejeiro (Brewer's Supplies)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Ferramenta\n**Custo:** 20 po\n**Peso:** 9 lb (4 kg)\n\nFerramentas de um ofício. Com proficiência nelas, você soma o bônus de proficiência aos testes de atributo feitos com as ferramentas desse ofício. Cada tipo exige uma proficiência separada.",
+  "chaves": [
+   "brewer's supplies"
+  ]
+ },
+ {
+  "id": 1042,
+  "nome": "Suprimentos de Calígrafo (Calligrapher's Supplies)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Ferramenta\n**Custo:** 10 po\n**Peso:** 5 lb (2,2 kg)\n\nFerramentas de um ofício. Com proficiência nelas, você soma o bônus de proficiência aos testes de atributo feitos com as ferramentas desse ofício. Cada tipo exige uma proficiência separada.",
+  "chaves": [
+   "calligrapher's supplies"
+  ]
+ },
+ {
+  "id": 1043,
+  "nome": "Ferramentas de Carpinteiro (Carpenter's Tools)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Ferramenta\n**Custo:** 8 po\n**Peso:** 6 lb (2,7 kg)\n\nFerramentas de um ofício. Com proficiência nelas, você soma o bônus de proficiência aos testes de atributo feitos com as ferramentas desse ofício. Cada tipo exige uma proficiência separada.",
+  "chaves": [
+   "carpenter's tools"
+  ]
+ },
+ {
+  "id": 1044,
+  "nome": "Ferramentas de Cartógrafo (Cartographer's Tools)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Ferramenta\n**Custo:** 15 po\n**Peso:** 6 lb (2,7 kg)\n\nFerramentas de um ofício. Com proficiência nelas, você soma o bônus de proficiência aos testes de atributo feitos com as ferramentas desse ofício. Cada tipo exige uma proficiência separada.",
+  "chaves": [
+   "cartographer's tools"
+  ]
+ },
+ {
+  "id": 1045,
+  "nome": "Ferramentas de Sapateiro (Cobbler's Tools)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Ferramenta\n**Custo:** 5 po\n**Peso:** 5 lb (2,2 kg)\n\nFerramentas de um ofício. Com proficiência nelas, você soma o bônus de proficiência aos testes de atributo feitos com as ferramentas desse ofício. Cada tipo exige uma proficiência separada.",
+  "chaves": [
+   "cobbler's tools"
+  ]
+ },
+ {
+  "id": 1046,
+  "nome": "Utensílios de Cozinheiro (Cook's utensils)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Ferramenta\n**Custo:** 1 po\n**Peso:** 8 lb (3,6 kg)\n\nFerramentas de um ofício. Com proficiência nelas, você soma o bônus de proficiência aos testes de atributo feitos com as ferramentas desse ofício. Cada tipo exige uma proficiência separada.",
+  "chaves": [
+   "cook's utensils"
+  ]
+ },
+ {
+  "id": 1047,
+  "nome": "Ferramentas de Vidreiro (Glassblower's Tools)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Ferramenta\n**Custo:** 30 po\n**Peso:** 5 lb (2,2 kg)\n\nFerramentas de um ofício. Com proficiência nelas, você soma o bônus de proficiência aos testes de atributo feitos com as ferramentas desse ofício. Cada tipo exige uma proficiência separada.",
+  "chaves": [
+   "glassblower's tools"
+  ]
+ },
+ {
+  "id": 1048,
+  "nome": "Ferramentas de Joalheiro (Jeweler's Tools)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Ferramenta\n**Custo:** 25 po\n**Peso:** 2 lb (0,9 kg)\n\nFerramentas de um ofício. Com proficiência nelas, você soma o bônus de proficiência aos testes de atributo feitos com as ferramentas desse ofício. Cada tipo exige uma proficiência separada.",
+  "chaves": [
+   "jeweler's tools"
+  ]
+ },
+ {
+  "id": 1049,
+  "nome": "Ferramentas de Coureiro (Leatherworker's Tools)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Ferramenta\n**Custo:** 5 po\n**Peso:** 5 lb (2,2 kg)\n\nFerramentas de um ofício. Com proficiência nelas, você soma o bônus de proficiência aos testes de atributo feitos com as ferramentas desse ofício. Cada tipo exige uma proficiência separada.",
+  "chaves": [
+   "leatherworker's tools"
+  ]
+ },
+ {
+  "id": 1050,
+  "nome": "Ferramentas de Pedreiro (Mason's Tools)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Ferramenta\n**Custo:** 10 po\n**Peso:** 8 lb (3,6 kg)\n\nFerramentas de um ofício. Com proficiência nelas, você soma o bônus de proficiência aos testes de atributo feitos com as ferramentas desse ofício. Cada tipo exige uma proficiência separada.",
+  "chaves": [
+   "mason's tools"
+  ]
+ },
+ {
+  "id": 1051,
+  "nome": "Suprimentos de Pintor (Painter's Supplies)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Ferramenta\n**Custo:** 10 po\n**Peso:** 5 lb (2,2 kg)\n\nFerramentas de um ofício. Com proficiência nelas, você soma o bônus de proficiência aos testes de atributo feitos com as ferramentas desse ofício. Cada tipo exige uma proficiência separada.",
+  "chaves": [
+   "painter's supplies"
+  ]
+ },
+ {
+  "id": 1052,
+  "nome": "Ferramentas de Oleiro (Potter's Tools)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Ferramenta\n**Custo:** 10 po\n**Peso:** 3 lb (1,4 kg)\n\nFerramentas de um ofício. Com proficiência nelas, você soma o bônus de proficiência aos testes de atributo feitos com as ferramentas desse ofício. Cada tipo exige uma proficiência separada.",
+  "chaves": [
+   "potter's tools"
+  ]
+ },
+ {
+  "id": 1053,
+  "nome": "Ferramentas de Ferreiro (Smith's Tools)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Ferramenta\n**Custo:** 20 po\n**Peso:** 8 lb (3,6 kg)\n\nFerramentas de um ofício. Com proficiência nelas, você soma o bônus de proficiência aos testes de atributo feitos com as ferramentas desse ofício. Cada tipo exige uma proficiência separada.",
+  "chaves": [
+   "smith's tools"
+  ]
+ },
+ {
+  "id": 1054,
+  "nome": "Ferramentas de Funileiro (Tinker's Tools)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Ferramenta\n**Custo:** 50 po\n**Peso:** 10 lb (4,5 kg)\n\nFerramentas de um ofício. Com proficiência nelas, você soma o bônus de proficiência aos testes de atributo feitos com as ferramentas desse ofício. Cada tipo exige uma proficiência separada.",
+  "chaves": [
+   "tinker's tools"
+  ]
+ },
+ {
+  "id": 1055,
+  "nome": "Ferramentas de Tecelão (Weaver's Tools)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Ferramenta\n**Custo:** 1 po\n**Peso:** 5 lb (2,2 kg)\n\nFerramentas de um ofício. Com proficiência nelas, você soma o bônus de proficiência aos testes de atributo feitos com as ferramentas desse ofício. Cada tipo exige uma proficiência separada.",
+  "chaves": [
+   "weaver's tools"
+  ]
+ },
+ {
+  "id": 1056,
+  "nome": "Ferramentas de Entalhador (Woodcarver's Tools)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Ferramenta\n**Custo:** 1 po\n**Peso:** 5 lb (2,2 kg)\n\nFerramentas de um ofício. Com proficiência nelas, você soma o bônus de proficiência aos testes de atributo feitos com as ferramentas desse ofício. Cada tipo exige uma proficiência separada.",
+  "chaves": [
+   "woodcarver's tools"
+  ]
+ },
+ {
+  "id": 1057,
+  "nome": "Jogo de Dados (Dice Set)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Ferramenta\n**Custo:** 1 pp\n\nCom proficiência neste jogo, você soma o bônus de proficiência aos testes de atributo para jogá-lo. Cada tipo de jogo exige uma proficiência separada.",
+  "chaves": [
+   "dice set"
+  ]
+ },
+ {
+  "id": 1058,
+  "nome": "Baralho (Playing Card Set)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Ferramenta\n**Custo:** 5 pp\n\nCom proficiência neste jogo, você soma o bônus de proficiência aos testes de atributo para jogá-lo. Cada tipo de jogo exige uma proficiência separada.",
+  "chaves": [
+   "playing card set"
+  ]
+ },
+ {
+  "id": 1059,
+  "nome": "Gaita de Foles (Bagpipes)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Ferramenta\n**Custo:** 30 po\n**Peso:** 6 lb (2,7 kg)\n\nCom proficiência neste instrumento, você soma o bônus de proficiência aos testes de atributo para tocá-lo. O Bardo pode usá-lo como foco de conjuração. Cada instrumento exige uma proficiência separada.",
+  "chaves": [
+   "bagpipes"
+  ]
+ },
+ {
+  "id": 1060,
+  "nome": "Tambor (Drum)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Ferramenta\n**Custo:** 6 po\n**Peso:** 3 lb (1,4 kg)\n\nCom proficiência neste instrumento, você soma o bônus de proficiência aos testes de atributo para tocá-lo. O Bardo pode usá-lo como foco de conjuração. Cada instrumento exige uma proficiência separada.",
+  "chaves": [
+   "drum"
+  ]
+ },
+ {
+  "id": 1061,
+  "nome": "Dulcimer (Dulcimer)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Ferramenta\n**Custo:** 25 po\n**Peso:** 10 lb (4,5 kg)\n\nCom proficiência neste instrumento, você soma o bônus de proficiência aos testes de atributo para tocá-lo. O Bardo pode usá-lo como foco de conjuração. Cada instrumento exige uma proficiência separada.",
+  "chaves": [
+   "dulcimer"
+  ]
+ },
+ {
+  "id": 1062,
+  "nome": "Flauta (Flute)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Ferramenta\n**Custo:** 2 po\n**Peso:** 1 lb (0,5 kg)\n\nCom proficiência neste instrumento, você soma o bônus de proficiência aos testes de atributo para tocá-lo. O Bardo pode usá-lo como foco de conjuração. Cada instrumento exige uma proficiência separada.",
+  "chaves": [
+   "flute"
+  ]
+ },
+ {
+  "id": 1063,
+  "nome": "Alaúde (Lute)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Ferramenta\n**Custo:** 35 po\n**Peso:** 2 lb (0,9 kg)\n\nCom proficiência neste instrumento, você soma o bônus de proficiência aos testes de atributo para tocá-lo. O Bardo pode usá-lo como foco de conjuração. Cada instrumento exige uma proficiência separada.",
+  "chaves": [
+   "lute"
+  ]
+ },
+ {
+  "id": 1064,
+  "nome": "Lira (Lyre)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Ferramenta\n**Custo:** 30 po\n**Peso:** 2 lb (0,9 kg)\n\nCom proficiência neste instrumento, você soma o bônus de proficiência aos testes de atributo para tocá-lo. O Bardo pode usá-lo como foco de conjuração. Cada instrumento exige uma proficiência separada.",
+  "chaves": [
+   "lyre"
+  ]
+ },
+ {
+  "id": 1065,
+  "nome": "Trompa (Horn)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Ferramenta\n**Custo:** 3 po\n**Peso:** 2 lb (0,9 kg)\n\nCom proficiência neste instrumento, você soma o bônus de proficiência aos testes de atributo para tocá-lo. O Bardo pode usá-lo como foco de conjuração. Cada instrumento exige uma proficiência separada.",
+  "chaves": [
+   "horn"
+  ]
+ },
+ {
+  "id": 1066,
+  "nome": "Flauta de Pã (Pan flute)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Ferramenta\n**Custo:** 12 po\n**Peso:** 2 lb (0,9 kg)\n\nCom proficiência neste instrumento, você soma o bônus de proficiência aos testes de atributo para tocá-lo. O Bardo pode usá-lo como foco de conjuração. Cada instrumento exige uma proficiência separada.",
+  "chaves": [
+   "pan flute"
+  ]
+ },
+ {
+  "id": 1067,
+  "nome": "Charamela (Shawm)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Ferramenta\n**Custo:** 2 po\n**Peso:** 1 lb (0,5 kg)\n\nCom proficiência neste instrumento, você soma o bônus de proficiência aos testes de atributo para tocá-lo. O Bardo pode usá-lo como foco de conjuração. Cada instrumento exige uma proficiência separada.",
+  "chaves": [
+   "shawm"
+  ]
+ },
+ {
+  "id": 1068,
+  "nome": "Viola (Viol)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Ferramenta\n**Custo:** 30 po\n**Peso:** 1 lb (0,5 kg)\n\nCom proficiência neste instrumento, você soma o bônus de proficiência aos testes de atributo para tocá-lo. O Bardo pode usá-lo como foco de conjuração. Cada instrumento exige uma proficiência separada.",
+  "chaves": [
+   "viol"
+  ]
+ },
+ {
+  "id": 1069,
+  "nome": "Ferramentas de Navegador (Navigator's Tools)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Ferramenta\n**Custo:** 25 po\n**Peso:** 2 lb (0,9 kg)\n\nInstrumentos para navegar no mar. Com proficiência, você traça a rota de um navio, segue cartas náuticas e soma o bônus de proficiência aos testes de atributo para não se perder no mar.",
+  "chaves": [
+   "navigator's tools"
+  ]
+ },
+ {
+  "id": 1071,
+  "nome": "Camelo (Camel)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Montaria ou veículo\n**Custo:** 50 po",
+  "chaves": [
+   "camel"
+  ]
+ },
+ {
+  "id": 1072,
+  "nome": "Burro (Donkey)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Montaria ou veículo\n**Custo:** 8 po",
+  "chaves": [
+   "donkey"
+  ]
+ },
+ {
+  "id": 1073,
+  "nome": "Mula (Mule)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Montaria ou veículo\n**Custo:** 8 po",
+  "chaves": [
+   "mule"
+  ]
+ },
+ {
+  "id": 1074,
+  "nome": "Elefante (Elephant)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Montaria ou veículo\n**Custo:** 200 po",
+  "chaves": [
+   "elephant"
+  ]
+ },
+ {
+  "id": 1075,
+  "nome": "Cavalo de Carga (Horse, draft)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Montaria ou veículo\n**Custo:** 50 po",
+  "chaves": [
+   "draft horse"
+  ]
+ },
+ {
+  "id": 1076,
+  "nome": "Cavalo de Montaria (Horse, riding)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Montaria ou veículo\n**Custo:** 75 po",
+  "chaves": [
+   "riding horse"
+  ]
+ },
+ {
+  "id": 1077,
+  "nome": "Mastim (Mastiff)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Montaria ou veículo\n**Custo:** 25 po",
+  "chaves": [
+   "mastiff"
+  ]
+ },
+ {
+  "id": 1078,
+  "nome": "Pônei (Pony)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Montaria ou veículo\n**Custo:** 30 po",
+  "chaves": [
+   "pony"
+  ]
+ },
+ {
+  "id": 1079,
+  "nome": "Cavalo de Guerra (Warhorse)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Montaria ou veículo\n**Custo:** 400 po",
+  "chaves": [
+   "warhorse"
+  ]
+ },
+ {
+  "id": 1080,
+  "nome": "Barda Acolchoada (Barding: Padded)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Montaria ou veículo\n**Custo:** 20 po\n**Peso:** 16 lb (7,2 kg)\n\nArmadura para proteger cabeça, pescoço, peito e corpo de um animal. Qualquer armadura da tabela pode ser comprada como barda: custa quatro vezes a versão humanoide e pesa o dobro.",
+  "chaves": [
+   "barding: padded"
+  ]
+ },
+ {
+  "id": 1081,
+  "nome": "Barda de Couro (Barding: Leather)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Montaria ou veículo\n**Custo:** 40 po\n**Peso:** 20 lb (9 kg)\n\nArmadura para proteger cabeça, pescoço, peito e corpo de um animal. Qualquer armadura da tabela pode ser comprada como barda: custa quatro vezes a versão humanoide e pesa o dobro.",
+  "chaves": [
+   "barding: leather"
+  ]
+ },
+ {
+  "id": 1082,
+  "nome": "Barda de Couro Batido (Barding: Studded Leather)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Montaria ou veículo\n**Custo:** 180 po\n**Peso:** 26 lb (11,7 kg)\n\nArmadura para proteger cabeça, pescoço, peito e corpo de um animal. Qualquer armadura da tabela pode ser comprada como barda: custa quatro vezes a versão humanoide e pesa o dobro.",
+  "chaves": [
+   "barding: studded leather"
+  ]
+ },
+ {
+  "id": 1083,
+  "nome": "Barda de Peles (Barding: Hide)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Montaria ou veículo\n**Custo:** 40 po\n**Peso:** 24 lb (10,8 kg)\n\nArmadura para proteger cabeça, pescoço, peito e corpo de um animal. Qualquer armadura da tabela pode ser comprada como barda: custa quatro vezes a versão humanoide e pesa o dobro.",
+  "chaves": [
+   "barding: hide"
+  ]
+ },
+ {
+  "id": 1084,
+  "nome": "Barda, Camisão de Malha (Barding: Chain shirt)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Montaria ou veículo\n**Custo:** 200 po\n**Peso:** 40 lb (18 kg)\n\nArmadura para proteger cabeça, pescoço, peito e corpo de um animal. Qualquer armadura da tabela pode ser comprada como barda: custa quatro vezes a versão humanoide e pesa o dobro.",
+  "chaves": [
+   "barding: chain shirt"
+  ]
+ },
+ {
+  "id": 1085,
+  "nome": "Barda, Brunea (Barding: Scale mail)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Montaria ou veículo\n**Custo:** 200 po\n**Peso:** 90 lb (40,5 kg)\n\nArmadura para proteger cabeça, pescoço, peito e corpo de um animal. Qualquer armadura da tabela pode ser comprada como barda: custa quatro vezes a versão humanoide e pesa o dobro.",
+  "chaves": [
+   "barding: scale mail"
+  ]
+ },
+ {
+  "id": 1086,
+  "nome": "Barda, Peitoral (Barding: Breastplate)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Montaria ou veículo\n**Custo:** 1.600 po\n**Peso:** 40 lb (18 kg)\n\nArmadura para proteger cabeça, pescoço, peito e corpo de um animal. Qualquer armadura da tabela pode ser comprada como barda: custa quatro vezes a versão humanoide e pesa o dobro.",
+  "chaves": [
+   "barding: breastplate"
+  ]
+ },
+ {
+  "id": 1087,
+  "nome": "Barda, Meia-Armadura (Barding: Half plate)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Montaria ou veículo\n**Custo:** 3.000 po\n**Peso:** 80 lb (36 kg)\n\nArmadura para proteger cabeça, pescoço, peito e corpo de um animal. Qualquer armadura da tabela pode ser comprada como barda: custa quatro vezes a versão humanoide e pesa o dobro.",
+  "chaves": [
+   "barding: half plate"
+  ]
+ },
+ {
+  "id": 1088,
+  "nome": "Barda, Cota de Anéis (Barding: Ring mail)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Montaria ou veículo\n**Custo:** 120 po (4 × 30 po; a base de dados do SRD traz 12 po, por engano)\n**Peso:** 80 lb (36 kg)\n\nArmadura para proteger cabeça, pescoço, peito e corpo de um animal. Qualquer armadura da tabela pode ser comprada como barda: custa quatro vezes a versão humanoide e pesa o dobro.",
+  "chaves": [
+   "barding: ring mail"
+  ]
+ },
+ {
+  "id": 1089,
+  "nome": "Barda, Cota de Malha (Barding: Chain mail)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Montaria ou veículo\n**Custo:** 300 po\n**Peso:** 110 lb (49,5 kg)\n\nArmadura para proteger cabeça, pescoço, peito e corpo de um animal. Qualquer armadura da tabela pode ser comprada como barda: custa quatro vezes a versão humanoide e pesa o dobro.",
+  "chaves": [
+   "barding: chain mail"
+  ]
+ },
+ {
+  "id": 1090,
+  "nome": "Barda, Cota de Talas (Barding: Splint)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Montaria ou veículo\n**Custo:** 800 po\n**Peso:** 120 lb (54 kg)\n\nArmadura para proteger cabeça, pescoço, peito e corpo de um animal. Qualquer armadura da tabela pode ser comprada como barda: custa quatro vezes a versão humanoide e pesa o dobro.",
+  "chaves": [
+   "barding: splint"
+  ]
+ },
+ {
+  "id": 1091,
+  "nome": "Barda de Placas (Barding: Plate)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Montaria ou veículo\n**Custo:** 6.000 po\n**Peso:** 130 lb (58,5 kg)\n\nArmadura para proteger cabeça, pescoço, peito e corpo de um animal. Qualquer armadura da tabela pode ser comprada como barda: custa quatro vezes a versão humanoide e pesa o dobro.",
+  "chaves": [
+   "barding: plate"
+  ]
+ },
+ {
+  "id": 1092,
+  "nome": "Freio e Rédeas (Bit and bridle)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Montaria ou veículo\n**Custo:** 2 po\n**Peso:** 1 lb (0,5 kg)",
+  "chaves": [
+   "bit and bridle"
+  ]
+ },
+ {
+  "id": 1093,
+  "nome": "Carruagem (Carriage)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Montaria ou veículo\n**Custo:** 100 po\n**Peso:** 600 lb (270 kg)",
+  "chaves": [
+   "carriage"
+  ]
+ },
+ {
+  "id": 1094,
+  "nome": "Carroça (Cart)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Montaria ou veículo\n**Custo:** 15 po\n**Peso:** 200 lb (90 kg)",
+  "chaves": [
+   "cart"
+  ]
+ },
+ {
+  "id": 1095,
+  "nome": "Biga (Chariot)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Montaria ou veículo\n**Custo:** 250 po\n**Peso:** 100 lb (45 kg)",
+  "chaves": [
+   "chariot"
+  ]
+ },
+ {
+  "id": 1096,
+  "nome": "Ração para Animais, 1 dia (Animal Feed (1 day))",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Montaria ou veículo\n**Custo:** 5 pc\n**Peso:** 10 lb (4,5 kg)",
+  "chaves": [
+   "animal feed"
+  ]
+ },
+ {
+  "id": 1097,
+  "nome": "Sela Exótica (Saddle, Exotic)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Montaria ou veículo\n**Custo:** 60 po\n**Peso:** 40 lb (18 kg); a base de dados do SRD traz 50 lb, por engano\n\nÉ exigida para montar qualquer animal aquático ou voador.",
+  "chaves": [
+   "exotic saddle"
+  ]
+ },
+ {
+  "id": 1098,
+  "nome": "Sela Militar (Saddle, Military)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Montaria ou veículo\n**Custo:** 20 po\n**Peso:** 30 lb (13,5 kg)\n\nFirma o cavaleiro durante a batalha: dá vantagem nos testes para continuar montado.",
+  "chaves": [
+   "military saddle"
+  ]
+ },
+ {
+  "id": 1099,
+  "nome": "Sela de Carga (Saddle, Pack)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Montaria ou veículo\n**Custo:** 5 po\n**Peso:** 15 lb (6,8 kg)",
+  "chaves": [
+   "pack saddle"
+  ]
+ },
+ {
+  "id": 1100,
+  "nome": "Sela de Montaria (Saddle, Riding)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Montaria ou veículo\n**Custo:** 10 po\n**Peso:** 25 lb (11,2 kg)",
+  "chaves": [
+   "riding saddle"
+  ]
+ },
+ {
+  "id": 1101,
+  "nome": "Alforjes (Saddlebags)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Montaria ou veículo\n**Custo:** 4 po\n**Peso:** 8 lb (3,6 kg)",
+  "chaves": [
+   "saddlebags"
+  ]
+ },
+ {
+  "id": 1102,
+  "nome": "Trenó (Sled)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Montaria ou veículo\n**Custo:** 20 po\n**Peso:** 300 lb (135 kg)",
+  "chaves": [
+   "sled"
+  ]
+ },
+ {
+  "id": 1103,
+  "nome": "Estábulo, 1 dia (Stabling (1 day))",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Montaria ou veículo\n**Custo:** 5 pp",
+  "chaves": [
+   "stabling"
+  ]
+ },
+ {
+  "id": 1104,
+  "nome": "Carroção (Wagon)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Montaria ou veículo\n**Custo:** 35 po\n**Peso:** 400 lb (180 kg)",
+  "chaves": [
+   "wagon"
+  ]
+ },
+ {
+  "id": 1105,
+  "nome": "Galé (Galley)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Montaria ou veículo\n**Custo:** 30.000 po",
+  "chaves": [
+   "galley"
+  ]
+ },
+ {
+  "id": 1106,
+  "nome": "Barco de Quilha (Keelboat)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Montaria ou veículo\n**Custo:** 3.000 po\n\nUsado em lagos e rios. Descendo o rio, some a velocidade da correnteza (em geral 3 milhas, ou 4,8 km, por hora) à do barco. Não dá para remar contra uma correnteza forte, mas animais de carga na margem podem puxá-lo rio acima. Um barco a remo pesa 100 lb (45 kg), caso precisem carregá-lo por terra.",
+  "chaves": [
+   "keelboat"
+  ]
+ },
+ {
+  "id": 1107,
+  "nome": "Dracar (Longship)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Montaria ou veículo\n**Custo:** 10.000 po",
+  "chaves": [
+   "longship"
+  ]
+ },
+ {
+  "id": 1108,
+  "nome": "Barco a Remo (Rowboat)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Montaria ou veículo\n**Custo:** 50 po\n\nUsado em lagos e rios. Descendo o rio, some a velocidade da correnteza (em geral 3 milhas, ou 4,8 km, por hora) à do barco. Não dá para remar contra uma correnteza forte, mas animais de carga na margem podem puxá-lo rio acima. Um barco a remo pesa 100 lb (45 kg), caso precisem carregá-lo por terra.",
+  "chaves": [
+   "rowboat",
+   "bote"
+  ]
+ },
+ {
+  "id": 1109,
+  "nome": "Veleiro (Sailing ship)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Montaria ou veículo\n**Custo:** 10.000 po",
+  "chaves": [
+   "sailing ship"
+  ]
+ },
+ {
+  "id": 1110,
+  "nome": "Navio de Guerra (Warship)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Montaria ou veículo\n**Custo:** 25.000 po",
+  "chaves": [
+   "warship"
+  ]
+ }
+]

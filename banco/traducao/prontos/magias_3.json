@@ -1,0 +1,488 @@
+[
+ {
+  "id": 353,
+  "nome": "Banquete de Heróis (Heroes' Feast)",
+  "tipo": "Magia",
+  "texto": "⚠️ **Correção oficial (errata):** o banquete serve até doze criaturas no total (a impressão antiga dizia \"doze outras criaturas\").\n\n*Conjuração, 6º nível*\n**Tempo:** 10 minutos · **Alcance:** 30 pés (9 m)\n**Componentes:** V, S, M (uma tigela incrustada de gemas que valha pelo menos 1.000 po, consumida pela magia)\n**Duração:** Instantânea\n**Classes:** Clérigo, Druida\n\nVocê faz surgir um grande banquete, com comida e bebida magníficas. O banquete leva 1 hora para ser consumido e desaparece ao fim desse tempo; os efeitos benéficos só começam quando essa hora termina. Até doze criaturas podem participar do banquete.\n\nUma criatura que participa do banquete ganha vários benefícios. Ela é curada de todas as doenças e venenos, fica imune a veneno e a ser amedrontada, e faz todos os testes de resistência de Sabedoria com vantagem. Seu máximo de PV também aumenta em 2d10, e ela ganha a mesma quantidade de PV. Esses benefícios duram 24 horas.",
+  "chaves": [
+   "banquete de heróis",
+   "heroes' feast",
+   "festim dos heróis",
+   "banquete dos heróis"
+  ]
+ },
+ {
+  "id": 355,
+  "coberto_por": "Gargalhada Nefasta (Tasha's Hideous Laughter)"
+ },
+ {
+  "id": 356,
+  "nome": "Imobilizar Monstro (Hold Monster)",
+  "tipo": "Magia",
+  "texto": "*Encantamento, 5º nível*\n**Tempo:** 1 ação · **Alcance:** 90 pés (27 m)\n**Componentes:** V, S, M (um pedaço de ferro pequeno e reto)\n**Duração:** Concentração, até 1 minuto\n**Classes:** Bardo, Bruxo, Feiticeiro, Mago\n\nEscolha uma criatura que você possa ver dentro do alcance. O alvo precisa passar num teste de resistência de Sabedoria ou fica paralisado pela duração. Esta magia não tem efeito em mortos-vivos. No fim de cada turno dele, o alvo pode fazer outro teste de resistência de Sabedoria. Se passar, a magia acaba para ele.\n\n**Em níveis superiores:** quando você conjura esta magia com um espaço de magia de 6º nível ou superior, pode escolher uma criatura adicional como alvo para cada nível do espaço acima do 5º. As criaturas precisam estar a até 30 pés (9 m) umas das outras quando você as escolhe como alvo.",
+  "chaves": [
+   "imobilizar monstro",
+   "hold monster",
+   "paralisar monstro",
+   "segurar monstro"
+  ]
+ },
+ {
+  "id": 358,
+  "nome": "Aura Sagrada (Holy Aura)",
+  "tipo": "Magia",
+  "texto": "*Abjuração, 8º nível*\n**Tempo:** 1 ação · **Alcance:** Pessoal\n**Componentes:** V, S, M (um relicário minúsculo que valha pelo menos 1.000 po e contenha uma relíquia sagrada, como um retalho do manto de um santo ou um pedaço de pergaminho de um texto religioso)\n**Duração:** Concentração, até 1 minuto\n**Classes:** Clérigo\n\nUma luz divina emana de você e se condensa num brilho suave num raio de 30 pés (9 m) ao seu redor. As criaturas à sua escolha dentro desse raio quando você conjura esta magia emitem penumbra num raio de 5 pés (1,5 m) e têm vantagem em todos os testes de resistência, e as outras criaturas têm desvantagem nas jogadas de ataque contra elas, até a magia acabar. Além disso, quando um corruptor ou morto-vivo acerta uma criatura afetada com um ataque corpo a corpo, a aura lampeja com luz intensa. O atacante precisa passar num teste de resistência de Constituição ou fica cego até a magia acabar.",
+  "chaves": [
+   "aura sagrada",
+   "holy aura",
+   "aura divina"
+  ]
+ },
+ {
+  "id": 361,
+  "nome": "Tempestade de Gelo (Ice Storm)",
+  "tipo": "Magia",
+  "texto": "*Evocação, 4º nível*\n**Tempo:** 1 ação · **Alcance:** 300 pés (90 m)\n**Componentes:** V, S, M (uma pitada de poeira e algumas gotas de água)\n**Duração:** Instantânea\n**Classes:** Druida, Feiticeiro, Mago\n\nUma chuva de granizo duro como pedra golpeia o chão num cilindro de 20 pés (6 m) de raio e 40 pés (12 m) de altura, centrado num ponto dentro do alcance. Cada criatura no cilindro precisa fazer um teste de resistência de Destreza. Ela sofre 2d8 de dano de concussão e 4d6 de dano de frio se falhar, ou metade desse dano se passar.\n\nO granizo transforma a área de efeito da tempestade em terreno difícil até o fim do seu próximo turno.\n\n**Em níveis superiores:** quando você conjura esta magia com um espaço de magia de 5º nível ou superior, o dano de concussão aumenta em 1d8 para cada nível do espaço acima do 4º.",
+  "chaves": [
+   "tempestade de gelo",
+   "ice storm",
+   "granizo",
+   "chuva de granizo"
+  ]
+ },
+ {
+  "id": 364,
+  "nome": "Aprisionamento (Imprisonment)",
+  "tipo": "Magia",
+  "texto": "*Abjuração, 9º nível*\n**Tempo:** 1 minuto · **Alcance:** 30 pés (9 m)\n**Componentes:** V, S, M (uma imagem em velino ou estatueta esculpida à semelhança do alvo, e um componente especial que varia conforme a versão da magia, valendo pelo menos 500 po por Dado de Vida do alvo)\n**Duração:** Até ser dissipada\n**Classes:** Bruxo, Mago\n\nVocê cria uma contenção mágica para prender uma criatura que possa ver dentro do alcance. O alvo precisa passar num teste de resistência de Sabedoria ou fica preso pela magia; se passar, fica imune a esta magia caso você a conjure de novo. Enquanto afetada, a criatura não precisa respirar, comer nem beber, e não envelhece. Magias de adivinhação não conseguem localizar nem perceber o alvo.\n\nAo conjurar a magia, escolha uma destas formas de aprisionamento.\n\n**Sepultamento.** O alvo é sepultado nas profundezas da terra, numa esfera de energia mágica com tamanho exato para contê-lo. Nada atravessa a esfera, e nenhuma criatura pode se teletransportar ou usar viagem planar para entrar ou sair dela.\nComponente especial: um pequeno orbe de mitral.\n\n**Acorrentamento.** Correntes pesadas, firmemente presas ao chão, seguram o alvo no lugar. Ele fica contido até a magia acabar e, até lá, não pode se mover nem ser movido por nenhum meio.\nComponente especial: uma corrente fina de metal precioso.\n\n**Prisão Cercada.** A magia transporta o alvo para um semiplano minúsculo, protegido contra teletransporte e viagem planar. O semiplano pode ser um labirinto, uma jaula, uma torre ou qualquer estrutura ou área confinada semelhante, à sua escolha.\nComponente especial: uma miniatura da prisão feita de jade.\n\n**Contenção Mínima.** O alvo encolhe para 1 polegada (2,5 cm) de altura e fica preso dentro de uma gema ou objeto semelhante. A luz atravessa a gema normalmente (o alvo vê o lado de fora e outras criaturas veem o de dentro), mas nada mais a atravessa, nem por teletransporte ou viagem planar. A gema não pode ser cortada nem quebrada enquanto a magia durar.\nComponente especial: uma gema grande e transparente, como coríndon, diamante ou rubi.\n\n**Sono.** O alvo adormece e não pode ser acordado.\nComponente especial: ervas soporíferas raras.\n\n**Como encerrar a magia.** Durante a conjuração, em qualquer versão, você pode definir uma condição que fará a magia acabar e soltar o alvo. Ela pode ser tão específica ou elaborada quanto você quiser, mas o Mestre precisa concordar que é razoável e tem chance de acontecer. A condição pode se basear no nome, na identidade ou na divindade de uma criatura; fora isso, deve se basear em ações ou qualidades observáveis, e não em coisas intangíveis como nível, classe ou PV.\n\n*Dissipar magia* só encerra a magia se for conjurada como magia de 9º nível, tendo como alvo a prisão ou o componente especial usado para criá-la.\n\nCada componente especial só pode criar uma prisão por vez. Se você conjurar a magia de novo com o mesmo componente, o alvo da primeira conjuração é libertado imediatamente.",
+  "chaves": [
+   "aprisionamento",
+   "imprisonment",
+   "prisão mágica",
+   "aprisionar"
+  ]
+ },
+ {
+  "id": 365,
+  "nome": "Nuvem Incendiária (Incendiary Cloud)",
+  "tipo": "Magia",
+  "texto": "*Conjuração, 8º nível*\n**Tempo:** 1 ação · **Alcance:** 150 pés (45 m)\n**Componentes:** V, S\n**Duração:** Concentração, até 1 minuto\n**Classes:** Feiticeiro, Mago\n\nUma nuvem rodopiante de fumaça, cheia de brasas incandescentes, aparece numa esfera de 20 pés (6 m) de raio centrada num ponto dentro do alcance. A nuvem contorna cantos e sua área é muito obscurecida. Ela permanece pela duração ou até ser dispersada por um vento de velocidade moderada ou maior (pelo menos 10 milhas, ou 16 km, por hora).\n\nQuando a nuvem aparece, cada criatura nela precisa fazer um teste de resistência de Destreza. A criatura sofre 10d8 de dano de fogo se falhar, ou metade desse dano se passar. Uma criatura também precisa fazer esse teste quando entra na área da magia pela primeira vez num turno ou termina o turno dela ali.\n\nNo começo de cada um dos seus turnos, a nuvem se move 10 pés (3 m) para longe de você, em linha reta, numa direção à sua escolha.",
+  "chaves": [
+   "nuvem incendiária",
+   "incendiary cloud",
+   "nuvem de fogo"
+  ]
+ },
+ {
+  "id": 367,
+  "nome": "Praga de Insetos (Insect Plague)",
+  "tipo": "Magia",
+  "texto": "*Conjuração, 5º nível*\n**Tempo:** 1 ação · **Alcance:** 300 pés (90 m)\n**Componentes:** V, S, M (alguns grãos de açúcar, alguns grãos de cereal e um pouco de gordura)\n**Duração:** Concentração, até 10 minutos\n**Classes:** Clérigo, Druida, Feiticeiro\n\nUm enxame de gafanhotos que picam enche uma esfera de 20 pés (6 m) de raio centrada num ponto à sua escolha dentro do alcance. A esfera contorna cantos. Ela permanece pela duração, e sua área é levemente obscurecida. A área da esfera é terreno difícil.\n\nQuando a área aparece, cada criatura nela precisa fazer um teste de resistência de Constituição. A criatura sofre 4d10 de dano de perfuração se falhar, ou metade desse dano se passar. Uma criatura também precisa fazer esse teste quando entra na área da magia pela primeira vez num turno ou termina o turno dela ali.\n\n**Em níveis superiores:** quando você conjura esta magia com um espaço de magia de 6º nível ou superior, o dano aumenta em 1d10 para cada nível do espaço acima do 5º.",
+  "chaves": [
+   "praga de insetos",
+   "insect plague",
+   "nuvem de gafanhotos",
+   "enxame de insetos"
+  ]
+ },
+ {
+  "id": 368,
+  "nome": "Convocação Instantânea (Instant Summons)",
+  "tipo": "Magia",
+  "texto": "*Conjuração, 6º nível (ritual)*\n**Tempo:** 1 minuto · **Alcance:** Toque\n**Componentes:** V, S, M (uma safira que valha 1.000 po)\n**Duração:** Até ser dissipada\n**Classes:** Mago\n\nVocê toca um objeto que pese 10 libras (4,5 kg) ou menos e cuja maior dimensão seja de 6 pés (1,8 m) ou menos. A magia deixa uma marca invisível na superfície dele e grava, de forma invisível, o nome do item na safira que você usa como componente material. Cada vez que conjurar esta magia, você precisa usar uma safira diferente.\n\nA qualquer momento depois disso, você pode usar sua ação para falar o nome do item e esmagar a safira. O item aparece na sua mão na mesma hora, não importa a distância física ou planar, e a magia acaba.\n\nSe outra criatura estiver segurando ou carregando o item, esmagar a safira não o transporta até você; em vez disso, você descobre quem é a criatura que está com o objeto e mais ou menos onde ela está naquele momento.\n\nSe *dissipar magia* ou um efeito semelhante for aplicado com sucesso à safira, isso encerra o efeito desta magia.",
+  "chaves": [
+   "convocação instantânea",
+   "instant summons",
+   "drawmij's instant summons",
+   "invocação instantânea",
+   "convocar objeto"
+  ]
+ },
+ {
+  "id": 370,
+  "nome": "Dança Irresistível (Irresistible Dance)",
+  "tipo": "Magia",
+  "texto": "*Encantamento, 6º nível*\n**Tempo:** 1 ação · **Alcance:** 30 pés (9 m)\n**Componentes:** V\n**Duração:** Concentração, até 1 minuto\n**Classes:** Bardo, Mago\n\nEscolha uma criatura que você possa ver dentro do alcance. O alvo começa uma dança cômica no lugar onde está, arrastando os pés, sapateando e saltitando pela duração. Criaturas que não podem ser enfeitiçadas são imunes a esta magia.\n\nUma criatura dançando precisa usar todo o movimento dela para dançar sem sair do próprio espaço, e tem desvantagem nos testes de resistência de Destreza e nas jogadas de ataque. Enquanto o alvo estiver afetado, as outras criaturas têm vantagem nas jogadas de ataque contra ele. Com uma ação, a criatura dançando faz um teste de resistência de Sabedoria para recuperar o controle de si mesma. Se passar, a magia acaba.",
+  "chaves": [
+   "dança irresistível",
+   "irresistible dance",
+   "otto's irresistible dance",
+   "dança irresistível de otto"
+  ]
+ },
+ {
+  "id": 373,
+  "nome": "Lendas e Histórias (Legend Lore)",
+  "tipo": "Magia",
+  "texto": "*Adivinhação, 5º nível*\n**Tempo:** 10 minutos · **Alcance:** Pessoal\n**Componentes:** V, S, M (incenso que valha pelo menos 250 po, consumido pela magia, e quatro tiras de marfim que valham pelo menos 50 po cada)\n**Duração:** Instantânea\n**Classes:** Bardo, Clérigo, Mago\n\nDiga o nome ou descreva uma pessoa, um lugar ou um objeto. A magia traz à sua mente um breve resumo do conhecimento importante sobre aquilo que você citou. Esse conhecimento pode incluir contos atuais, histórias esquecidas ou até segredos que nunca foram amplamente conhecidos. Se aquilo que você citou não tiver importância lendária, você não recebe nenhuma informação. Quanto mais informações você já tiver sobre o assunto, mais precisas e detalhadas serão as que receber.\n\nAs informações que você descobre são corretas, mas podem vir em linguagem figurada. Por exemplo, se você tiver em mãos um machado mágico misterioso, a magia pode trazer esta informação: \"Ai do malfeitor cuja mão tocar o machado, pois até o cabo corta a mão dos maus. Só um verdadeiro Filho da Pedra, que ame Moradin e seja amado por ele, pode despertar os verdadeiros poderes do machado, e só com a palavra sagrada *Rudnogg* nos lábios.\"",
+  "chaves": [
+   "lendas e histórias",
+   "legend lore",
+   "conhecimento lendário",
+   "conhecimento de lendas"
+  ]
+ },
+ {
+  "id": 379,
+  "nome": "Localizar Criatura (Locate Creature)",
+  "tipo": "Magia",
+  "texto": "*Adivinhação, 4º nível*\n**Tempo:** 1 ação · **Alcance:** Pessoal\n**Componentes:** V, S, M (um pouco de pelo de um cão de caça)\n**Duração:** Concentração, até 1 hora\n**Classes:** Bardo, Clérigo, Druida, Mago, Paladino, Patrulheiro\n\nDescreva ou diga o nome de uma criatura que seja familiar para você. Você sente a direção de onde a criatura está, desde que ela esteja a até 1.000 pés (300 m) de você. Se a criatura estiver se movendo, você sabe a direção do movimento dela.\n\nA magia pode localizar uma criatura específica que você conheça, ou a criatura mais próxima de um tipo específico (como um humano ou um unicórnio), desde que você já tenha visto uma criatura assim de perto, a até 30 pés (9 m), pelo menos uma vez. Se a criatura que você descreveu ou nomeou estiver em outra forma, como sob o efeito da magia *metamorfose*, esta magia não a localiza.\n\nEsta magia não consegue localizar uma criatura se água corrente com pelo menos 10 pés (3 m) de largura bloquear um caminho direto entre você e ela.",
+  "chaves": [
+   "localizar criatura",
+   "locate creature",
+   "achar criatura",
+   "encontrar criatura"
+  ]
+ },
+ {
+  "id": 385,
+  "nome": "Recipiente Arcano (Magic Jar)",
+  "tipo": "Magia",
+  "texto": "*Necromancia, 6º nível*\n**Tempo:** 1 minuto · **Alcance:** Pessoal\n**Componentes:** V, S, M (uma gema, cristal, relicário ou outro recipiente ornamental que valha pelo menos 500 po)\n**Duração:** Até ser dissipada\n**Classes:** Mago\n\nSeu corpo entra em estado catatônico quando sua alma o deixa e entra no recipiente usado como componente material da magia. Enquanto sua alma estiver no recipiente, você percebe os arredores como se estivesse no espaço dele. Você não pode se mover nem usar reações. A única ação que pode realizar é projetar sua alma a até 100 pés (30 m) para fora do recipiente, seja para voltar ao seu corpo vivo (e encerrar a magia), seja para tentar possuir o corpo de um humanoide.\n\nVocê pode tentar possuir qualquer humanoide a até 100 pés (30 m) de você que possa ver (criaturas protegidas pelas magias *proteção contra o bem e o mal* ou *círculo mágico* não podem ser possuídas). O alvo precisa fazer um teste de resistência de Carisma. Se ele falhar, sua alma passa para o corpo dele, e a alma dele fica presa no recipiente. Se ele passar, resiste à possessão, e você não pode tentar possuí-lo de novo por 24 horas.\n\nDepois de possuir o corpo de uma criatura, você o controla. Suas estatísticas de jogo são substituídas pelas da criatura, mas você mantém sua tendência e seus valores de Inteligência, Sabedoria e Carisma. Você mantém os benefícios das suas próprias características de classe. Se o alvo tiver níveis de classe, você não pode usar nenhuma característica de classe dele.\n\nEnquanto isso, a alma da criatura possuída pode perceber a partir do recipiente com os próprios sentidos, mas não pode se mover nem realizar nenhuma ação.\n\nEnquanto possuir um corpo, você pode usar sua ação para voltar do corpo hospedeiro ao recipiente, se ele estiver a até 100 pés (30 m) de você, devolvendo a alma da criatura hospedeira ao corpo dela. Se o corpo hospedeiro morrer enquanto você estiver nele, a criatura morre, e você precisa fazer um teste de resistência de Carisma contra a sua própria CD de conjuração. Se passar, você volta ao recipiente, se ele estiver a até 100 pés (30 m) de você. Caso contrário, você morre.\n\nSe o recipiente for destruído ou a magia acabar, sua alma volta imediatamente ao seu corpo. Se o seu corpo estiver a mais de 100 pés (30 m) de você, ou estiver morto quando você tentar voltar a ele, você morre. Se a alma de outra criatura estiver no recipiente quando ele for destruído, ela volta ao próprio corpo, se ele estiver vivo e a até 100 pés (30 m). Caso contrário, essa criatura morre.\n\nQuando a magia acaba, o recipiente é destruído.",
+  "chaves": [
+   "recipiente arcano",
+   "magic jar",
+   "jarro mágico",
+   "possuir corpo",
+   "possessão"
+  ]
+ },
+ {
+  "id": 389,
+  "nome": "Mansão Magnífica (Magnificent Mansion)",
+  "tipo": "Magia",
+  "texto": "*Conjuração, 7º nível*\n**Tempo:** 1 minuto · **Alcance:** 300 pés (90 m)\n**Componentes:** V, S, M (um portal em miniatura esculpido em marfim, um pedacinho de mármore polido e uma colher de prata minúscula, cada item valendo pelo menos 5 po)\n**Duração:** 24 horas\n**Classes:** Bardo, Mago\n\nVocê conjura uma moradia extradimensional dentro do alcance, que permanece pela duração. Você escolhe onde fica a única entrada dela. A entrada brilha de leve e tem 5 pés (1,5 m) de largura e 10 pés (3 m) de altura. Você e qualquer criatura que você designar ao conjurar a magia podem entrar na moradia extradimensional enquanto o portal estiver aberto. Você pode abrir ou fechar o portal se estiver a até 30 pés (9 m) dele. Fechado, o portal é invisível.\n\nDepois do portal há um saguão magnífico, com vários aposentos adiante. O ambiente é limpo, fresco e aconchegante.\n\nVocê pode criar a planta que quiser, mas o espaço não pode passar de 50 cubos, cada um com 10 pés (3 m) de lado. O lugar é mobiliado e decorado como você escolher. Ele contém comida suficiente para servir um banquete de nove pratos para até 100 pessoas. Uma equipe de 100 servos quase transparentes atende todos que entram. Você decide a aparência desses servos e as roupas deles. Eles são totalmente obedientes às suas ordens. Cada servo pode realizar qualquer tarefa que um servo humano normal realizaria, mas não pode atacar nem realizar nenhuma ação que cause mal direto a outra criatura. Assim, os servos podem buscar coisas, limpar, consertar, dobrar roupas, acender fogos, servir comida, servir vinho e assim por diante. Eles podem ir a qualquer lugar da mansão, mas não podem sair dela. Móveis e outros objetos criados por esta magia se desfazem em fumaça se forem retirados da mansão. Quando a magia acaba, todas as criaturas dentro do espaço extradimensional são expulsas para os espaços abertos mais próximos da entrada.",
+  "chaves": [
+   "mansão magnífica",
+   "magnificent mansion",
+   "mordenkainen's magnificent mansion",
+   "mansão de mordenkainen"
+  ]
+ },
+ {
+  "id": 391,
+  "nome": "Curar Ferimentos em Massa (Mass Cure Wounds)",
+  "tipo": "Magia",
+  "texto": "⚠️ **Correção oficial (errata):** a escola desta magia é evocação (a impressão antiga dizia conjuração).\n\n*Evocação, 5º nível*\n**Tempo:** 1 ação · **Alcance:** 60 pés (18 m)\n**Componentes:** V, S\n**Duração:** Instantânea\n**Classes:** Bardo, Clérigo, Druida\n\nUma onda de energia curativa emana de um ponto à sua escolha dentro do alcance. Escolha até seis criaturas numa esfera de 30 pés (9 m) de raio centrada nesse ponto. Cada alvo recupera PV iguais a 3d8 + seu modificador de atributo de conjuração. Esta magia não tem efeito em mortos-vivos nem em constructos.\n\n**Em níveis superiores:** quando você conjura esta magia com um espaço de magia de 6º nível ou superior, a cura aumenta em 1d8 para cada nível do espaço acima do 5º.",
+  "chaves": [
+   "curar ferimentos em massa",
+   "mass cure wounds",
+   "cura em massa",
+   "cura em área"
+  ]
+ },
+ {
+  "id": 392,
+  "nome": "Cura Completa em Massa (Mass Heal)",
+  "tipo": "Magia",
+  "texto": "⚠️ **Correção oficial (errata):** a escola desta magia é evocação (a impressão antiga dizia conjuração).\n\n*Evocação, 9º nível*\n**Tempo:** 1 ação · **Alcance:** 60 pés (18 m)\n**Componentes:** V, S\n**Duração:** Instantânea\n**Classes:** Clérigo\n\nUma torrente de energia curativa flui de você para as criaturas feridas ao seu redor. Você restaura até 700 PV, divididos como quiser entre qualquer número de criaturas que você possa ver dentro do alcance. As criaturas curadas por esta magia também são curadas de todas as doenças e de qualquer efeito que as deixe cegas ou surdas. Esta magia não tem efeito em mortos-vivos nem em constructos.",
+  "chaves": [
+   "cura completa em massa",
+   "mass heal",
+   "cura total em massa"
+  ]
+ },
+ {
+  "id": 394,
+  "nome": "Sugestão em Massa (Mass Suggestion)",
+  "tipo": "Magia",
+  "texto": "*Encantamento, 6º nível*\n**Tempo:** 1 ação · **Alcance:** 60 pés (18 m)\n**Componentes:** V, M (uma língua de cobra e um pedaço de favo de mel ou uma gota de óleo doce)\n**Duração:** 24 horas\n**Classes:** Bardo, Bruxo, Feiticeiro, Mago\n\nVocê sugere um curso de ação (limitado a uma ou duas frases) e influencia magicamente até doze criaturas à sua escolha que você possa ver dentro do alcance e que possam ouvir e entender você. Criaturas que não podem ser enfeitiçadas são imunes a este efeito. A sugestão precisa ser formulada de um jeito que faça o curso de ação parecer razoável. Pedir que a criatura se apunhale, se jogue sobre uma lança, ateie fogo a si mesma ou faça outro ato obviamente prejudicial anula automaticamente o efeito da magia.\n\nCada alvo precisa fazer um teste de resistência de Sabedoria. Se falhar, ele segue o curso de ação que você descreveu da melhor forma que puder. O curso de ação sugerido pode continuar por toda a duração. Se a atividade sugerida puder ser concluída em menos tempo, a magia acaba quando o alvo termina o que lhe foi pedido.\n\nVocê também pode definir condições que disparem uma atividade especial durante a duração. Por exemplo, pode sugerir que um grupo de soldados dê todo o dinheiro ao primeiro mendigo que encontrar. Se a condição não for cumprida antes de a magia acabar, a atividade não é realizada.\n\nSe você ou algum dos seus companheiros causar dano a uma criatura afetada por esta magia, a magia acaba para essa criatura.\n\n**Em níveis superiores:** quando você conjura esta magia com um espaço de magia de 7º nível, a duração é de 10 dias. Com um espaço de 8º nível, a duração é de 30 dias. Com um espaço de 9º nível, a duração é de um ano e um dia.",
+  "chaves": [
+   "sugestão em massa",
+   "mass suggestion",
+   "sugerir a um grupo"
+  ]
+ },
+ {
+  "id": 395,
+  "nome": "Labirinto (Maze)",
+  "tipo": "Magia",
+  "texto": "*Conjuração, 8º nível*\n**Tempo:** 1 ação · **Alcance:** 60 pés (18 m)\n**Componentes:** V, S\n**Duração:** Concentração, até 10 minutos\n**Classes:** Mago\n\nVocê bane uma criatura que possa ver dentro do alcance para um semiplano labiríntico. O alvo permanece lá pela duração ou até escapar do labirinto.\n\nO alvo pode usar a ação dele para tentar escapar. Ao fazer isso, ele faz um teste de Inteligência CD 20. Se passar, ele escapa, e a magia acaba (um minotauro ou um demônio goristro passa automaticamente).\n\nQuando a magia acaba, o alvo reaparece no espaço que deixou ou, se esse espaço estiver ocupado, no espaço desocupado mais próximo.",
+  "chaves": [
+   "labirinto",
+   "maze",
+   "banir para o labirinto"
+  ]
+ },
+ {
+  "id": 399,
+  "nome": "Chuva de Meteoros (Meteor Swarm)",
+  "tipo": "Magia",
+  "texto": "*Evocação, 9º nível*\n**Tempo:** 1 ação · **Alcance:** 1 milha (1,6 km)\n**Componentes:** V, S\n**Duração:** Instantânea\n**Classes:** Feiticeiro, Mago\n\nOrbes de fogo ardente despencam no chão em quatro pontos diferentes que você possa ver dentro do alcance. Cada criatura numa esfera de 40 pés (12 m) de raio centrada em cada ponto escolhido precisa fazer um teste de resistência de Destreza. A esfera contorna cantos. A criatura sofre 20d6 de dano de fogo e 20d6 de dano de concussão se falhar, ou metade desse dano se passar. Uma criatura na área de mais de uma explosão de fogo é afetada só uma vez.\n\nA magia causa dano aos objetos na área e incendeia objetos inflamáveis que não estejam sendo vestidos ou carregados.",
+  "chaves": [
+   "chuva de meteoros",
+   "meteor swarm",
+   "enxame de meteoros",
+   "meteoros"
+  ]
+ },
+ {
+  "id": 400,
+  "nome": "Limpar a Mente (Mind Blank)",
+  "tipo": "Magia",
+  "texto": "*Abjuração, 8º nível*\n**Tempo:** 1 ação · **Alcance:** Toque\n**Componentes:** V, S\n**Duração:** 24 horas\n**Classes:** Bardo, Mago\n\nAté a magia acabar, uma criatura voluntária que você tocar fica imune a dano psíquico, a qualquer efeito que sinta suas emoções ou leia seus pensamentos, a magias de adivinhação e à condição enfeitiçado. A magia frustra até mesmo a magia *desejo* e magias ou efeitos de poder semelhante usados para afetar a mente do alvo ou obter informações sobre ele.",
+  "chaves": [
+   "limpar a mente",
+   "mind blank",
+   "mente vazia",
+   "proteger a mente",
+   "imune a dano psíquico"
+  ]
+ },
+ {
+  "id": 402,
+  "nome": "Miragem Arcana (Mirage Arcane)",
+  "tipo": "Magia",
+  "texto": "*Ilusão, 7º nível*\n**Tempo:** 10 minutos · **Alcance:** Visão\n**Componentes:** V, S\n**Duração:** 10 dias\n**Classes:** Bardo, Druida, Mago\n\nVocê faz com que o terreno numa área quadrada de até 1 milha (1,6 km) de lado tenha a aparência, o som, o cheiro e até a sensação ao toque de outro tipo de terreno. A forma geral do terreno, porém, continua a mesma. Campos abertos ou uma estrada podem parecer um pântano, uma colina, uma fenda ou outro terreno difícil ou intransponível. Um lago pequeno pode parecer um prado gramado, um precipício pode parecer uma encosta suave, e uma ravina cheia de pedras pode parecer uma estrada larga e lisa.\n\nDa mesma forma, você pode alterar a aparência de estruturas ou acrescentá-las onde não existem. A magia não disfarça, não esconde nem acrescenta criaturas.\n\nA ilusão inclui elementos sonoros, visuais, táteis e olfativos, então pode transformar chão livre em terreno difícil (ou vice-versa) ou atrapalhar de outra forma o movimento pela área. Qualquer pedaço do terreno ilusório (como uma pedra ou um graveto) que seja retirado da área da magia desaparece imediatamente.\n\nCriaturas com visão verdadeira enxergam através da ilusão a forma real do terreno; porém, todos os outros elementos da ilusão permanecem. Assim, mesmo sabendo da presença da ilusão, a criatura ainda pode interagir fisicamente com ela.",
+  "chaves": [
+   "miragem arcana",
+   "mirage arcane",
+   "ilusão de terreno",
+   "disfarçar terreno"
+  ]
+ },
+ {
+  "id": 404,
+  "nome": "Despistar (Mislead)",
+  "tipo": "Magia",
+  "texto": "*Ilusão, 5º nível*\n**Tempo:** 1 ação · **Alcance:** Pessoal\n**Componentes:** S\n**Duração:** Concentração, até 1 hora\n**Classes:** Bardo, Mago\n\nVocê fica invisível ao mesmo tempo que um duplo ilusório seu aparece onde você está. O duplo permanece pela duração, mas a invisibilidade acaba se você atacar ou conjurar uma magia.\n\nVocê pode usar sua ação para mover o duplo ilusório até o dobro do seu deslocamento e fazê-lo gesticular, falar e se comportar como você quiser.\n\nVocê pode ver pelos olhos dele e ouvir pelos ouvidos dele como se estivesse onde ele está. Em cada um dos seus turnos, com uma ação bônus, você pode deixar de usar os sentidos dele e passar a usar os seus, ou o contrário. Enquanto usa os sentidos dele, você fica cego e surdo em relação ao que está ao seu redor.",
+  "chaves": [
+   "despistar",
+   "mislead",
+   "duplo ilusório",
+   "enganar",
+   "ficar invisível e deixar duplo"
+  ]
+ },
+ {
+  "id": 406,
+  "nome": "Modificar Memória (Modify Memory)",
+  "tipo": "Magia",
+  "texto": "*Encantamento, 5º nível*\n**Tempo:** 1 ação · **Alcance:** 30 pés (9 m)\n**Componentes:** V, S\n**Duração:** Concentração, até 1 minuto\n**Classes:** Bardo, Mago\n\nVocê tenta remodelar as memórias de outra criatura. Uma criatura que você possa ver precisa fazer um teste de resistência de Sabedoria. Se você estiver lutando contra ela, ela tem vantagem no teste. Se falhar, o alvo fica enfeitiçado por você pela duração. O alvo enfeitiçado fica incapacitado e sem perceber o que está ao redor, mas ainda pode ouvir você. Se ele sofrer qualquer dano ou for alvo de outra magia, esta magia acaba, e nenhuma memória dele é modificada.\n\nEnquanto o enfeitiçamento durar, você pode afetar a memória do alvo sobre um evento que ele viveu nas últimas 24 horas e que não durou mais de 10 minutos. Você pode eliminar permanentemente toda a memória do evento, permitir que o alvo se lembre dele com clareza perfeita e todos os detalhes, mudar a memória dos detalhes do evento ou criar a memória de outro evento.\n\nVocê precisa falar com o alvo para descrever como as memórias dele são afetadas, e ele precisa entender seu idioma para que as memórias modificadas se fixem. A mente dele preenche as lacunas nos detalhes da sua descrição. Se a magia acabar antes de você terminar de descrever as memórias modificadas, a memória da criatura não é alterada. Caso contrário, as memórias modificadas se fixam quando a magia acaba.\n\nUma memória modificada não afeta necessariamente o comportamento da criatura, sobretudo se contradisser as inclinações naturais, a tendência ou as crenças dela. Uma memória modificada ilógica, como implantar a lembrança de quanto a criatura gostou de se encharcar de ácido, é descartada, talvez como um pesadelo. O Mestre pode considerar uma memória modificada absurda demais para afetar a criatura de forma significativa.\n\nAs magias *remover maldição* ou *restauração maior* conjuradas no alvo restauram a memória verdadeira da criatura.\n\n**Em níveis superiores:** se você conjurar esta magia com um espaço de magia de 6º nível ou superior, pode alterar as memórias do alvo sobre um evento ocorrido há até 7 dias (6º nível), 30 dias (7º nível), 1 ano (8º nível) ou em qualquer momento do passado da criatura (9º nível).",
+  "chaves": [
+   "modificar memória",
+   "modify memory",
+   "alterar memória",
+   "apagar memória"
+  ]
+ },
+ {
+  "id": 408,
+  "nome": "Mover Terra (Move Earth)",
+  "tipo": "Magia",
+  "texto": "*Transmutação, 6º nível*\n**Tempo:** 1 ação · **Alcance:** 120 pés (36 m)\n**Componentes:** V, S, M (uma lâmina de ferro e um saquinho com uma mistura de solos: argila, barro e areia)\n**Duração:** Concentração, até 2 horas\n**Classes:** Druida, Feiticeiro, Mago\n\nEscolha uma área de terreno com no máximo 40 pés (12 m) de lado dentro do alcance. Você pode remodelar terra, areia ou argila na área como quiser pela duração. Pode elevar ou rebaixar a área, criar ou aterrar uma trincheira, erguer ou derrubar um muro ou formar um pilar. A extensão dessas mudanças não pode passar da metade da maior dimensão da área. Assim, se você afetar um quadrado de 40 pés (12 m), pode criar um pilar de até 20 pés (6 m) de altura, elevar ou rebaixar o quadrado em até 20 pés (6 m), cavar uma trincheira de até 20 pés (6 m) de profundidade e assim por diante. Essas mudanças levam 10 minutos para se completar.\n\nAo fim de cada 10 minutos que você passar se concentrando na magia, pode escolher uma nova área de terreno para afetar.\n\nComo a transformação do terreno é lenta, as criaturas na área normalmente não podem ser presas nem feridas pelo movimento do solo.\n\nEsta magia não pode manipular pedra natural nem construções de pedra. Rochas e estruturas se deslocam para se acomodar ao novo terreno. Se a forma que você der ao terreno deixar uma estrutura instável, ela pode desabar.\n\nDa mesma forma, esta magia não afeta diretamente o crescimento de plantas. A terra movida leva junto as plantas que estiverem nela.",
+  "chaves": [
+   "mover terra",
+   "move earth",
+   "moldar terreno",
+   "cavar trincheira"
+  ]
+ },
+ {
+  "id": 411,
+  "nome": "Criar Passagem (Passwall)",
+  "tipo": "Magia",
+  "texto": "*Transmutação, 5º nível*\n**Tempo:** 1 ação · **Alcance:** 30 pés (9 m)\n**Componentes:** V, S, M (uma pitada de sementes de gergelim)\n**Duração:** 1 hora\n**Classes:** Mago\n\nUma passagem aparece num ponto à sua escolha que você possa ver numa superfície de madeira, gesso ou pedra (como uma parede, um teto ou um piso) dentro do alcance, e permanece pela duração. Você escolhe as dimensões da abertura: até 5 pés (1,5 m) de largura, 8 pés (2,4 m) de altura e 20 pés (6 m) de profundidade. A passagem não causa instabilidade na estrutura ao redor dela.\n\nQuando a abertura desaparece, as criaturas e os objetos que ainda estiverem na passagem criada pela magia são ejetados em segurança para um espaço desocupado, o mais próximo da superfície em que você conjurou a magia.",
+  "chaves": [
+   "criar passagem",
+   "passwall",
+   "atravessar parede",
+   "passa-parede"
+  ]
+ },
+ {
+  "id": 412,
+  "nome": "Assassino Fantasmagórico (Phantasmal Killer)",
+  "tipo": "Magia",
+  "texto": "⚠️ **Correção oficial (errata):** o alvo repete o teste de resistência no **fim** de cada turno dele (a impressão antiga dizia no começo).\n\n*Ilusão, 4º nível*\n**Tempo:** 1 ação · **Alcance:** 120 pés (36 m)\n**Componentes:** V, S\n**Duração:** Concentração, até 1 minuto\n**Classes:** Mago\n\nVocê explora os pesadelos de uma criatura que possa ver dentro do alcance e cria uma manifestação ilusória dos medos mais profundos dela, visível só para essa criatura. O alvo precisa fazer um teste de resistência de Sabedoria. Se falhar, fica amedrontado pela duração. No fim de cada turno do alvo, antes de a magia acabar, ele precisa passar num teste de resistência de Sabedoria ou sofre 4d10 de dano psíquico. Se passar, a magia acaba.\n\n**Em níveis superiores:** quando você conjura esta magia com um espaço de magia de 5º nível ou superior, o dano aumenta em 1d10 para cada nível do espaço acima do 4º.",
+  "chaves": [
+   "assassino fantasmagórico",
+   "phantasmal killer",
+   "matador fantasmagórico",
+   "pesadelo ilusório"
+  ]
+ },
+ {
+  "id": 414,
+  "nome": "Aliado Planar (Planar Ally)",
+  "tipo": "Magia",
+  "texto": "*Conjuração, 6º nível*\n**Tempo:** 10 minutos · **Alcance:** 60 pés (18 m)\n**Componentes:** V, S\n**Duração:** Instantânea\n**Classes:** Clérigo\n\nVocê suplica ajuda a uma entidade de outro mundo. Você precisa conhecer esse ser: um deus, um primordial, um príncipe demônio ou outro ser de poder cósmico. A entidade envia um celestial, um elemental ou um corruptor leal a ela para ajudar você, fazendo a criatura aparecer num espaço desocupado dentro do alcance. Se você souber o nome de uma criatura específica, pode falar esse nome ao conjurar a magia para pedir essa criatura, mas pode receber outra mesmo assim (o Mestre escolhe).\n\nQuando a criatura aparece, nada a obriga a se comportar de um jeito específico. Você pode pedir que ela preste um serviço em troca de pagamento, mas ela não é obrigada a aceitar. A tarefa pode ser simples (levar o grupo voando pelo abismo, ou ajudar numa batalha) ou complexa (espionar inimigos, ou proteger o grupo durante uma incursão na masmorra). Você precisa conseguir se comunicar com a criatura para negociar os serviços dela.\n\nO pagamento pode ter várias formas. Um celestial pode exigir uma doação considerável de ouro ou itens mágicos a um templo aliado, enquanto um corruptor pode exigir um sacrifício vivo ou um tesouro de presente. Algumas criaturas podem trocar o serviço por uma missão que você assuma.\n\nComo regra geral, uma tarefa medida em minutos exige um pagamento de 100 po por minuto. Uma tarefa medida em horas exige 1.000 po por hora. E uma tarefa medida em dias (até 10 dias) exige 10.000 po por dia. O Mestre pode ajustar esses pagamentos conforme as circunstâncias em que você conjurou a magia. Se a tarefa combinar com os princípios da criatura, o pagamento pode cair pela metade ou até ser dispensado. Tarefas sem perigo costumam exigir só metade do pagamento sugerido, e tarefas especialmente perigosas podem exigir um presente maior. As criaturas raramente aceitam tarefas que pareçam suicidas.\n\nDepois que a criatura completa a tarefa, ou quando termina o tempo de serviço combinado, ela volta ao plano natal depois de prestar contas a você, se isso fizer sentido para a tarefa e for possível. Se vocês não chegarem a um acordo sobre o preço do serviço, a criatura volta imediatamente ao plano natal.\n\nUma criatura recrutada para o seu grupo conta como membro dele e recebe uma parte inteira dos pontos de experiência concedidos.",
+  "chaves": [
+   "aliado planar",
+   "planar ally",
+   "aliado extraplanar",
+   "pedir ajuda a uma entidade"
+  ]
+ },
+ {
+  "id": 415,
+  "nome": "Âncora Planar (Planar Binding)",
+  "tipo": "Magia",
+  "texto": "*Abjuração, 5º nível*\n**Tempo:** 1 hora · **Alcance:** 60 pés (18 m)\n**Componentes:** V, S, M (uma joia que valha pelo menos 1.000 po, consumida pela magia)\n**Duração:** 24 horas\n**Classes:** Bardo, Clérigo, Druida, Mago\n\nCom esta magia, você tenta prender um celestial, um elemental, uma fada ou um corruptor ao seu serviço. A criatura precisa estar dentro do alcance durante toda a conjuração da magia. (Normalmente, a criatura é invocada antes no centro de um *círculo mágico* invertido, para ficar presa enquanto esta magia é conjurada.) Ao fim da conjuração, o alvo precisa fazer um teste de resistência de Carisma. Se falhar, fica obrigado a servir você pela duração. Se a criatura foi invocada ou criada por outra magia, a duração dessa magia é estendida para igualar a duração desta.\n\nUma criatura presa precisa seguir suas instruções da melhor forma que puder. Você pode mandar que ela acompanhe você numa aventura, guarde um local ou entregue uma mensagem. A criatura obedece às suas instruções ao pé da letra, mas, se for hostil a você, tenta distorcer suas palavras para alcançar os próprios objetivos. Se a criatura cumprir totalmente suas instruções antes de a magia acabar, ela viaja até você para avisar, se vocês estiverem no mesmo plano de existência. Se você estiver em outro plano de existência, ela volta ao lugar onde você a prendeu e fica lá até a magia acabar.\n\n**Em níveis superiores:** quando você conjura esta magia com um espaço de magia de nível superior, a duração aumenta para 10 dias com um espaço de 6º nível, 30 dias com um de 7º nível, 180 dias com um de 8º nível e um ano e um dia com um de 9º nível.",
+  "chaves": [
+   "âncora planar",
+   "planar binding",
+   "vínculo planar",
+   "prender criatura planar"
+  ]
+ },
+ {
+  "id": 416,
+  "nome": "Viagem Planar (Plane Shift)",
+  "tipo": "Magia",
+  "texto": "*Conjuração, 7º nível*\n**Tempo:** 1 ação · **Alcance:** Toque\n**Componentes:** V, S, M (uma haste de metal bifurcada que valha pelo menos 250 po, sintonizada com um plano de existência específico)\n**Duração:** Instantânea\n**Classes:** Bruxo, Clérigo, Druida, Feiticeiro, Mago\n\nVocê e até oito criaturas voluntárias que deem as mãos num círculo são transportados para outro plano de existência. Você pode especificar um destino em termos gerais, como a Cidade de Latão no Plano Elemental do Fogo ou o palácio de Dispater no segundo nível dos Nove Infernos, e aparece nesse destino ou perto dele. Se estiver tentando chegar à Cidade de Latão, por exemplo, pode chegar à Rua do Aço, diante do Portão das Cinzas, ou olhando a cidade do outro lado do Mar de Fogo, a critério do Mestre.\n\nComo alternativa, se você souber a sequência de sigilos de um círculo de teletransporte em outro plano de existência, esta magia pode levar você até esse círculo. Se o círculo de teletransporte for pequeno demais para todas as criaturas que você transportou, elas aparecem nos espaços desocupados mais próximos ao lado do círculo.\n\nVocê pode usar esta magia para banir uma criatura não voluntária para outro plano. Escolha uma criatura ao seu alcance corporal e faça um ataque mágico corpo a corpo contra ela. Se acertar, a criatura precisa fazer um teste de resistência de Carisma. Se ela falhar, é transportada para um local aleatório no plano de existência que você especificar. Uma criatura transportada assim precisa encontrar sozinha o caminho de volta ao plano de existência em que você está agora.",
+  "chaves": [
+   "viagem planar",
+   "plane shift",
+   "mudar de plano",
+   "banir para outro plano"
+  ]
+ },
+ {
+  "id": 419,
+  "nome": "Metamorfose (Polymorph)",
+  "tipo": "Magia",
+  "texto": "⚠️ **Correção oficial (errata):** esta magia não afeta um alvo com 0 PV (a impressão antiga não falava disso).\n\n*Transmutação, 4º nível*\n**Tempo:** 1 ação · **Alcance:** 60 pés (18 m)\n**Componentes:** V, S, M (um casulo de lagarta)\n**Duração:** Concentração, até 1 hora\n**Classes:** Bardo, Druida, Feiticeiro, Mago\n\nEsta magia transforma uma criatura que você possa ver dentro do alcance numa nova forma. Uma criatura não voluntária precisa fazer um teste de resistência de Sabedoria para evitar o efeito. Um metamorfo passa automaticamente nesse teste. A magia não tem efeito num alvo com 0 PV.\n\nA transformação dura pela duração da magia, ou até o alvo cair a 0 PV ou morrer. A nova forma pode ser qualquer besta cujo nível de desafio (ND) seja igual ou menor que o do alvo (ou que o nível do alvo, se ele não tiver nível de desafio). As estatísticas de jogo do alvo, inclusive os valores de atributos mentais, são substituídas pelas da besta escolhida. Ele mantém a tendência e a personalidade.\n\nO alvo assume os PV da nova forma. Quando volta à forma normal, a criatura volta à quantidade de PV que tinha antes de se transformar. Se ela voltar por ter caído a 0 PV, o dano que sobrar passa para a forma normal. Se esse dano excedente não reduzir a forma normal a 0 PV, a criatura não fica inconsciente.\n\nAs ações que a criatura pode realizar são limitadas pela natureza da nova forma, e ela não pode falar, conjurar magias nem realizar nenhuma outra ação que exija mãos ou fala.\n\nO equipamento do alvo se funde à nova forma. A criatura não pode ativar, usar, empunhar nem se beneficiar de outra forma de nenhum equipamento dela.",
+  "chaves": [
+   "metamorfose",
+   "polymorph",
+   "polimorfia",
+   "polimorfar",
+   "transformar em animal",
+   "virar fera"
+  ]
+ },
+ {
+  "id": 420,
+  "nome": "Palavra de Poder Matar (Power Word Kill)",
+  "tipo": "Magia",
+  "texto": "*Encantamento, 9º nível*\n**Tempo:** 1 ação · **Alcance:** 60 pés (18 m)\n**Componentes:** V\n**Duração:** Instantânea\n**Classes:** Bardo, Bruxo, Feiticeiro, Mago\n\nVocê pronuncia uma palavra de poder capaz de obrigar uma criatura que você possa ver dentro do alcance a morrer na hora. Se a criatura escolhida tiver 100 PV ou menos, ela morre. Caso contrário, a magia não tem efeito.",
+  "chaves": [
+   "palavra de poder matar",
+   "power word kill",
+   "palavra do poder matar",
+   "palavra de poder: matar"
+  ]
+ },
+ {
+  "id": 421,
+  "nome": "Palavra de Poder Atordoar (Power Word Stun)",
+  "tipo": "Magia",
+  "texto": "*Encantamento, 8º nível*\n**Tempo:** 1 ação · **Alcance:** 60 pés (18 m)\n**Componentes:** V\n**Duração:** Instantânea\n**Classes:** Bardo, Bruxo, Feiticeiro, Mago\n\nVocê fala uma palavra de poder capaz de sobrecarregar a mente de uma criatura que você possa ver dentro do alcance, deixando-a pasma. Se o alvo tiver 150 PV ou menos, fica atordoado. Caso contrário, a magia não tem efeito.\n\nO alvo atordoado precisa fazer um teste de resistência de Constituição no fim de cada turno dele. Se passar, o atordoamento acaba.",
+  "chaves": [
+   "palavra de poder atordoar",
+   "power word stun",
+   "palavra do poder atordoar",
+   "palavra de poder: atordoar"
+  ]
+ },
+ {
+  "id": 424,
+  "nome": "Rajada Prismática (Prismatic Spray)",
+  "tipo": "Magia",
+  "texto": "*Evocação, 7º nível*\n**Tempo:** 1 ação · **Alcance:** Pessoal (cone de 60 pés, 18 m)\n**Componentes:** V, S\n**Duração:** Instantânea\n**Classes:** Feiticeiro, Mago\n\nOito raios de luz multicoloridos saem da sua mão. Cada raio tem uma cor, um poder e um propósito diferentes. Cada criatura num cone de 60 pés (18 m) precisa fazer um teste de resistência de Destreza. Para cada alvo, role um d8 para saber qual cor de raio o afeta.\n\n**1. Vermelho.** O alvo sofre 10d6 de dano de fogo se falhar, ou metade desse dano se passar.\n\n**2. Laranja.** O alvo sofre 10d6 de dano de ácido se falhar, ou metade desse dano se passar.\n\n**3. Amarelo.** O alvo sofre 10d6 de dano elétrico se falhar, ou metade desse dano se passar.\n\n**4. Verde.** O alvo sofre 10d6 de dano de veneno se falhar, ou metade desse dano se passar.\n\n**5. Azul.** O alvo sofre 10d6 de dano de frio se falhar, ou metade desse dano se passar.\n\n**6. Índigo.** Se falhar, o alvo fica contido. Depois, ele precisa fazer um teste de resistência de Constituição no fim de cada turno dele. Se passar três vezes, a magia acaba. Se falhar três vezes, ele vira pedra permanentemente e fica com a condição petrificado. Os sucessos e as falhas não precisam ser consecutivos; anote os dois até o alvo juntar três do mesmo tipo.\n\n**7. Violeta.** Se falhar, o alvo fica cego. Depois, ele precisa fazer um teste de resistência de Sabedoria no começo do seu próximo turno (o de quem conjurou). Se passar, a cegueira acaba. Se falhar, a criatura é transportada para outro plano de existência, à escolha do Mestre, e deixa de estar cega. (Normalmente, uma criatura que está num plano que não é o natal dela é banida para casa, enquanto as outras costumam ser lançadas no Plano Astral ou no Plano Etéreo.)\n\n**8. Especial.** O alvo é atingido por dois raios. Role mais duas vezes, rolando de novo qualquer 8.",
+  "chaves": [
+   "rajada prismática",
+   "prismatic spray",
+   "leque prismático",
+   "raios coloridos"
+  ]
+ },
+ {
+  "id": 425,
+  "nome": "Muralha Prismática (Prismatic Wall) (1/2)",
+  "tipo": "Magia",
+  "texto": "⚠️ **Correção oficial (errata):** saiu a menção ao bastão do cancelamento, e *dissipar magia* só funciona contra a camada violeta.\n\n*Abjuração, 9º nível*\n**Tempo:** 1 ação · **Alcance:** 60 pés (18 m)\n**Componentes:** V, S\n**Duração:** 10 minutos\n**Classes:** Mago\n\nUm plano de luz cintilante e multicolorido forma uma muralha vertical opaca, com até 90 pés (27 m) de comprimento, 30 pés (9 m) de altura e 1 polegada (2,5 cm) de espessura, centrada num ponto que você possa ver dentro do alcance. Como alternativa, você pode moldá-la numa esfera de até 30 pés (9 m) de diâmetro centrada num ponto à sua escolha dentro do alcance. A muralha permanece no lugar pela duração. Se você a posicionar de modo que passe por um espaço ocupado por uma criatura, a magia falha, e sua ação e o espaço de magia são perdidos.\n\nA muralha emite luz plena até 100 pés (30 m) e penumbra por mais 100 pés (30 m). Você e as criaturas que designar ao conjurar a magia podem atravessar a muralha e ficar perto dela sem sofrer mal. Se outra criatura que possa ver a muralha se mover para até 20 pés (6 m) dela ou começar o turno ali, precisa passar num teste de resistência de Constituição ou fica cega por 1 minuto.\n\nA muralha tem sete camadas, cada uma de uma cor. Quando uma criatura tenta enfiar uma parte do corpo na muralha ou atravessá-la, faz isso uma camada de cada vez, por todas as camadas. Ao passar ou enfiar algo por cada uma, precisa fazer um teste de resistência de Destreza ou é afetada pelas propriedades dela, descritas abaixo.\n\nA muralha pode ser destruída, também uma camada por vez, na ordem do vermelho ao violeta, pelos meios específicos de cada uma. Uma camada destruída continua assim pela duração da magia. *Campo antimagia* não tem efeito nela, e *dissipar magia* só afeta a camada violeta.\n\n**1. Vermelha.** A criatura sofre 10d6 de dano de fogo se falhar, ou metade se passar. Enquanto esta camada existir, ataques à distância não mágicos não atravessam a muralha. Ela pode ser destruída causando-lhe pelo menos 25 de dano de frio.\n\n**2. Laranja.** A criatura sofre 10d6 de dano de ácido se falhar, ou metade se passar. Enquanto esta camada existir, ataques à distância mágicos não atravessam a muralha. Ela é destruída por um vento forte.\n\n**3. Amarela.** A criatura sofre 10d6 de dano elétrico se falhar, ou metade se passar. Ela pode ser destruída causando-lhe pelo menos 60 de dano de energia.\n\n**4. Verde.** A criatura sofre 10d6 de dano de veneno se falhar, ou metade se passar. A magia *criar passagem*, ou outra de nível igual ou maior que possa abrir um portal numa superfície sólida, destrói esta camada.\n\n**5. Azul.** A criatura sofre 10d6 de dano de frio se falhar, ou metade se passar. Ela pode ser destruída causando-lhe pelo menos 25 de dano de fogo.\n\n**6. Índigo.** Se falhar, a criatura fica contida. Depois, precisa fazer um teste de resistência de Constituição no fim de cada turno dela. Se passar três vezes, a magia acaba. Se falhar três vezes, vira pedra permanentemente e fica com a condição petrificado. Os sucessos e as falhas não precisam ser consecutivos; anote os dois até a criatura juntar três do mesmo tipo.\nEnquanto esta camada existir, não se pode conjurar magias através da muralha. Ela é destruída pela luz plena da magia *luz do dia* ou de uma magia semelhante de nível igual ou maior.",
+  "chaves": [
+   "muralha prismática",
+   "prismatic wall",
+   "parede prismática",
+   "muro prismático"
+  ]
+ },
+ {
+  "id": 426,
+  "nome": "Muralha Prismática (Prismatic Wall) (2/2)",
+  "tipo": "Magia",
+  "texto": "**7. Violeta.** Se falhar no teste de resistência, a criatura fica cega. Depois, ela precisa fazer um teste de resistência de Sabedoria no começo do seu próximo turno (o de quem conjurou). Se passar, a cegueira acaba. Se falhar, a criatura é transportada para outro plano, à escolha do Mestre, e deixa de estar cega. (Normalmente, uma criatura que está num plano que não é o natal dela é banida para casa, enquanto as outras costumam ser lançadas no Plano Astral ou no Plano Etéreo.) Esta camada é destruída pela magia *dissipar magia* ou por uma magia semelhante, de nível igual ou maior, que possa encerrar magias e efeitos mágicos.",
+  "chaves": [
+   "muralha prismática",
+   "prismatic wall",
+   "parede prismática",
+   "camada violeta"
+  ]
+ },
+ {
+  "id": 427,
+  "nome": "Santuário Particular (Private Sanctum)",
+  "tipo": "Magia",
+  "texto": "*Abjuração, 4º nível*\n**Tempo:** 10 minutos · **Alcance:** 120 pés (36 m)\n**Componentes:** V, S, M (uma folha fina de chumbo, um pedaço de vidro opaco, um chumaço de algodão ou pano, e crisólita em pó)\n**Duração:** 24 horas\n**Classes:** Mago\n\nVocê torna uma área dentro do alcance magicamente segura. A área é um cubo que pode ter de 5 pés (1,5 m) a 100 pés (30 m) de lado. A magia permanece pela duração ou até você usar uma ação para encerrá-la.\n\nAo conjurar a magia, você decide que tipo de segurança ela oferece, escolhendo qualquer uma ou todas as propriedades a seguir:\n\n- O som não atravessa a barreira na borda da área protegida.\n- A barreira da área protegida parece escura e enevoada, impedindo a visão através dela (inclusive visão no escuro).\n- Sensores criados por magias de adivinhação não podem aparecer dentro da área protegida nem atravessar a barreira no perímetro dela.\n- Criaturas na área não podem ser alvo de magias de adivinhação.\n- Nada pode se teletransportar para dentro ou para fora da área protegida.\n- A viagem planar é bloqueada dentro da área protegida.\n\nConjurar esta magia no mesmo lugar todos os dias durante um ano torna o efeito permanente.\n\n**Em níveis superiores:** quando você conjura esta magia com um espaço de magia de 5º nível ou superior, pode aumentar o tamanho do cubo em 100 pés (30 m) para cada nível do espaço acima do 4º. Assim, com um espaço de magia de 5º nível, você pode proteger um cubo de até 200 pés (60 m) de lado.",
+  "chaves": [
+   "santuário particular",
+   "private sanctum",
+   "mordenkainen's private sanctum",
+   "santuário privado",
+   "proteger contra espionagem"
+  ]
+ },
+ {
+  "id": 429,
+  "nome": "Ilusão Programada (Programmed Illusion)",
+  "tipo": "Magia",
+  "texto": "*Ilusão, 6º nível*\n**Tempo:** 1 ação · **Alcance:** 120 pés (36 m)\n**Componentes:** V, S, M (um pouco de lã e pó de jade que valha pelo menos 25 po)\n**Duração:** Até ser dissipada\n**Classes:** Bardo, Mago\n\nVocê cria uma ilusão de um objeto, uma criatura ou outro fenômeno visível dentro do alcance, que se ativa quando ocorre uma condição específica. Até lá, a ilusão é imperceptível. Ela não pode ser maior que um cubo de 30 pés (9 m), e você decide, ao conjurar a magia, como a ilusão se comporta e que sons ela faz. Essa apresentação programada pode durar até 5 minutos.\n\nQuando a condição que você definiu ocorre, a ilusão surge e se apresenta do jeito que você descreveu. Ao terminar a apresentação, ela desaparece e fica dormente por 10 minutos. Depois desse tempo, a ilusão pode ser ativada de novo.\n\nA condição que dispara a ilusão pode ser tão geral ou detalhada quanto você quiser, mas precisa se basear em condições visuais ou sonoras que ocorram a até 30 pés (9 m) da área. Por exemplo, você pode criar uma ilusão de si mesmo que apareça e avise para se afastar quem tentar abrir uma porta com armadilha, ou programar a ilusão para disparar só quando uma criatura disser a palavra ou frase certa.\n\nA interação física com a imagem revela que ela é uma ilusão, porque as coisas passam através dela. Uma criatura que use a ação dela para examinar a imagem pode descobrir que é uma ilusão se passar num teste de Inteligência (Investigação) contra a sua CD de magia. Se uma criatura perceber que a ilusão é falsa, ela pode ver através da imagem, e qualquer som que a ilusão faça parece oco para essa criatura.",
+  "chaves": [
+   "ilusão programada",
+   "programmed illusion",
+   "ilusão com gatilho"
+  ]
+ },
+ {
+  "id": 430,
+  "nome": "Projetar Imagem (Project Image)",
+  "tipo": "Magia",
+  "texto": "*Ilusão, 7º nível*\n**Tempo:** 1 ação · **Alcance:** 500 milhas (800 km)\n**Componentes:** V, S, M (uma pequena réplica sua feita de materiais que valham pelo menos 5 po)\n**Duração:** Concentração, até 24 horas\n**Classes:** Bardo, Mago\n\nVocê cria uma cópia ilusória de si mesmo que permanece pela duração. A cópia pode aparecer em qualquer lugar dentro do alcance que você já tenha visto, sem importar os obstáculos no caminho. A ilusão tem a sua aparência e a sua voz, mas é intangível. Se a ilusão sofrer qualquer dano, ela desaparece, e a magia acaba.\n\nVocê pode usar sua ação para mover a ilusão até o dobro do seu deslocamento e fazê-la gesticular, falar e se comportar como você quiser. Ela imita seus trejeitos perfeitamente.\n\nVocê pode ver pelos olhos dela e ouvir pelos ouvidos dela como se estivesse no espaço dela. No seu turno, com uma ação bônus, você pode deixar de usar os sentidos dela e passar a usar os seus, ou o contrário. Enquanto usa os sentidos dela, você fica cego e surdo em relação ao que está ao seu redor.\n\nA interação física com a imagem revela que ela é uma ilusão, porque as coisas passam através dela. Uma criatura que use a ação dela para examinar a imagem pode descobrir que é uma ilusão se passar num teste de Inteligência (Investigação) contra a sua CD de magia. Se uma criatura perceber que a ilusão é falsa, ela pode ver através da imagem, e qualquer som que a ilusão faça parece oco para essa criatura.",
+  "chaves": [
+   "projetar imagem",
+   "project image",
+   "projeção de imagem",
+   "cópia ilusória"
+  ]
+ },
+ {
+  "id": 435,
+  "nome": "Reviver os Mortos (Raise Dead)",
+  "tipo": "Magia",
+  "texto": "*Necromancia, 5º nível*\n**Tempo:** 1 hora · **Alcance:** Toque\n**Componentes:** V, S, M (um diamante que valha pelo menos 500 po, consumido pela magia)\n**Duração:** Instantânea\n**Classes:** Bardo, Clérigo, Paladino\n\nVocê traz de volta à vida uma criatura morta que tocar, desde que ela não esteja morta há mais de 10 dias. Se a alma da criatura quiser e estiver livre para voltar ao corpo, a criatura volta à vida com 1 PV.\n\nEsta magia também neutraliza venenos e cura doenças não mágicas que afetavam a criatura quando ela morreu. Porém, não remove doenças mágicas, maldições ou efeitos semelhantes; se eles não forem removidos antes da conjuração, voltam a agir quando a criatura volta à vida. A magia não pode trazer um morto-vivo de volta à vida.\n\nEsta magia fecha todos os ferimentos mortais, mas não restaura partes do corpo que faltem. Se faltarem à criatura partes do corpo ou órgãos essenciais para sobreviver (a cabeça, por exemplo), a magia falha automaticamente.\n\nVoltar dos mortos é uma provação. O alvo sofre penalidade de -4 em todas as jogadas de ataque, testes de resistência e testes de atributo. Cada vez que o alvo termina um descanso longo, a penalidade diminui em 1, até desaparecer.",
+  "chaves": [
+   "reviver os mortos",
+   "raise dead",
+   "reviver mortos",
+   "ressuscitar mortos",
+   "trazer de volta à vida"
+  ]
+ },
+ {
+  "id": 438,
+  "nome": "Regenerar (Regenerate)",
+  "tipo": "Magia",
+  "texto": "*Transmutação, 7º nível*\n**Tempo:** 1 minuto · **Alcance:** Toque\n**Componentes:** V, S, M (uma roda de oração e água benta)\n**Duração:** 1 hora\n**Classes:** Bardo, Clérigo, Druida\n\nVocê toca uma criatura e estimula a capacidade natural de cura dela. O alvo recupera 4d8 + 15 PV. Pela duração da magia, o alvo recupera 1 PV no começo de cada turno dele (10 PV por minuto).\n\nOs membros decepados do alvo (dedos, pernas, caudas e assim por diante), se houver, são restaurados depois de 2 minutos. Se você tiver a parte decepada e a segurar contra o coto, a magia faz o membro se unir ao coto instantaneamente.",
+  "chaves": [
+   "regenerar",
+   "regenerate",
+   "regeneração",
+   "recuperar membro perdido"
+  ]
+ },
+ {
+  "id": 439,
+  "nome": "Reencarnação (Reincarnate)",
+  "tipo": "Magia",
+  "texto": "*Transmutação, 5º nível*\n**Tempo:** 1 hora · **Alcance:** Toque\n**Componentes:** V, S, M (óleos e unguentos raros que valham pelo menos 1.000 po, consumidos pela magia)\n**Duração:** Instantânea\n**Classes:** Druida\n\nVocê toca um humanoide morto ou um pedaço de um humanoide morto. Desde que a criatura não esteja morta há mais de 10 dias, a magia forma um novo corpo adulto para ela e chama a alma para entrar nele. Se a alma do alvo não estiver livre ou não quiser fazer isso, a magia falha.\n\nA magia molda um novo corpo para a criatura habitar, o que provavelmente muda a raça dela. O Mestre rola um d100 e consulta a lista a seguir para saber que forma a criatura assume ao voltar à vida, ou o Mestre escolhe uma forma.\n\n**Raça pelo d100:**\n- **01-04:** Draconato\n- **05-13:** Anão da colina\n- **14-21:** Anão da montanha\n- **22-25:** Elfo negro (drow)\n- **26-34:** Alto elfo\n- **35-42:** Elfo da floresta\n- **43-46:** Gnomo da floresta\n- **47-52:** Gnomo das rochas\n- **53-56:** Meio-elfo\n- **57-60:** Meio-orc\n- **61-68:** Pequenino pés-leves\n- **69-76:** Pequenino robusto\n- **77-96:** Humano\n- **97-00:** Tiefling\n\nA criatura reencarnada se lembra da vida e das experiências anteriores. Ela mantém as capacidades que tinha na forma original, mas troca a raça original pela nova e muda os traços raciais de acordo.",
+  "chaves": [
+   "reencarnação",
+   "reincarnate",
+   "reencarnar",
+   "novo corpo"
+  ]
+ }
+]

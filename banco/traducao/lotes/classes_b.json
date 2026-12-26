@@ -1,0 +1,1134 @@
+[
+ {
+  "id": 520,
+  "nome": "Unarmored Defense",
+  "tipo": "Barbarian 1",
+  "texto": "While you are not wearing any armor, your Armor Class equals 10 + your Dexterity modifier + your Constitution modifier. You can use a shield and still gain this benefit.",
+  "pdf": [
+   49,
+   79,
+   165
+  ]
+ },
+ {
+  "id": 524,
+  "nome": "Frenzy",
+  "tipo": "Barbarian 3",
+  "texto": "Starting when you choose this path at 3rd level, you can go into a frenzy when you rage. If you do so, for the duration of your rage you can make a single melee weapon attack as a bonus action on each of your turns after this one. When your rage ends, you suffer one level of exhaustion (as described in appendix A).",
+  "pdf": [
+   50
+  ]
+ },
+ {
+  "id": 526,
+  "nome": "Extra Attack",
+  "tipo": "Barbarian 5",
+  "texto": "Beginning at 5th level, you can attack twice, instead of once, whenever you take the Attack action on your turn.",
+  "pdf": [
+   86,
+   93,
+   165
+  ]
+ },
+ {
+  "id": 528,
+  "nome": "Mindless Rage",
+  "tipo": "Barbarian 6",
+  "texto": "Beginning at 6th level, you can't be charmed or frightened while raging. If you are charmed or frightened when you enter your rage, the effect is suspended for the duration of the rage.",
+  "pdf": [
+   50
+  ]
+ },
+ {
+  "id": 529,
+  "nome": "Path feature",
+  "tipo": "Barbarian 6",
+  "texto": "At 3rd level, you choose a path that shapes the nature of your rage. Choose the Path of the Berserker or the Path of the Totem Warrior, both detailed at the end of the class description. Your choice grants you features at 3rd level and again at 6th, 10th, and 14th levels.",
+  "pdf": []
+ },
+ {
+  "id": 530,
+  "nome": "Feral Instinct",
+  "tipo": "Barbarian 7",
+  "texto": "By 7th level, your instincts are so honed that you have advantage on initiative rolls.\n\nAdditionally, if you are surprised at the beginning of combat and aren't incapacitated, you can act normally on your first turn, but only if you enter your rage before doing anything else on that turn.",
+  "pdf": [
+   50
+  ]
+ },
+ {
+  "id": 531,
+  "nome": "Brutal Critical (1 die)",
+  "tipo": "Barbarian 9",
+  "texto": "Beginning at 9th level, you can roll one additional weapon damage die when determining the extra damage for a critical hit with a melee attack. This increases to two additional dice at 13th level and three additional dice at 17th level.",
+  "pdf": []
+ },
+ {
+  "id": 532,
+  "nome": "Intimidating Presence",
+  "tipo": "Barbarian 10",
+  "texto": "Beginning at 10th level, you can use your action to frighten someone with your menacing presence. When you do so, choose one creature that you can see within 30 feet of you. If the creature can see or hear you, it must succeed on a Wisdom saving throw (DC equal to 8 + your proficiency bonus + your Charisma modifier) or be frightened of you until the end of your next turn. On subsequent turns, you can use your action to extend the duration of this effect on the frightened creature until the end of your next turn. This effect ends if the creature ends its turn out of line of sight or more than 60 feet away from you.\n\n If the creature succeeds on its saving throw, you can't use this feature on that creature again for 24 hours.",
+  "pdf": [
+   50
+  ]
+ },
+ {
+  "id": 533,
+  "nome": "Relentless Rage",
+  "tipo": "Barbarian 11",
+  "texto": "Starting at 11th level, your rage can keep you fighting despite grievous wounds. If you drop to 0 hit points while you're raging and don't die outright, you can make a DC 10 Constitution saving throw. If you succeed, you drop to 1 hit point instead.\n\nEach time you use this feature after the first, the DC increases by 5. When you finish a short or long rest, the DC resets to 10.",
+  "pdf": [
+   50
+  ]
+ },
+ {
+  "id": 534,
+  "nome": "Brutal Critical (2 dice)",
+  "tipo": "Barbarian 13",
+  "texto": "Beginning at 9th level, you can roll one additional weapon damage die when determining the extra damage for a critical hit with a melee attack. This increases to two additional dice at 13th level and three additional dice at 17th level.",
+  "pdf": []
+ },
+ {
+  "id": 535,
+  "nome": "Retaliation",
+  "tipo": "Barbarian 14",
+  "texto": "Starting at 14th level, when you take damage from a creature that is within 5 feet of you, you can use your reaction to make a melee weapon Attack against that creature.",
+  "pdf": [
+   51
+  ]
+ },
+ {
+  "id": 536,
+  "nome": "Persistent Rage",
+  "tipo": "Barbarian 15",
+  "texto": "Beginning at 15th level, your rage is so fierce that it ends early only if you fall unconscious or if you choose to end it.",
+  "pdf": [
+   50
+  ]
+ },
+ {
+  "id": 537,
+  "nome": "Brutal Critical (3 dice)",
+  "tipo": "Barbarian 17",
+  "texto": "Beginning at 9th level, you can roll one additional weapon damage die when determining the extra damage for a critical hit with a melee attack. This increases to two additional dice at 13th level and three additional dice at 17th level.",
+  "pdf": []
+ },
+ {
+  "id": 538,
+  "nome": "Indomitable Might",
+  "tipo": "Barbarian 18",
+  "texto": "Beginning at 18th level, if your total for a Strength check is less than your Strength score, you can use that score in place of the total.",
+  "pdf": [
+   50
+  ]
+ },
+ {
+  "id": 539,
+  "nome": "Primal Champion",
+  "tipo": "Barbarian 20",
+  "texto": "At 20th level, you embody the power of the wilds. Your Strength and Constitution scores increase by 4. Your maximum for those scores is now 24.",
+  "pdf": [
+   50
+  ]
+ },
+ {
+  "id": 584,
+  "nome": "Spellcasting: Druid",
+  "tipo": "Druid 1",
+  "texto": "Drawing on the divine essence of nature itself, you can cast spells to shape that essence to your will.",
+  "pdf": []
+ },
+ {
+  "id": 589,
+  "nome": "Circle of the Land: Arctic",
+  "tipo": "Druid 2",
+  "texto": "The Circle of the Land is made up of mystics and sages who safeguard ancient knowledge and rites through a vast oral tradition. These druids meet within sacred circles of trees or standing stones to whisper primal secrets in Druidic. The circle's wisest members preside as the chief priests of communities that hold to the Old Faith and serve as advisors to the rulers of those folk. As a member of this circle, your magic is influenced by the land where you were initiated into the circle's mysterious rites.",
+  "pdf": []
+ },
+ {
+  "id": 590,
+  "nome": "Circle of the Land: Coast",
+  "tipo": "Druid 2",
+  "texto": "The Circle of the Land is made up of mystics and sages who safeguard ancient knowledge and rites through a vast oral tradition. These druids meet within sacred circles of trees or standing stones to whisper primal secrets in Druidic. The circle's wisest members preside as the chief priests of communities that hold to the Old Faith and serve as advisors to the rulers of those folk. As a member of this circle, your magic is influenced by the land where you were initiated into the circle's mysterious rites.",
+  "pdf": []
+ },
+ {
+  "id": 591,
+  "nome": "Circle of the Land: Desert",
+  "tipo": "Druid 2",
+  "texto": "The Circle of the Land is made up of mystics and sages who safeguard ancient knowledge and rites through a vast oral tradition. These druids meet within sacred circles of trees or standing stones to whisper primal secrets in Druidic. The circle's wisest members preside as the chief priests of communities that hold to the Old Faith and serve as advisors to the rulers of those folk. As a member of this circle, your magic is influenced by the land where you were initiated into the circle's mysterious rites.",
+  "pdf": []
+ },
+ {
+  "id": 592,
+  "nome": "Circle of the Land: Forest",
+  "tipo": "Druid 2",
+  "texto": "The Circle of the Land is made up of mystics and sages who safeguard ancient knowledge and rites through a vast oral tradition. These druids meet within sacred circles of trees or standing stones to whisper primal secrets in Druidic. The circle's wisest members preside as the chief priests of communities that hold to the Old Faith and serve as advisors to the rulers of those folk. As a member of this circle, your magic is influenced by the land where you were initiated into the circle's mysterious rites.",
+  "pdf": []
+ },
+ {
+  "id": 593,
+  "nome": "Circle of the Land: Grassland",
+  "tipo": "Druid 2",
+  "texto": "The Circle of the Land is made up of mystics and sages who safeguard ancient knowledge and rites through a vast oral tradition. These druids meet within sacred circles of trees or standing stones to whisper primal secrets in Druidic. The circle's wisest members preside as the chief priests of communities that hold to the Old Faith and serve as advisors to the rulers of those folk. As a member of this circle, your magic is influenced by the land where you were initiated into the circle's mysterious rites.",
+  "pdf": []
+ },
+ {
+  "id": 594,
+  "nome": "Circle of the Land: Mountain",
+  "tipo": "Druid 2",
+  "texto": "The Circle of the Land is made up of mystics and sages who safeguard ancient knowledge and rites through a vast oral tradition. These druids meet within sacred circles of trees or standing stones to whisper primal secrets in Druidic. The circle's wisest members preside as the chief priests of communities that hold to the Old Faith and serve as advisors to the rulers of those folk. As a member of this circle, your magic is influenced by the land where you were initiated into the circle's mysterious rites.",
+  "pdf": []
+ },
+ {
+  "id": 595,
+  "nome": "Circle of the Land: Swamp",
+  "tipo": "Druid 2",
+  "texto": "The Circle of the Land is made up of mystics and sages who safeguard ancient knowledge and rites through a vast oral tradition. These druids meet within sacred circles of trees or standing stones to whisper primal secrets in Druidic. The circle's wisest members preside as the chief priests of communities that hold to the Old Faith and serve as advisors to the rulers of those folk. As a member of this circle, your magic is influenced by the land where you were initiated into the circle's mysterious rites.",
+  "pdf": []
+ },
+ {
+  "id": 596,
+  "nome": "Bonus Cantrip",
+  "tipo": "Druid 2",
+  "texto": "When you choose this circle at 2nd level, you learn one additional druid cantrip of your choice.",
+  "pdf": [
+   62
+  ]
+ },
+ {
+  "id": 597,
+  "nome": "Natural Recovery",
+  "tipo": "Druid 2",
+  "texto": "Starting at 2nd level, you can regain some of your magical energy by sitting in meditation and communing with nature. During a short rest, you choose expended spell slots to recover. The spell slots can have a combined level that is equal to or less than half your druid level (rounded up), and none of the slots can be 6th level or higher. You can't use this feature again until you finish a long rest.\n\nFor example, when you are a 4th-level druid, you can recover up to two levels worth of spell slots. You can recover either a 2nd-level slot or two 1st-level slots.",
+  "pdf": [
+   69
+  ]
+ },
+ {
+  "id": 601,
+  "nome": "Druid Circle feature",
+  "tipo": "Druid 6",
+  "texto": "At 2nd level, you choose to identify with a circle of druids, such as the Circle of the Land. Your choice grants you features at 2nd level and again at 6th, 10th, and 14th level.",
+  "pdf": []
+ },
+ {
+  "id": 602,
+  "nome": "Land's Stride",
+  "tipo": "Druid 6",
+  "texto": "Starting at 6th level, moving through nonmagical difficult terrain costs you no extra movement. You can also pass through nonmagical plants without being slowed by them and without taking damage from them if they have thorns, spines, or a similar hazard.\n\nIn addition, you have advantage on saving throws against plants that are magically created or manipulated to impede movement, such those created by the entangle spell.",
+  "pdf": [
+   70,
+   93
+  ]
+ },
+ {
+  "id": 604,
+  "nome": "Nature's Ward",
+  "tipo": "Druid 10",
+  "texto": "When you reach 10th level, you can't be charmed or frightened by elementals or fey, and you are immune to poison and disease.",
+  "pdf": [
+   70
+  ]
+ },
+ {
+  "id": 605,
+  "nome": "Nature's Sanctuary",
+  "tipo": "Druid 14",
+  "texto": "When you reach 14th level, creatures of the natural world sense your connection to nature and become hesitant to attack you. When a beast or plant creature attacks you, that creature must make a Wisdom saving throw against your druid spell save DC. On a failed save, the creature must choose a different target, or the attack automatically misses. On a successful save, the creature is immune to this effect for 24 hours. The creature is aware of this effect before it makes its attack against you.",
+  "pdf": [
+   70
+  ]
+ },
+ {
+  "id": 606,
+  "nome": "Timeless Body",
+  "tipo": "Druid 18",
+  "texto": "Starting at 18th level, the primal magic that you wield causes you to age more slowly. For every 10 years that pass, your body ages only 1 year.",
+  "pdf": [
+   68
+  ]
+ },
+ {
+  "id": 607,
+  "nome": "Beast Spells",
+  "tipo": "Druid 18",
+  "texto": "Beginning at 18th level, you can cast many of your druid spells in any shape you assume using Wild Shape. You can perform the somatic and verbal components of a druid spell while in a beast shape, but you aren't able to provide material components.",
+  "pdf": [
+   68
+  ]
+ },
+ {
+  "id": 608,
+  "nome": "Archdruid",
+  "tipo": "Druid 20",
+  "texto": "At 20th level, you can use your Wild Shape an unlimited number of times.\n\nAdditionally, you can ignore the verbal and somatic components of your druid spells, as well as any material components that lack a cost and aren't consumed by a spell. You gain this benefit in both your normal shape and your beast shape from Wild Shape.",
+  "pdf": []
+ },
+ {
+  "id": 662,
+  "nome": "Fighting Style",
+  "tipo": "Paladin 2",
+  "texto": "At 2nd level, you adopt a style of fighting as your specialty. Choose one of the following options. You can't take a Fighting Style option more than once, even if you later get to choose again.",
+  "pdf": [
+   73,
+   85,
+   92
+  ]
+ },
+ {
+  "id": 663,
+  "nome": "Fighting Style: Defense",
+  "tipo": "Paladin 2",
+  "texto": "While you are wearing armor, you gain a +1 bonus to AC.",
+  "pdf": []
+ },
+ {
+  "id": 664,
+  "nome": "Fighting Style: Dueling",
+  "tipo": "Paladin 2",
+  "texto": "When you are wielding a melee weapon in one hand and no other weapons, you gain a +2 bonus to damage rolls with that weapon.",
+  "pdf": []
+ },
+ {
+  "id": 665,
+  "nome": "Fighting Style: Great Weapon Fighting",
+  "tipo": "Paladin 2",
+  "texto": "When you roll a 1 or 2 on a damage die for an attack you make with a melee weapon that you are wielding with two hands, you can reroll the die and must use the new roll. The weapon must have the two-handed or versatile property for you to gain this benefit.",
+  "pdf": []
+ },
+ {
+  "id": 666,
+  "nome": "Fighting Style: Protection",
+  "tipo": "Paladin 2",
+  "texto": "When a creature you can see attacks a target other than you that is within 5 feet of you, you can use your reaction to impose disadvantage on the attack roll. You must be wielding a shield.",
+  "pdf": []
+ },
+ {
+  "id": 667,
+  "nome": "Spellcasting: Paladin",
+  "tipo": "Paladin 2",
+  "texto": "By 2nd level, you have learned to draw on divine magic through meditation and prayer to cast spells as a cleric does.",
+  "pdf": []
+ },
+ {
+  "id": 671,
+  "nome": "Oath Spells",
+  "tipo": "Paladin 3",
+  "texto": "Each oath has a list of associated spells. You gain access to these spells at the levels specified in the oath description. Once you gain access to an oath spell, you always have it prepared. Oath spells don't count against the number of spells you can prepare each day.\n\nIf you gain an oath spell that doesn't appear on the paladin spell list, the spell is nonetheless a paladin spell for you.",
+  "pdf": []
+ },
+ {
+  "id": 672,
+  "nome": "Channel Divinity",
+  "tipo": "Paladin 3",
+  "texto": "Your oath allows you to channel divine energy to fuel magical effects. Each Channel Divinity option provided by your oath explains how to use it.\n\nWhen you use your Channel Divinity, you choose which option to use. You must then finish a short or long rest to use your Channel Divinity again.\n\nSome Channel Divinity effects require saving throws. When you use such an effect from this class, the DC equals your paladin spell save DC.",
+  "pdf": []
+ },
+ {
+  "id": 673,
+  "nome": "Channel Divinity: Sacred Weapon",
+  "tipo": "Paladin 3",
+  "texto": "As an action, you can imbue one weapon that you are holding with positive energy, using your Channel Divinity. For 1 minute, you add your Charisma modifier to attack rolls made with that weapon (with a minimum bonus of +1). The weapon also emits bright light in a 20-foot radius and dim light 20 feet beyond that. If the weapon is not already magical, it becomes magical for the duration.\n\nYou can end this effect on your turn as part of any other action. If you are no longer holding or carrying this weapon, or if you fall unconscious, this effect ends.",
+  "pdf": []
+ },
+ {
+  "id": 674,
+  "nome": "Channel Divinity: Turn the Unholy",
+  "tipo": "Paladin 3",
+  "texto": "As an action, you present your holy symbol and speak a prayer censuring fiends and undead, using your Channel Divinity. Each fiend or undead that can see or hear you within 30 feet of you must make a Wisdom saving throw. If the creature fails its saving throw, it is turned for 1 minute or until it takes damage.\n\nA turned creature must spend its turns trying to move as far away from you as it can, and it can't willingly move to a space within 30 feet of you. It also can't take reactions. For its action, it can use only the Dash action or try to escape from an effect that prevents it from moving. If there's nowhere to move, the creature can use the Dodge action.",
+  "pdf": []
+ },
+ {
+  "id": 676,
+  "nome": "Extra Attack",
+  "tipo": "Paladin 5",
+  "texto": "Beginning at 5th level, you can attack twice, instead of once, whenever you take the Attack action on your turn.",
+  "pdf": [
+   86,
+   93,
+   165
+  ]
+ },
+ {
+  "id": 677,
+  "nome": "Aura of Protection",
+  "tipo": "Paladin 6",
+  "texto": "Starting at 6th level, whenever you or a friendly creature within 10 feet of you must make a saving throw, the creature gains a bonus to the saving throw equal to your Charisma modifier (with a minimum bonus of +1). You must be conscious to grant this bonus.\n\nAt 18th level, the range of this aura increases to 30 feet.",
+  "pdf": [
+   86
+  ]
+ },
+ {
+  "id": 678,
+  "nome": "Sacred Oath feature",
+  "tipo": "Paladin 7",
+  "texto": "When you reach 3rd level, you swear the oath that binds you as a paladin forever. Up to this time you have been in a preparatory stage, committed to the path but not yet sworn to it. Now you choose an oath, such as the Oath of Devotion.\n\nYour choice grants you features at 3rd level and again at 7th, 15th, and 20th level. Those features include oath spells and the Channel Divinity feature.",
+  "pdf": []
+ },
+ {
+  "id": 679,
+  "nome": "Aura of Devotion",
+  "tipo": "Paladin 7",
+  "texto": "Starting at 7th level, you and friendly creatures within 10 feet of you can't be charmed while you are conscious.\n\nAt 18th level, the range of this aura increases to 30 feet.",
+  "pdf": [
+   87
+  ]
+ },
+ {
+  "id": 680,
+  "nome": "Aura of Courage",
+  "tipo": "Paladin 10",
+  "texto": "Starting at 10th level, you and friendly creatures within 10 feet of you can't be frightened while you are conscious.\n\nAt 18th level, the range of this aura increases to 30 feet.",
+  "pdf": [
+   86
+  ]
+ },
+ {
+  "id": 681,
+  "nome": "Improved Divine Smite",
+  "tipo": "Paladin 11",
+  "texto": "By 11th level, you are so suffused with righteous might that all your melee weapon strikes carry divine power with them. Whenever you hit a creature with a melee weapon, the creature takes an extra 1d8 radiant damage. If you also use your Divine Smite with an attack, you add this damage to the extra damage of your Divine Smite.",
+  "pdf": [
+   86
+  ]
+ },
+ {
+  "id": 682,
+  "nome": "Cleansing Touch",
+  "tipo": "Paladin 14",
+  "texto": "Beginning at 14th level, you can use your action to end one spell on yourself or on one willing creature that you touch.\n\nYou can use this feature a number of times equal to your Charisma modifier (a minimum of once). You regain expended uses when you finish a long rest.",
+  "pdf": [
+   86
+  ]
+ },
+ {
+  "id": 683,
+  "nome": "Purity of Spirit",
+  "tipo": "Paladin 15",
+  "texto": "Beginning at 15th level, you are always under the effects of a protection from evil and good spell.",
+  "pdf": [
+   87
+  ]
+ },
+ {
+  "id": 684,
+  "nome": "Aura improvements",
+  "tipo": "Paladin 18",
+  "texto": "At 18th level, the range of your auras increase to 30 feet.",
+  "pdf": []
+ },
+ {
+  "id": 685,
+  "nome": "Holy Nimbus",
+  "tipo": "Paladin 20",
+  "texto": "At 20th level, as an action, you can emanate an aura of sunlight. For 1 minute, bright light shines from you in a 30-foot radius, and dim light shines 30 feet beyond that.\n\nWhenever an enemy creature starts its turn in the bright light, the creature takes 10 radiant damage.\n\nIn addition, for the duration, you have advantage on saving throws against spells cast by fiends or undead.",
+  "pdf": [
+   87
+  ]
+ },
+ {
+  "id": 688,
+  "nome": "Fighting Style",
+  "tipo": "Ranger 2",
+  "texto": "At 2nd level, you adopt a particular style of fighting as your specialty. Choose one of the following options. You can't take a Fighting Style option more than once, even if you later get to choose again.",
+  "pdf": [
+   73,
+   85,
+   92
+  ]
+ },
+ {
+  "id": 689,
+  "nome": "Fighting Style: Archery",
+  "tipo": "Ranger 2",
+  "texto": "You gain a +2 bonus to attack rolls you make with ranged weapons.",
+  "pdf": []
+ },
+ {
+  "id": 690,
+  "nome": "Fighting Style: Defense",
+  "tipo": "Ranger 2",
+  "texto": "While you are wearing armor, you gain a +1 bonus to AC.",
+  "pdf": []
+ },
+ {
+  "id": 691,
+  "nome": "Fighting Style: Dueling",
+  "tipo": "Ranger 2",
+  "texto": "When you are wielding a melee weapon in one hand and no other weapons, you gain a +2 bonus to damage rolls with that weapon.",
+  "pdf": []
+ },
+ {
+  "id": 692,
+  "nome": "Fighting Style: Two-Weapon Fighting",
+  "tipo": "Ranger 2",
+  "texto": "When you engage in two-weapon fighting, you can add your ability modifier to the damage of the second attack.",
+  "pdf": []
+ },
+ {
+  "id": 693,
+  "nome": "Spellcasting: Ranger",
+  "tipo": "Ranger 2",
+  "texto": "By the time you reach 2nd level, you have learned to use the magical essence of nature to cast spells, much as a druid does.",
+  "pdf": []
+ },
+ {
+  "id": 695,
+  "nome": "Hunter's Prey",
+  "tipo": "Ranger 3",
+  "texto": "At 3rd level, you gain one of the following features of your choice.\n\nColossus Slayer\n\nGiant Killer\n\nHorde Breaker",
+  "pdf": [
+   94
+  ]
+ },
+ {
+  "id": 696,
+  "nome": "Hunter's Prey: Colossus Slayer",
+  "tipo": "Ranger 3",
+  "texto": "Your tenacity can wear down the most potent foes. When you hit a creature with a weapon attack, the creature takes an extra 1d8 damage if it's below its hit point maximum. You can deal this extra damage only once per turn.",
+  "pdf": []
+ },
+ {
+  "id": 697,
+  "nome": "Hunter's Prey: Giant Killer",
+  "tipo": "Ranger 3",
+  "texto": "When a Large or larger creature within 5 feet of you hits or misses you with an attack, you can use your reaction to attack that creature immediately after its attack, provided that you can see the creature.",
+  "pdf": []
+ },
+ {
+  "id": 698,
+  "nome": "Hunter's Prey: Horde Breaker",
+  "tipo": "Ranger 3",
+  "texto": "Once on each of your turns when you make a weapon attack, you can make another attack with the same weapon against a different creature that is within 5 feet of the original target and within range of your weapon.",
+  "pdf": []
+ },
+ {
+  "id": 701,
+  "nome": "Extra Attack",
+  "tipo": "Ranger 5",
+  "texto": "Beginning at 5th level, you can attack twice, instead of once, whenever you take the Attack action on your turn.",
+  "pdf": [
+   86,
+   93,
+   165
+  ]
+ },
+ {
+  "id": 704,
+  "nome": "Ranger Archetype feature",
+  "tipo": "Ranger 7",
+  "texto": "At 3rd level, you choose an archetype that you strive to emulate, such as the Hunter. Your choice grants you features at 3rd level and again at 7th, 11th, and 15th level.",
+  "pdf": []
+ },
+ {
+  "id": 705,
+  "nome": "Defensive Tactics",
+  "tipo": "Ranger 7",
+  "texto": "At 7th level, you gain one of the following features of your choice.\n\nEscape the Horde\n\nMultiattack Defense\n\nSteel Will",
+  "pdf": [
+   94
+  ]
+ },
+ {
+  "id": 706,
+  "nome": "Defensive Tactics: Escape the Horde",
+  "tipo": "Ranger 7",
+  "texto": "Opportunity attacks against you are made with disadvantage.",
+  "pdf": []
+ },
+ {
+  "id": 707,
+  "nome": "Defensive Tactics: Multiattack Defense",
+  "tipo": "Ranger 7",
+  "texto": "When a creature hits you with an attack, you gain a +4 bonus to AC against all subsequent attacks made by that creature for the rest of the turn.",
+  "pdf": []
+ },
+ {
+  "id": 708,
+  "nome": "Defensive Tactics: Steel Will",
+  "tipo": "Ranger 7",
+  "texto": "You have advantage on saving throws against being frightened.",
+  "pdf": []
+ },
+ {
+  "id": 709,
+  "nome": "Land's Stride",
+  "tipo": "Ranger 8",
+  "texto": "Starting at 8th level, moving through nonmagical difficult terrain costs you no extra movement. You can also pass through nonmagical plants without being slowed by them and without taking damage from them if they have thorns, spines, or a similar hazard.\n\nIn addition, you have advantage on saving throws against plants that are magically created or manipulated to impede movement, such those created by the entangle spell.",
+  "pdf": [
+   70,
+   93
+  ]
+ },
+ {
+  "id": 711,
+  "nome": "Hide in Plain Sight",
+  "tipo": "Ranger 10",
+  "texto": "Starting at 10th level, you can spend 1 minute creating camouflage for yourself. You must have access to fresh mud, dirt, plants, soot, and other naturally occurring materials with which to create your camouflage.\n\nOnce you are camouflaged in this way, you can try to hide by pressing yourself up against a solid surface, such as a tree or wall, that is at least as tall and wide as you are. You gain a +10 bonus to Dexterity (Stealth) checks as long as you remain there without moving or taking actions. Once you move or take an action or a reaction, you must camouflage yourself again to gain this benefit.",
+  "pdf": [
+   93
+  ]
+ },
+ {
+  "id": 712,
+  "nome": "Multiattack",
+  "tipo": "Ranger 11",
+  "texto": "At 11th level, you gain one of the following features of your choice.\n\nVolley\n\nWhirlwind Attack",
+  "pdf": [
+   94
+  ]
+ },
+ {
+  "id": 713,
+  "nome": "Multiattack: Volley",
+  "tipo": "Ranger 11",
+  "texto": "You can use your action to make a ranged attack against any number of creatures within 10 feet of a point you can see within your weapon's range. You must have ammunition for each target, as normal, and you make a separate attack roll for each target.",
+  "pdf": []
+ },
+ {
+  "id": 714,
+  "nome": "Multiattack: Whirlwind Attack",
+  "tipo": "Ranger 11",
+  "texto": "You can use your action to make a melee attack against any number of creatures within 5 feet of you, with a separate attack roll for each target.",
+  "pdf": []
+ },
+ {
+  "id": 716,
+  "nome": "Vanish",
+  "tipo": "Ranger 14",
+  "texto": "Starting at 14th level, you can use the Hide action as a bonus action on your turn. Also, you can't be tracked by nonmagical means, unless you choose to leave a trail.",
+  "pdf": [
+   93
+  ]
+ },
+ {
+  "id": 717,
+  "nome": "Superior Hunter's Defense",
+  "tipo": "Ranger 15",
+  "texto": "At 15th level, you gain one of the following features of your choice.\n\nEvasion\n\nStand Against the Tide\n\nUncanny Dodge",
+  "pdf": [
+   94
+  ]
+ },
+ {
+  "id": 718,
+  "nome": "Superior Hunter's Defense: Evasion",
+  "tipo": "Ranger 15",
+  "texto": "When you are subjected to an effect, such as a red dragon's fiery breath or a lightning bolt spell, that allows you to make a Dexterity saving throw to take only half damage, you instead take no damage if you succeed on the saving throw, and only half damage if you fail.",
+  "pdf": []
+ },
+ {
+  "id": 719,
+  "nome": "Superior Hunter's Defense: Stand Against the Tide",
+  "tipo": "Ranger 15",
+  "texto": "When a hostile creature misses you with a melee attack, you can use your reaction to force that creature to repeat the same attack against another creature (other than itself) of your choice.",
+  "pdf": []
+ },
+ {
+  "id": 720,
+  "nome": "Superior Hunter's Defense: Uncanny Dodge",
+  "tipo": "Ranger 15",
+  "texto": "When an attacker that you can see hits you with an attack, you can use your reaction to halve the attack's damage against you.",
+  "pdf": []
+ },
+ {
+  "id": 721,
+  "nome": "Feral Senses",
+  "tipo": "Ranger 18",
+  "texto": "At 18th level, you gain preternatural senses that help you fight creatures you can't see. When you attack a creature you can't see, your inability to see it doesn't impose disadvantage on your attack rolls against it.\n\nYou are also aware of the location of any invisible creature within 30 feet of you, provided that the creature isn't hidden from you and you aren't blinded or deafened.",
+  "pdf": [
+   93
+  ]
+ },
+ {
+  "id": 722,
+  "nome": "Foe Slayer",
+  "tipo": "Ranger 20",
+  "texto": "At 20th level, you become an unparalleled hunter of your enemies. Once on each of your turns, you can add your Wisdom modifier to the attack roll or the damage roll of an attack you make against one of your favored enemies. You can choose to use this feature before or after the roll, but before any effects of the roll are applied.",
+  "pdf": [
+   93
+  ]
+ },
+ {
+  "id": 723,
+  "nome": "Expertise",
+  "tipo": "Rogue 1",
+  "texto": "At 1st level, choose two of your skill proficiencies, or one of your skill proficiencies and your proficiency with thieves' tools. Your proficiency bonus is doubled for any ability check you make that uses either of the chosen proficiencies.\n\nAt 6th level, you can choose two more of your proficiencies (in skills or with thieves' tools) to gain this benefit",
+  "pdf": [
+   55,
+   97
+  ]
+ },
+ {
+  "id": 728,
+  "nome": "Fast Hands",
+  "tipo": "Rogue 3",
+  "texto": "Starting at 3rd level, you can use the bonus action granted by your Cunning Action to make a Dexterity (Sleight of Hand) check, use your thieves' tools to disarm a trap or open a lock, or take the Use an Object action.",
+  "pdf": []
+ },
+ {
+  "id": 729,
+  "nome": "Second-Story Work",
+  "tipo": "Rogue 3",
+  "texto": "When you choose this archetype at 3rd level, you gain the ability to climb faster than normal; climbing no longer costs you extra movement.\n\nIn addition, when you make a running jump, the distance you cover increases by a number of feet equal to your Dexterity modifier.",
+  "pdf": []
+ },
+ {
+  "id": 732,
+  "nome": "Evasion",
+  "tipo": "Rogue 7",
+  "texto": "Beginning at 7th level, you can nimbly dodge out of the way of certain area effects, such as a red dragon's fiery breath or an ice storm spell. When you are subjected to an effect that allows you to make a Dexterity saving throw to take only half damage, you instead take no damage if you succeed on the saving throw, and only half damage if you fail.",
+  "pdf": [
+   80,
+   97
+  ]
+ },
+ {
+  "id": 733,
+  "nome": "Roguish Archetype feature",
+  "tipo": "Rogue 9",
+  "texto": "At 3rd level, you choose an archetype that you emulate in the exercise of your rogue abilities, such as Thief. Additional archetypes are available in the original source material. Your archetype choice grants you features at 3rd level and then again at 9th, 13th, and 17th level.",
+  "pdf": []
+ },
+ {
+  "id": 734,
+  "nome": "Supreme Sneak",
+  "tipo": "Rogue 9",
+  "texto": "Starting at 9th level, you have advantage on a Dexterity (Stealth) check if you move no more than half your speed on the same turn.",
+  "pdf": [
+   98
+  ]
+ },
+ {
+  "id": 735,
+  "nome": "Reliable Talent",
+  "tipo": "Rogue 11",
+  "texto": "By 11th level, you have refined your chosen skills until they approach perfection. Whenever you make an ability check that lets you add your proficiency bonus, you can treat a d20 roll of 9 or lower as a 10.",
+  "pdf": [
+   97
+  ]
+ },
+ {
+  "id": 736,
+  "nome": "Use Magic Device",
+  "tipo": "Rogue 13",
+  "texto": "By 13th level, you have learned enough about the workings of magic that you can improvise the use of items even when they are not intended for you. You ignore all class, race, and level requirements on the use of magic items.",
+  "pdf": []
+ },
+ {
+  "id": 737,
+  "nome": "Blindsense",
+  "tipo": "Rogue 14",
+  "texto": "Starting at 14th level, if you are able to hear, you are aware of the location of any hidden or invisible creature within 10 feet of you.",
+  "pdf": [
+   97
+  ]
+ },
+ {
+  "id": 738,
+  "nome": "Slippery Mind",
+  "tipo": "Rogue 15",
+  "texto": "By 15th level, you have acquired greater mental strength. You gain proficiency in Wisdom saving throws.",
+  "pdf": [
+   97
+  ]
+ },
+ {
+  "id": 739,
+  "nome": "Thief's Reflexes",
+  "tipo": "Rogue 17",
+  "texto": "When you reach 17th level, you have become adept at laying ambushes and quickly escaping danger. You can take two turns during the first round of any combat. You take your first turn at your normal initiative and your second turn at your initiative minus 10. You can't use this feature when you are surprised.",
+  "pdf": [
+   98
+  ]
+ },
+ {
+  "id": 740,
+  "nome": "Elusive",
+  "tipo": "Rogue 18",
+  "texto": "Beginning at 18th level, you are so evasive that attackers rarely gain the upper hand against you. No attack roll has advantage against you while you aren't incapacitated.",
+  "pdf": [
+   97
+  ]
+ },
+ {
+  "id": 741,
+  "nome": "Stroke of Luck",
+  "tipo": "Rogue 20",
+  "texto": "At 20th level, you have an uncanny knack for succeeding when you need to. If your attack misses a target within range, you can turn the miss into a hit. Alternatively, if you fail an ability check, you can treat the d20 roll as a 20.\n\nOnce you use this feature, you can't use it again until you finish a short or long rest.",
+  "pdf": []
+ },
+ {
+  "id": 775,
+  "nome": "Dark One's Blessing",
+  "tipo": "Warlock 1",
+  "texto": "Starting at 1st level, when you reduce a hostile creature to 0 hit points, you gain temporary hit points equal to your Charisma modifier + your warlock level (minimum of 1).",
+  "pdf": []
+ },
+ {
+  "id": 778,
+  "nome": "Eldritch Invocation: Agonizing Blast",
+  "tipo": "Warlock 2",
+  "texto": "When you cast eldritch blast, add your Charisma modifier to the damage it deals on a hit.",
+  "pdf": []
+ },
+ {
+  "id": 779,
+  "nome": "Eldritch Invocation: Armor of Shadows",
+  "tipo": "Warlock 2",
+  "texto": "You can cast mage armor on yourself at will, without expending a spell slot or material components.",
+  "pdf": []
+ },
+ {
+  "id": 780,
+  "nome": "Eldritch Invocation: Beast Speech",
+  "tipo": "Warlock 2",
+  "texto": "You can cast speak with animals at will, without expending a spell slot.",
+  "pdf": []
+ },
+ {
+  "id": 781,
+  "nome": "Eldritch Invocation: Beguiling Influence",
+  "tipo": "Warlock 2",
+  "texto": "You gain proficiency in the Deception and Persuasion skills.",
+  "pdf": []
+ },
+ {
+  "id": 782,
+  "nome": "Eldritch Invocation: Book of Ancient Secrets",
+  "tipo": "Warlock 2",
+  "texto": "You can now inscribe magical rituals in your Book of Shadows. Choose two 1st-level spells that have the ritual tag from any class's spell list (the two needn't be from the same list). The spells appear in the book and don't count against the number of spells you know. With your Book of Shadows in hand, you can cast the chosen spells as rituals. You can't cast the spells except as rituals, unless you've learned them by some other means. You can also cast a warlock spell you know as a ritual if it has the ritual tag.\n\nOn your adventures, you can add other ritual spells to your Book of Shadows. When you find such a spell, you can add it to the book if the spell's level is equal to or less than half your warlock level (rounded up) and if you can spare the time to transcribe the spell. For each level of the spell, the transcription process takes 2 hours and costs 50 gp for the rare inks needed to inscribe it.",
+  "pdf": []
+ },
+ {
+  "id": 783,
+  "nome": "Eldritch Invocation: Devil's Sight",
+  "tipo": "Warlock 2",
+  "texto": "You can see normally in darkness, both magical and nonmagical, to a distance of 120 feet.",
+  "pdf": []
+ },
+ {
+  "id": 784,
+  "nome": "Eldritch Invocation: Eldritch Sight",
+  "tipo": "Warlock 2",
+  "texto": "You can cast detect magic at will, without expending a spell slot.",
+  "pdf": []
+ },
+ {
+  "id": 785,
+  "nome": "Eldritch Invocation: Eldritch Spear",
+  "tipo": "Warlock 2",
+  "texto": "When you cast eldritch blast, its range is 300 feet.",
+  "pdf": []
+ },
+ {
+  "id": 786,
+  "nome": "Eldritch Invocation: Eyes of the Rune Keeper",
+  "tipo": "Warlock 2",
+  "texto": "You can read all writing.",
+  "pdf": []
+ },
+ {
+  "id": 787,
+  "nome": "Eldritch Invocation: Fiendish Vigor",
+  "tipo": "Warlock 2",
+  "texto": "You can cast false life on yourself at will as a 1st-level spell, without expending a spell slot or material components.",
+  "pdf": []
+ },
+ {
+  "id": 788,
+  "nome": "Eldritch Invocation: Gaze of Two Minds",
+  "tipo": "Warlock 2",
+  "texto": "You can use your action to touch a willing humanoid and perceive through its senses until the end of your next turn. As long as the creature is on the same plane of existence as you, you can use your action on subsequent turns to maintain this connection, extending the duration until the end of your next turn. While perceiving through the other creature's senses, you benefit from any special senses possessed by that creature, and you are blinded and deafened to your own surroundings.",
+  "pdf": []
+ },
+ {
+  "id": 789,
+  "nome": "Eldritch Invocation: Mask of Many Faces",
+  "tipo": "Warlock 2",
+  "texto": "You can cast disguise self at will, without expending a spell slot.",
+  "pdf": []
+ },
+ {
+  "id": 790,
+  "nome": "Eldritch Invocation: Misty Visions",
+  "tipo": "Warlock 2",
+  "texto": "You can cast silent image at will, without expending a spell slot or material components.",
+  "pdf": []
+ },
+ {
+  "id": 791,
+  "nome": "Eldritch Invocation: Repelling Blast",
+  "tipo": "Warlock 2",
+  "texto": "When you hit a creature with eldritch blast, you can push the creature up to 10 feet away from you in a straight line.",
+  "pdf": []
+ },
+ {
+  "id": 792,
+  "nome": "Eldritch Invocation: Thief of Five Fates",
+  "tipo": "Warlock 2",
+  "texto": "You can cast bane once using a warlock spell slot. You can't do so again until you finish a long rest.",
+  "pdf": []
+ },
+ {
+  "id": 793,
+  "nome": "Eldritch Invocation: Voice of the Chain Master",
+  "tipo": "Warlock 2",
+  "texto": "You can communicate telepathically with your familiar and perceive through your familiar's senses as long as you are on the same plane of existence.\n\nAdditionally, while perceiving through your familiar's senses, you can also speak through your familiar in your own voice, even if your familiar is normally incapable of speech.",
+  "pdf": []
+ },
+ {
+  "id": 794,
+  "nome": "Eldritch Invocation: Mire the Mind",
+  "tipo": "Warlock 5",
+  "texto": "You can cast slow once using a warlock spell slot. You can't do so again until you finish a long rest.",
+  "pdf": []
+ },
+ {
+  "id": 795,
+  "nome": "Eldritch Invocation: One with Shadows",
+  "tipo": "Warlock 5",
+  "texto": "When you are in an area of dim light or darkness, you can use your action to become invisible until you move or take an action or a reaction.",
+  "pdf": []
+ },
+ {
+  "id": 796,
+  "nome": "Eldritch Invocation: Sign of Ill Omen",
+  "tipo": "Warlock 5",
+  "texto": "You can cast bestow curse once using a warlock spell slot. You can't do so again until you finish a long rest.",
+  "pdf": []
+ },
+ {
+  "id": 797,
+  "nome": "Eldritch Invocation: Thirsting Blade",
+  "tipo": "Warlock 5",
+  "texto": "You can attack with your pact weapon twice, instead of once, whenever you take the Attack action on your turn.",
+  "pdf": []
+ },
+ {
+  "id": 798,
+  "nome": "Otherworldly Patron feature",
+  "tipo": "Warlock 6",
+  "texto": "At 1st level, you have struck a bargain with an otherworldly being of your choice, such as the Fiend. Your choice grants you features at 1st level and again at 6th, 10th, and 14th level.",
+  "pdf": []
+ },
+ {
+  "id": 799,
+  "nome": "Eldritch Invocation: Bewitching Whispers",
+  "tipo": "Warlock 7",
+  "texto": "You can cast compulsion once using a warlock spell slot. You can't do so again until you finish a long rest.",
+  "pdf": []
+ },
+ {
+  "id": 800,
+  "nome": "Eldritch Invocation: Dreadful Word",
+  "tipo": "Warlock 7",
+  "texto": "You can cast confusion once using a warlock spell slot. You can't do so again until you finish a long rest.",
+  "pdf": []
+ },
+ {
+  "id": 801,
+  "nome": "Eldritch Invocation: Sculptor of Flesh",
+  "tipo": "Warlock 7",
+  "texto": "You can cast polymorph once using a warlock spell slot. You can't do so again until you finish a long rest.",
+  "pdf": []
+ },
+ {
+  "id": 802,
+  "nome": "Eldritch Invocation: Ascendant Step",
+  "tipo": "Warlock 9",
+  "texto": "You can cast levitate on yourself at will, without expending a spell slot or material components.",
+  "pdf": []
+ },
+ {
+  "id": 803,
+  "nome": "Eldritch Invocation: Minions of Chaos",
+  "tipo": "Warlock 9",
+  "texto": "You can cast conjure elemental once using a warlock spell slot. You can't do so again until you finish a long rest.",
+  "pdf": []
+ },
+ {
+  "id": 804,
+  "nome": "Eldritch Invocation: Otherworldly Leap",
+  "tipo": "Warlock 9",
+  "texto": "You can cast jump on yourself at will, without expending a spell slot or material components.",
+  "pdf": []
+ },
+ {
+  "id": 805,
+  "nome": "Eldritch Invocation: Whispers of the Grave",
+  "tipo": "Warlock 9",
+  "texto": "You can cast speak with dead at will, without expending a spell slot.",
+  "pdf": []
+ },
+ {
+  "id": 806,
+  "nome": "Eldritch Invocation: Lifedrinker",
+  "tipo": "Warlock 12",
+  "texto": "When you hit a creature with your pact weapon, the creature takes extra necrotic damage equal to your Charisma modifier (minimum 1).",
+  "pdf": []
+ },
+ {
+  "id": 807,
+  "nome": "Eldritch Invocation: Chains of Carceri",
+  "tipo": "Warlock 15",
+  "texto": "You can cast hold monster at will--targeting a celestial, fiend, or elemental--without expending a spell slot or material components. You must finish a long rest before you can use this invocation on the same creature again.",
+  "pdf": []
+ },
+ {
+  "id": 808,
+  "nome": "Eldritch Invocation: Master of Myriad Forms",
+  "tipo": "Warlock 15",
+  "texto": "You can cast alter self at will, without expending a spell slot.",
+  "pdf": []
+ },
+ {
+  "id": 809,
+  "nome": "Eldritch Invocation: Visions of Distant Realms",
+  "tipo": "Warlock 15",
+  "texto": "You can cast arcane eye at will, without expending a spell slot.",
+  "pdf": []
+ },
+ {
+  "id": 810,
+  "nome": "Eldritch Invocation: Witch Sight",
+  "tipo": "Warlock 15",
+  "texto": "You can see the true form of any shapechanger or creature concealed by illusion or transmutation magic while the creature is within 30 feet of you and within line of sight.",
+  "pdf": []
+ },
+ {
+  "id": 816,
+  "nome": "Dark One's Own Luck",
+  "tipo": "Warlock 6",
+  "texto": "Starting at 6th level, you can call on your patron to alter fate in your favor. When you make an ability check or a saving throw, you can use this feature to add a d10 to your roll. You can do so after seeing the initial roll but before any of the roll's effects occur.\n\nOnce you use this feature, you can't use it again until you finish a short or long rest.",
+  "pdf": []
+ },
+ {
+  "id": 817,
+  "nome": "Fiendish Resilience",
+  "tipo": "Warlock 10",
+  "texto": "Starting at 10th level, you can choose one damage type when you finish a short or long rest. You gain resistance to that damage type until you choose a different one with this feature. Damage from magical weapons or silver weapons ignores this resistance.",
+  "pdf": [
+   110
+  ]
+ },
+ {
+  "id": 818,
+  "nome": "Mystic Arcanum (6th level)",
+  "tipo": "Warlock 11",
+  "texto": "At 11th level, your patron bestows upon you a magical secret called an arcanum. Choose one 6th- level spell from the warlock spell list as this arcanum.\n\nYou can cast your arcanum spell once without expending a spell slot. You must finish a long rest before you can do so again.\n\nAt higher levels, you gain more warlock spells of your choice that can be cast in this way: one 7th- level spell at 13th level, one 8th-level spell at 15th level, and one 9th-level spell at 17th level. You regain all uses of your Mystic Arcanum when you finish a long rest.",
+  "pdf": []
+ },
+ {
+  "id": 819,
+  "nome": "Mystic Arcanum (7th level)",
+  "tipo": "Warlock 13",
+  "texto": "At 11th level, your patron bestows upon you a magical secret called an arcanum. Choose one 6th- level spell from the warlock spell list as this arcanum.\n\nYou can cast your arcanum spell once without expending a spell slot. You must finish a long rest before you can do so again.\n\nAt higher levels, you gain more warlock spells of your choice that can be cast in this way: one 7th- level spell at 13th level, one 8th-level spell at 15th level, and one 9th-level spell at 17th level. You regain all uses of your Mystic Arcanum when you finish a long rest.",
+  "pdf": []
+ },
+ {
+  "id": 820,
+  "nome": "Hurl Through Hell",
+  "tipo": "Warlock 14",
+  "texto": "Starting at 14th level, when you hit a creature with an attack, you can use this feature to instantly transport the target through the lower planes. The creature disappears and hurtles through a nightmare landscape.\n\nAt the end of your next turn, the target returns to the space it previously occupied, or the nearest unoccupied space. If the target is not a fiend, it takes 10d10 psychic damage as it reels from its horrific experience.\n\nOnce you use this feature, you can't use it again until you finish a long rest.",
+  "pdf": []
+ },
+ {
+  "id": 821,
+  "nome": "Mystic Arcanum (8th level)",
+  "tipo": "Warlock 15",
+  "texto": "At 11th level, your patron bestows upon you a magical secret called an arcanum. Choose one 6th- level spell from the warlock spell list as this arcanum.\n\nYou can cast your arcanum spell once without expending a spell slot. You must finish a long rest before you can do so again.\n\nAt higher levels, you gain more warlock spells of your choice that can be cast in this way: one 7th- level spell at 13th level, one 8th-level spell at 15th level, and one 9th-level spell at 17th level. You regain all uses of your Mystic Arcanum when you finish a long rest.",
+  "pdf": []
+ },
+ {
+  "id": 822,
+  "nome": "Mystic Arcanum (9th level)",
+  "tipo": "Warlock 17",
+  "texto": "At 11th level, your patron bestows upon you a magical secret called an arcanum. Choose one 6th- level spell from the warlock spell list as this arcanum.\n\nYou can cast your arcanum spell once without expending a spell slot. You must finish a long rest before you can do so again.\n\nAt higher levels, you gain more warlock spells of your choice that can be cast in this way: one 7th- level spell at 13th level, one 8th-level spell at 15th level, and one 9th-level spell at 17th level. You regain all uses of your Mystic Arcanum when you finish a long rest.",
+  "pdf": []
+ },
+ {
+  "id": 823,
+  "nome": "Eldritch Master",
+  "tipo": "Warlock 20",
+  "texto": "At 20th level, you can draw on your inner reserve of mystical power while entreating your patron to regain expended spell slots. You can spend 1 minute entreating your patron for aid to regain all your expended spell slots from your Pact Magic feature.\n\nOnce you regain spell slots with this feature, you must finish a long rest before you can do so again.",
+  "pdf": [
+   109
+  ]
+ },
+ {
+  "id": 824,
+  "nome": "Spellcasting: Wizard",
+  "tipo": "Wizard 1",
+  "texto": "As a student of arcane magic, you have a spellbook containing spells that show the first glimmerings of your true power.",
+  "pdf": []
+ },
+ {
+  "id": 827,
+  "nome": "Evocation Savant",
+  "tipo": "Wizard 2",
+  "texto": "Beginning when you select this school at 2nd level, the gold and time you must spend to copy an evocation spell into your spellbook is halved.",
+  "pdf": [
+   118
+  ]
+ },
+ {
+  "id": 828,
+  "nome": "Sculpt Spells",
+  "tipo": "Wizard 2",
+  "texto": "Beginning at 2nd level, you can create pockets of relative safety within the effects of your evocation spells. When you cast an evocation spell that affects other creatures that you can see, you can choose a number of them equal to 1 + the spell's level. The chosen creatures automatically succeed on their saving throws against the spell, and they take no damage if they would normally take half damage on a successful save.",
+  "pdf": [
+   118
+  ]
+ },
+ {
+  "id": 830,
+  "nome": "Arcane Tradition feature",
+  "tipo": "Wizard 6",
+  "texto": "When you reach 2nd level, you choose an arcane tradition, shaping your practice of magic through one of eight schools, such as Evocation.\n\nYour choice grants you features at 2nd level and again at 6th, 10th, and 14th level.",
+  "pdf": []
+ },
+ {
+  "id": 831,
+  "nome": "Potent Cantrip",
+  "tipo": "Wizard 6",
+  "texto": "Starting at 6th level, your damaging cantrips affect even creatures that avoid the brunt of the effect. When a creature succeeds on a saving throw against your cantrip, the creature takes half the cantrip's damage (if any) but suffers no additional effect from the cantrip.",
+  "pdf": [
+   118
+  ]
+ },
+ {
+  "id": 832,
+  "nome": "Empowered Evocation",
+  "tipo": "Wizard 10",
+  "texto": "Beginning at 10th level, you can add your Intelligence modifier to one damage roll of any wizard evocation spell you cast.",
+  "pdf": [
+   118
+  ]
+ },
+ {
+  "id": 833,
+  "nome": "Overchannel",
+  "tipo": "Wizard 14",
+  "texto": "Starting at 14th level, you can increase the power of your simpler spells. When you cast a wizard spell of 1st through 5th level that deals damage, you can deal maximum damage with that spell.\n\nThe first time you do so, you suffer no adverse effect. If you use this feature again before you finish a long rest, you take 2d12 necrotic damage for each level of the spell, immediately after you cast it. Each time you use this feature again before finishing a long rest, the necrotic damage per spell level increases by 1d12. This damage ignores resistance and immunity.",
+  "pdf": [
+   119
+  ]
+ },
+ {
+  "id": 834,
+  "nome": "Spell Mastery",
+  "tipo": "Wizard 18",
+  "texto": "At 18th level, you have achieved such mastery over certain spells that you can cast them at will. Choose a 1st-level wizard spell and a 2nd-level wizard spell that are in your spellbook. You can cast those spells at their lowest level without expending a spell slot when you have them prepared. If you want to cast either spell at a higher level, you must expend a spell slot as normal.\n\nBy spending 8 hours in study, you can exchange one or both of the spells you chose for different spells of the same levels.",
+  "pdf": [
+   116
+  ]
+ },
+ {
+  "id": 835,
+  "nome": "Signature Spell",
+  "tipo": "Wizard 20",
+  "texto": "When you reach 20th level, you gain mastery over two powerful spells and can cast them with little effort. Choose two 3rd-level wizard spells in your spellbook as your signature spells. You always have these spells prepared, they don't count against the number of spells you have prepared, and you can cast each of them once at 3rd level without expending a spell slot. When you do so, you can't do so again until you finish a short or long rest.\n\nIf you want to cast either spell at a higher level, you must expend a spell slot as normal.",
+  "pdf": []
+ }
+]

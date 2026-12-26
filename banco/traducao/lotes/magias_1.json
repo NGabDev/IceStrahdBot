@@ -1,0 +1,323 @@
+[
+ {
+  "id": 197,
+  "nome": "Acid Arrow",
+  "tipo": "Magia",
+  "texto": "*Evocation, nível 2*\n**Tempo:** 1 action · **Alcance:** 90 feet\n**Componentes:** V, S, M (Powdered rhubarb leaf and an adder's stomach.)\n**Duração:** Instantaneous\n**Classes:** Wizard\n\nA shimmering green arrow streaks toward a target within range and bursts in a spray of acid. Make a ranged spell attack against the target. On a hit, the target takes 4d4 acid damage immediately and 2d4 acid damage at the end of its next turn. On a miss, the arrow splashes the target with acid for half as much of the initial damage and no damage at the end of its next turn.\n\n**Em níveis superiores:** When you cast this spell using a spell slot of 3rd level or higher, the damage (both initial and later) increases by 1d4 for each slot level above 2nd.",
+  "pdf": []
+ },
+ {
+  "id": 204,
+  "nome": "Animal Shapes",
+  "tipo": "Magia",
+  "texto": "*Transmutation, nível 8*\n**Tempo:** 1 action · **Alcance:** 30 feet\n**Componentes:** V, S\n**Duração:** Concentração, Up to 24 hours\n**Classes:** Druid\n\nYour magic turns others into beasts. Choose any number of willing creatures that you can see within range. You transform each target into the form of a Large or smaller beast with a challenge rating of 4 or lower. On subsequent turns, you can use your action to transform affected creatures into new forms.\n\nThe transformation lasts for the duration for each target, or until the target drops to 0 hit points or dies. You can choose a different form for each target. A target's game statistics are replaced by the statistics of the chosen beast, though the target retains its alignment and Intelligence, Wisdom, and Charisma scores. The target assumes the hit points of its new form, and when it reverts to its normal form, it returns to the number of hit points it had before it transformed. If it reverts as a result of dropping to 0 hit points, any excess damage carries over to its normal form. As long as the excess damage doesn't reduce the creature's normal form to 0 hit points, it isn't knocked unconscious. The creature is limited in the actions it can perform by the nature of its new form, and it can't speak or cast spells.\n\nThe target's gear melds into the new form. The target can't activate, wield, or otherwise benefit from any of its equipment.",
+  "pdf": [
+   213
+  ]
+ },
+ {
+  "id": 206,
+  "nome": "Animate Objects",
+  "tipo": "Magia",
+  "texto": "*Transmutation, nível 5*\n**Tempo:** 1 action · **Alcance:** 120 feet\n**Componentes:** V, S\n**Duração:** Concentração, Up to 1 minute\n**Classes:** Bard, Sorcerer, Wizard\n\nObjects come to life at your command. Choose up to ten nonmagical objects within range that are not being worn or carried. Medium targets count as two objects, Large targets count as four objects, Huge targets count as eight objects. You can't animate any object larger than Huge. Each target animates and becomes a creature under your control until the spell ends or until reduced to 0 hit points.\n\nAs a bonus action, you can mentally command any creature you made with this spell if the creature is within 500 feet of you (if you control multiple creatures, you can command any or all of them at the same time, issuing the same command to each one). You decide what action the creature will take and where it will move during its next turn, or you can issue a general command, such as to guard a particular chamber or corridor. If you issue no commands, the creature only defends itself against hostile creatures. Once given an order, the creature continues to follow it until its task is complete.\n\n##### Animated Object Statistics\n\n| Size | HP | AC | Attack | Str | Dex |\n\n|---|---|---|---|---|---|\n\n| Tiny | 20 | 18 | +8 to hit, 1d4 + 4 damage | 4 | 18 |\n\n| Small | 25 | 16 | +6 to hit, 1d8 + 2 damage | 6 | 14 |\n\n| Medium | 40 | 13 | +5 to hit, 2d6 + 1 damage | 10 | 12 |\n\n| Large | 50 | 10 | +6 to hit, 2d10 + 2 damage | 14 | 10 |\n\n| Huge | 80 | 10 | +8 to hit, 2d12 + 4 damage | 18 | 6 |\n\nAn animated object is a construct with AC, hit points, attacks, Strength, and Dexterity determined by its size. Its Constitution is 10 and its Intelligence and Wisdom are 3, and its Charisma is 1. Its speed is 30 feet; if the object lacks legs or other appendages it can use for locomotion, it instead has a flying speed of 30 feet and can hover. If the object is securely attached to a surface or a larger object, such as a chain bolted to a wall, its speed is 0. It has blindsight with a radius of 30 feet and is blind beyond that distance. When the animated object drops to 0 hit points, it reverts to its original object form, and any remaining damage carries over to its original object form.\n\nIf you command an object to attack, it can make a single melee attack against a creature within 5 feet of it. It makes a slam attack with an attack bonus and bludgeoning damage determined by its size. The GM might rule that a specific object inflicts slashing or piercing damage based on its form.\n\n**Em níveis superiores:** If you cast this spell using a spell slot of 6th level or higher, you can animate two additional objects for each slot level above 5th.",
+  "pdf": [
+   214
+  ]
+ },
+ {
+  "id": 207,
+  "nome": "Antilife Shell",
+  "tipo": "Magia",
+  "texto": "*Abjuration, nível 5*\n**Tempo:** 1 action · **Alcance:** Self\n**Componentes:** V, S\n**Duração:** Concentração, Up to 1 hour\n**Classes:** Druid\n\nA shimmering barrier extends out from you in a 10-foot radius and moves with you, remaining centered on you and hedging out creatures other than undead and constructs. The barrier lasts for the duration.\n\nThe barrier prevents an affected creature from passing or reaching through. An affected creature can cast spells or make attacks with ranged or reach weapons through the barrier.\n\nIf you move so that an affected creature is forced to pass through the barrier, the spell ends.",
+  "pdf": [
+   214
+  ]
+ },
+ {
+  "id": 208,
+  "nome": "Antimagic Field",
+  "tipo": "Magia",
+  "texto": "*Abjuration, nível 8*\n**Tempo:** 1 action · **Alcance:** Self\n**Componentes:** V, S, M (A pinch of powdered iron or iron filings.)\n**Duração:** Concentração, Up to 1 hour\n**Classes:** Cleric, Wizard\n\nA 10-foot-radius invisible sphere of antimagic surrounds you. This area is divorced from the magical energy that suffuses the multiverse. Within the sphere, spells can't be cast, summoned creatures disappear, and even magic items become mundane. Until the spell ends, the sphere moves with you, centered on you.\n\nSpells and other magical effects, except those created by an artifact or a deity, are suppressed in the sphere and can't protrude into it. A slot expended to cast a suppressed spell is consumed. While an effect is suppressed, it doesn't function, but the time it spends suppressed counts against its duration.\n\n**Targeted Effects.** Spells and other magical effects, such as magic missile and charm person, that target a creature or an object in the sphere have no effect on that target.\n\n**Areas of Magic.** The area of another spell or magical effect, such as fireball, can't extend into the sphere. If the sphere overlaps an area of magic, the part of the area that is covered by the sphere is suppressed. For example, the flames created by a wall of fire are suppressed within the sphere, creating a gap in the wall if the overlap is large enough.\n\n**Spells.** Any active spell or other magical effect on a creature or an object in the sphere is suppressed while the creature or object is in it.\n\n**Magic Items.** The properties and powers of magic items are suppressed in the sphere. For example, a +1 longsword in the sphere functions as a nonmagical longsword.\n\nA magic weapon's properties and powers are suppressed if it is used against a target in the sphere or wielded by an attacker in the sphere. If a magic weapon or a piece of magic ammunition fully leaves the sphere (for example, if you fire a magic arrow or throw a magic spear at a target outside the sphere), the magic of the item ceases to be suppressed as soon as it exits.\n\n**Magical Travel.** Teleportation and planar travel fail to work in the sphere, whether the sphere is the destination or the departure point for such magical travel. A portal to another location, world, or plane of existence, as well as an opening to an extradimensional space such as that created by the rope trick spell, temporarily closes while in the sphere.\n\n**Creatures and Objects.** A creature or object summoned or created by magic temporarily winks out of existence in the sphere. Such a creature instantly reappears once the space the creature occupied is no longer within the sphere.\n\n**Dispel Magic.** Spells and magical effects such as dispel magic have no effect on the sphere. Likewise, the spheres created by different antimagic field spells don't nullify each other.",
+  "pdf": [
+   214
+  ]
+ },
+ {
+  "id": 209,
+  "nome": "Antipathy/Sympathy",
+  "tipo": "Magia",
+  "texto": "*Enchantment, nível 8*\n**Tempo:** 1 hour · **Alcance:** 60 feet\n**Componentes:** V, S, M (Either a lump of alum soaked in vinegar for the antipathy effect or a drop of honey for the sympathy effect.)\n**Duração:** 10 days\n**Classes:** Druid, Wizard\n\nThis spell attracts or repels creatures of your choice. You target something within range, either a Huge or smaller object or creature or an area that is no larger than a 200-foot cube. Then specify a kind of intelligent creature, such as red dragons, goblins, or vampires. You invest the target with an aura that either attracts or repels the specified creatures for the duration. Choose antipathy or sympathy as the aura's effect.\n\n**Antipathy.** The enchantment causes creatures of the kind you designated to feel an intense urge to leave the area and avoid the target. When such a creature can see the target or comes within 60 feet of it, the creature must succeed on a wisdom saving throw or become frightened. The creature remains frightened while it can see the target or is within 60 feet of it. While frightened by the target, the creature must use its movement to move to the nearest safe spot from which it can't see the target. If the creature moves more than 60 feet from the target and can't see it, the creature is no longer frightened, but the creature becomes frightened again if it regains sight of the target or moves within 60 feet of it.\n\n**Sympathy.** The enchantment causes the specified creatures to feel an intense urge to approach the target while within 60 feet of it or able to see it. When such a creature can see the target or comes within 60 feet of it, the creature must succeed on a wisdom saving throw or use its movement on each of its turns to enter the area or move within reach of the target. When the creature has done so, it can't willingly move away from the target.\n\nIf the target damages or otherwise harms an affected creature, the affected creature can make a wisdom saving throw to end the effect, as described below.\n\n**Ending the Effect.** If an affected creature ends its turn while not within 60 feet of the target or able to see it, the creature makes a wisdom saving throw. On a successful save, the creature is no longer affected by the target and recognizes the feeling of repugnance or attraction as magical. In addition, a creature affected by the spell is allowed another wisdom saving throw every 24 hours while the spell persists.\n\nA creature that successfully saves against this effect is immune to it for 1 minute, after which time it can be affected again.",
+  "pdf": [
+   215
+  ]
+ },
+ {
+  "id": 210,
+  "nome": "Arcane Eye",
+  "tipo": "Magia",
+  "texto": "*Divination, nível 4*\n**Tempo:** 1 action · **Alcance:** 30 feet\n**Componentes:** V, S, M (A bit of bat fur.)\n**Duração:** Concentração, Up to 1 hour\n**Classes:** Cleric, Wizard\n\nYou create an invisible, magical eye within range that hovers in the air for the duration.\n\nYou mentally receive visual information from the eye, which has normal vision and darkvision out to 30 feet. The eye can look in every direction.\n\nAs an action, you can move the eye up to 30 feet in any direction. There is no limit to how far away from you the eye can move, but it can't enter another plane of existence. A solid barrier blocks the eye's movement, but the eye can pass through an opening as small as 1 inch in diameter.",
+  "pdf": [
+   215
+  ]
+ },
+ {
+  "id": 211,
+  "nome": "Arcane Hand",
+  "tipo": "Magia",
+  "texto": "*Evocation, nível 5*\n**Tempo:** 1 action · **Alcance:** 120 feet\n**Componentes:** V, S, M (An eggshell and a snakeskin glove.)\n**Duração:** Concentração, Up to 1 minute\n**Classes:** Wizard\n\nYou create a Large hand of shimmering, translucent force in an unoccupied space that you can see within range. The hand lasts for the spell's duration, and it moves at your command, mimicking the movements of your own hand.\n\nThe hand is an object that has AC 20 and hit points equal to your hit point maximum. If it drops to 0 hit points, the spell ends. It has a Strength of 26 (+8) and a Dexterity of 10 (+0). The hand doesn't fill its space.\n\nWhen you cast the spell and as a bonus action on your subsequent turns, you can move the hand up to 60 feet and then cause one of the following effects with it.\n\n**Clenched Fist.** The hand strikes one creature or object within 5 feet of it. Make a melee spell attack for the hand using your game statistics. On a hit, the target takes 4d8 force damage.\n\n**Forceful Hand.** The hand attempts to push a creature within 5 feet of it in a direction you choose. Make a check with the hand's Strength contested by the Strength (Athletics) check of the target. If the target is Medium or smaller, you have advantage on the check. If you succeed, the hand pushes the target up to 5 feet plus a number of feet equal to five times your spellcasting ability modifier. The hand moves with the target to remain within 5 feet of it.\n\n**Grasping Hand.** The hand attempts to grapple a Huge or smaller creature within 5 feet of it. You use the hand's Strength score to resolve the grapple. If the target is Medium or smaller, you have advantage on the check. While the hand is grappling the target, you can use a bonus action to have the hand crush it. When you do so, the target takes bludgeoning damage equal to 2d6 + your spellcasting ability modifier.\n\n**Interposing Hand.** The hand interposes itself between you and a creature you choose until you give the hand a different command. The hand moves to stay between you and the target, providing you with half cover against the target. The target can't move through the hand's space if its Strength score is less than or equal to the hand's Strength score. If its Strength score is higher than the hand's Strength score, the target can move toward you through the hand's space, but that space is difficult terrain for the target.\n\n**Em níveis superiores:** When you cast this spell using a spell slot of 6th level or higher, the damage from the clenched fist option increases by 2d8 and the damage from the grasping hand increases by 2d6 for each slot level above 5th.",
+  "pdf": []
+ },
+ {
+  "id": 213,
+  "nome": "Arcane Sword",
+  "tipo": "Magia",
+  "texto": "*Evocation, nível 7*\n**Tempo:** 1 action · **Alcance:** 60 feet\n**Componentes:** V, S, M (A miniature platinum sword with a grip and pommel of copper and zinc, worth 250 gp.)\n**Duração:** Concentração, Up to 1 minute\n**Classes:** Bard, Wizard\n\nYou create a sword-shaped plane of force that hovers within range. It lasts for the duration.\n\nWhen the sword appears, you make a melee spell attack against a target of your choice within 5 feet of the sword. On a hit, the target takes 3d10 force damage. Until the spell ends, you can use a bonus action on each of your turns to move the sword up to 20 feet to a spot you can see and repeat this attack against the same target or a different one.",
+  "pdf": []
+ },
+ {
+  "id": 214,
+  "nome": "Arcanist's Magic Aura",
+  "tipo": "Magia",
+  "texto": "*Illusion, nível 2*\n**Tempo:** 1 action · **Alcance:** Touch\n**Componentes:** V, S, M (A small square of silk.)\n**Duração:** 24 hours\n**Classes:** Wizard\n\nYou place an illusion on a creature or an object you touch so that divination spells reveal false information about it. The target can be a willing creature or an object that isn't being carried or worn by another creature.\n\nWhen you cast the spell, choose one or both of the following effects. The effect lasts for the duration. If you cast this spell on the same creature or object every day for 30 days, placing the same effect on it each time, the illusion lasts until it is dispelled.\n\n**False Aura.** You change the way the target appears to spells and magical effects, such as detect magic, that detect magical auras. You can make a nonmagical object appear magical, a magical object appear nonmagical, or change the object's magical aura so that it appears to belong to a specific school of magic that you choose. When you use this effect on an object, you can make the false magic apparent to any creature that handles the item.\n\n**Mask.** You change the way the target appears to spells and magical effects that detect creature types, such as a paladin's Divine Sense or the trigger of a symbol spell. You choose a creature type and other spells and magical effects treat the target as if it were a creature of that type or of that alignment.",
+  "pdf": []
+ },
+ {
+  "id": 215,
+  "nome": "Astral Projection",
+  "tipo": "Magia",
+  "texto": "*Necromancy, nível 9*\n**Tempo:** 1 hour · **Alcance:** 10 feet\n**Componentes:** V, S, M (For each creature you affect with this spell, you must provide one jacinth worth at least 1,000gp and one ornately carved bar of silver worth at least 100gp, all of which the spell consumes.)\n**Duração:** Special\n**Classes:** Cleric, Warlock, Wizard\n\nYou and up to eight willing creatures within range project your astral bodies into the Astral Plane (the spell fails and the casting is wasted if you are already on that plane). The material body you leave behind is unconscious and in a state of suspended animation; it doesn't need food or air and doesn't age.\n\nYour astral body resembles your mortal form in almost every way, replicating your game statistics and possessions. The principal difference is the addition of a silvery cord that extends from between your shoulder blades and trails behind you, fading to invisibility after 1 foot. This cord is your tether to your material body. As long as the tether remains intact, you can find your way home. If the cord is cut--something that can happen only when an effect specifically states that it does--your soul and body are separated, killing you instantly.\n\nYour astral form can freely travel through the Astral Plane and can pass through portals there leading to any other plane. If you enter a new plane or return to the plane you were on when casting this spell, your body and possessions are transported along the silver cord, allowing you to re-enter your body as you enter the new plane. Your astral form is a separate incarnation. Any damage or other effects that apply to it have no effect on your physical body, nor do they persist when you return to it.\n\nThe spell ends for you and your companions when you use your action to dismiss it. When the spell ends, the affected creature returns to its physical body, and it awakens.\n\nThe spell might also end early for you or one of your companions. A successful dispel magic spell used against an astral or physical body ends the spell for that creature. If a creature's original body or its astral form drops to 0 hit points, the spell ends for that creature. If the spell ends and the silver cord is intact, the cord pulls the creature's astral form back to its body, ending its state of suspended animation.\n\nIf you are returned to your body prematurely, your companions remain in their astral forms and must find their own way back to their bodies, usually by dropping to 0 hit points.",
+  "pdf": [
+   216
+  ]
+ },
+ {
+  "id": 217,
+  "nome": "Awaken",
+  "tipo": "Magia",
+  "texto": "*Transmutation, nível 5*\n**Tempo:** 8 hours · **Alcance:** Touch\n**Componentes:** V, S, M (An agate worth at least 1,000 gp, which the spell consumes.)\n**Duração:** Instantaneous\n**Classes:** Bard, Druid\n\nAfter spending the casting time tracing magical pathways within a precious gemstone, you touch a Huge or smaller beast or plant. The target must have either no Intelligence score or an Intelligence of 3 or less. The target gains an Intelligence of 10. The target also gains the ability to speak one language you know. If the target is a plant, it gains the ability to move its limbs, roots, vines, creepers, and so forth, and it gains senses similar to a human's. Your GM chooses statistics appropriate for the awakened plant, such as the statistics for the awakened shrub or the awakened tree.\n\nThe awakened beast or plant is charmed by you for 30 days or until you or your companions do anything harmful to it. When the charmed condition ends, the awakened creature chooses whether to remain friendly to you, based on how you treated it while it was charmed.",
+  "pdf": [
+   217
+  ]
+ },
+ {
+  "id": 219,
+  "nome": "Banishment",
+  "tipo": "Magia",
+  "texto": "*Abjuration, nível 4*\n**Tempo:** 1 action · **Alcance:** 60 feet\n**Componentes:** V, S, M (An item distasteful to the target.)\n**Duração:** Concentração, Up to 1 minute\n**Classes:** Cleric, Paladin, Sorcerer, Warlock, Wizard\n\nYou attempt to send one creature that you can see within range to another plane of existence. The target must succeed on a charisma saving throw or be banished.\n\nIf the target is native to the plane of existence you're on, you banish the target to a harmless demiplane. While there, the target is incapacitated. The target remains there until the spell ends, at which point the target reappears in the space it left or in the nearest unoccupied space if that space is occupied.\n\nIf the target is native to a different plane of existence than the one you're on, the target is banished with a faint popping noise, returning to its home plane. If the spell ends before 1 minute has passed, the target reappears in the space it left or in the nearest unoccupied space if that space is occupied. Otherwise, the target doesn't return.\n\n**Em níveis superiores:** When you cast this spell using a spell slot of 5th level or higher, you can target one additional creature for each slot level above 4th.",
+  "pdf": [
+   218
+  ]
+ },
+ {
+  "id": 223,
+  "nome": "Black Tentacles",
+  "tipo": "Magia",
+  "texto": "*Conjuration, nível 4*\n**Tempo:** 1 action · **Alcance:** 90 feet\n**Componentes:** V, S, M (A piece of tentacle from a giant octopus or a giant squid)\n**Duração:** Concentração, Up to 1 minute\n**Classes:** Wizard\n\nSquirming, ebony tentacles fill a 20-foot square on ground that you can see within range. For the duration, these tentacles turn the ground in the area into difficult terrain.\n\nWhen a creature enters the affected area for the first time on a turn or starts its turn there, the creature must succeed on a Dexterity saving throw or take 3d6 bludgeoning damage and be restrained by the tentacles until the spell ends. A creature that starts its turn in the area and is already restrained by the tentacles takes 3d6 bludgeoning damage.\n\nA creature restrained by the tentacles can use its action to make a Strength or Dexterity check (its choice) against your spell save DC. On a success, it frees itself.",
+  "pdf": []
+ },
+ {
+  "id": 224,
+  "nome": "Blade Barrier",
+  "tipo": "Magia",
+  "texto": "*Evocation, nível 6*\n**Tempo:** 1 action · **Alcance:** 90 feet\n**Componentes:** V, S\n**Duração:** Concentração, Up to 10 minutes\n**Classes:** Cleric\n\nYou create a vertical wall of whirling, razor-sharp blades made of magical energy. The wall appears within range and lasts for the duration. You can make a straight wall up to 100 feet long, 20 feet high, and 5 feet thick, or a ringed wall up to 60 feet in diameter, 20 feet high, and 5 feet thick. The wall provides three-quarters cover to creatures behind it, and its space is difficult terrain.\n\nWhen a creature enters the wall's area for the first time on a turn or starts its turn there, the creature must make a dexterity saving throw. On a failed save, the creature takes 6d10 slashing damage. On a successful save, the creature takes half as much damage.",
+  "pdf": [
+   219
+  ]
+ },
+ {
+  "id": 226,
+  "nome": "Blight",
+  "tipo": "Magia",
+  "texto": "*Necromancy, nível 4*\n**Tempo:** 1 action · **Alcance:** 30 feet\n**Componentes:** V, S\n**Duração:** Instantaneous\n**Classes:** Druid, Sorcerer, Warlock, Wizard\n\nNecromantic energy washes over a creature of your choice that you can see within range, draining moisture and vitality from it. The target must make a constitution saving throw. The target takes 8d8 necrotic damage on a failed save, or half as much damage on a successful one. The spell has no effect on undead or constructs.\n\nIf you target a plant creature or a magical plant, it makes the saving throw with disadvantage, and the spell deals maximum damage to it.\n\nIf you target a nonmagical plant that isn't a creature, such as a tree or shrub, it doesn't make a saving throw; it simply withers and dies.\n\n**Em níveis superiores:** When you cast this spell using a spell slot of 5th level of higher, the damage increases by 1d8 for each slot level above 4th.",
+  "pdf": [
+   220
+  ]
+ },
+ {
+  "id": 234,
+  "nome": "Chain Lightning",
+  "tipo": "Magia",
+  "texto": "*Evocation, nível 6*\n**Tempo:** 1 action · **Alcance:** 150 feet\n**Componentes:** V, S, M (A bit of fur; a piece of amber, glass, or a crystal rod; and three silver pins.)\n**Duração:** Instantaneous\n**Classes:** Sorcerer, Wizard\n\nYou create a bolt of lightning that arcs toward a target of your choice that you can see within range. Three bolts then leap from that target to as many as three other targets, each of which must be within 30 feet of the first target. A target can be a creature or an object and can be targeted by only one of the bolts.\n\nA target must make a dexterity saving throw. The target takes 10d8 lightning damage on a failed save, or half as much damage on a successful one.\n\n**Em níveis superiores:** When you cast this spell using a spell slot of 7th level or higher, one additional bolt leaps from the first target to another target for each slot level above 6th.",
+  "pdf": [
+   222
+  ]
+ },
+ {
+  "id": 237,
+  "nome": "Circle of Death",
+  "tipo": "Magia",
+  "texto": "*Necromancy, nível 6*\n**Tempo:** 1 action · **Alcance:** 150 feet\n**Componentes:** V, S, M (The powder of a crushed black pearl worth at least 500 gp.)\n**Duração:** Instantaneous\n**Classes:** Sorcerer, Warlock, Wizard\n\nA sphere of negative energy ripples out in a 60-foot radius sphere from a point within range. Each creature in that area must make a constitution saving throw. A target takes 8d6 necrotic damage on a failed save, or half as much damage on a successful one.\n\n**Em níveis superiores:** When you cast this spell using a spell slot of 7th level or higher, the damage increases by 2d6 for each slot level above 6th.",
+  "pdf": []
+ },
+ {
+  "id": 239,
+  "nome": "Clone",
+  "tipo": "Magia",
+  "texto": "*Necromancy, nível 8*\n**Tempo:** 1 hour · **Alcance:** Touch\n**Componentes:** V, S, M (A diamond worth at least 1,000 gp and at least 1 cubic inch of flesh of the creature that is to be cloned, which the spell consumes, and a vessel worth at least 2,000 gp that has a sealable lid and is large enough to hold a Medium creature, such as a huge urn, coffin, mud-filled cyst in the ground, or crystal container filled with salt water.)\n**Duração:** Instantaneous\n**Classes:** Wizard\n\nThis spell grows an inert duplicate of a living creature as a safeguard against death. This clone forms inside a sealed vessel and grows to full size and maturity after 120 days; you can also choose to have the clone be a younger version of the same creature. It remains inert and endures indefinitely, as long as its vessel remains undisturbed.\n\nAt any time after the clone matures, if the original creature dies, its soul transfers to the clone, provided that the soul is free and willing to return. The clone is physically identical to the original and has the same personality, memories, and abilities, but none of the original's equipment. The original creature's physical remains, if they still exist, become inert and can't thereafter be restored to life, since the creature's soul is elsewhere.",
+  "pdf": [
+   223
+  ]
+ },
+ {
+  "id": 240,
+  "nome": "Cloudkill",
+  "tipo": "Magia",
+  "texto": "*Conjuration, nível 5*\n**Tempo:** 1 action · **Alcance:** 120 feet\n**Componentes:** V, S\n**Duração:** Concentração, Up to 10 minutes\n**Classes:** Sorcerer, Wizard\n\nYou create a 20-foot-radius sphere of poisonous, yellow-green fog centered on a point you choose within range. The fog spreads around corners. It lasts for the duration or until strong wind disperses the fog, ending the spell. Its area is heavily obscured.\n\nWhen a creature enters the spell's area for the first time on a turn or starts its turn there, that creature must make a constitution saving throw. The creature takes 5d8 poison damage on a failed save, or half as much damage on a successful one. Creatures are affected even if they hold their breath or don't need to breathe.\n\nThe fog moves 10 feet away from you at the start of each of your turns, rolling along the surface of the ground. The vapors, being heavier than air, sink to the lowest level of the land, even pouring down openings.\n\n**Em níveis superiores:** When you cast this spell using a spell slot of 6th level or higher, the damage increases by 1d8 for each slot level above 5th.",
+  "pdf": [
+   223
+  ]
+ },
+ {
+  "id": 243,
+  "nome": "Commune",
+  "tipo": "Magia",
+  "texto": "*Divination, nível 5 (ritual)*\n**Tempo:** 1 minute · **Alcance:** Self\n**Componentes:** V, S, M (Incense and a vial of holy or unholy water.)\n**Duração:** 1 minute\n**Classes:** Cleric\n\nYou contact your deity or a divine proxy and ask up to three questions that can be answered with a yes or no. You must ask your questions before the spell ends. You receive a correct answer for each question.\n\nDivine beings aren't necessarily omniscient, so you might receive \"unclear\" as an answer if a question pertains to information that lies beyond the deity's knowledge. In a case where a one-word answer could be misleading or contrary to the deity's interests, the GM might offer a short phrase as an answer instead.\n\nIf you cast the spell two or more times before finishing your next long rest, there is a cumulative 25 percent chance for each casting after the first that you get no answer. The GM makes this roll in secret.",
+  "pdf": [
+   224
+  ]
+ },
+ {
+  "id": 244,
+  "nome": "Commune With Nature",
+  "tipo": "Magia",
+  "texto": "*Divination, nível 5 (ritual)*\n**Tempo:** 1 minute · **Alcance:** Self\n**Componentes:** V, S\n**Duração:** Instantaneous\n**Classes:** Druid, Ranger\n\nYou briefly become one with nature and gain knowledge of the surrounding territory. In the outdoors, the spell gives you knowledge of the land within 3 miles of you. In caves and other natural underground settings, the radius is limited to 300 feet. The spell doesn't function where nature has been replaced by construction, such as in dungeons and towns.\n\nYou instantly gain knowledge of up to three facts of your choice about any of the following subjects as they relate to the area:\n\n- terrain and bodies of water\n\n- prevalent plants, minerals, animals, or peoples\n\n- powerful celestials, fey, fiends, elementals, or undead\n\n- influence from other planes of existence\n\n- buildings\n\nFor example, you could determine the location of powerful undead in the area, the location of major sources of safe drinking water, and the location of any nearby towns.",
+  "pdf": [
+   225
+  ]
+ },
+ {
+  "id": 246,
+  "nome": "Compulsion",
+  "tipo": "Magia",
+  "texto": "*Enchantment, nível 4*\n**Tempo:** 1 action · **Alcance:** 30 feet\n**Componentes:** V, S\n**Duração:** Concentração, Up to 1 minute\n**Classes:** Bard\n\nCreatures of your choice that you can see within range and that can hear you must make a wisdom saving throw. A target automatically succeeds on this saving throw if it can't be charmed. On a failed save, a target is affected by this spell. Until the spell ends, you can use a bonus action on each of your turns to designate a direction that is horizontal to you. Each affected target must use as much of its movement as possible to move in that direction on its next turn. It can take any action before it moves. After moving in this way, it can make another Wisdom save to try to end the effect.\n\nA target isn't compelled to move into an obviously deadly hazard, such as a fire or a pit, but it will provoke opportunity attacks to move in the designated direction.",
+  "pdf": [
+   225
+  ]
+ },
+ {
+  "id": 247,
+  "nome": "Cone of Cold",
+  "tipo": "Magia",
+  "texto": "*Evocation, nível 5*\n**Tempo:** 1 action · **Alcance:** Self\n**Componentes:** V, S, M (A small crystal or glass cone.)\n**Duração:** Instantaneous\n**Classes:** Sorcerer, Wizard\n\nA blast of cold air erupts from your hands. Each creature in a 60-foot cone must make a constitution saving throw. A creature takes 8d8 cold damage on a failed save, or half as much damage on a successful one.\n\nA creature killed by this spell becomes a frozen statue until it thaws.\n\n**Em níveis superiores:** When you cast this spell using a spell slot of 6th level or higher, the damage increases by 1d8 for each slot level above 5th.",
+  "pdf": [
+   225
+  ]
+ },
+ {
+  "id": 248,
+  "nome": "Confusion",
+  "tipo": "Magia",
+  "texto": "*Enchantment, nível 4*\n**Tempo:** 1 action · **Alcance:** 90 feet\n**Componentes:** V, S, M (Three walnut shells.)\n**Duração:** Concentração, Up to 1 minute\n**Classes:** Bard, Druid, Sorcerer, Wizard\n\nThis spell assaults and twists creatures' minds, spawning delusions and provoking uncontrolled action. Each creature in a 10-foot-radius sphere centered on a point you choose within range must succeed on a Wisdom saving throw when you cast this spell or be affected by it.\n\nAn affected target can't take reactions and must roll a d10 at the start of each of its turns to determine its behavior for that turn.\n\n| d10 | Behavior |\n\n|---|---|\n\n| 1 | The creature uses all its movement to move in a random direction. To determine the direction, roll a d8 and assign a direction to each die face. The creature doesn't take an action this turn. |\n\n| 2-6 | The creature doesn't move or take actions this turn. |\n\n| 7-8 | The creature uses its action to make a melee attack against a randomly determined creature within its reach. If there is no creature within its reach, the creature does nothing this turn. |\n\n| 9-10 | The creature can act and move normally. |\n\nAt the end of each of its turns, an affected target can make a Wisdom saving throw. If it succeeds, this effect ends for that target.\n\n**Em níveis superiores:** When you cast this spell using a spell slot of 5th level or higher, the radius of the sphere increases by 5 feet for each slot level above 4th.",
+  "pdf": [
+   225
+  ]
+ },
+ {
+  "id": 250,
+  "nome": "Conjure Celestial",
+  "tipo": "Magia",
+  "texto": "*Conjuration, nível 7*\n**Tempo:** 1 minute · **Alcance:** 90 feet\n**Componentes:** V, S\n**Duração:** Concentração, Up to 1 hour\n**Classes:** Cleric\n\nYou summon a celestial of challenge rating 4 or lower, which appears in an unoccupied space that you can see within range. The celestial disappears when it drops to 0 hit points or when the spell ends.\n\nThe celestial is friendly to you and your companions for the duration. Roll initiative for the celestial, which has its own turns. It obeys any verbal commands that you issue to it (no action required by you), as long as they don't violate its alignment. If you don't issue any commands to the celestial, it defends itself from hostile creatures but otherwise takes no actions.\n\nThe GM has the celestial's statistics.\n\n**Em níveis superiores:** When you cast this spell using a 9th-level spell slot, you summon a celestial of challenge rating 5 or lower.",
+  "pdf": [
+   226
+  ]
+ },
+ {
+  "id": 251,
+  "nome": "Conjure Elemental",
+  "tipo": "Magia",
+  "texto": "*Conjuration, nível 5*\n**Tempo:** 1 minute · **Alcance:** 90 feet\n**Componentes:** V, S, M (Burning incense for air, soft clay for earth, sulfur and phosphorus for fire, or water and sand for water.)\n**Duração:** Concentração, Up to 1 hour\n**Classes:** Druid, Wizard\n\nYou call forth an elemental servant. Choose an area of air, earth, fire, or water that fills a 10-foot cube within range. An elemental of challenge rating 5 or lower appropriate to the area you chose appears in an unoccupied space within 10 feet of it. For example, a fire elemental emerges from a bonfire, and an earth elemental rises up from the ground. The elemental disappears when it drops to 0 hit points or when the spell ends.\n\nThe elemental is friendly to you and your companions for the duration. Roll initiative for the elemental, which has its own turns. It obeys any verbal commands that you issue to it (no action required by you). If you don't issue any commands to the elemental, it defends itself from hostile creatures but otherwise takes no actions.\n\nIf your concentration is broken, the elemental doesn't disappear. Instead, you lose control of the elemental, it becomes hostile toward you and your companions, and it might attack. An uncontrolled elemental can't be dismissed by you, and it disappears 1 hour after you summoned it.\n\nThe GM has the elemental's statistics.\n\n**Em níveis superiores:** When you cast this spell using a spell slot of 6th level or higher, the challenge rating increases by 1 for each slot level above 5th.",
+  "pdf": [
+   226
+  ]
+ },
+ {
+  "id": 252,
+  "nome": "Conjure Fey",
+  "tipo": "Magia",
+  "texto": "*Conjuration, nível 6*\n**Tempo:** 1 minute · **Alcance:** 90 feet\n**Componentes:** V, S\n**Duração:** Concentração, Up to 1 hour\n**Classes:** Druid, Warlock\n\nYou summon a fey creature of challenge rating 6 or lower, or a fey spirit that takes the form of a beast of challenge rating 6 or lower. It appears in an unoccupied space that you can see within range. The fey creature disappears when it drops to 0 hit points or when the spell ends.\n\nThe fey creature is friendly to you and your companions for the duration. Roll initiative for the creature, which has its own turns. It obeys any verbal commands that you issue to it (no action required by you), as long as they don't violate its alignment. If you don't issue any commands to the fey creature, it defends itself from hostile creatures but otherwise takes no actions.\n\nIf your concentration is broken, the fey creature doesn't disappear. Instead, you lose control of the fey creature, it becomes hostile toward you and your companions, and it might attack. An uncontrolled fey creature can't be dismissed by you, and it disappears 1 hour after you summoned it.\n\nThe GM has the fey creature's statistics.\n\n**Em níveis superiores:** When you cast this spell using a spell slot of 7th level or higher, the challenge rating increases by 1 for each slot level above 6th.",
+  "pdf": [
+   227
+  ]
+ },
+ {
+  "id": 253,
+  "nome": "Conjure Minor Elementals",
+  "tipo": "Magia",
+  "texto": "*Conjuration, nível 4*\n**Tempo:** 1 minute · **Alcance:** 90 feet\n**Componentes:** V, S\n**Duração:** Concentração, Up to 1 hour\n**Classes:** Druid, Wizard\n\nYou summon elementals that appear in unoccupied spaces that you can see within range. You choose one the following options for what appears:\n\n- One elemental of challenge rating 2 or lower\n\n- Two elementals of challenge rating 1 or lower\n\n- Four elementals of challenge rating 1/2 or lower\n\n- Eight elementals of challenge rating 1/4 or lower.\n\nAn elemental summoned by this spell disappears when it drops to 0 hit points or when the spell ends.\n\nThe summoned creatures are friendly to you and your companions. Roll initiative for the summoned creatures as a group, which has its own turns. They obey any verbal commands that you issue to them (no action required by you). If you don't issue any commands to them, they defend themselves from hostile creatures, but otherwise take no actions.\n\nThe GM has the creatures' statistics.\n\n**Em níveis superiores:** When you cast this spell using certain higher-level spell slots, you choose one of the summoning options above, and more creatures appear: twice as many with a 6th-level slot and three times as many with an 8th-level slot.",
+  "pdf": [
+   227
+  ]
+ },
+ {
+  "id": 254,
+  "nome": "Conjure Woodland Beings",
+  "tipo": "Magia",
+  "texto": "*Conjuration, nível 4*\n**Tempo:** 1 action · **Alcance:** 60 feet\n**Componentes:** V, S, M (One holly berry per creature summoned.)\n**Duração:** Concentração, Up to 1 hour\n**Classes:** Druid, Ranger\n\nYou summon fey creatures that appear in unoccupied spaces that you can see within range. Choose one of the following options for what appears:\n\n- One fey creature of challenge rating 2 or lower\n\n- Two fey creatures of challenge rating 1 or lower\n\n- Four fey creatures of challenge rating 1/2 or lower\n\n- Eight fey creatures of challenge rating 1/4 or lower\n\nA summoned creature disappears when it drops to 0 hit points or when the spell ends.\n\nThe summoned creatures are friendly to you and your companions. Roll initiative for the summoned creatures as a group, which have their own turns. They obey any verbal commands that you issue to them (no action required by you). If you don't issue any commands to them, they defend themselves from hostile creatures, but otherwise take no actions.\n\nThe GM has the creatures' statistics.\n\n**Em níveis superiores:** When you cast this spell using certain higher-level spell slots, you choose one of the summoning options above, and more creatures appear: twice as many with a 6th-level slot and three times as many with an 8th-level slot.",
+  "pdf": [
+   227
+  ]
+ },
+ {
+  "id": 255,
+  "nome": "Contact Other Plane",
+  "tipo": "Magia",
+  "texto": "*Divination, nível 5 (ritual)*\n**Tempo:** 1 minute · **Alcance:** Self\n**Componentes:** V\n**Duração:** 1 minute\n**Classes:** Warlock, Wizard\n\nYou mentally contact a demigod, the spirit of a long-dead sage, or some other mysterious entity from another plane. Contacting this extraplanar intelligence can strain or even break your mind. When you cast this spell, make a DC 15 intelligence saving throw. On a failure, you take 6d6 psychic damage and are insane until you finish a long rest. While insane, you can't take actions, can't understand what other creatures say, can't read, and speak only in gibberish. A greater restoration spell cast on you ends this effect.\n\nOn a successful save, you can ask the entity up to five questions. You must ask your questions before the spell ends. The GM answers each question with one word, such as \"yes,\" \"no,\" \"maybe,\" \"never,\" \"irrelevant,\" or \"unclear\" (if the entity doesn't know the answer to the question). If a one-word answer would be misleading, the GM might instead offer a short phrase as an answer.",
+  "pdf": [
+   227
+  ]
+ },
+ {
+  "id": 256,
+  "nome": "Contagion",
+  "tipo": "Magia",
+  "texto": "*Necromancy, nível 5*\n**Tempo:** 1 action · **Alcance:** Touch\n**Componentes:** V, S\n**Duração:** 7 days\n**Classes:** Cleric, Druid\n\nYour touch inflicts disease. Make a melee spell attack against a creature within your reach. On a hit, you afflict the creature with a disease of your choice from any of the ones described below.\n\nAt the end of each of the target's turns, it must make a constitution saving throw. After failing three of these saving throws, the disease's effects last for the duration, and the creature stops making these saves. After succeeding on three of these saving throws, the creature recovers from the disease, and the spell ends.\n\nSince this spell induces a natural disease in its target, any effect that removes a disease or otherwise ameliorates a disease's effects apply to it.\n\n**Blinding Sickness.** Pain grips the creature's mind, and its eyes turn milky white. The creature has disadvantage on wisdom checks and wisdom saving throws and is blinded.\n\n**Filth Fever.** A raging fever sweeps through the creature's body. The creature has disadvantage on strength checks, strength saving throws, and attack rolls that use Strength.\n\n**Flesh Rot.** The creature's flesh decays. The creature has disadvantage on Charisma checks and vulnerability to all damage.\n\n**Mindfire.** The creature's mind becomes feverish. The creature has disadvantage on intelligence checks and intelligence saving throws, and the creature behaves as if under the effects of the confusion spell during combat.\n\n**Seizure.** The creature is overcome with shaking. The creature has disadvantage on dexterity checks, dexterity saving throws, and attack rolls that use Dexterity.\n\n**Slimy Doom.** The creature begins to bleed uncontrollably. The creature has disadvantage on constitution checks and constitution saving throws. In addition, whenever the creature takes damage, it is stunned until the end of its next turn.",
+  "pdf": [
+   228
+  ]
+ },
+ {
+  "id": 257,
+  "nome": "Contingency",
+  "tipo": "Magia",
+  "texto": "*Evocation, nível 6*\n**Tempo:** 10 minutes · **Alcance:** Self\n**Componentes:** V, S, M (A statuette of yourself carved from ivory and decorated with gems worth at least 1,500 gp.)\n**Duração:** 10 days\n**Classes:** Wizard\n\nChoose a spell of 5th level or lower that you can cast, that has a casting time of 1 action, and that can target you. You cast that spell--called the contingent spell--as part of casting contingency, expending spell slots for both, but the contingent spell doesn't come into effect. Instead, it takes effect when a certain circumstance occurs. You describe that circumstance when you cast the two spells. For example, a contingency cast with water breathing might stipulate that water breathing comes into effect when you are engulfed in water or a similar liquid.\n\nThe contingent spell takes effect immediately after the circumstance is met for the first time, whether or not you want it to. and then contingency ends.\n\nThe contingent spell takes effect only on you, even if it can normally target others. You can use only one contingency spell at a time. If you cast this spell again, the effect of another contingency spell on you ends. Also, contingency ends on you if its material component is ever not on your person.",
+  "pdf": [
+   228
+  ]
+ },
+ {
+  "id": 259,
+  "nome": "Control Water",
+  "tipo": "Magia",
+  "texto": "*Transmutation, nível 4*\n**Tempo:** 1 action · **Alcance:** 300 feet\n**Componentes:** V, S, M (A drop of water and a pinch of dust.)\n**Duração:** Concentração, Up to 10 minutes\n**Classes:** Cleric, Druid, Wizard\n\nUntil the spell ends, you control any freestanding water inside an area you choose that is a cube up to 100 feet on a side. You can choose from any of the following effects when you cast this spell. As an action on your turn, you can repeat the same effect or choose a different one.\n\n**Flood.** You cause the water level of all standing water in the area to rise by as much as 20 feet. If the area includes a shore, the flooding water spills over onto dry land.\n\nIf you choose an area in a large body of water, you instead create a 20-foot tall wave that travels from one side of the area to the other and then crashes down. Any Huge or smaller vehicles in the wave's path are carried with it to the other side. Any Huge or smaller vehicles struck by the wave have a 25 percent chance of capsizing.\n\nThe water level remains elevated until the spell ends or you choose a different effect. If this effect produced a wave, the wave repeats on the start of your next turn while the flood effect lasts.\n\n**Part Water.** You cause water in the area to move apart and create a trench. The trench extends across the spell's area, and the separated water forms a wall to either side. The trench remains until the spell ends or you choose a different effect. The water then slowly fills in the trench over the course of the next round until the normal water level is restored.\n\n**Redirect Flow.** You cause flowing water in the area to move in a direction you choose, even if the water has to flow over obstacles, up walls, or in other unlikely directions. The water in the area moves as you direct it, but once it moves beyond the spell's area, it resumes its flow based on the terrain conditions. The water continues to move in the direction you chose until the spell ends or you choose a different effect.\n\n**Whirlpool.** This effect requires a body of water at least 50 feet square and 25 feet deep. You cause a whirlpool to form in the center of the area. The whirlpool forms a vortex that is 5 feet wide at the base, up to 50 feet wide at the top, and 25 feet tall. Any creature or object in the water and within 25 feet of the vortex is pulled 10 feet toward it. A creature can swim away from the vortex by making a Strength (Athletics) check against your spell save DC.\n\nWhen a creature enters the vortex for the first time on a turn or starts its turn there, it must make a strength saving throw. On a failed save, the creature takes 2d8 bludgeoning damage and is caught in the vortex until the spell ends. On a successful save, the creature takes half damage, and isn't caught in the vortex. A creature caught in the vortex can use its action to try to swim away from the vortex as described above, but has disadvantage on the Strength (Athletics) check to do so.\n\nThe first time each turn that an object enters the vortex, the object takes 2d8 bludgeoning damage; this damage occurs each round it remains in the vortex.",
+  "pdf": [
+   228
+  ]
+ },
+ {
+  "id": 260,
+  "nome": "Control Weather",
+  "tipo": "Magia",
+  "texto": "*Transmutation, nível 8*\n**Tempo:** 10 minutes · **Alcance:** Self\n**Componentes:** V, S, M (Burning incense and bits of earth and wood mixed in water.)\n**Duração:** Concentração, Up to 8 hours\n**Classes:** Cleric, Druid, Wizard\n\nYou take control of the weather within 5 miles of you for the duration. You must be outdoors to cast this spell. Moving to a place where you don't have a clear path to the sky ends the spell early.\n\nWhen you cast the spell, you change the current weather conditions, which are determined by the GM based on the climate and season. You can change precipitation, temperature, and wind. It takes 1d4 x 10 minutes for the new conditions to take effect. Once they do so, you can change the conditions again. When the spell ends, the weather gradually returns to normal.\n\nWhen you change the weather conditions, find a current condition on the following tables and change its stage by one, up or down. When changing the wind, you can change its direction.\n\n##### Precipitation\n\n| Stage | Condition |\n\n|---|---|\n\n| 1 | Clear |\n\n| 2 | Light clouds |\n\n| 3 | Overcast or ground fog |\n\n| 4 | Rain, hail, or snow |\n\n| 5 | Torrential rain, driving hail, or blizzard |\n\n##### Temperature\n\n| Stage | Condition |\n\n|---|---|\n\n| 1 | Unbearable heat |\n\n| 2 | Hot |\n\n| 3 | Warm |\n\n| 4 | Cool |\n\n| 5 | Cold |\n\n| 6 | Arctic cold |\n\n##### Wind\n\n| Stage | Condition |\n\n|---|---|\n\n| 1 | Calm |\n\n| 2 | Moderate wind |\n\n| 3 | Strong wind |\n\n| 4 | Gale |\n\n| 5 | Storm |",
+  "pdf": [
+   229
+  ]
+ },
+ {
+  "id": 263,
+  "nome": "Create Undead",
+  "tipo": "Magia",
+  "texto": "*Necromancy, nível 6*\n**Tempo:** 1 minute · **Alcance:** 10 feet\n**Componentes:** V, S, M (One clay pot filled with grave dirt, one clay pot filled with brackish water, and one 150 gp black onyx stone for each corpse.)\n**Duração:** Instantaneous\n**Classes:** Cleric, Warlock, Wizard\n\nYou can cast this spell only at night. Choose up to three corpses of Medium or Small humanoids within range. Each corpse becomes a ghoul under your control. (The GM has game statistics for these creatures.)\n\nAs a bonus action on each of your turns, you can mentally command any creature you animated with this spell if the creature is within 120 feet of you (if you control multiple creatures, you can command any or all of them at the same time, issuing the same command to each one). You decide what action the creature will take and where it will move during its next turn, or you can issue a general command, such as to guard a particular chamber or corridor. If you issue no commands, the creature only defends itself against hostile creatures. Once given an order, the creature continues to follow it until its task is complete.\n\nThe creature is under your control for 24 hours, after which it stops obeying any command you have given it. To maintain control of the creature for another 24 hours, you must cast this spell on the creature before the current 24-hour period ends. This use of the spell reasserts your control over up to three creatures you have animated with this spell, rather than animating new ones.\n\n**Em níveis superiores:** When you cast this spell using a 7th-level spell slot, you can animate or reassert control over four ghouls. When you cast this spell using an 8th-level spell slot, you can animate or reassert control over five ghouls or two ghasts or wights. When you cast this spell using a 9th-level spell slot, you can animate or reassert control over six ghouls, three ghasts or wights, or two mummies.",
+  "pdf": [
+   230
+  ]
+ },
+ {
+  "id": 265,
+  "nome": "Creation",
+  "tipo": "Magia",
+  "texto": "*Illusion, nível 5*\n**Tempo:** 1 minute · **Alcance:** 30 feet\n**Componentes:** V, S, M (A tiny piece of matter of the same type of the item you plan to create.)\n**Duração:** Special\n**Classes:** Sorcerer, Wizard\n\nYou pull wisps of shadow material from the Shadowfell to create a nonliving object of vegetable matter within range: soft goods, rope, wood, or something similar. You can also use this spell to create mineral objects such as stone, crystal, or metal. The object created must be no larger than a 5-foot cube, and the object must be of a form and material that you have seen before.\n\nThe duration depends on the object's material. If the object is composed of multiple materials, use the shortest duration.\n\n| Material | Duration |\n\n|---|---|\n\n| Vegetable matter | 1 day |\n\n| Stone or crystal | 12 hours |\n\n| Precious metals | 1 hour |\n\n| Gems | 10 minutes |\n\n| Adamantine or mithral | 1 minute |\n\nUsing any material created by this spell as another spell's material component causes that spell to fail.\n\n**Em níveis superiores:** When you cast this spell using a spell slot of 6th level or higher, the cube increases by 5 feet for each slot level above 5th.",
+  "pdf": [
+   230
+  ]
+ }
+]

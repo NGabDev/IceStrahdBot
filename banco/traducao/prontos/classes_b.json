@@ -1,0 +1,1185 @@
+[
+ {
+  "id": 520,
+  "coberto_por": "Defesa sem Armadura do Bárbaro (Barbarian Unarmored Defense)"
+ },
+ {
+  "id": 524,
+  "coberto_por": "Caminho do Berserker (Path of the Berserker)"
+ },
+ {
+  "id": 526,
+  "coberto_por": "Ataque Extra do Bárbaro (Barbarian Extra Attack)"
+ },
+ {
+  "id": 528,
+  "nome": "Fúria Inconsciente (Mindless Rage)",
+  "tipo": "Bárbaro 6",
+  "texto": "*Caminho do Berserker, 6º nível*\nA partir do 6º nível, você não pode ser enfeitiçado nem amedrontado enquanto está em Fúria. Se já estiver enfeitiçado ou amedrontado quando entrar em Fúria, o efeito fica suspenso enquanto a Fúria durar.",
+  "chaves": [
+   "fúria inconsciente",
+   "mindless rage",
+   "fúria irracional",
+   "berserker 6º nível",
+   "imune a medo bárbaro"
+  ]
+ },
+ {
+  "id": 529,
+  "coberto_por": "Caminho Primitivo (Primal Path)"
+ },
+ {
+  "id": 530,
+  "nome": "Instinto Selvagem (Feral Instinct)",
+  "tipo": "Bárbaro 7",
+  "texto": "A partir do 7º nível, os seus instintos são tão apurados que você tem vantagem nas jogadas de iniciativa.\n\nAlém disso, se você for surpreendido no começo do combate e não estiver incapacitado, pode agir normalmente no seu primeiro turno, mas só se entrar em Fúria antes de fazer qualquer outra coisa nesse turno.",
+  "chaves": [
+   "instinto selvagem",
+   "feral instinct",
+   "vantagem na iniciativa bárbaro",
+   "bárbaro surpreendido",
+   "instinto feral"
+  ]
+ },
+ {
+  "id": 531,
+  "nome": "Crítico Brutal, 1 dado (Brutal Critical, 1 die)",
+  "tipo": "Bárbaro 9",
+  "texto": "A partir do 9º nível, você pode rolar um dado de dano da arma a mais ao determinar o dano extra de um acerto crítico com um ataque corpo a corpo.\n\nIsso aumenta para dois dados adicionais no 13º nível e três dados adicionais no 17º nível.",
+  "chaves": [
+   "crítico brutal 1 dado",
+   "brutal critical 1 die",
+   "crítico do bárbaro",
+   "crítico brutal 9º nível"
+  ]
+ },
+ {
+  "id": 532,
+  "nome": "Presença Intimidante (Intimidating Presence)",
+  "tipo": "Bárbaro 10",
+  "texto": "*Caminho do Berserker, 10º nível*\nA partir do 10º nível, você pode usar a sua ação para amedrontar alguém com a sua presença ameaçadora. Ao fazer isso, escolha uma criatura que você possa ver a até 30 pés (9 m) de você. Se ela puder ver ou ouvir você, precisa passar em um teste de resistência de Sabedoria (CD igual a 8 + o seu bônus de proficiência + o seu modificador de Carisma) ou fica amedrontada por você até o fim do seu próximo turno.\n\nNos turnos seguintes, você pode usar a sua ação para prolongar a duração desse efeito na criatura amedrontada até o fim do seu próximo turno. O efeito acaba se a criatura terminar o turno dela fora da sua linha de visão ou a mais de 60 pés (18 m) de você.\n\nSe a criatura passar no teste de resistência, você não pode usar esta característica nela de novo por 24 horas.",
+  "chaves": [
+   "presença intimidante",
+   "intimidating presence",
+   "berserker 10º nível",
+   "amedrontar bárbaro"
+  ]
+ },
+ {
+  "id": 533,
+  "nome": "Fúria Implacável (Relentless Rage)",
+  "tipo": "Bárbaro 11",
+  "texto": "A partir do 11º nível, a sua Fúria pode manter você lutando apesar de ferimentos graves. Se você cair a 0 PV enquanto está em Fúria e não morrer na hora, pode fazer um teste de resistência de Constituição com CD 10. Se passar, fica com 1 PV em vez disso.\n\nCada vez que você usa esta característica depois da primeira, a CD aumenta em 5. Quando você termina um descanso curto ou longo, a CD volta a 10.",
+  "chaves": [
+   "fúria implacável",
+   "relentless rage",
+   "bárbaro cai a 0 PV",
+   "não cair em fúria"
+  ]
+ },
+ {
+  "id": 534,
+  "nome": "Crítico Brutal, 2 dados (Brutal Critical, 2 dice)",
+  "tipo": "Bárbaro 13",
+  "texto": "A partir do 9º nível, você pode rolar um dado de dano da arma a mais ao determinar o dano extra de um acerto crítico com um ataque corpo a corpo.\n\nIsso aumenta para dois dados adicionais no 13º nível e três dados adicionais no 17º nível.",
+  "chaves": [
+   "crítico brutal 2 dados",
+   "brutal critical 2 dice",
+   "crítico do bárbaro",
+   "crítico brutal 13º nível"
+  ]
+ },
+ {
+  "id": 535,
+  "nome": "Retaliação (Retaliation)",
+  "tipo": "Bárbaro 14",
+  "texto": "*Caminho do Berserker, 14º nível*\nA partir do 14º nível, quando você sofre dano de uma criatura que está a até 5 pés (1,5 m) de você, pode usar a sua reação para fazer um ataque corpo a corpo com arma contra essa criatura.",
+  "chaves": [
+   "retaliação",
+   "retaliation",
+   "berserker 14º nível",
+   "revidar com reação"
+  ]
+ },
+ {
+  "id": 536,
+  "nome": "Fúria Persistente (Persistent Rage)",
+  "tipo": "Bárbaro 15",
+  "texto": "A partir do 15º nível, a sua Fúria é tão feroz que só acaba antes do tempo se você cair inconsciente ou se escolher encerrá-la.",
+  "chaves": [
+   "fúria persistente",
+   "persistent rage",
+   "fúria não acaba",
+   "quando a fúria acaba 15º nível"
+  ]
+ },
+ {
+  "id": 537,
+  "nome": "Crítico Brutal, 3 dados (Brutal Critical, 3 dice)",
+  "tipo": "Bárbaro 17",
+  "texto": "A partir do 9º nível, você pode rolar um dado de dano da arma a mais ao determinar o dano extra de um acerto crítico com um ataque corpo a corpo.\n\nIsso aumenta para dois dados adicionais no 13º nível e três dados adicionais no 17º nível.",
+  "chaves": [
+   "crítico brutal 3 dados",
+   "brutal critical 3 dice",
+   "crítico do bárbaro",
+   "crítico brutal 17º nível"
+  ]
+ },
+ {
+  "id": 538,
+  "nome": "Força Indomável (Indomitable Might)",
+  "tipo": "Bárbaro 18",
+  "texto": "A partir do 18º nível, se o seu total em um teste de Força for menor que o seu valor de Força, você pode usar esse valor no lugar do total.",
+  "chaves": [
+   "força indomável",
+   "indomitable might",
+   "teste de força mínimo bárbaro",
+   "poder indomável"
+  ]
+ },
+ {
+  "id": 539,
+  "nome": "Campeão Primitivo (Primal Champion)",
+  "tipo": "Bárbaro 20",
+  "texto": "No 20º nível, você encarna o poder das terras selvagens. Os seus valores de Força e de Constituição aumentam em 4. O seu máximo para esses valores passa a ser 24.",
+  "chaves": [
+   "campeão primitivo",
+   "primal champion",
+   "bárbaro 20",
+   "força 24",
+   "constituição 24"
+  ]
+ },
+ {
+  "id": 584,
+  "coberto_por": "Conjuração do Druida (Druid Spellcasting)"
+ },
+ {
+  "id": 589,
+  "nome": "Tradição do Círculo da Terra (Circle of the Land: Arctic, Coast, Desert and others)",
+  "tipo": "Druida 2",
+  "texto": "O Círculo da Terra é formado por místicos e sábios que protegem conhecimentos e ritos antigos por meio de uma vasta tradição oral. Esses druidas se reúnem em círculos sagrados de árvores ou de pedras erguidas para sussurrar segredos primitivos em Druídico.\n\nOs membros mais sábios do círculo atuam como sacerdotes principais de comunidades que seguem a Antiga Fé e servem de conselheiros aos governantes desses povos.\n\nComo membro deste círculo, a sua magia é influenciada pela terra onde você foi iniciado nos ritos misteriosos do círculo.",
+  "chaves": [
+   "tradição do círculo da terra",
+   "circle of the land arctic",
+   "história do círculo da terra",
+   "antiga fé",
+   "old faith"
+  ]
+ },
+ {
+  "id": 590,
+  "coberto_por": "Magias de Círculo da Terra, por terreno (Circle Spells)"
+ },
+ {
+  "id": 591,
+  "coberto_por": "Magias de Círculo da Terra, por terreno (Circle Spells)"
+ },
+ {
+  "id": 592,
+  "coberto_por": "Magias de Círculo da Terra, por terreno (Circle Spells)"
+ },
+ {
+  "id": 593,
+  "coberto_por": "Magias de Círculo da Terra, por terreno (Circle Spells)"
+ },
+ {
+  "id": 594,
+  "coberto_por": "Magias de Círculo da Terra, por terreno (Circle Spells)"
+ },
+ {
+  "id": 595,
+  "coberto_por": "Magias de Círculo da Terra, por terreno (Circle Spells)"
+ },
+ {
+  "id": 596,
+  "coberto_por": "Círculo da Terra (Circle of the Land)"
+ },
+ {
+  "id": 597,
+  "coberto_por": "Círculo da Terra (Circle of the Land)"
+ },
+ {
+  "id": 601,
+  "coberto_por": "Círculo Druídico (Druid Circle)"
+ },
+ {
+  "id": 602,
+  "coberto_por": "Círculo da Terra (Circle of the Land)"
+ },
+ {
+  "id": 604,
+  "nome": "Proteção da Natureza (Nature's Ward)",
+  "tipo": "Druida 10",
+  "texto": "*Círculo da Terra, 10º nível*\nAo chegar ao 10º nível, você não pode ser enfeitiçado nem amedrontado por elementais ou fadas (fey), e é imune a veneno e a doenças.",
+  "chaves": [
+   "proteção da natureza",
+   "nature's ward",
+   "druida imune a veneno",
+   "druida imune a doença",
+   "círculo da terra 10º nível"
+  ]
+ },
+ {
+  "id": 605,
+  "nome": "Santuário da Natureza (Nature's Sanctuary)",
+  "tipo": "Druida 14",
+  "texto": "*Círculo da Terra, 14º nível*\nAo chegar ao 14º nível, as criaturas do mundo natural sentem a sua ligação com a natureza e hesitam em atacar você. Quando uma criatura do tipo besta ou planta ataca você, ela precisa fazer um teste de resistência de Sabedoria contra a CD das suas magias de Druida.\n\n- **Se falhar:** precisa escolher outro alvo, ou o ataque erra automaticamente.\n- **Se passar:** fica imune a este efeito por 24 horas.\n\nA criatura está ciente deste efeito antes de fazer o ataque contra você.",
+  "chaves": [
+   "santuário da natureza",
+   "nature's sanctuary",
+   "besta ataca druida",
+   "planta ataca druida",
+   "círculo da terra 14º nível"
+  ]
+ },
+ {
+  "id": 606,
+  "nome": "Corpo Atemporal do Druida (Druid Timeless Body)",
+  "tipo": "Druida 18",
+  "texto": "A partir do 18º nível, a magia primitiva que você domina faz você envelhecer mais devagar. A cada 10 anos que passam, o seu corpo envelhece apenas 1 ano.",
+  "chaves": [
+   "corpo atemporal druida",
+   "timeless body druid",
+   "envelhecer devagar",
+   "envelhecimento do druida"
+  ]
+ },
+ {
+  "id": 607,
+  "nome": "Magias da Besta (Beast Spells)",
+  "tipo": "Druida 18",
+  "texto": "A partir do 18º nível, você pode conjurar muitas das suas magias de Druida em qualquer forma que assumir com a Forma Selvagem. Você consegue executar os componentes somáticos e verbais de uma magia de Druida enquanto está em forma de besta, mas não consegue fornecer componentes materiais.",
+  "chaves": [
+   "magias da besta",
+   "beast spells",
+   "conjurar em forma selvagem 18º nível",
+   "magia transformado em animal"
+  ]
+ },
+ {
+  "id": 608,
+  "nome": "Arquidruida (Archdruid)",
+  "tipo": "Druida 20",
+  "texto": "No 20º nível, você pode usar a Forma Selvagem um número ilimitado de vezes.\n\nAlém disso, pode ignorar os componentes verbais e somáticos das suas magias de Druida, assim como os componentes materiais que não tenham custo e não sejam consumidos pela magia. Você recebe este benefício tanto na sua forma normal quanto na forma de besta da Forma Selvagem.",
+  "chaves": [
+   "arquidruida",
+   "archdruid",
+   "forma selvagem ilimitada",
+   "druida 20"
+  ]
+ },
+ {
+  "id": 662,
+  "coberto_por": "Estilo de Luta do Paladino (Paladin Fighting Style)"
+ },
+ {
+  "id": 663,
+  "coberto_por": "Estilo de Luta do Paladino (Paladin Fighting Style)"
+ },
+ {
+  "id": 664,
+  "coberto_por": "Estilo de Luta do Paladino (Paladin Fighting Style)"
+ },
+ {
+  "id": 665,
+  "coberto_por": "Estilo de Luta do Paladino (Paladin Fighting Style)"
+ },
+ {
+  "id": 666,
+  "coberto_por": "Estilo de Luta do Paladino (Paladin Fighting Style)"
+ },
+ {
+  "id": 667,
+  "coberto_por": "Conjuração do Paladino (Paladin Spellcasting)"
+ },
+ {
+  "id": 671,
+  "coberto_por": "Juramento Sagrado (Sacred Oath)"
+ },
+ {
+  "id": 672,
+  "coberto_por": "Canalizar Divindade do Paladino (Paladin Channel Divinity)"
+ },
+ {
+  "id": 673,
+  "coberto_por": "Juramento de Devoção (Oath of Devotion)"
+ },
+ {
+  "id": 674,
+  "coberto_por": "Juramento de Devoção (Oath of Devotion)"
+ },
+ {
+  "id": 676,
+  "coberto_por": "Ataque Extra do Paladino (Paladin Extra Attack)"
+ },
+ {
+  "id": 677,
+  "nome": "Aura de Proteção (Aura of Protection)",
+  "tipo": "Paladino 6",
+  "texto": "A partir do 6º nível, sempre que você ou uma criatura amigável a até 10 pés (3 m) de você precisar fazer um teste de resistência, a criatura recebe um bônus nesse teste igual ao seu modificador de Carisma (bônus mínimo de +1). Você precisa estar consciente para conceder este bônus.\n\nNo 18º nível, o alcance desta aura aumenta para 30 pés (9 m).",
+  "chaves": [
+   "aura de proteção",
+   "aura of protection",
+   "bônus em teste de resistência paladino",
+   "aura do paladino"
+  ]
+ },
+ {
+  "id": 678,
+  "coberto_por": "Juramento Sagrado (Sacred Oath)"
+ },
+ {
+  "id": 679,
+  "nome": "Aura de Devoção (Aura of Devotion)",
+  "tipo": "Paladino 7",
+  "texto": "*Juramento de Devoção, 7º nível*\nA partir do 7º nível, você e as criaturas amigáveis a até 10 pés (3 m) de você não podem ser enfeitiçados enquanto você estiver consciente.\n\nNo 18º nível, o alcance desta aura aumenta para 30 pés (9 m).",
+  "chaves": [
+   "aura de devoção",
+   "aura of devotion",
+   "imune a enfeitiçado paladino",
+   "devoção 7º nível"
+  ]
+ },
+ {
+  "id": 680,
+  "nome": "Aura de Coragem (Aura of Courage)",
+  "tipo": "Paladino 10",
+  "texto": "A partir do 10º nível, você e as criaturas amigáveis a até 10 pés (3 m) de você não podem ser amedrontados enquanto você estiver consciente.\n\nNo 18º nível, o alcance desta aura aumenta para 30 pés (9 m).",
+  "chaves": [
+   "aura de coragem",
+   "aura of courage",
+   "imune a medo paladino",
+   "imune a amedrontado"
+  ]
+ },
+ {
+  "id": 681,
+  "nome": "Destruição Divina Aprimorada (Improved Divine Smite)",
+  "tipo": "Paladino 11",
+  "texto": "⚠️ **Correção oficial (errata):** a impressão antiga terminava dizendo que, com a Destruição Divina no mesmo ataque, os dois danos se somam. A frase foi apagada, mas os dois danos extras continuam valendo no mesmo acerto.\n\nA partir do 11º nível, você está tão imbuído de poder justo que todos os seus golpes com armas corpo a corpo carregam poder divino. Sempre que você acerta uma criatura com uma arma corpo a corpo, ela sofre 1d8 de dano radiante extra.",
+  "chaves": [
+   "destruição divina aprimorada",
+   "improved divine smite",
+   "smite aprimorado",
+   "1d8 radiante paladino"
+  ]
+ },
+ {
+  "id": 682,
+  "nome": "Toque Purificador (Cleansing Touch)",
+  "tipo": "Paladino 14",
+  "texto": "A partir do 14º nível, você pode usar a sua ação para encerrar uma magia em você mesmo ou em uma criatura voluntária que você tocar.\n\nVocê pode usar esta característica um número de vezes igual ao seu modificador de Carisma (mínimo de uma vez). Os usos gastos voltam quando você termina um descanso longo.",
+  "chaves": [
+   "toque purificador",
+   "cleansing touch",
+   "encerrar magia com toque",
+   "paladino remover magia"
+  ]
+ },
+ {
+  "id": 683,
+  "nome": "Pureza de Espírito (Purity of Spirit)",
+  "tipo": "Paladino 15",
+  "texto": "*Juramento de Devoção, 15º nível*\nA partir do 15º nível, você está sempre sob os efeitos da magia *proteção contra o bem e o mal*.",
+  "chaves": [
+   "pureza de espírito",
+   "purity of spirit",
+   "devoção 15º nível",
+   "proteção contra o bem e o mal permanente"
+  ]
+ },
+ {
+  "id": 684,
+  "nome": "Auras do Paladino Aprimoradas (Aura Improvements)",
+  "tipo": "Paladino 18",
+  "texto": "No 18º nível, o alcance das suas auras aumenta para 30 pés (9 m).",
+  "chaves": [
+   "auras aprimoradas",
+   "aura improvements",
+   "aura 30 pés",
+   "alcance da aura do paladino"
+  ]
+ },
+ {
+  "id": 685,
+  "nome": "Halo Sagrado (Holy Nimbus)",
+  "tipo": "Paladino 20",
+  "texto": "*Juramento de Devoção, 20º nível*\nNo 20º nível, com uma ação, você pode emanar uma aura de luz do sol. Por 1 minuto, você emite luz plena em um raio de 30 pés (9 m) e penumbra por mais 30 pés (9 m) além disso.\n\nSempre que uma criatura inimiga começa o turno dela na luz plena, sofre 10 de dano radiante.\n\nAlém disso, enquanto durar, você tem vantagem nos testes de resistência contra magias conjuradas por corruptores (fiends) ou mortos-vivos.",
+  "chaves": [
+   "halo sagrado",
+   "holy nimbus",
+   "nimbo sagrado",
+   "devoção 20º nível",
+   "aura de luz do sol"
+  ]
+ },
+ {
+  "id": 688,
+  "coberto_por": "Estilo de Luta do Patrulheiro (Ranger Fighting Style)"
+ },
+ {
+  "id": 689,
+  "coberto_por": "Estilo de Luta do Patrulheiro (Ranger Fighting Style)"
+ },
+ {
+  "id": 690,
+  "coberto_por": "Estilo de Luta do Patrulheiro (Ranger Fighting Style)"
+ },
+ {
+  "id": 691,
+  "coberto_por": "Estilo de Luta do Patrulheiro (Ranger Fighting Style)"
+ },
+ {
+  "id": 692,
+  "coberto_por": "Estilo de Luta do Patrulheiro (Ranger Fighting Style)"
+ },
+ {
+  "id": 693,
+  "coberto_por": "Conjuração do Patrulheiro (Ranger Spellcasting)"
+ },
+ {
+  "id": 695,
+  "coberto_por": "Caçador (Hunter)"
+ },
+ {
+  "id": 696,
+  "coberto_por": "Caçador (Hunter)"
+ },
+ {
+  "id": 697,
+  "coberto_por": "Caçador (Hunter)"
+ },
+ {
+  "id": 698,
+  "coberto_por": "Caçador (Hunter)"
+ },
+ {
+  "id": 701,
+  "coberto_por": "Ataque Extra do Patrulheiro (Ranger Extra Attack)"
+ },
+ {
+  "id": 704,
+  "coberto_por": "Arquétipo de Patrulheiro (Ranger Archetype)"
+ },
+ {
+  "id": 705,
+  "nome": "Táticas Defensivas (Defensive Tactics)",
+  "tipo": "Patrulheiro 7",
+  "texto": "*Caçador, 7º nível*\nNo 7º nível, você recebe uma das características a seguir, à sua escolha.\n\n- **Escapar da Horda (Escape the Horde):** desvantagem nos ataques de oportunidade contra você\n- **Defesa contra Ataques Múltiplos (Multiattack Defense):** bônus na CA contra quem já acertou você no turno\n- **Vontade de Aço (Steel Will):** vantagem para não ficar amedrontado",
+  "chaves": [
+   "táticas defensivas",
+   "defensive tactics",
+   "caçador 7º nível",
+   "hunter 7"
+  ]
+ },
+ {
+  "id": 706,
+  "nome": "Tática Defensiva: Escapar da Horda (Escape the Horde)",
+  "tipo": "Patrulheiro 7",
+  "texto": "*Opção de Táticas Defensivas, do Caçador*\nOs ataques de oportunidade contra você são feitos com desvantagem.",
+  "chaves": [
+   "escapar da horda",
+   "escape the horde",
+   "ataque de oportunidade contra o caçador"
+  ]
+ },
+ {
+  "id": 707,
+  "nome": "Tática Defensiva: Defesa contra Ataques Múltiplos (Multiattack Defense)",
+  "tipo": "Patrulheiro 7",
+  "texto": "*Opção de Táticas Defensivas, do Caçador*\nQuando uma criatura acerta você com um ataque, você recebe +4 de bônus na CA contra todos os ataques seguintes feitos por essa criatura pelo resto do turno.",
+  "chaves": [
+   "defesa contra ataques múltiplos",
+   "multiattack defense",
+   "+4 na CA caçador"
+  ]
+ },
+ {
+  "id": 708,
+  "nome": "Tática Defensiva: Vontade de Aço (Steel Will)",
+  "tipo": "Patrulheiro 7",
+  "texto": "*Opção de Táticas Defensivas, do Caçador*\nVocê tem vantagem nos testes de resistência para não ficar amedrontado.",
+  "chaves": [
+   "vontade de aço",
+   "steel will",
+   "vantagem contra medo caçador"
+  ]
+ },
+ {
+  "id": 709,
+  "nome": "Passos da Terra do Patrulheiro (Ranger Land's Stride)",
+  "tipo": "Patrulheiro 8",
+  "texto": "A partir do 8º nível, mover-se por terreno difícil não mágico não custa deslocamento extra. Você também pode atravessar plantas não mágicas sem que elas o deixem mais lento e sem sofrer dano delas, caso tenham espinhos, farpas ou um perigo parecido.\n\nAlém disso, você tem vantagem nos testes de resistência contra plantas criadas ou manipuladas por magia para impedir o movimento, como as criadas pela magia *emaranhar*.",
+  "chaves": [
+   "passos da terra patrulheiro",
+   "land's stride ranger",
+   "terreno difícil patrulheiro",
+   "atravessar plantas"
+  ]
+ },
+ {
+  "id": 711,
+  "nome": "Mimetismo (Hide in Plain Sight)",
+  "tipo": "Patrulheiro 10",
+  "texto": "A partir do 10º nível, você pode gastar 1 minuto criando uma camuflagem para si mesmo. Precisa ter acesso a lama fresca, terra, plantas, fuligem e outros materiais naturais para criá-la.\n\nDepois de camuflado desse jeito, você pode tentar se esconder encostando-se em uma superfície sólida, como uma árvore ou parede, que seja pelo menos tão alta e larga quanto você. Você recebe +10 de bônus nos testes de Destreza (Furtividade) enquanto ficar ali sem se mover nem realizar ações. Assim que se mover ou realizar uma ação ou reação, precisa se camuflar de novo para receber este benefício.",
+  "chaves": [
+   "mimetismo",
+   "hide in plain sight",
+   "camuflagem patrulheiro",
+   "+10 furtividade",
+   "esconder-se à vista de todos"
+  ]
+ },
+ {
+  "id": 712,
+  "nome": "Ataque Múltiplo do Caçador (Hunter Multiattack)",
+  "tipo": "Patrulheiro 11",
+  "texto": "*Caçador, 11º nível*\nNo 11º nível, você recebe uma das características a seguir, à sua escolha.\n\n- **Saraivada (Volley):** ataques à distância contra todos os alvos escolhidos em uma área\n- **Ataque Giratório (Whirlwind Attack):** ataques corpo a corpo contra todos os alvos escolhidos ao seu redor",
+  "chaves": [
+   "ataque múltiplo caçador",
+   "multiattack ranger",
+   "caçador 11º nível",
+   "hunter 11"
+  ]
+ },
+ {
+  "id": 713,
+  "nome": "Ataque Múltiplo: Saraivada (Volley)",
+  "tipo": "Patrulheiro 11",
+  "texto": "*Opção de Ataque Múltiplo, do Caçador*\nVocê pode usar a sua ação para fazer um ataque à distância contra qualquer número de criaturas a até 10 pés (3 m) de um ponto que você possa ver dentro do alcance da sua arma. Precisa ter munição para cada alvo, como de costume, e faz uma jogada de ataque separada para cada alvo.",
+  "chaves": [
+   "saraivada",
+   "volley",
+   "flechas em área",
+   "atacar vários alvos com arco"
+  ]
+ },
+ {
+  "id": 714,
+  "nome": "Ataque Múltiplo: Ataque Giratório (Whirlwind Attack)",
+  "tipo": "Patrulheiro 11",
+  "texto": "*Opção de Ataque Múltiplo, do Caçador*\nVocê pode usar a sua ação para fazer um ataque corpo a corpo contra qualquer número de criaturas a até 5 pés (1,5 m) de você, com uma jogada de ataque separada para cada alvo.",
+  "chaves": [
+   "ataque giratório",
+   "whirlwind attack",
+   "redemoinho",
+   "atacar todos ao redor"
+  ]
+ },
+ {
+  "id": 716,
+  "nome": "Desaparecer (Vanish)",
+  "tipo": "Patrulheiro 14",
+  "texto": "A partir do 14º nível, você pode usar a ação Esconder-se como ação bônus no seu turno. Além disso, não pode ser rastreado por meios não mágicos, a menos que escolha deixar um rastro.",
+  "chaves": [
+   "desaparecer",
+   "vanish",
+   "esconder com ação bônus patrulheiro",
+   "não pode ser rastreado"
+  ]
+ },
+ {
+  "id": 717,
+  "nome": "Defesa Superior do Caçador (Superior Hunter's Defense)",
+  "tipo": "Patrulheiro 15",
+  "texto": "*Caçador, 15º nível*\nNo 15º nível, você recebe uma das características a seguir, à sua escolha.\n\n- **Evasão (Evasion):** menos dano em efeitos com teste de resistência de Destreza\n- **Resistir à Maré (Stand Against the Tide):** faz o ataque que errou você ser repetido contra outra criatura\n- **Esquiva Sobrenatural (Uncanny Dodge):** reduz à metade o dano de um ataque",
+  "chaves": [
+   "defesa superior do caçador",
+   "superior hunter's defense",
+   "defesa de caçador superior",
+   "caçador 15º nível",
+   "hunter 15"
+  ]
+ },
+ {
+  "id": 718,
+  "nome": "Evasão do Caçador (Hunter Evasion)",
+  "tipo": "Patrulheiro 15",
+  "texto": "*Opção de Defesa Superior do Caçador*\nQuando você está sujeito a um efeito que permite um teste de resistência de Destreza para sofrer só metade do dano, como o sopro de fogo de um dragão vermelho ou a magia *relâmpago*, você não sofre dano se passar no teste e sofre só metade do dano se falhar.",
+  "chaves": [
+   "evasão caçador",
+   "evasion ranger",
+   "evasão patrulheiro",
+   "metade do dano destreza"
+  ]
+ },
+ {
+  "id": 719,
+  "nome": "Resistir à Maré (Stand Against the Tide)",
+  "tipo": "Patrulheiro 15",
+  "texto": "*Opção de Defesa Superior do Caçador*\nQuando uma criatura hostil erra você com um ataque corpo a corpo, você pode usar a sua reação para forçar essa criatura a repetir o mesmo ataque contra outra criatura à sua escolha (que não seja ela mesma).",
+  "chaves": [
+   "resistir à maré",
+   "stand against the tide",
+   "redirecionar ataque que errou",
+   "manter-se contra a maré"
+  ]
+ },
+ {
+  "id": 720,
+  "nome": "Esquiva Sobrenatural do Caçador (Hunter Uncanny Dodge)",
+  "tipo": "Patrulheiro 15",
+  "texto": "*Opção de Defesa Superior do Caçador*\nQuando um atacante que você possa ver acerta você com um ataque, você pode usar a sua reação para reduzir à metade o dano desse ataque contra você.",
+  "chaves": [
+   "esquiva sobrenatural caçador",
+   "uncanny dodge ranger",
+   "esquiva sobrenatural patrulheiro"
+  ]
+ },
+ {
+  "id": 721,
+  "nome": "Sentidos Selvagens (Feral Senses)",
+  "tipo": "Patrulheiro 18",
+  "texto": "No 18º nível, você ganha sentidos sobrenaturais que ajudam a lutar contra criaturas que não consegue ver. Quando você ataca uma criatura que não pode ver, essa incapacidade de vê-la não impõe desvantagem às suas jogadas de ataque contra ela.\n\nVocê também sabe a localização de qualquer criatura invisível a até 30 pés (9 m) de você, desde que ela não esteja escondida de você e que você não esteja cego nem surdo.",
+  "chaves": [
+   "sentidos selvagens",
+   "feral senses",
+   "atacar invisível patrulheiro",
+   "perceber invisível",
+   "sentidos ferais"
+  ]
+ },
+ {
+  "id": 722,
+  "nome": "Matador de Inimigos (Foe Slayer)",
+  "tipo": "Patrulheiro 20",
+  "texto": "No 20º nível, você se torna um caçador sem igual dos seus inimigos. Uma vez em cada turno seu, pode somar o seu modificador de Sabedoria à jogada de ataque ou à jogada de dano de um ataque que fizer contra um dos seus inimigos favoritos. Pode escolher usar esta característica antes ou depois da jogada, mas antes que qualquer efeito dela seja aplicado.",
+  "chaves": [
+   "matador de inimigos",
+   "foe slayer",
+   "patrulheiro 20",
+   "sabedoria no dano inimigo favorito"
+  ]
+ },
+ {
+  "id": 723,
+  "coberto_por": "Especialização do Ladino (Rogue Expertise)"
+ },
+ {
+  "id": 728,
+  "coberto_por": "Ladrão (Thief)"
+ },
+ {
+  "id": 729,
+  "coberto_por": "Ladrão (Thief)"
+ },
+ {
+  "id": 732,
+  "nome": "Evasão do Ladino (Rogue Evasion)",
+  "tipo": "Ladino 7",
+  "texto": "A partir do 7º nível, você consegue se esquivar com agilidade de certos efeitos em área, como o sopro de fogo de um dragão vermelho ou a magia *tempestade de gelo*. Quando está sujeito a um efeito que permite um teste de resistência de Destreza para sofrer só metade do dano, você não sofre dano se passar no teste e sofre só metade do dano se falhar.",
+  "chaves": [
+   "evasão",
+   "evasão ladino",
+   "evasion rogue",
+   "não sofrer dano de área",
+   "metade do dano destreza"
+  ]
+ },
+ {
+  "id": 733,
+  "coberto_por": "Arquétipo de Ladino (Roguish Archetype)"
+ },
+ {
+  "id": 734,
+  "nome": "Furtividade Suprema (Supreme Sneak)",
+  "tipo": "Ladino 9",
+  "texto": "*Ladrão, 9º nível*\nA partir do 9º nível, você tem vantagem em um teste de Destreza (Furtividade) se não se mover mais que metade do seu deslocamento no mesmo turno.",
+  "chaves": [
+   "furtividade suprema",
+   "supreme sneak",
+   "vantagem em furtividade ladrão",
+   "ladrão 9º nível"
+  ]
+ },
+ {
+  "id": 735,
+  "nome": "Talento Confiável (Reliable Talent)",
+  "tipo": "Ladino 11",
+  "texto": "A partir do 11º nível, você refinou as perícias que escolheu até chegarem perto da perfeição. Sempre que faz um teste de atributo em que possa somar o seu bônus de proficiência, você pode tratar um resultado de 9 ou menos no d20 como um 10.",
+  "chaves": [
+   "talento confiável",
+   "reliable talent",
+   "mínimo 10 no d20",
+   "ladino 11º nível"
+  ]
+ },
+ {
+  "id": 736,
+  "nome": "Usar Dispositivo Mágico (Use Magic Device)",
+  "tipo": "Ladino 13",
+  "texto": "*Ladrão, 13º nível*\nA partir do 13º nível, você aprendeu o bastante sobre o funcionamento da magia para improvisar o uso de itens mesmo quando não são destinados a você. Você ignora todos os requisitos de classe, raça e nível para usar itens mágicos.",
+  "chaves": [
+   "usar dispositivo mágico",
+   "use magic device",
+   "usar instrumento mágico",
+   "ladrão usar pergaminho",
+   "ladrão 13º nível"
+  ]
+ },
+ {
+  "id": 737,
+  "nome": "Sentido Cego do Ladino (Blindsense)",
+  "tipo": "Ladino 14",
+  "texto": "A partir do 14º nível, se você for capaz de ouvir, sabe a localização de qualquer criatura escondida ou invisível a até 10 pés (3 m) de você.",
+  "chaves": [
+   "sentido cego",
+   "blindsense",
+   "perceber invisível ladino",
+   "percepção às cegas ladino"
+  ]
+ },
+ {
+  "id": 738,
+  "nome": "Mente Escorregadia (Slippery Mind)",
+  "tipo": "Ladino 15",
+  "texto": "A partir do 15º nível, você adquiriu maior força mental. Você ganha proficiência em testes de resistência de Sabedoria.",
+  "chaves": [
+   "mente escorregadia",
+   "slippery mind",
+   "ladino resistência de sabedoria"
+  ]
+ },
+ {
+  "id": 739,
+  "nome": "Reflexos de Ladrão (Thief's Reflexes)",
+  "tipo": "Ladino 17",
+  "texto": "*Ladrão, 17º nível*\nAo chegar ao 17º nível, você se tornou perito em armar emboscadas e escapar depressa do perigo. Você pode ter dois turnos durante a primeira rodada de qualquer combate. O primeiro turno acontece na sua iniciativa normal, e o segundo, na sua iniciativa menos 10. Você não pode usar esta característica quando estiver surpreendido.",
+  "chaves": [
+   "reflexos de ladrão",
+   "thief's reflexes",
+   "dois turnos na primeira rodada",
+   "ladrão 17º nível"
+  ]
+ },
+ {
+  "id": 740,
+  "nome": "Elusivo (Elusive)",
+  "tipo": "Ladino 18",
+  "texto": "A partir do 18º nível, você é tão evasivo que os atacantes raramente levam a melhor sobre você. Nenhuma jogada de ataque tem vantagem contra você enquanto você não estiver incapacitado.",
+  "chaves": [
+   "elusivo",
+   "elusive",
+   "sem vantagem contra o ladino",
+   "esquivo",
+   "ladino 18º nível"
+  ]
+ },
+ {
+  "id": 741,
+  "nome": "Golpe de Sorte (Stroke of Luck)",
+  "tipo": "Ladino 20",
+  "texto": "No 20º nível, você tem um dom extraordinário para se sair bem quando precisa. Se o seu ataque errar um alvo dentro do alcance, você pode transformar o erro em acerto. Ou então, se falhar em um teste de atributo, pode tratar o resultado do d20 como um 20.\n\nDepois de usar esta característica, você não pode usá-la de novo até terminar um descanso curto ou longo.",
+  "chaves": [
+   "golpe de sorte",
+   "stroke of luck",
+   "transformar erro em acerto",
+   "ladino 20"
+  ]
+ },
+ {
+  "id": 775,
+  "coberto_por": "O Corruptor (The Fiend)"
+ },
+ {
+  "id": 778,
+  "coberto_por": "Lista de invocações com pré-requisito, até o 5º nível (Eldritch Invocations with Prerequisites)"
+ },
+ {
+  "id": 779,
+  "coberto_por": "Lista de invocações sem pré-requisito (Eldritch Invocations List)"
+ },
+ {
+  "id": 780,
+  "coberto_por": "Lista de invocações sem pré-requisito (Eldritch Invocations List)"
+ },
+ {
+  "id": 781,
+  "coberto_por": "Lista de invocações sem pré-requisito (Eldritch Invocations List)"
+ },
+ {
+  "id": 782,
+  "coberto_por": "Lista de invocações com pré-requisito, até o 5º nível (Eldritch Invocations with Prerequisites)"
+ },
+ {
+  "id": 783,
+  "coberto_por": "Lista de invocações sem pré-requisito (Eldritch Invocations List)"
+ },
+ {
+  "id": 784,
+  "coberto_por": "Lista de invocações sem pré-requisito (Eldritch Invocations List)"
+ },
+ {
+  "id": 785,
+  "coberto_por": "Lista de invocações com pré-requisito, até o 5º nível (Eldritch Invocations with Prerequisites)"
+ },
+ {
+  "id": 786,
+  "coberto_por": "Lista de invocações sem pré-requisito (Eldritch Invocations List)"
+ },
+ {
+  "id": 787,
+  "coberto_por": "Lista de invocações sem pré-requisito (Eldritch Invocations List)"
+ },
+ {
+  "id": 788,
+  "nome": "Invocação: Olhar de Duas Mentes (Gaze of Two Minds)",
+  "tipo": "Bruxo 2",
+  "texto": "Você pode usar a sua ação para tocar um humanoide voluntário e perceber pelos sentidos dele até o fim do seu próximo turno. Enquanto a criatura estiver no mesmo plano de existência que você, pode usar a sua ação nos turnos seguintes para manter essa ligação, prolongando a duração até o fim do seu próximo turno.\n\nEnquanto percebe pelos sentidos da outra criatura, você se beneficia de qualquer sentido especial que ela tenha, e fica cego e surdo ao que está à sua própria volta.",
+  "chaves": [
+   "olhar de duas mentes",
+   "gaze of two minds",
+   "ver pelos olhos de outro",
+   "invocação sentidos"
+  ]
+ },
+ {
+  "id": 789,
+  "coberto_por": "Lista de invocações sem pré-requisito (Eldritch Invocations List)"
+ },
+ {
+  "id": 790,
+  "coberto_por": "Lista de invocações sem pré-requisito (Eldritch Invocations List)"
+ },
+ {
+  "id": 791,
+  "coberto_por": "Lista de invocações com pré-requisito, até o 5º nível (Eldritch Invocations with Prerequisites)"
+ },
+ {
+  "id": 792,
+  "coberto_por": "Lista de invocações sem pré-requisito (Eldritch Invocations List)"
+ },
+ {
+  "id": 793,
+  "coberto_por": "Lista de invocações com pré-requisito, até o 5º nível (Eldritch Invocations with Prerequisites)"
+ },
+ {
+  "id": 794,
+  "coberto_por": "Lista de invocações com pré-requisito, até o 5º nível (Eldritch Invocations with Prerequisites)"
+ },
+ {
+  "id": 795,
+  "coberto_por": "Lista de invocações com pré-requisito, até o 5º nível (Eldritch Invocations with Prerequisites)"
+ },
+ {
+  "id": 796,
+  "coberto_por": "Lista de invocações com pré-requisito, até o 5º nível (Eldritch Invocations with Prerequisites)"
+ },
+ {
+  "id": 797,
+  "coberto_por": "Lista de invocações com pré-requisito, até o 5º nível (Eldritch Invocations with Prerequisites)"
+ },
+ {
+  "id": 798,
+  "coberto_por": "Patrono Transcendental (Otherworldly Patron)"
+ },
+ {
+  "id": 799,
+  "nome": "Invocação: Sussurros Enfeitiçantes (Bewitching Whispers)",
+  "tipo": "Bruxo 7",
+  "texto": "**Pré-requisito:** 7º nível de Bruxo\n\nVocê pode conjurar *compulsão* uma vez usando um espaço de magia de Bruxo. Não pode fazer isso de novo até terminar um descanso longo.",
+  "chaves": [
+   "sussurros enfeitiçantes",
+   "bewitching whispers",
+   "sussurros sedutores",
+   "invocação compulsão"
+  ]
+ },
+ {
+  "id": 800,
+  "nome": "Invocação: Palavra Terrível (Dreadful Word)",
+  "tipo": "Bruxo 7",
+  "texto": "**Pré-requisito:** 7º nível de Bruxo\n\nVocê pode conjurar *confusão* uma vez usando um espaço de magia de Bruxo. Não pode fazer isso de novo até terminar um descanso longo.",
+  "chaves": [
+   "palavra terrível",
+   "dreadful word",
+   "invocação confusão"
+  ]
+ },
+ {
+  "id": 801,
+  "nome": "Invocação: Escultor da Carne (Sculptor of Flesh)",
+  "tipo": "Bruxo 7",
+  "texto": "**Pré-requisito:** 7º nível de Bruxo\n\nVocê pode conjurar *metamorfose* uma vez usando um espaço de magia de Bruxo. Não pode fazer isso de novo até terminar um descanso longo.",
+  "chaves": [
+   "escultor da carne",
+   "sculptor of flesh",
+   "invocação metamorfose",
+   "polymorph bruxo"
+  ]
+ },
+ {
+  "id": 802,
+  "nome": "Invocação: Passo Ascendente (Ascendant Step)",
+  "tipo": "Bruxo 9",
+  "texto": "**Pré-requisito:** 9º nível de Bruxo\n\nVocê pode conjurar *levitação* em si mesmo à vontade, sem gastar espaço de magia nem componentes materiais.",
+  "chaves": [
+   "passo ascendente",
+   "ascendant step",
+   "levitar à vontade",
+   "invocação levitação"
+  ]
+ },
+ {
+  "id": 803,
+  "nome": "Invocação: Lacaios do Caos (Minions of Chaos)",
+  "tipo": "Bruxo 9",
+  "texto": "**Pré-requisito:** 9º nível de Bruxo\n\nVocê pode conjurar *conjurar elemental* uma vez usando um espaço de magia de Bruxo. Não pode fazer isso de novo até terminar um descanso longo.",
+  "chaves": [
+   "lacaios do caos",
+   "minions of chaos",
+   "servos do caos",
+   "invocação elemental"
+  ]
+ },
+ {
+  "id": 804,
+  "nome": "Invocação: Salto Transcendental (Otherworldly Leap)",
+  "tipo": "Bruxo 9",
+  "texto": "**Pré-requisito:** 9º nível de Bruxo\n\nVocê pode conjurar *salto* em si mesmo à vontade, sem gastar espaço de magia nem componentes materiais.",
+  "chaves": [
+   "salto transcendental",
+   "otherworldly leap",
+   "salto sobrenatural",
+   "invocação salto"
+  ]
+ },
+ {
+  "id": 805,
+  "nome": "Invocação: Sussurros da Sepultura (Whispers of the Grave)",
+  "tipo": "Bruxo 9",
+  "texto": "**Pré-requisito:** 9º nível de Bruxo\n\nVocê pode conjurar *falar com os mortos* à vontade, sem gastar espaço de magia.",
+  "chaves": [
+   "sussurros da sepultura",
+   "whispers of the grave",
+   "sussurros do túmulo",
+   "falar com os mortos à vontade"
+  ]
+ },
+ {
+  "id": 806,
+  "nome": "Invocação: Bebedor de Vida (Lifedrinker)",
+  "tipo": "Bruxo 12",
+  "texto": "**Pré-requisito:** 12º nível de Bruxo, característica Pacto da Lâmina\n\nQuando você acerta uma criatura com a sua arma do pacto, ela sofre dano necrótico extra igual ao seu modificador de Carisma (mínimo 1).",
+  "chaves": [
+   "bebedor de vida",
+   "lifedrinker",
+   "dano necrótico arma do pacto",
+   "carisma no dano bruxo"
+  ]
+ },
+ {
+  "id": 807,
+  "nome": "Invocação: Correntes de Cárceri (Chains of Carceri)",
+  "tipo": "Bruxo 15",
+  "texto": "**Pré-requisito:** 15º nível de Bruxo, característica Pacto da Corrente\n\nVocê pode conjurar *imobilizar monstro* à vontade, tendo como alvo um celestial, corruptor (fiend) ou elemental, sem gastar espaço de magia nem componentes materiais. Precisa terminar um descanso longo antes de poder usar esta invocação na mesma criatura de novo.",
+  "chaves": [
+   "correntes de cárceri",
+   "chains of carceri",
+   "imobilizar monstro à vontade",
+   "correntes de carceri"
+  ]
+ },
+ {
+  "id": 808,
+  "nome": "Invocação: Mestre das Infinitas Formas (Master of Myriad Forms)",
+  "tipo": "Bruxo 15",
+  "texto": "**Pré-requisito:** 15º nível de Bruxo\n\nVocê pode conjurar *alterar-se* à vontade, sem gastar espaço de magia.",
+  "chaves": [
+   "mestre das infinitas formas",
+   "master of myriad forms",
+   "alterar-se à vontade",
+   "alter self bruxo"
+  ]
+ },
+ {
+  "id": 809,
+  "nome": "Invocação: Visões de Reinos Distantes (Visions of Distant Realms)",
+  "tipo": "Bruxo 15",
+  "texto": "**Pré-requisito:** 15º nível de Bruxo\n\nVocê pode conjurar *olho arcano* à vontade, sem gastar espaço de magia.",
+  "chaves": [
+   "visões de reinos distantes",
+   "visions of distant realms",
+   "olho arcano à vontade"
+  ]
+ },
+ {
+  "id": 810,
+  "nome": "Invocação: Visão da Bruxa (Witch Sight)",
+  "tipo": "Bruxo 15",
+  "texto": "**Pré-requisito:** 15º nível de Bruxo\n\nVocê pode ver a forma verdadeira de qualquer metamorfo ou criatura oculta por magia de ilusão ou de transmutação enquanto ela estiver a até 30 pés (9 m) de você e dentro da sua linha de visão.",
+  "chaves": [
+   "visão da bruxa",
+   "witch sight",
+   "visão de bruxa",
+   "ver forma verdadeira",
+   "ver metamorfo"
+  ]
+ },
+ {
+  "id": 816,
+  "coberto_por": "O Corruptor (The Fiend)"
+ },
+ {
+  "id": 817,
+  "nome": "Resiliência Demoníaca (Fiendish Resilience)",
+  "tipo": "Bruxo 10",
+  "texto": "*Patrono Corruptor, 10º nível*\nA partir do 10º nível, você pode escolher um tipo de dano quando termina um descanso curto ou longo. Você ganha resistência a esse tipo de dano até escolher outro com esta característica. O dano de armas mágicas ou de armas de prata ignora esta resistência.",
+  "chaves": [
+   "resiliência demoníaca",
+   "fiendish resilience",
+   "resistência demoníaca",
+   "resistência a dano bruxo",
+   "corruptor 10º nível"
+  ]
+ },
+ {
+  "id": 818,
+  "nome": "Arcana Mística, 6º nível de magia (Mystic Arcanum, 6th level)",
+  "tipo": "Bruxo 11",
+  "texto": "No 11º nível, o seu patrono lhe concede um segredo mágico chamado arcana. Escolha uma magia de 6º nível da lista de magias de Bruxo como esta arcana.\n\nVocê pode conjurar a magia da sua arcana uma vez sem gastar espaço de magia. Precisa terminar um descanso longo antes de poder fazer isso de novo.\n\nEm níveis mais altos, você ganha mais magias de Bruxo à sua escolha que podem ser conjuradas deste jeito:\n- **13º nível:** uma magia de 7º nível\n- **15º nível:** uma magia de 8º nível\n- **17º nível:** uma magia de 9º nível\n\nVocê recupera todos os usos da sua Arcana Mística quando termina um descanso longo.",
+  "chaves": [
+   "arcana mística 6º nível",
+   "mystic arcanum 6",
+   "arcano místico",
+   "bruxo 11º nível",
+   "magia de 6º nível do bruxo"
+  ]
+ },
+ {
+  "id": 819,
+  "nome": "Arcana Mística, 7º nível de magia (Mystic Arcanum, 7th level)",
+  "tipo": "Bruxo 13",
+  "texto": "No 11º nível, o seu patrono lhe concede um segredo mágico chamado arcana. Escolha uma magia de 6º nível da lista de magias de Bruxo como esta arcana.\n\nVocê pode conjurar a magia da sua arcana uma vez sem gastar espaço de magia. Precisa terminar um descanso longo antes de poder fazer isso de novo.\n\nEm níveis mais altos, você ganha mais magias de Bruxo à sua escolha que podem ser conjuradas deste jeito:\n- **13º nível:** uma magia de 7º nível\n- **15º nível:** uma magia de 8º nível\n- **17º nível:** uma magia de 9º nível\n\nVocê recupera todos os usos da sua Arcana Mística quando termina um descanso longo.",
+  "chaves": [
+   "arcana mística 7º nível",
+   "mystic arcanum 7",
+   "arcano místico",
+   "bruxo 13º nível",
+   "magia de 7º nível do bruxo"
+  ]
+ },
+ {
+  "id": 820,
+  "nome": "Lançar no Inferno (Hurl Through Hell)",
+  "tipo": "Bruxo 14",
+  "texto": "*Patrono Corruptor, 14º nível*\nA partir do 14º nível, quando você acerta uma criatura com um ataque, pode usar esta característica para transportar o alvo instantaneamente pelos planos inferiores. A criatura desaparece e é arremessada por uma paisagem de pesadelo.\n\nNo fim do seu próximo turno, o alvo volta ao espaço que ocupava antes ou ao espaço desocupado mais próximo. Se o alvo não for um corruptor (fiend), sofre 10d10 de dano psíquico, abalado pela experiência horrível.\n\nDepois de usar esta característica, você não pode usá-la de novo até terminar um descanso longo.",
+  "chaves": [
+   "lançar no inferno",
+   "hurl through hell",
+   "arremessar pelo inferno",
+   "corruptor 14º nível",
+   "10d10 psíquico"
+  ]
+ },
+ {
+  "id": 821,
+  "nome": "Arcana Mística, 8º nível de magia (Mystic Arcanum, 8th level)",
+  "tipo": "Bruxo 15",
+  "texto": "No 11º nível, o seu patrono lhe concede um segredo mágico chamado arcana. Escolha uma magia de 6º nível da lista de magias de Bruxo como esta arcana.\n\nVocê pode conjurar a magia da sua arcana uma vez sem gastar espaço de magia. Precisa terminar um descanso longo antes de poder fazer isso de novo.\n\nEm níveis mais altos, você ganha mais magias de Bruxo à sua escolha que podem ser conjuradas deste jeito:\n- **13º nível:** uma magia de 7º nível\n- **15º nível:** uma magia de 8º nível\n- **17º nível:** uma magia de 9º nível\n\nVocê recupera todos os usos da sua Arcana Mística quando termina um descanso longo.",
+  "chaves": [
+   "arcana mística 8º nível",
+   "mystic arcanum 8",
+   "arcano místico",
+   "bruxo 15º nível",
+   "magia de 8º nível do bruxo"
+  ]
+ },
+ {
+  "id": 822,
+  "nome": "Arcana Mística, 9º nível de magia (Mystic Arcanum, 9th level)",
+  "tipo": "Bruxo 17",
+  "texto": "No 11º nível, o seu patrono lhe concede um segredo mágico chamado arcana. Escolha uma magia de 6º nível da lista de magias de Bruxo como esta arcana.\n\nVocê pode conjurar a magia da sua arcana uma vez sem gastar espaço de magia. Precisa terminar um descanso longo antes de poder fazer isso de novo.\n\nEm níveis mais altos, você ganha mais magias de Bruxo à sua escolha que podem ser conjuradas deste jeito:\n- **13º nível:** uma magia de 7º nível\n- **15º nível:** uma magia de 8º nível\n- **17º nível:** uma magia de 9º nível\n\nVocê recupera todos os usos da sua Arcana Mística quando termina um descanso longo.",
+  "chaves": [
+   "arcana mística 9º nível",
+   "mystic arcanum 9",
+   "arcano místico",
+   "bruxo 17º nível",
+   "magia de 9º nível do bruxo"
+  ]
+ },
+ {
+  "id": 823,
+  "nome": "Mestre Místico (Eldritch Master)",
+  "tipo": "Bruxo 20",
+  "texto": "No 20º nível, você pode recorrer à sua reserva interior de poder místico enquanto suplica ao seu patrono para recuperar espaços de magia gastos. Você pode gastar 1 minuto suplicando a ajuda do seu patrono para recuperar todos os espaços de magia gastos da sua característica Magia de Pacto.\n\nDepois de recuperar espaços de magia com esta característica, você precisa terminar um descanso longo antes de poder fazer isso de novo.",
+  "chaves": [
+   "mestre místico",
+   "eldritch master",
+   "recuperar espaços do bruxo",
+   "bruxo 20"
+  ]
+ },
+ {
+  "id": 824,
+  "coberto_por": "Conjuração do Mago (Wizard Spellcasting)"
+ },
+ {
+  "id": 827,
+  "coberto_por": "Escola de Evocação (School of Evocation)"
+ },
+ {
+  "id": 828,
+  "coberto_por": "Escola de Evocação (School of Evocation)"
+ },
+ {
+  "id": 830,
+  "coberto_por": "Tradição Arcana (Arcane Tradition)"
+ },
+ {
+  "id": 831,
+  "coberto_por": "Escola de Evocação (School of Evocation)"
+ },
+ {
+  "id": 832,
+  "nome": "Evocação Potencializada (Empowered Evocation)",
+  "tipo": "Mago 10",
+  "texto": "⚠️ **Correção oficial (errata):** o modificador entra em **uma jogada de dano** da magia. A impressão antiga dizia \"na jogada de dano\".\n\n*Escola de Evocação, 10º nível*\nA partir do 10º nível, você pode somar o seu modificador de Inteligência a uma jogada de dano de qualquer magia de evocação de Mago que conjurar.",
+  "chaves": [
+   "evocação potencializada",
+   "empowered evocation",
+   "inteligência no dano",
+   "evocador 10º nível"
+  ]
+ },
+ {
+  "id": 833,
+  "nome": "Sobrecarga (Overchannel)",
+  "tipo": "Mago 14",
+  "texto": "⚠️ **Correção oficial (errata):** vale para magia de Mago **de 1º a 5º nível**, então truques ficam de fora. A impressão antiga dizia \"de 5º nível ou menor\".\n\n*Escola de Evocação, 14º nível*\nA partir do 14º nível, você pode aumentar o poder das suas magias mais simples. Quando conjura uma magia de Mago de 1º a 5º nível que causa dano, pode causar o dano máximo com essa magia.\n\nNa primeira vez que faz isso, você não sofre nenhum efeito adverso. Se usar esta característica de novo antes de terminar um descanso longo, você sofre 2d12 de dano necrótico para cada nível da magia, imediatamente depois de conjurá-la. Cada vez que usar esta característica de novo antes de terminar um descanso longo, o dano necrótico por nível da magia aumenta em 1d12. Esse dano ignora resistência e imunidade.",
+  "chaves": [
+   "sobrecarga",
+   "overchannel",
+   "dano máximo da magia",
+   "sobrecanalizar",
+   "evocador 14º nível"
+  ]
+ },
+ {
+  "id": 834,
+  "nome": "Maestria em Magias (Spell Mastery)",
+  "tipo": "Mago 18",
+  "texto": "No 18º nível, você alcançou tal maestria sobre certas magias que pode conjurá-las à vontade. Escolha uma magia de Mago de 1º nível e uma magia de Mago de 2º nível que estejam no seu grimório. Você pode conjurar essas magias no nível mais baixo delas sem gastar espaço de magia, quando as tiver preparadas. Se quiser conjurar qualquer uma das duas em um nível mais alto, precisa gastar um espaço de magia normalmente.\n\nCom 8 horas de estudo, você pode trocar uma ou as duas magias escolhidas por outras dos mesmos níveis.",
+  "chaves": [
+   "maestria em magias",
+   "spell mastery",
+   "dominar magia",
+   "magia à vontade mago",
+   "mago 18"
+  ]
+ },
+ {
+  "id": 835,
+  "nome": "Magias de Assinatura (Signature Spells)",
+  "tipo": "Mago 20",
+  "texto": "Ao chegar ao 20º nível, você ganha maestria sobre duas magias poderosas e pode conjurá-las com pouco esforço. Escolha duas magias de Mago de 3º nível do seu grimório como suas magias de assinatura. Você sempre tem essas magias preparadas, elas não contam no número de magias que você tem preparadas, e você pode conjurar cada uma delas uma vez no 3º nível sem gastar espaço de magia. Quando faz isso, não pode fazer de novo até terminar um descanso curto ou longo.\n\nSe quiser conjurar qualquer uma das duas em um nível mais alto, precisa gastar um espaço de magia normalmente.",
+  "chaves": [
+   "magias de assinatura",
+   "signature spell",
+   "assinatura mágica",
+   "mago 20"
+  ]
+ }
+]

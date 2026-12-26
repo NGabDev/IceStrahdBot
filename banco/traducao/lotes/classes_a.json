@@ -1,0 +1,983 @@
+[
+ {
+  "id": 540,
+  "nome": "Spellcasting: Bard",
+  "tipo": "Bard 1",
+  "texto": "You have learned to untangle and reshape the fabric of reality in harmony with your wishes and music. Your spells are part of your vast repertoire, magic that you can tune to different situations.",
+  "pdf": []
+ },
+ {
+  "id": 541,
+  "nome": "Bardic Inspiration (d6)",
+  "tipo": "Bard 1",
+  "texto": "You can inspire others through stirring words or music. To do so, you use a bonus action on your turn to choose one creature other than yourself within 60 feet of you who can hear you. That creature gains one Bardic Inspiration die, a d6. Once within the next 10 minutes, the creature can roll the die and add the number rolled to one ability check, attack roll, or saving throw it makes. The creature can wait until after it rolls the d20 before deciding to use the Bardic Inspiration die, but must decide before the GM says whether the roll succeeds or fails. Once the Bardic Inspiration die is rolled, it is lost. A creature can have only one Bardic Inspiration die at a time.\n\nYou can use this feature a number of times equal to your Charisma modifier (a minimum of once). You regain any expended uses when you finish a long rest. \n\nYour Bardic Inspiration die changes when you reach certain levels in this class. The die becomes a d8 at 5th level, a d10 at 10th level, and a d12 at 15th level.",
+  "pdf": []
+ },
+ {
+  "id": 542,
+  "nome": "Jack of All Trades",
+  "tipo": "Bard 2",
+  "texto": "Starting at 2nd level, you can add half your proficiency bonus, rounded down, to any ability check you make that doesn't already include your proficiency bonus.",
+  "pdf": []
+ },
+ {
+  "id": 543,
+  "nome": "Song of Rest (d6)",
+  "tipo": "Bard 2",
+  "texto": "Beginning at 2nd level, you can use soothing music or oration to help revitalize your wounded allies during a short rest. If you or any friendly creatures who can hear your performance regain hit points at the end of the short rest by spending one or more Hit Dice, each of those creatures regains an extra 1d6 hit points. \n\nThe extra hit points increase when you reach certain levels in this class: to 1d8 at 9th level, to 1d10 at 13th level, and to 1d12 at 17th level.",
+  "pdf": []
+ },
+ {
+  "id": 544,
+  "nome": "Bard College",
+  "tipo": "Bard 3",
+  "texto": "At 3rd level, you delve into the advanced techniques of a bard college of your choice, such as the College of Lore. Your choice grants you features at 3rd level and again at 6th and 14th level.",
+  "pdf": [
+   55
+  ]
+ },
+ {
+  "id": 545,
+  "nome": "Bonus Proficiencies",
+  "tipo": "Bard 3",
+  "texto": "When you join the College of Lore at 3rd level, you gain proficiency with three skills of your choice.",
+  "pdf": []
+ },
+ {
+  "id": 546,
+  "nome": "Cutting Words",
+  "tipo": "Bard 3",
+  "texto": "Also at 3rd level, you learn how to use your wit to distract, confuse, and otherwise sap the confidence and competence of others.\n\nWhen a creature that you can see within 60 feet of you makes an attack roll, an ability check, or a damage roll, you can use your reaction to expend one of your uses of Bardic Inspiration, rolling a Bardic Inspiration die and subtracting the number rolled from the creature's roll.\n\nYou can choose to use this feature after the creature makes its roll, but before the GM determines whether the attack roll or ability check succeeds or fails, or before the creature deals its damage. The creature is immune if it can't hear you or if it's immune to being charmed.",
+  "pdf": []
+ },
+ {
+  "id": 547,
+  "nome": "Expertise",
+  "tipo": "Bard 3",
+  "texto": "At 3rd level, choose two of your skill proficiencies. Your proficiency bonus is doubled for any ability check you make that uses either of the chosen proficiencies. At 10th level, you can choose another two skill proficiencies to gain this benefit.",
+  "pdf": [
+   55,
+   97
+  ]
+ },
+ {
+  "id": 549,
+  "nome": "Bardic Inspiration (d8)",
+  "tipo": "Bard 5",
+  "texto": "You can inspire others through stirring words or music. To do so, you use a bonus action on your turn to choose one creature other than yourself within 60 feet of you who can hear you. That creature gains one Bardic Inspiration die, a d6. Once within the next 10 minutes, the creature can roll the die and add the number rolled to one ability check, attack roll, or saving throw it makes. The creature can wait until after it rolls the d20 before deciding to use the Bardic Inspiration die, but must decide before the GM says whether the roll succeeds or fails. Once the Bardic Inspiration die is rolled, it is lost. A creature can have only one Bardic Inspiration die at a time.\n\nYou can use this feature a number of times equal to your Charisma modifier (a minimum of once). You regain any expended uses when you finish a long rest. \n\nYour Bardic Inspiration die changes when you reach certain levels in this class. The die becomes a d8 at 5th level, a d10 at 10th level, and a d12 at 15th level.",
+  "pdf": []
+ },
+ {
+  "id": 550,
+  "nome": "Font of Inspiration",
+  "tipo": "Bard 5",
+  "texto": "Beginning when you reach 5th level, you regain all of your expended uses of Bardic Inspiration when you finish a short or long rest.",
+  "pdf": [
+   55
+  ]
+ },
+ {
+  "id": 551,
+  "nome": "Countercharm",
+  "tipo": "Bard 6",
+  "texto": "At 6th level, you gain the ability to use musical notes or words of power to disrupt mind-influencing effects. As an action, you can start a performance that lasts until the end of your next turn. During that time, you and any friendly creatures within 30 feet of you have advantage on saving throws against being frightened or charmed. A creature must be able to hear you to gain this benefit. The performance ends early if you are incapacitated or silenced or if you voluntarily end it (no action required).",
+  "pdf": [
+   55
+  ]
+ },
+ {
+  "id": 552,
+  "nome": "Bard College feature",
+  "tipo": "Bard 6",
+  "texto": "At 3rd level, you delve into the advanced techniques of a bard college of your choice, such as the College of Lore. Your choice grants you features at 3rd level and again at 6th and 14th level.",
+  "pdf": []
+ },
+ {
+  "id": 553,
+  "nome": "Additional Magical Secrets",
+  "tipo": "Bard 6",
+  "texto": "At 6th level, you learn two spells of your choice from any class. A spell you choose must be of a level you can cast, as shown on the Bard table, or a cantrip. The chosen spells count as bard spells for you but don't count against the number of bard spells you know.",
+  "pdf": []
+ },
+ {
+  "id": 554,
+  "nome": "Song of Rest (d8)",
+  "tipo": "Bard 9",
+  "texto": "Beginning at 2nd level, you can use soothing music or oration to help revitalize your wounded allies during a short rest. If you or any friendly creatures who can hear your performance regain hit points at the end of the short rest by spending one or more Hit Dice, each of those creatures regains an extra 1d6 hit points. \n\nThe extra hit points increase when you reach certain levels in this class: to 1d8 at 9th level, to 1d10 at 13th level, and to 1d12 at 17th level.",
+  "pdf": []
+ },
+ {
+  "id": 555,
+  "nome": "Bardic Inspiration (d10)",
+  "tipo": "Bard 10",
+  "texto": "You can inspire others through stirring words or music. To do so, you use a bonus action on your turn to choose one creature other than yourself within 60 feet of you who can hear you. That creature gains one Bardic Inspiration die, a d6. Once within the next 10 minutes, the creature can roll the die and add the number rolled to one ability check, attack roll, or saving throw it makes. The creature can wait until after it rolls the d20 before deciding to use the Bardic Inspiration die, but must decide before the GM says whether the roll succeeds or fails. Once the Bardic Inspiration die is rolled, it is lost. A creature can have only one Bardic Inspiration die at a time.\n\nYou can use this feature a number of times equal to your Charisma modifier (a minimum of once). You regain any expended uses when you finish a long rest. \n\nYour Bardic Inspiration die changes when you reach certain levels in this class. The die becomes a d8 at 5th level, a d10 at 10th level, and a d12 at 15th level.",
+  "pdf": []
+ },
+ {
+  "id": 556,
+  "nome": "Magical Secrets",
+  "tipo": "Bard 10",
+  "texto": "By 10th level, you have plundered magical knowledge from a wide spectrum of disciplines. Choose two spells from any class, including this one. A spell you choose must be of a level you can cast, as shown on the Bard table, or a cantrip. \n\nThe chosen spells count as bard spells for you and are included in the number in the Spells Known column of the Bard table. \n\nYou learn two additional spells from any class at 14th level and again at 18th level.",
+  "pdf": [
+   55
+  ]
+ },
+ {
+  "id": 557,
+  "nome": "Song of Rest (d10)",
+  "tipo": "Bard 13",
+  "texto": "Beginning at 2nd level, you can use soothing music or oration to help revitalize your wounded allies during a short rest. If you or any friendly creatures who can hear your performance regain hit points at the end of the short rest by spending one or more Hit Dice, each of those creatures regains an extra 1d6 hit points. \n\nThe extra hit points increase when you reach certain levels in this class: to 1d8 at 9th level, to 1d10 at 13th level, and to 1d12 at 17th level.",
+  "pdf": []
+ },
+ {
+  "id": 558,
+  "nome": "Peerless Skill",
+  "tipo": "Bard 14",
+  "texto": "Starting at 14th level, when you make an ability check, you can expend one use of Bardic Inspiration. Roll a Bardic Inspiration die and add the number rolled to your ability check. You can choose to do so after you roll the die for the ability check, but before the GM tells you whether you succeed or fail.",
+  "pdf": [
+   56
+  ]
+ },
+ {
+  "id": 559,
+  "nome": "Bardic Inspiration (d12)",
+  "tipo": "Bard 15",
+  "texto": "You can inspire others through stirring words or music. To do so, you use a bonus action on your turn to choose one creature other than yourself within 60 feet of you who can hear you. That creature gains one Bardic Inspiration die, a d6. Once within the next 10 minutes, the creature can roll the die and add the number rolled to one ability check, attack roll, or saving throw it makes. The creature can wait until after it rolls the d20 before deciding to use the Bardic Inspiration die, but must decide before the GM says whether the roll succeeds or fails. Once the Bardic Inspiration die is rolled, it is lost. A creature can have only one Bardic Inspiration die at a time.\n\nYou can use this feature a number of times equal to your Charisma modifier (a minimum of once). You regain any expended uses when you finish a long rest. \n\nYour Bardic Inspiration die changes when you reach certain levels in this class. The die becomes a d8 at 5th level, a d10 at 10th level, and a d12 at 15th level.",
+  "pdf": []
+ },
+ {
+  "id": 560,
+  "nome": "Song of Rest (d12)",
+  "tipo": "Bard 17",
+  "texto": "Beginning at 2nd level, you can use soothing music or oration to help revitalize your wounded allies during a short rest. If you or any friendly creatures who can hear your performance regain hit points at the end of the short rest by spending one or more Hit Dice, each of those creatures regains an extra 1d6 hit points. \n\nThe extra hit points increase when you reach certain levels in this class: to 1d8 at 9th level, to 1d10 at 13th level, and to 1d12 at 17th level.",
+  "pdf": []
+ },
+ {
+  "id": 561,
+  "nome": "Superior Inspiration",
+  "tipo": "Bard 20",
+  "texto": "At 20th level, when you roll initiative and have no uses of Bardic Inspiration left, you regain one use.",
+  "pdf": [
+   55
+  ]
+ },
+ {
+  "id": 562,
+  "nome": "Spellcasting: Cleric",
+  "tipo": "Cleric 1",
+  "texto": "As a conduit for divine power, you can cast cleric spells.",
+  "pdf": []
+ },
+ {
+  "id": 563,
+  "nome": "Divine Domain",
+  "tipo": "Cleric 1",
+  "texto": "Choose one domain related to your deity, such as Knowledge, Life, Light, Nature, Tempest, Trickery, or War. Only the Life domain is detailed in the Open Game Licensed SRD. Additional Domains are described in the official rulebooks or products from other publishers.\n\nYour domain grants you domain spells and other features when you choose it at 1st level. It also grants you additional ways to use Channel Divinity when you gain that feature at 2nd level, and additional benefits at 6th, 8th, and 17th levels.",
+  "pdf": [
+   59
+  ]
+ },
+ {
+  "id": 564,
+  "nome": "Domain Spells",
+  "tipo": "Cleric 1",
+  "texto": "Each domain has a list of spells--its domain spells--that you gain at the cleric levels noted in the domain description. Once you gain a domain spell, you always have it prepared, and it doesn't count against the number of spells you can prepare each day.\n\nIf you have a domain spell that doesn't appear on the cleric spell list, the spell is nonetheless a cleric spell for you.",
+  "pdf": [
+   59
+  ]
+ },
+ {
+  "id": 565,
+  "nome": "Bonus Proficiency",
+  "tipo": "Cleric 1",
+  "texto": "When you choose this domain at 1st level, you gain proficiency with heavy armor.",
+  "pdf": [
+   61,
+   63
+  ]
+ },
+ {
+  "id": 566,
+  "nome": "Disciple of Life",
+  "tipo": "Cleric 1",
+  "texto": "Also starting at 1st level, your healing spells are more effective. Whenever you use a spell of 1st level or higher to restore hit points to a creature, the creature regains additional hit points equal to 2 + the spell's level.",
+  "pdf": [
+   61
+  ]
+ },
+ {
+  "id": 567,
+  "nome": "Channel Divinity (1/rest)",
+  "tipo": "Cleric 2",
+  "texto": "At 2nd level, you gain the ability to channel divine energy directly from your deity, using that energy to fuel magical effects. You start with two such effects: Turn Undead and an effect determined by your domain. Some domains grant you additional effects as you advance in levels, as noted in the domain description.\n\nWhen you use your Channel Divinity, you choose which effect to create. You must then finish a short or long rest to use your Channel Divinity again.\n\nSome Channel Divinity effects require saving throws. When you use such an effect from this class, the DC equals your cleric spell save DC.\n\nBeginning at 6th level, you can use your Channel Divinity twice between rests, and beginning at 18th level, you can use it three times between rests. When you finish a short or long rest, you regain your expended uses.",
+  "pdf": []
+ },
+ {
+  "id": 568,
+  "nome": "Channel Divinity: Turn Undead",
+  "tipo": "Cleric 2",
+  "texto": "As an action, you present your holy symbol and speak a prayer censuring the undead. Each undead that can see or hear you within 30 feet of you must make a Wisdom saving throw. If the creature fails its saving throw, it is turned for 1 minute or until it takes any damage.\n\nA turned creature must spend its turns trying to move as far away from you as it can, and it can't willingly move to a space within 30 feet of you. It also can't take reactions. For its action, it can use only the Dash action or try to escape from an effect that prevents it from moving. If there's nowhere to move, the creature can use the Dodge action.",
+  "pdf": []
+ },
+ {
+  "id": 569,
+  "nome": "Divine Domain feature",
+  "tipo": "Cleric 2",
+  "texto": "Choose one domain related to your deity, such as Knowledge, Life, Light, Nature, Tempest, Trickery, or War. Only the Life domain is detailed in the Open Game Licensed SRD. Additional Domains are described in the official rulebooks or products from other publishers.\n\nYour domain grants you domain spells and other features when you choose it at 1st level. It also grants you additional ways to use Channel Divinity when you gain that feature at 2nd level, and additional benefits at 6th, 8th, and 17th levels.",
+  "pdf": []
+ },
+ {
+  "id": 570,
+  "nome": "Channel Divinity: Preserve Life",
+  "tipo": "Cleric 2",
+  "texto": "Starting at 2nd level, you can use your Channel Divinity to heal the badly injured.\n\nAs an action, you present your holy symbol and evoke healing energy that can restore a number of hit points equal to five times your cleric level.\n\nChoose any creatures within 30 feet of you, and divide those hit points among them. This feature can restore a creature to no more than half of its hit point maximum. You can't use this feature on an undead or a construct.",
+  "pdf": [
+   61
+  ]
+ },
+ {
+  "id": 572,
+  "nome": "Destroy Undead (CR 1/2 or below)",
+  "tipo": "Cleric 5",
+  "texto": "Starting at 5th level, when an undead fails its saving throw against your Turn Undead feature, the creature is instantly destroyed if its challenge rating is at or below a certain threshold.",
+  "pdf": []
+ },
+ {
+  "id": 573,
+  "nome": "Channel Divinity (2/rest)",
+  "tipo": "Cleric 6",
+  "texto": "Beginning at 6th level, you can use your Channel Divinity twice between rests, and beginning at 18th level, you can use it three times between rests. When you finish a short or long rest, you regain your expended uses.",
+  "pdf": []
+ },
+ {
+  "id": 574,
+  "nome": "Blessed Healer",
+  "tipo": "Cleric 6",
+  "texto": "Beginning at 6th level, the healing spells you cast on others heal you as well. When you cast a spell of 1st level or higher that restores hit points to a creature other than you, you regain hit points equal to 2 + the spell's level.",
+  "pdf": [
+   61
+  ]
+ },
+ {
+  "id": 575,
+  "nome": "Destroy Undead (CR 1 or below)",
+  "tipo": "Cleric 8",
+  "texto": "Starting at 5th level, when an undead fails its saving throw against your Turn Undead feature, the creature is instantly destroyed if its challenge rating is at or below a certain threshold.",
+  "pdf": []
+ },
+ {
+  "id": 576,
+  "nome": "Divine Strike",
+  "tipo": "Cleric 8",
+  "texto": "At 8th level, you gain the ability to infuse your weapon strikes with divine energy. Once on each of your turns when you hit a creature with a weapon attack, you can cause the attack to deal an extra 1d8 radiant damage to the target. When you reach 14th level, the extra damage increases to 2d8.",
+  "pdf": [
+   61,
+   63,
+   64
+  ]
+ },
+ {
+  "id": 577,
+  "nome": "Divine Intervention",
+  "tipo": "Cleric 10",
+  "texto": "Beginning at 10th level, you can call on your deity to intervene on your behalf when your need is great.\n\nImploring your deity's aid requires you to use your action. Describe the assistance you seek, and roll percentile dice. If you roll a number equal to or lower than your cleric level, your deity intervenes. The GM chooses the nature of the intervention; the effect of any cleric spell or cleric domain spell would be appropriate.\n\nIf your deity intervenes, you can't use this feature again for 7 days. Otherwise, you can use it again after you finish a long rest.\n\nAt 20th level, your call for intervention succeeds automatically, no roll required.",
+  "pdf": [
+   60
+  ]
+ },
+ {
+  "id": 578,
+  "nome": "Destroy Undead (CR 2 or below)",
+  "tipo": "Cleric 11",
+  "texto": "Starting at 5th level, when an undead fails its saving throw against your Turn Undead feature, the creature is instantly destroyed if its challenge rating is at or below a certain threshold.",
+  "pdf": []
+ },
+ {
+  "id": 579,
+  "nome": "Destroy Undead (CR 3 or below)",
+  "tipo": "Cleric 14",
+  "texto": "Starting at 5th level, when an undead fails its saving throw against your Turn Undead feature, the creature is instantly destroyed if its challenge rating is at or below a certain threshold.",
+  "pdf": []
+ },
+ {
+  "id": 580,
+  "nome": "Destroy Undead (CR 4 or below)",
+  "tipo": "Cleric 17",
+  "texto": "Starting at 5th level, when an undead fails its saving throw against your Turn Undead feature, the creature is instantly destroyed if its challenge rating is at or below a certain threshold.",
+  "pdf": []
+ },
+ {
+  "id": 581,
+  "nome": "Supreme Healing",
+  "tipo": "Cleric 17",
+  "texto": "Starting at 17th level, when you would normally roll one or more dice to restore hit points with a spell, you instead use the highest number possible for each die. For example, instead of restoring 2d6 hit points to a creature, you restore 12.",
+  "pdf": [
+   61
+  ]
+ },
+ {
+  "id": 582,
+  "nome": "Channel Divinity (3/rest)",
+  "tipo": "Cleric 18",
+  "texto": "Beginning at 6th level, you can use your Channel Divinity twice between rests, and beginning at 18th level, you can use it three times between rests. When you finish a short or long rest, you regain your expended uses.",
+  "pdf": []
+ },
+ {
+  "id": 583,
+  "nome": "Divine Intervention Improvement",
+  "tipo": "Cleric 20",
+  "texto": "At 20th level, your call for intervention succeeds automatically, no roll required.",
+  "pdf": []
+ },
+ {
+  "id": 609,
+  "nome": "Fighting Style",
+  "tipo": "Fighter 1",
+  "texto": "You adopt a particular style of fighting as your specialty. Choose one of the following options. You can't take a Fighting Style option more than once, even if you later get to choose again.",
+  "pdf": [
+   73,
+   85,
+   92
+  ]
+ },
+ {
+  "id": 610,
+  "nome": "Fighting Style: Archery",
+  "tipo": "Fighter 1",
+  "texto": "You gain a +2 bonus to attack rolls you make with ranged weapons.",
+  "pdf": []
+ },
+ {
+  "id": 611,
+  "nome": "Fighting Style: Defense",
+  "tipo": "Fighter 1",
+  "texto": "While you are wearing armor, you gain a +1 bonus to AC.",
+  "pdf": []
+ },
+ {
+  "id": 612,
+  "nome": "Fighting Style: Dueling",
+  "tipo": "Fighter 1",
+  "texto": "When you are wielding a melee weapon in one hand and no other weapons, you gain a +2 bonus to damage rolls with that weapon.",
+  "pdf": []
+ },
+ {
+  "id": 613,
+  "nome": "Fighting Style: Great Weapon Fighting",
+  "tipo": "Fighter 1",
+  "texto": "When you roll a 1 or 2 on a damage die for an attack you make with a melee weapon that you are wielding with two hands, you can reroll the die and must use the new roll, even if the new roll is a 1 or a 2. The weapon must have the two-handed or versatile property for you to gain this benefit.",
+  "pdf": []
+ },
+ {
+  "id": 614,
+  "nome": "Fighting Style: Protection",
+  "tipo": "Fighter 1",
+  "texto": "When a creature you can see attacks a target other than you that is within 5 feet of you, you can use your reaction to impose disadvantage on the attack roll. You must be wielding a shield.",
+  "pdf": []
+ },
+ {
+  "id": 615,
+  "nome": "Fighting Style: Two-Weapon Fighting",
+  "tipo": "Fighter 1",
+  "texto": "When you engage in two-weapon fighting, you can add your ability modifier to the damage of the second attack.",
+  "pdf": []
+ },
+ {
+  "id": 616,
+  "nome": "Second Wind",
+  "tipo": "Fighter 1",
+  "texto": "You have a limited well of stamina that you can draw on to protect yourself from harm. On your turn, you can use a bonus action to regain hit points equal to 1d10 + your fighter level. Once you use this feature, you must finish a short or long rest before you can use it again.",
+  "pdf": [
+   73
+  ]
+ },
+ {
+  "id": 617,
+  "nome": "Action Surge (1 use)",
+  "tipo": "Fighter 2",
+  "texto": "Starting at 2nd level, you can push yourself beyond your normal limits for a moment. On your turn, you can take one additional action on top of your regular action and a possible bonus action.\n\nOnce you use this feature, you must finish a short or long rest before you can use it again. Starting at 17th level, you can use it twice before a rest, but only once on the same turn.",
+  "pdf": []
+ },
+ {
+  "id": 618,
+  "nome": "Martial Archetype",
+  "tipo": "Fighter 3",
+  "texto": "At 3rd level, you choose an archetype that you strive to emulate in your combat styles and techniques, such as Champion. The archetype you choose grants you features at 3rd level and again at 7th, 10th, 15th, and 18th level.",
+  "pdf": [
+   73
+  ]
+ },
+ {
+  "id": 619,
+  "nome": "Improved Critical",
+  "tipo": "Fighter 3",
+  "texto": "Beginning when you choose this archetype at 3rd level, your weapon attacks score a critical hit on a roll of 19 or 20.",
+  "pdf": [
+   73
+  ]
+ },
+ {
+  "id": 621,
+  "nome": "Extra Attack",
+  "tipo": "Fighter 5",
+  "texto": "Beginning at 5th level, you can attack twice, instead of once, whenever you take the Attack action on your turn. The number of attacks increases to three when you reach 11th level in this class and to four when you reach 20th level in this class.",
+  "pdf": [
+   86,
+   93,
+   165
+  ]
+ },
+ {
+  "id": 622,
+  "nome": "Remarkable Athlete",
+  "tipo": "Fighter 7",
+  "texto": "Starting at 7th level, you can add half your proficiency bonus (round up) to any Strength, Dexterity, or Constitution check you make that doesn't already use your proficiency bonus. In addition, when you make a running long jump, the distance you can cover increases by a number of feet equal to your Strength modifier.",
+  "pdf": [
+   73
+  ]
+ },
+ {
+  "id": 623,
+  "nome": "Martial Archetype feature",
+  "tipo": "Fighter 7",
+  "texto": "At 3rd level, you choose an archetype that you strive to emulate in your combat styles and techniques, such as Champion. The archetype you choose grants you features at 3rd level and again at 7th, 10th, 15th, and 18th level.",
+  "pdf": []
+ },
+ {
+  "id": 624,
+  "nome": "Indomitable (1 use)",
+  "tipo": "Fighter 9",
+  "texto": "Beginning at 9th level, you can reroll a saving throw that you fail. If you do so, you must use the new roll, and you can't use this feature again until you finish a long rest. You can use this feature twice between long rests starting at 13th level and three times between long rests starting at 17th level.",
+  "pdf": []
+ },
+ {
+  "id": 625,
+  "nome": "Additional Fighting Style",
+  "tipo": "Fighter 10",
+  "texto": "At 10th level, you can choose a second option from the Fighting Style class feature.",
+  "pdf": [
+   74
+  ]
+ },
+ {
+  "id": 626,
+  "nome": "Extra Attack (2)",
+  "tipo": "Fighter 11",
+  "texto": "Beginning at 5th level, you can attack twice, instead of once, whenever you take the Attack action on your turn. The number of attacks increases to three when you reach 11th level in this class and to four when you reach 20th level in this class.",
+  "pdf": [
+   86,
+   93,
+   165
+  ]
+ },
+ {
+  "id": 627,
+  "nome": "Indomitable (2 uses)",
+  "tipo": "Fighter 13",
+  "texto": "Beginning at 9th level, you can reroll a saving throw that you fail. If you do so, you must use the new roll, and you can't use this feature again until you finish a long rest. You can use this feature twice between long rests starting at 13th level and three times between long rests starting at 17th level.",
+  "pdf": []
+ },
+ {
+  "id": 628,
+  "nome": "Superior Critical",
+  "tipo": "Fighter 15",
+  "texto": "Starting at 15th level, your weapon attacks score a critical hit on a roll of 18-20.",
+  "pdf": [
+   74
+  ]
+ },
+ {
+  "id": 629,
+  "nome": "Action Surge (2 uses)",
+  "tipo": "Fighter 17",
+  "texto": "Starting at 2nd level, you can push yourself beyond your normal limits for a moment. On your turn, you can take one additional action on top of your regular action and a possible bonus action.\n\nOnce you use this feature, you must finish a short or long rest before you can use it again. Starting at 17th level, you can use it twice before a rest, but only once on the same turn.",
+  "pdf": []
+ },
+ {
+  "id": 630,
+  "nome": "Indomitable (3 uses)",
+  "tipo": "Fighter 17",
+  "texto": "Beginning at 9th level, you can reroll a saving throw that you fail. If you do so, you must use the new roll, and you can't use this feature again until you finish a long rest. You can use this feature twice between long rests starting at 13th level and three times between long rests starting at 17th level.",
+  "pdf": []
+ },
+ {
+  "id": 631,
+  "nome": "Survivor",
+  "tipo": "Fighter 18",
+  "texto": "At 18th level, you attain the pinnacle of resilience in battle. At the start of each of your turns, you regain hit points equal to 5 + your Constitution modifier if you have no more than half of your hit points left. You don't gain this benefit if you have 0 hit points.",
+  "pdf": [
+   74
+  ]
+ },
+ {
+  "id": 632,
+  "nome": "Extra Attack (3)",
+  "tipo": "Fighter 20",
+  "texto": "Beginning at 5th level, you can attack twice, instead of once, whenever you take the Attack action on your turn. The number of attacks increases to three when you reach 11th level in this class and to four when you reach 20th level in this class.",
+  "pdf": [
+   86,
+   93,
+   165
+  ]
+ },
+ {
+  "id": 633,
+  "nome": "Unarmored Defense",
+  "tipo": "Monk 1",
+  "texto": "Beginning at 1st level, while you are wearing no armor and not wielding a shield, your AC equals 10 + your Dexterity modifier + your Wisdom modifier.",
+  "pdf": [
+   49,
+   79,
+   165
+  ]
+ },
+ {
+  "id": 634,
+  "nome": "Martial Arts",
+  "tipo": "Monk 1",
+  "texto": "At 1st level, your practice of martial arts gives you mastery of combat styles that use unarmed strikes and monk weapons, which are shortswords and any simple melee weapons that don't have the two- handed or heavy property.\n\nYou gain the following benefits while you are unarmed or wielding only monk weapons and you aren't wearing armor or wielding a shield:\n\n- You can use Dexterity instead of Strength for the attack and damage rolls of your unarmed strikes and monk weapons.\n\n- You can roll a d4 in place of the normal damage of your unarmed strike or monk weapon. This die changes as you gain monk levels, as shown in the Martial Arts column of Table: The Monk.\n\n- When you use the Attack action with an unarmed strike or a monk weapon on your turn, you can make one unarmed strike as a bonus action. For example, if you take the Attack action and attack with a quarterstaff, you can also make an unarmed strike as a bonus action, assuming you haven't already taken a bonus action this turn.\n\nCertain monasteries use specialized forms of the monk weapons. For example, you might use a club that is two lengths of wood connected by a short chain (called a nunchaku) or a sickle with a shorter, straighter blade (called a kama). Whatever name you use for a monk weapon, you can use the game statistics provided for the weapon.",
+  "pdf": []
+ },
+ {
+  "id": 635,
+  "nome": "Ki",
+  "tipo": "Monk 2",
+  "texto": "Starting at 2nd level, your training allows you to harness the mystic energy of ki. Your access to this energy is represented by a number of ki points. Your monk level determines the number of points you have, as shown in the Ki Points column of Table: The Monk.\n\nYou can spend these points to fuel various ki features. You start knowing three such features: Flurry of Blows, Patient Defense, and Step of the Wind. You learn more ki features as you gain levels in this class.\n\nWhen you spend a ki point, it is unavailable until you finish a short or long rest, at the end of which you draw all of your expended ki back into yourself. You must spend at least 30 minutes of the rest meditating to regain your ki points.\n\nSome of your ki features require your target to make a saving throw to resist the feature's effects. The saving throw DC is calculated as follows:\n\nKi save DC = 8 + your proficiency bonus + your Wisdom modifier",
+  "pdf": []
+ },
+ {
+  "id": 636,
+  "nome": "Flurry of Blows",
+  "tipo": "Monk 2",
+  "texto": "Immediately after you take the Attack action on your turn, you can spend 1 ki point to make two unarmed strikes as a bonus action.",
+  "pdf": [
+   79
+  ]
+ },
+ {
+  "id": 637,
+  "nome": "Patient Defense",
+  "tipo": "Monk 2",
+  "texto": "You can spend 1 ki point to take the Dodge action as a bonus action on your turn.",
+  "pdf": [
+   79
+  ]
+ },
+ {
+  "id": 638,
+  "nome": "Step of the Wind",
+  "tipo": "Monk 2",
+  "texto": "You can spend 1 ki point to take the Disengage or Dash action as a bonus action on your turn, and your jump distance is doubled for the turn.",
+  "pdf": [
+   79
+  ]
+ },
+ {
+  "id": 639,
+  "nome": "Unarmored Movement",
+  "tipo": "Monk 2",
+  "texto": "Starting at 2nd level, your speed increases by 10 feet while you are not wearing armor or wielding a shield. This bonus increases when you reach certain monk levels, as shown in Table: The Monk.\n\nAt 9th level, you gain the ability to move along vertical surfaces and across liquids on your turn without falling during the move.",
+  "pdf": [
+   79
+  ]
+ },
+ {
+  "id": 640,
+  "nome": "Monastic Tradition",
+  "tipo": "Monk 3",
+  "texto": "When you reach 3rd level, you commit yourself to a monastic tradition, such as the Way of the Open Hand. Your tradition grants you features at 3rd level and again at 6th, 11th, and 17th level.",
+  "pdf": [
+   79
+  ]
+ },
+ {
+  "id": 641,
+  "nome": "Deflect Missiles",
+  "tipo": "Monk 3",
+  "texto": "Starting at 3rd level, you can use your reaction to deflect or catch the missile when you are hit by a ranged weapon attack. When you do so, the damage you take from the attack is reduced by 1d10 + your Dexterity modifier + your monk level.\n\nIf you reduce the damage to 0, you can catch the missile if it is small enough for you to hold in one hand and you have at least one hand free. If you catch a missile in this way, you can spend 1 ki point to make a ranged attack with the weapon or piece of ammunition you just caught, as part of the same reaction. You make this attack with proficiency, regardless of your weapon proficiencies, and the missile counts as a monk weapon for the attack, which has a normal range of 20 feet and a long range of 60 feet.",
+  "pdf": [
+   79
+  ]
+ },
+ {
+  "id": 642,
+  "nome": "Open Hand Technique",
+  "tipo": "Monk 3",
+  "texto": "Starting when you choose this tradition at 3rd level, you can manipulate your enemy's ki when you harness your own. Whenever you hit a creature with one of the attacks granted by your Flurry of Blows, you can impose one of the following effects on that target:\n\n- It must succeed on a Dexterity saving throw or be knocked prone.\n\n- It must make a Strength saving throw. If it fails, you can push it up to 15 feet away from you.\n\n- It can't take reactions until the end of your next turn.",
+  "pdf": [
+   80
+  ]
+ },
+ {
+  "id": 644,
+  "nome": "Slow Fall",
+  "tipo": "Monk 4",
+  "texto": "Beginning at 4th level, you can use your reaction when you fall to reduce any falling damage you take by an amount equal to five times your monk level.",
+  "pdf": [
+   79
+  ]
+ },
+ {
+  "id": 645,
+  "nome": "Extra Attack",
+  "tipo": "Monk 5",
+  "texto": "Beginning at 5th level, you can attack twice, instead of once, whenever you take the Attack action on your turn.",
+  "pdf": [
+   86,
+   93,
+   165
+  ]
+ },
+ {
+  "id": 646,
+  "nome": "Stunning Strike",
+  "tipo": "Monk 5",
+  "texto": "Starting at 5th level, you can interfere with the flow of ki in an opponent's body. When you hit another creature with a melee weapon attack, you can spend 1 ki point to attempt a stunning strike. The target must succeed on a Constitution saving throw or be stunned until the end of your next turn.",
+  "pdf": [
+   80
+  ]
+ },
+ {
+  "id": 647,
+  "nome": "Ki Empowered Strikes",
+  "tipo": "Monk 6",
+  "texto": "Starting at 6th level, your unarmed strikes count as magical for the purpose of overcoming resistance and immunity to nonmagical attacks and damage.",
+  "pdf": [
+   80
+  ]
+ },
+ {
+  "id": 648,
+  "nome": "Monastic Tradition feature",
+  "tipo": "Monk 6",
+  "texto": "When you reach 3rd level, you commit yourself to a monastic tradition, such as the Way of the Open Hand. Your tradition grants you features at 3rd level and again at 6th, 11th, and 17th level.",
+  "pdf": []
+ },
+ {
+  "id": 649,
+  "nome": "Wholeness of Body",
+  "tipo": "Monk 6",
+  "texto": "At 6th level, you gain the ability to heal yourself. As an action, you can regain hit points equal to three times your monk level. You must finish a long rest before you can use this feature again.",
+  "pdf": [
+   80
+  ]
+ },
+ {
+  "id": 650,
+  "nome": "Evasion",
+  "tipo": "Monk 7",
+  "texto": "At 7th level, your instinctive agility lets you dodge out of the way of certain area effects, such as a blue dragon's lightning breath or a fireball spell. When you are subjected to an effect that allows you to make a Dexterity saving throw to take only half damage, you instead take no damage if you succeed on the saving throw, and only half damage if you fail.",
+  "pdf": [
+   80,
+   97
+  ]
+ },
+ {
+  "id": 651,
+  "nome": "Stillness of Mind",
+  "tipo": "Monk 7",
+  "texto": "Starting at 7th level, you can use your action to end one effect on yourself that is causing you to be charmed or frightened.",
+  "pdf": [
+   80
+  ]
+ },
+ {
+  "id": 652,
+  "nome": "Purity of Body",
+  "tipo": "Monk 10",
+  "texto": "At 10th level, your mastery of the ki flowing through you makes you immune to disease and poison.",
+  "pdf": []
+ },
+ {
+  "id": 653,
+  "nome": "Tranquility",
+  "tipo": "Monk 11",
+  "texto": "Beginning at 11th level, you can enter a special meditation that surrounds you with an aura of peace. At the end of a long rest, you gain the effect of a sanctuary spell that lasts until the start of your next long rest (the spell can end early as normal). The saving throw DC for the spell equals 8 + your Wisdom modifier + your proficiency bonus.",
+  "pdf": [
+   81
+  ]
+ },
+ {
+  "id": 654,
+  "nome": "Tongue of the Sun and Moon",
+  "tipo": "Monk 13",
+  "texto": "Starting at 13th level, you learn to touch the ki of other minds so that you understand all spoken languages. Moreover, any creature that can understand a language can understand what you say.",
+  "pdf": [
+   80
+  ]
+ },
+ {
+  "id": 655,
+  "nome": "Diamond Soul",
+  "tipo": "Monk 14",
+  "texto": "Beginning at 14th level, your mastery of ki grants you proficiency in all saving throws.\n\nAdditionally, whenever you make a saving throw and fail, you can spend 1 ki point to reroll it and take the second result.",
+  "pdf": [
+   80
+  ]
+ },
+ {
+  "id": 656,
+  "nome": "Timeless Body",
+  "tipo": "Monk 15",
+  "texto": "At 15th level, your ki sustains you so that you suffer none of the frailty of old age, and you can't be aged magically. You can still die of old age, however. In addition, you no longer need food or water.",
+  "pdf": [
+   68
+  ]
+ },
+ {
+  "id": 657,
+  "nome": "Quivering Palm",
+  "tipo": "Monk 17",
+  "texto": "At 17th level, you gain the ability to set up lethal vibrations in someone's body. When you hit a creature with an unarmed strike, you can spend 3 ki points to start these imperceptible vibrations, which last for a number of days equal to your monk level. The vibrations are harmless unless you use your action to end them. To do so, you and the target must be on the same plane of existence. When you use this action, the creature must make a Constitution saving throw. If it fails, it is reduced to 0 hit points. If it succeeds, it takes 10d10 necrotic damage.\n\nYou can have only one creature under the effect of this feature at a time. You can choose to end the vibrations harmlessly without using an action.",
+  "pdf": [
+   81
+  ]
+ },
+ {
+  "id": 658,
+  "nome": "Empty Body",
+  "tipo": "Monk 18",
+  "texto": "Beginning at 18th level, you can use your action to spend 4 ki points to become invisible for 1 minute. During that time, you also have resistance to all damage but force damage.\n\nAdditionally, you can spend 8 ki points to cast the astral projection spell, without needing material components. When you do so, you can't take any other creatures with you.",
+  "pdf": []
+ },
+ {
+  "id": 659,
+  "nome": "Perfect Self",
+  "tipo": "Monk 20",
+  "texto": "At 20th level, when you roll for initiative and have no ki points remaining, you regain 4 ki points.",
+  "pdf": [
+   80
+  ]
+ },
+ {
+  "id": 742,
+  "nome": "Spellcasting: Sorcerer",
+  "tipo": "Sorcerer 1",
+  "texto": "An event in your past, or in the life of a parent or ancestor, left an indelible mark on you, infusing you with arcane magic. This font of magic, whatever its origin, fuels your spells.",
+  "pdf": []
+ },
+ {
+  "id": 743,
+  "nome": "Sorcerous Origin",
+  "tipo": "Sorcerer 1",
+  "texto": "Choose a sorcerous origin, which describes the source of your innate magical power, such as Draconic Bloodline.\n\nYour choice grants you features when you choose it at 1st level and again at 6th, 14th, and 18th level.",
+  "pdf": [
+   102
+  ]
+ },
+ {
+  "id": 744,
+  "nome": "Dragon Ancestor",
+  "tipo": "Sorcerer 1",
+  "texto": "At 1st level, you choose one type of dragon as your ancestor. The damage type associated with each dragon is used by features you gain later.\n\nYou can speak, read, and write Draconic. Additionally, whenever you make a Charisma check when interacting with dragons, your proficiency bonus is doubled if it applies to the check.",
+  "pdf": [
+   103
+  ]
+ },
+ {
+  "id": 745,
+  "nome": "Dragon Ancestor: Black - Acid Damage",
+  "tipo": "Sorcerer 1",
+  "texto": "At 1st level, you choose one type of dragon as your ancestor. The damage type associated with each dragon is used by features you gain later.\n\nYou can speak, read, and write Draconic. Additionally, whenever you make a Charisma check when interacting with dragons, your proficiency bonus is doubled if it applies to the check.",
+  "pdf": []
+ },
+ {
+  "id": 746,
+  "nome": "Dragon Ancestor: Blue - Lightning Damage",
+  "tipo": "Sorcerer 1",
+  "texto": "At 1st level, you choose one type of dragon as your ancestor. The damage type associated with each dragon is used by features you gain later.\n\nYou can speak, read, and write Draconic. Additionally, whenever you make a Charisma check when interacting with dragons, your proficiency bonus is doubled if it applies to the check.",
+  "pdf": []
+ },
+ {
+  "id": 747,
+  "nome": "Dragon Ancestor: Brass - Fire Damage",
+  "tipo": "Sorcerer 1",
+  "texto": "At 1st level, you choose one type of dragon as your ancestor. The damage type associated with each dragon is used by features you gain later.\n\nYou can speak, read, and write Draconic. Additionally, whenever you make a Charisma check when interacting with dragons, your proficiency bonus is doubled if it applies to the check.",
+  "pdf": []
+ },
+ {
+  "id": 748,
+  "nome": "Dragon Ancestor: Bronze - Lightning Damage",
+  "tipo": "Sorcerer 1",
+  "texto": "At 1st level, you choose one type of dragon as your ancestor. The damage type associated with each dragon is used by features you gain later.\n\nYou can speak, read, and write Draconic. Additionally, whenever you make a Charisma check when interacting with dragons, your proficiency bonus is doubled if it applies to the check.",
+  "pdf": []
+ },
+ {
+  "id": 749,
+  "nome": "Dragon Ancestor: Copper - Acid Damage",
+  "tipo": "Sorcerer 1",
+  "texto": "At 1st level, you choose one type of dragon as your ancestor. The damage type associated with each dragon is used by features you gain later.\n\nYou can speak, read, and write Draconic. Additionally, whenever you make a Charisma check when interacting with dragons, your proficiency bonus is doubled if it applies to the check.",
+  "pdf": []
+ },
+ {
+  "id": 750,
+  "nome": "Dragon Ancestor: Gold - Fire Damage",
+  "tipo": "Sorcerer 1",
+  "texto": "At 1st level, you choose one type of dragon as your ancestor. The damage type associated with each dragon is used by features you gain later.\n\nYou can speak, read, and write Draconic. Additionally, whenever you make a Charisma check when interacting with dragons, your proficiency bonus is doubled if it applies to the check.",
+  "pdf": []
+ },
+ {
+  "id": 751,
+  "nome": "Dragon Ancestor: Green - Poison Damage",
+  "tipo": "Sorcerer 1",
+  "texto": "At 1st level, you choose one type of dragon as your ancestor. The damage type associated with each dragon is used by features you gain later.\n\nYou can speak, read, and write Draconic. Additionally, whenever you make a Charisma check when interacting with dragons, your proficiency bonus is doubled if it applies to the check.",
+  "pdf": []
+ },
+ {
+  "id": 752,
+  "nome": "Dragon Ancestor: Red - Fire Damage",
+  "tipo": "Sorcerer 1",
+  "texto": "At 1st level, you choose one type of dragon as your ancestor. The damage type associated with each dragon is used by features you gain later.\n\nYou can speak, read, and write Draconic. Additionally, whenever you make a Charisma check when interacting with dragons, your proficiency bonus is doubled if it applies to the check.",
+  "pdf": []
+ },
+ {
+  "id": 753,
+  "nome": "Dragon Ancestor: Silver - Cold Damage",
+  "tipo": "Sorcerer 1",
+  "texto": "At 1st level, you choose one type of dragon as your ancestor. The damage type associated with each dragon is used by features you gain later.\n\nYou can speak, read, and write Draconic. Additionally, whenever you make a Charisma check when interacting with dragons, your proficiency bonus is doubled if it applies to the check.",
+  "pdf": []
+ },
+ {
+  "id": 754,
+  "nome": "Dragon Ancestor: White - Cold Damage",
+  "tipo": "Sorcerer 1",
+  "texto": "At 1st level, you choose one type of dragon as your ancestor. The damage type associated with each dragon is used by features you gain later.\n\nYou can speak, read, and write Draconic. Additionally, whenever you make a Charisma check when interacting with dragons, your proficiency bonus is doubled if it applies to the check.",
+  "pdf": []
+ },
+ {
+  "id": 755,
+  "nome": "Draconic Resilience",
+  "tipo": "Sorcerer 1",
+  "texto": "As magic flows through your body, it causes physical traits of your dragon ancestors to emerge. At 1st level, your hit point maximum increases by 1 and increases by 1 again whenever you gain a level in this class.\n\nAdditionally, parts of your skin are covered by a thin sheen of dragon-like scales. When you aren't wearing armor, your AC equals 13 + your Dexterity modifier.",
+  "pdf": [
+   103
+  ]
+ },
+ {
+  "id": 756,
+  "nome": "Font of Magic",
+  "tipo": "Sorcerer 2",
+  "texto": "At 2nd level, you tap into a deep wellspring of magic within yourself. This wellspring is represented by sorcery points, which allow you to create a variety of magical effects.\n\nSorcery Points\n\nYou have 2 sorcery points, and you gain more as you reach higher levels, as shown in the Sorcery Points column of the Sorcerer table. You can never have more sorcery points than shown on the table for your level. You regain all spent sorcery points when you finish a long rest.",
+  "pdf": []
+ },
+ {
+  "id": 757,
+  "nome": "Flexible Casting: Creating Spell Slots",
+  "tipo": "Sorcerer 2",
+  "texto": "You can transform unexpended sorcery points into one spell slot as a bonus action on your turn. The Creating Spell Slots table shows the cost of creating a spell slot of a given level. You can create spell slots no higher in level than 5th. \n\nAny spell slot you create with this feature vanishes when you finish a long rest.",
+  "pdf": []
+ },
+ {
+  "id": 758,
+  "nome": "Flexible Casting: Converting Spell Slot",
+  "tipo": "Sorcerer 2",
+  "texto": "As a bonus action on your turn, you can expend one spell slot and gain a number of sorcery points equal to the slot's level..",
+  "pdf": []
+ },
+ {
+  "id": 759,
+  "nome": "Metamagic",
+  "tipo": "Sorcerer 3",
+  "texto": "At 3rd level, you gain the ability to twist your spells to suit your needs. You gain two of the following Metamagic options of your choice. You gain another one at 10th and 17th level.\n\nYou can use only one Metamagic option on a spell when you cast it, unless otherwise noted.",
+  "pdf": [
+   102
+  ]
+ },
+ {
+  "id": 760,
+  "nome": "Metamagic: Careful Spell",
+  "tipo": "Sorcerer 3",
+  "texto": "When you cast a spell that forces other creatures to make a saving throw, you can protect some of those creatures from the spell's full force. To do so, you spend 1 sorcery point and choose a number of those creatures up to your Charisma modifier (minimum of one creature). A chosen creature automatically succeeds on its saving throw against the spell.",
+  "pdf": []
+ },
+ {
+  "id": 761,
+  "nome": "Metamagic: Distant Spell",
+  "tipo": "Sorcerer 3",
+  "texto": "When you cast a spell that has a range of 5 feet or greater, you can spend 1 sorcery point to double the range of the spell.\n\nWhen you cast a spell that has a range of touch, you can spend 1 sorcery point to make the range of the spell 30 feet.",
+  "pdf": []
+ },
+ {
+  "id": 762,
+  "nome": "Metamagic: Empowered Spell",
+  "tipo": "Sorcerer 3",
+  "texto": "When you roll damage for a spell, you can spend 1 sorcery point to reroll a number of the damage dice up to your Charisma modifier (minimum of one). You must use the new rolls.\n\nYou can use Empowered Spell even if you have already used a different Metamagic option during the casting of the spell.",
+  "pdf": []
+ },
+ {
+  "id": 763,
+  "nome": "Metamagic: Extended Spell",
+  "tipo": "Sorcerer 3",
+  "texto": "When you cast a spell that has a duration of 1 minute or longer, you can spend 1 sorcery point to double its duration, to a maximum duration of 24 hours.",
+  "pdf": []
+ },
+ {
+  "id": 764,
+  "nome": "Metamagic: Heightened Spell",
+  "tipo": "Sorcerer 3",
+  "texto": "When you cast a spell that forces a creature to make a saving throw to resist its effects, you can spend 3 sorcery points to give one target of the spell disadvantage on its first saving throw made against the spell.",
+  "pdf": []
+ },
+ {
+  "id": 765,
+  "nome": "Metamagic: Quickened Spell",
+  "tipo": "Sorcerer 3",
+  "texto": "When you cast a spell that has a casting time of 1 action, you can spend 2 sorcery points to change the casting time to 1 bonus action for this casting.",
+  "pdf": []
+ },
+ {
+  "id": 766,
+  "nome": "Metamagic: Subtle Spell",
+  "tipo": "Sorcerer 3",
+  "texto": "When you cast a spell, you can spend 1 sorcery point to cast it without any somatic or verbal components.",
+  "pdf": []
+ },
+ {
+  "id": 767,
+  "nome": "Metamagic: Twinned Spell",
+  "tipo": "Sorcerer 3",
+  "texto": "When you cast a spell that targets only one creature and doesn't have a range of self, you can spend a number of sorcery points equal to the spell's level to target a second creature in range with the same spell (1 sorcery point if the spell is a cantrip).\n\nTo be eligible, a spell must be incapable of targeting more than one creature at the spell's current level. For example, magic missile and scorching ray aren't eligible, but ray of frost is.",
+  "pdf": []
+ },
+ {
+  "id": 769,
+  "nome": "Sorcerous Origin feature",
+  "tipo": "Sorcerer 6",
+  "texto": "Choose a sorcerous origin, which describes the source of your innate magical power, such as Draconic Bloodline.\n\nYour choice grants you features when you choose it at 1st level and again at 6th, 14th, and 18th level.",
+  "pdf": []
+ },
+ {
+  "id": 770,
+  "nome": "Elemental Affinity",
+  "tipo": "Sorcerer 6",
+  "texto": "Starting at 6th level, when you cast a spell that deals damage of the type associated with your draconic ancestry, you can add your Charisma modifier to one damage roll of that spell. At the same time, you can spend 1 sorcery point to gain resistance to that damage type for 1 hour.",
+  "pdf": [
+   103
+  ]
+ },
+ {
+  "id": 771,
+  "nome": "Dragon Wings",
+  "tipo": "Sorcerer 14",
+  "texto": "At 14th level, you gain the ability to sprout a pair of dragon wings from your back, gaining a flying speed equal to your current speed. You can create these wings as a bonus action on your turn. They last until you dismiss them as a bonus action on your turn.\n\nYou can't manifest your wings while wearing armor unless the armor is made to accommodate them, and clothing not made to accommodate your wings might be destroyed when you manifest them.",
+  "pdf": [
+   104
+  ]
+ },
+ {
+  "id": 772,
+  "nome": "Draconic Presence",
+  "tipo": "Sorcerer 18",
+  "texto": "Beginning at 18th level, you can channel the dread presence of your dragon ancestor, causing those around you to become awestruck or frightened. As an action, you can spend 5 sorcery points to draw on this power and exude an aura of awe or fear (your choice) to a distance of 60 feet. For 1 minute or until you lose your concentration (as if you were casting a concentration spell), each hostile creature that starts its turn in this aura must succeed on a Wisdom saving throw or be charmed (if you chose awe) or frightened (if you chose fear) until the aura ends. A creature that succeeds on this saving throw is immune to your aura for 24 hours.",
+  "pdf": []
+ },
+ {
+  "id": 773,
+  "nome": "Sorcerous Restoration",
+  "tipo": "Sorcerer 20",
+  "texto": "At 20th level, you regain 4 expended sorcery points whenever you finish a short rest.",
+  "pdf": [
+   103
+  ]
+ }
+]

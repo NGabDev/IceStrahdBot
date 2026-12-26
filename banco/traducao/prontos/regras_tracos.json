@@ -1,0 +1,983 @@
+[
+ {
+  "id": 15,
+  "coberto_por": "Ordem do combate e passo a passo (Order of Combat)"
+ },
+ {
+  "id": 16,
+  "coberto_por": "Ordem do combate e passo a passo (Order of Combat)"
+ },
+ {
+  "id": 20,
+  "coberto_por": "Ação bônus (Bonus Action)"
+ },
+ {
+  "id": 22,
+  "coberto_por": "Reação (Reaction)"
+ },
+ {
+  "id": 23,
+  "coberto_por": "Deslocamento: dividir, entre ataques e várias velocidades (Movement)"
+ },
+ {
+  "id": 24,
+  "coberto_por": "Deslocamento: dividir, entre ataques e várias velocidades (Movement)"
+ },
+ {
+  "id": 25,
+  "coberto_por": "Deslocamento: dividir, entre ataques e várias velocidades (Movement)"
+ },
+ {
+  "id": 26,
+  "coberto_por": "Deslocamento: dividir, entre ataques e várias velocidades (Movement)"
+ },
+ {
+  "id": 32,
+  "coberto_por": "Tamanho, espaço e espremer-se (Creature Size, Space, Squeezing)"
+ },
+ {
+  "id": 34,
+  "coberto_por": "Tamanho, espaço e espremer-se (Creature Size, Space, Squeezing)"
+ },
+ {
+  "id": 35,
+  "coberto_por": "Interagir com objetos e outras atividades no turno (Other Activity on Your Turn)"
+ },
+ {
+  "id": 37,
+  "coberto_por": "Atacar (Attack Action)"
+ },
+ {
+  "id": 47,
+  "coberto_por": "Jogada de ataque, modificadores e 1 ou 20 natural (Attack Rolls)"
+ },
+ {
+  "id": 49,
+  "coberto_por": "Jogada de ataque, modificadores e 1 ou 20 natural (Attack Rolls)"
+ },
+ {
+  "id": 50,
+  "coberto_por": "Jogada de ataque, modificadores e 1 ou 20 natural (Attack Rolls)"
+ },
+ {
+  "id": 54,
+  "coberto_por": "Ataque à distância, alcance e inimigo ao lado (Ranged Attacks)"
+ },
+ {
+  "id": 56,
+  "coberto_por": "Ataque de oportunidade (Opportunity Attack)"
+ },
+ {
+  "id": 62,
+  "nome": "Dano e cura: introdução (Damage and Healing)",
+  "tipo": "Regra",
+  "texto": "Ferimentos e risco de morte são companheiros constantes de quem explora mundos de fantasia. O golpe de uma espada, uma flecha bem colocada ou a explosão de chamas de uma *bola de fogo* (fireball) podem ferir, ou até matar, a mais resistente das criaturas.",
+  "chaves": [
+   "dano e cura",
+   "dano",
+   "ferimento",
+   "damage",
+   "healing"
+  ]
+ },
+ {
+  "id": 65,
+  "coberto_por": "Acerto crítico (Critical Hit)"
+ },
+ {
+  "id": 70,
+  "coberto_por": "Cair a 0 PV: morte instantânea e inconsciência (Dropping to 0 Hit Points)"
+ },
+ {
+  "id": 71,
+  "coberto_por": "Cair a 0 PV: morte instantânea e inconsciência (Dropping to 0 Hit Points)"
+ },
+ {
+  "id": 74,
+  "nome": "Monstros e a morte (Monsters and Death)",
+  "tipo": "Regra",
+  "texto": "A maioria dos Mestres faz o monstro morrer no instante em que cai a 0 pontos de vida, em vez de deixá-lo inconsciente e fazendo testes de resistência contra a morte.\n\nVilões poderosos e personagens do Mestre especiais são exceções comuns: o Mestre pode fazer com que caiam inconscientes e sigam as mesmas regras dos personagens dos jogadores.",
+  "chaves": [
+   "monstro a 0 PV",
+   "morte de monstro",
+   "monstro morre",
+   "vilão inconsciente",
+   "monster death"
+  ]
+ },
+ {
+  "id": 78,
+  "coberto_por": "Combate montado (Mounted Combat)"
+ },
+ {
+  "id": 79,
+  "coberto_por": "Combate montado (Mounted Combat)"
+ },
+ {
+  "id": 84,
+  "nome": "Testes de atributo (Ability Checks)",
+  "tipo": "Regra",
+  "texto": "Um teste de atributo mede o talento natural e o treinamento de um personagem ou monstro ao tentar superar um desafio. O Mestre pede um teste de atributo quando um personagem ou monstro tenta uma ação (que não seja um ataque) com chance de fracasso. Quando o desfecho é incerto, os dados determinam o resultado.\n\nPara cada teste de atributo, o Mestre decide qual dos seis atributos é relevante para a tarefa e qual é a dificuldade dela, representada por uma Classe de Dificuldade (CD).\n\nQuanto mais difícil a tarefa, maior a CD. As CDs mais comuns estão na página \"Classes de dificuldade típicas\".",
+  "chaves": [
+   "teste de atributo",
+   "teste de habilidade",
+   "teste",
+   "ability check",
+   "CD"
+  ]
+ },
+ {
+  "id": 87,
+  "nome": "Perícias: o que são (Skills)",
+  "tipo": "Regra",
+  "texto": "Cada atributo cobre uma ampla gama de capacidades, incluindo perícias em que um personagem ou monstro pode ser proficiente. Uma perícia representa um aspecto específico de um atributo, e a proficiência nela demonstra foco nesse aspecto. (As proficiências em perícias iniciais do personagem são definidas na criação dele; as de um monstro aparecem no bloco de estatísticas.)\n\nPor exemplo, um teste de Destreza pode refletir a tentativa de fazer uma manobra acrobática, de esconder um objeto na palma da mão ou de permanecer escondido. Cada um desses aspectos da Destreza tem uma perícia associada: Acrobacia, Prestidigitação e Furtividade, respectivamente. Assim, um personagem proficiente em Furtividade é especialmente bom em testes de Destreza ligados a se mover sem ser notado e se esconder.\n\nAs perícias de cada atributo estão nas páginas \"Perícias de Força\", \"Perícias de Destreza\", \"Perícias de Inteligência\", \"Perícias de Sabedoria\" e \"Perícias de Carisma\". Nenhuma perícia está ligada à Constituição. Nas páginas de testes de cada atributo há exemplos de como usar as perícias dele.",
+  "chaves": [
+   "perícia",
+   "perícias",
+   "skill",
+   "skills",
+   "proficiência em perícia"
+  ]
+ },
+ {
+  "id": 88,
+  "nome": "Perícias de Força (Strength Skills)",
+  "tipo": "Regra",
+  "texto": "Perícia ligada à Força:\n- Atletismo (Athletics)",
+  "chaves": [
+   "perícias de força",
+   "strength skills",
+   "athletics"
+  ]
+ },
+ {
+  "id": 89,
+  "nome": "Perícias de Destreza (Dexterity Skills)",
+  "tipo": "Regra",
+  "texto": "Perícias ligadas à Destreza:\n- Acrobacia (Acrobatics)\n- Prestidigitação (Sleight of Hand)\n- Furtividade (Stealth)",
+  "chaves": [
+   "perícias de destreza",
+   "dexterity skills"
+  ]
+ },
+ {
+  "id": 90,
+  "nome": "Perícias de Inteligência (Intelligence Skills)",
+  "tipo": "Regra",
+  "texto": "Perícias ligadas à Inteligência:\n- Arcanismo (Arcana)\n- História (History)\n- Investigação (Investigation)\n- Natureza (Nature)\n- Religião (Religion)",
+  "chaves": [
+   "perícias de inteligência",
+   "intelligence skills"
+  ]
+ },
+ {
+  "id": 91,
+  "nome": "Perícias de Sabedoria (Wisdom Skills)",
+  "tipo": "Regra",
+  "texto": "Perícias ligadas à Sabedoria:\n- Adestrar Animais (Animal Handling)\n- Intuição (Insight)\n- Medicina (Medicine)\n- Percepção (Perception)\n- Sobrevivência (Survival)",
+  "chaves": [
+   "perícias de sabedoria",
+   "wisdom skills"
+  ]
+ },
+ {
+  "id": 92,
+  "nome": "Perícias de Carisma e como usar uma perícia no teste (Charisma Skills)",
+  "tipo": "Regra",
+  "texto": "Perícias ligadas ao Carisma:\n- Enganação (Deception)\n- Intimidação (Intimidation)\n- Atuação (Performance)\n- Persuasão (Persuasion)\n\n**Como usar qualquer perícia.** Às vezes, o Mestre pede um teste de atributo com uma perícia específica, por exemplo: \"Faça um teste de Sabedoria (Percepção)\". Em outras, o jogador pode perguntar ao Mestre se a proficiência em certa perícia se aplica a um teste. Nos dois casos, ser proficiente numa perícia significa poder somar o bônus de proficiência aos testes de atributo que envolvam essa perícia. Sem a proficiência, faz-se um teste de atributo normal.\n\nPor exemplo, se um personagem tenta escalar um penhasco perigoso, o Mestre pode pedir um teste de Força (Atletismo). Se o personagem for proficiente em Atletismo, soma o bônus de proficiência ao teste de Força. Se não for, faz apenas um teste de Força.",
+  "chaves": [
+   "perícias de carisma",
+   "charisma skills",
+   "usar perícia",
+   "somar proficiência",
+   "teste de perícia"
+  ]
+ },
+ {
+  "id": 93,
+  "nome": "Variante: perícia com outro atributo (Skills with Different Abilities)",
+  "tipo": "Regra",
+  "texto": "**Regra variante.** Normalmente, a proficiência em uma perícia só se aplica a um tipo específico de teste de atributo. A proficiência em Atletismo, por exemplo, costuma se aplicar a testes de Força. Em algumas situações, porém, a sua proficiência pode razoavelmente se aplicar a outro tipo de teste. Nesses casos, o Mestre pode pedir um teste com uma combinação incomum de atributo e perícia, ou você pode perguntar a ele se dá para aplicar uma proficiência a um teste diferente.\n\nPor exemplo, se você precisa nadar de uma ilha até o continente, o Mestre pode pedir um teste de Constituição para ver se você tem fôlego para ir tão longe. Nesse caso, ele pode permitir que você aplique a proficiência em Atletismo e pedir um teste de Constituição (Atletismo). Se você for proficiente em Atletismo, soma o bônus de proficiência ao teste de Constituição, como faria normalmente em um teste de Força (Atletismo).\n\nDa mesma forma, quando o seu bárbaro meio-orc usa uma demonstração de força bruta para intimidar um inimigo, o Mestre pode pedir um teste de Força (Intimidação), embora Intimidação normalmente esteja associada ao Carisma.",
+  "chaves": [
+   "perícia com outro atributo",
+   "força intimidação",
+   "constituição atletismo",
+   "variante de perícia",
+   "skills with different abilities"
+  ]
+ },
+ {
+  "id": 97,
+  "nome": "Os seis atributos: para que servem (Using Each Ability)",
+  "tipo": "Regra",
+  "texto": "Toda tarefa que um personagem ou monstro possa tentar no jogo é coberta por um dos seis atributos: Força, Destreza, Constituição, Inteligência, Sabedoria e Carisma. As páginas de cada atributo explicam em mais detalhe o que ele significa e como é usado no jogo.",
+  "chaves": [
+   "atributos",
+   "seis atributos",
+   "habilidades",
+   "ability scores",
+   "using each ability"
+  ]
+ },
+ {
+  "id": 98,
+  "nome": "Força: o que mede (Strength)",
+  "tipo": "Regra",
+  "texto": "A Força mede o poder corporal, o treinamento atlético e o quanto você consegue exercer força física bruta.",
+  "chaves": [
+   "força",
+   "for",
+   "strength",
+   "str",
+   "atributo força"
+  ]
+ },
+ {
+  "id": 99,
+  "nome": "Testes de Força (Strength Checks)",
+  "tipo": "Regra",
+  "texto": "Um teste de Força pode representar qualquer tentativa de levantar, empurrar, puxar ou quebrar algo, de forçar o corpo a passar por um espaço ou de aplicar força bruta a uma situação. A perícia Atletismo reflete aptidão em certos tipos de teste de Força.\n\n**Atletismo (Athletics).** O teste de Força (Atletismo) cobre situações difíceis ao escalar, saltar ou nadar. Exemplos:\n- Você tenta escalar um penhasco íngreme ou escorregadio, evitar perigos enquanto sobe um muro ou se agarrar a uma superfície enquanto algo tenta derrubar você.\n- Você tenta saltar uma distância fora do comum ou fazer uma manobra no meio do salto.\n- Você luta para nadar ou se manter à tona em correntes traiçoeiras, ondas agitadas por tempestade ou áreas de algas densas. Ou outra criatura tenta empurrar ou puxar você para debaixo d'água, ou atrapalhar o seu nado de outra forma.\n\n**Outros testes de Força.** O Mestre também pode pedir um teste de Força quando você tenta tarefas como estas:\n- Forçar uma porta emperrada, trancada ou barrada\n- Soltar-se de amarras\n- Atravessar à força um túnel pequeno demais\n- Segurar-se em uma carroça enquanto é arrastado por ela\n- Tombar uma estátua\n- Impedir que um pedregulho role",
+  "chaves": [
+   "teste de força",
+   "strength check",
+   "arrombar",
+   "quebrar",
+   "empurrar",
+   "escalar",
+   "nadar"
+  ]
+ },
+ {
+  "id": 100,
+  "nome": "Força: jogadas de ataque e dano (Strength, Attack Rolls and Damage)",
+  "tipo": "Regra",
+  "texto": "Você soma o modificador de Força à jogada de ataque e à jogada de dano quando ataca com uma arma corpo a corpo, como uma maça, um machado de batalha ou uma azagaia. Armas corpo a corpo servem para fazer ataques corpo a corpo no combate de perto, e algumas delas podem ser arremessadas para fazer um ataque à distância.",
+  "chaves": [
+   "força no ataque",
+   "força no dano",
+   "ataque corpo a corpo",
+   "modificador de força",
+   "strength attack"
+  ]
+ },
+ {
+  "id": 101,
+  "coberto_por": "Capacidade de carga (Carrying Capacity)"
+ },
+ {
+  "id": 102,
+  "coberto_por": "Variante opcional: sobrecarga (Encumbrance)"
+ },
+ {
+  "id": 103,
+  "nome": "Destreza: o que mede (Dexterity)",
+  "tipo": "Regra",
+  "texto": "A Destreza mede a agilidade, os reflexos e o equilíbrio.",
+  "chaves": [
+   "destreza",
+   "des",
+   "dexterity",
+   "dex",
+   "atributo destreza"
+  ]
+ },
+ {
+  "id": 104,
+  "nome": "Testes de Destreza (Dexterity Checks)",
+  "tipo": "Regra",
+  "texto": "Um teste de Destreza pode representar qualquer tentativa de se mover com agilidade, rapidez ou silêncio, ou de não cair em piso traiçoeiro. As perícias Acrobacia, Prestidigitação e Furtividade refletem aptidão em certos tipos de teste de Destreza.\n\n**Acrobacia (Acrobatics).** O teste de Destreza (Acrobacia) cobre a tentativa de ficar de pé em uma situação complicada, como correr sobre uma camada de gelo, se equilibrar em uma corda bamba ou se manter firme no convés de um navio que balança. O Mestre também pode pedir um teste de Destreza (Acrobacia) para ver se você consegue fazer manobras acrobáticas, como mergulhos, rolamentos, cambalhotas e piruetas.\n\n**Prestidigitação (Sleight of Hand).** Sempre que tentar um truque com as mãos, como plantar algo em outra pessoa ou esconder um objeto no próprio corpo, faça um teste de Destreza (Prestidigitação). O Mestre também pode pedir esse teste para determinar se você consegue surrupiar a bolsa de moedas de alguém ou tirar algo do bolso de outra pessoa.\n\n**Furtividade (Stealth).** Faça um teste de Destreza (Furtividade) quando tentar se esconder de inimigos, passar por guardas de mansinho, escapar sem ser notado ou se aproximar de alguém sem ser visto nem ouvido.\n\n**Outros testes de Destreza.** O Mestre pode pedir um teste de Destreza quando você tenta tarefas como estas:\n- Controlar uma carroça muito carregada em uma descida íngreme\n- Conduzir uma biga em uma curva fechada\n- Abrir uma fechadura\n- Desarmar uma armadilha\n- Amarrar bem um prisioneiro\n- Contorcer-se para se soltar de amarras\n- Tocar um instrumento de cordas\n- Fabricar um objeto pequeno ou detalhado",
+  "chaves": [
+   "teste de destreza",
+   "dexterity check",
+   "desarmar armadilha",
+   "abrir fechadura",
+   "equilibrar",
+   "amarrar"
+  ]
+ },
+ {
+  "id": 105,
+  "nome": "Destreza: jogadas de ataque e dano (Dexterity, Attack Rolls and Damage)",
+  "tipo": "Regra",
+  "texto": "Você soma o modificador de Destreza à jogada de ataque e à jogada de dano quando ataca com uma arma de ataque à distância, como uma funda ou um arco longo. Também pode somar o modificador de Destreza à jogada de ataque e à jogada de dano quando ataca com uma arma corpo a corpo que tenha a propriedade acuidade (finesse), como uma adaga ou uma rapieira.",
+  "chaves": [
+   "destreza no ataque",
+   "destreza no dano",
+   "ataque à distância",
+   "modificador de destreza",
+   "acuidade"
+  ]
+ },
+ {
+  "id": 106,
+  "coberto_por": "Armaduras: tabela de CA, peso e preço (Armor Table)"
+ },
+ {
+  "id": 109,
+  "nome": "Constituição: o que mede (Constitution)",
+  "tipo": "Regra",
+  "texto": "A Constituição mede a saúde, o vigor e a força vital.",
+  "chaves": [
+   "constituição",
+   "con",
+   "constitution",
+   "atributo constituição"
+  ]
+ },
+ {
+  "id": 110,
+  "nome": "Testes de Constituição (Constitution Checks)",
+  "tipo": "Regra",
+  "texto": "Testes de Constituição são incomuns, e nenhuma perícia se aplica a eles, porque a resistência que esse atributo representa é em grande parte passiva, e não um esforço específico do personagem ou monstro. Ainda assim, um teste de Constituição pode representar a sua tentativa de ir além dos limites normais.\n\nO Mestre pode pedir um teste de Constituição quando você tenta tarefas como estas:\n- Prender a respiração\n- Marchar ou trabalhar por horas sem descanso\n- Ficar sem dormir\n- Sobreviver sem comida ou água\n- Beber uma caneca inteira de cerveja de uma só vez",
+  "chaves": [
+   "teste de constituição",
+   "constitution check",
+   "prender a respiração",
+   "ficar sem dormir",
+   "resistência física"
+  ]
+ },
+ {
+  "id": 112,
+  "nome": "Inteligência: o que mede (Intelligence)",
+  "tipo": "Regra",
+  "texto": "A Inteligência mede a agudeza mental, a precisão da memória e a capacidade de raciocinar.",
+  "chaves": [
+   "inteligência",
+   "int",
+   "intelligence",
+   "atributo inteligência"
+  ]
+ },
+ {
+  "id": 113,
+  "nome": "Testes de Inteligência (Intelligence Checks)",
+  "tipo": "Regra",
+  "texto": "Um teste de Inteligência entra em jogo quando você precisa recorrer à lógica, à educação, à memória ou ao raciocínio dedutivo. As perícias Arcanismo, História, Investigação, Natureza e Religião refletem aptidão em certos tipos de teste de Inteligência.\n\n**Arcanismo (Arcana).** O teste de Inteligência (Arcanismo) mede a sua capacidade de lembrar conhecimentos sobre magias, itens mágicos, símbolos místicos, tradições mágicas, os planos de existência e os habitantes desses planos.\n\n**História (History).** O teste de Inteligência (História) mede a sua capacidade de lembrar conhecimentos sobre acontecimentos históricos, pessoas lendárias, reinos antigos, disputas do passado, guerras recentes e civilizações perdidas.\n\n**Investigação (Investigation).** Quando você procura pistas e faz deduções com base nelas, faz um teste de Inteligência (Investigação). Você pode deduzir a localização de um objeto escondido, perceber pela aparência de um ferimento que tipo de arma o causou ou determinar o ponto mais fraco de um túnel, que poderia fazê-lo desabar. Examinar pergaminhos antigos em busca de um fragmento oculto de conhecimento também pode pedir um teste de Inteligência (Investigação).\n\n**Natureza (Nature).** O teste de Inteligência (Natureza) mede a sua capacidade de lembrar conhecimentos sobre terrenos, plantas e animais, o clima e os ciclos naturais.\n\n**Religião (Religion).** O teste de Inteligência (Religião) mede a sua capacidade de lembrar conhecimentos sobre divindades, ritos e orações, hierarquias religiosas, símbolos sagrados e práticas de cultos secretos.\n\n**Outros testes de Inteligência.** O Mestre pode pedir um teste de Inteligência quando você tenta tarefas como estas:\n- Comunicar-se com uma criatura sem usar palavras\n- Estimar o valor de um item precioso\n- Montar um disfarce para se passar por guarda da cidade\n- Falsificar um documento\n- Lembrar conhecimentos sobre um ofício ou profissão\n- Vencer um jogo de habilidade",
+  "chaves": [
+   "teste de inteligência",
+   "intelligence check",
+   "falsificar documento",
+   "avaliar item",
+   "lembrar"
+  ]
+ },
+ {
+  "id": 114,
+  "nome": "Inteligência como atributo de conjuração: Mago (Spellcasting Ability, Intelligence)",
+  "tipo": "Regra",
+  "texto": "Magos usam a Inteligência como atributo de conjuração, que ajuda a determinar a CD dos testes de resistência das magias que conjuram.",
+  "chaves": [
+   "atributo de conjuração do mago",
+   "conjuração inteligência",
+   "spellcasting ability",
+   "mago"
+  ]
+ },
+ {
+  "id": 115,
+  "nome": "Sabedoria: o que mede (Wisdom)",
+  "tipo": "Regra",
+  "texto": "A Sabedoria reflete o quanto você está em sintonia com o mundo ao redor e representa percepção e intuição.",
+  "chaves": [
+   "sabedoria",
+   "sab",
+   "wisdom",
+   "wis",
+   "atributo sabedoria"
+  ]
+ },
+ {
+  "id": 116,
+  "nome": "Testes de Sabedoria (Wisdom Checks)",
+  "tipo": "Regra",
+  "texto": "Um teste de Sabedoria pode refletir um esforço para ler a linguagem corporal, entender os sentimentos de alguém, notar coisas no ambiente ou cuidar de uma pessoa ferida. As perícias Adestrar Animais, Intuição, Medicina, Percepção e Sobrevivência refletem aptidão em certos tipos de teste de Sabedoria.\n\n**Adestrar Animais (Animal Handling).** Quando há dúvida se você consegue acalmar um animal domesticado, impedir que uma montaria se assuste ou intuir as intenções de um animal, o Mestre pode pedir um teste de Sabedoria (Adestrar Animais). Você também faz esse teste para controlar a sua montaria ao tentar uma manobra arriscada.\n\n**Intuição (Insight).** O teste de Sabedoria (Intuição) decide se você consegue determinar as verdadeiras intenções de uma criatura, como ao tentar descobrir uma mentira ou prever o próximo passo de alguém. Isso envolve colher pistas da linguagem corporal, do jeito de falar e de mudanças de comportamento.\n\n**Medicina (Medicine).** Um teste de Sabedoria (Medicina) permite tentar estabilizar um companheiro que está morrendo ou diagnosticar uma doença.\n\n**Percepção (Perception).** O teste de Sabedoria (Percepção) permite ver, ouvir ou detectar de outra forma a presença de algo. Ele mede a sua consciência geral do que está em volta e a agudeza dos seus sentidos. Por exemplo, você pode tentar ouvir uma conversa através de uma porta fechada, escutar escondido sob uma janela aberta ou ouvir monstros se movendo em silêncio na floresta. Ou pode tentar enxergar coisas obscurecidas ou fáceis de passar despercebidas, sejam orcs de emboscada em uma estrada, bandidos escondidos nas sombras de um beco ou luz de vela sob uma porta secreta fechada.\n\n**Sobrevivência (Survival).** O Mestre pode pedir um teste de Sabedoria (Sobrevivência) para seguir rastros, caçar, guiar o grupo por ermos congelados, identificar sinais de que ursos-coruja vivem por perto, prever o tempo ou evitar areia movediça e outros perigos naturais.\n\n**Outros testes de Sabedoria.** O Mestre pode pedir um teste de Sabedoria quando você tenta tarefas como estas:\n- Ter um pressentimento sobre que rumo tomar\n- Discernir se uma criatura que parece morta ou viva é um morto-vivo",
+  "chaves": [
+   "teste de sabedoria",
+   "wisdom check",
+   "perceber",
+   "rastrear",
+   "pressentimento"
+  ]
+ },
+ {
+  "id": 117,
+  "nome": "Sabedoria como atributo de conjuração: Clérigo, Druida e Patrulheiro (Spellcasting Ability, Wisdom)",
+  "tipo": "Regra",
+  "texto": "Clérigos, druidas e patrulheiros usam a Sabedoria como atributo de conjuração, que ajuda a determinar a CD dos testes de resistência das magias que conjuram.",
+  "chaves": [
+   "atributo de conjuração do clérigo",
+   "conjuração sabedoria",
+   "clérigo",
+   "druida",
+   "patrulheiro",
+   "spellcasting ability"
+  ]
+ },
+ {
+  "id": 118,
+  "nome": "Carisma: o que mede (Charisma)",
+  "tipo": "Regra",
+  "texto": "O Carisma mede a sua capacidade de interagir bem com os outros. Inclui fatores como confiança e eloquência, e pode representar uma personalidade encantadora ou imponente.",
+  "chaves": [
+   "carisma",
+   "car",
+   "charisma",
+   "cha",
+   "atributo carisma"
+  ]
+ },
+ {
+  "id": 119,
+  "nome": "Testes de Carisma (Charisma Checks)",
+  "tipo": "Regra",
+  "texto": "Um teste de Carisma pode surgir quando você tenta influenciar ou entreter os outros, causar uma boa impressão, contar uma mentira convincente ou lidar com uma situação social delicada. As perícias Enganação, Intimidação, Atuação e Persuasão refletem aptidão em certos tipos de teste de Carisma.\n\n**Enganação (Deception).** O teste de Carisma (Enganação) determina se você consegue esconder a verdade de forma convincente, com palavras ou com ações. Isso vai de confundir os outros com ambiguidade até contar mentiras descaradas. Situações típicas: tentar enrolar um guarda na conversa, aplicar um golpe em um mercador, ganhar dinheiro em jogos de aposta, se passar por outra pessoa com um disfarce, acalmar as suspeitas de alguém com garantias falsas ou manter a cara séria ao contar uma mentira deslavada.\n\n**Intimidação (Intimidation).** Quando você tenta influenciar alguém com ameaças abertas, ações hostis e violência física, o Mestre pode pedir um teste de Carisma (Intimidação). Exemplos: arrancar informações de um prisioneiro, convencer bandidos de rua a recuar de um confronto ou usar a ponta de uma garrafa quebrada para convencer um vizir desdenhoso a repensar uma decisão.\n\n**Atuação (Performance).** O teste de Carisma (Atuação) determina o quanto você consegue agradar uma plateia com música, dança, teatro, narração de histórias ou outra forma de entretenimento.\n\n**Persuasão (Persuasion).** Quando você tenta influenciar uma pessoa ou um grupo com tato, traquejo social ou boa índole, o Mestre pode pedir um teste de Carisma (Persuasão). Normalmente, usa-se persuasão ao agir de boa-fé, para fazer amizades, fazer pedidos cordiais ou mostrar a etiqueta adequada. Exemplos: convencer um camareiro a deixar o grupo ver o rei, negociar a paz entre tribos em guerra ou inspirar uma multidão de moradores.\n\n**Outros testes de Carisma.** O Mestre pode pedir um teste de Carisma quando você tenta tarefas como estas:\n- Encontrar a melhor pessoa com quem falar para saber notícias, boatos e fofocas\n- Misturar-se a uma multidão para captar os principais assuntos das conversas",
+  "chaves": [
+   "teste de carisma",
+   "charisma check",
+   "mentir",
+   "convencer",
+   "intimidar",
+   "boatos"
+  ]
+ },
+ {
+  "id": 120,
+  "nome": "Carisma como atributo de conjuração: Bardo, Bruxo, Feiticeiro, Paladino (Spellcasting, Charisma)",
+  "tipo": "Regra",
+  "texto": "Bardos, paladinos, feiticeiros e bruxos usam o Carisma como atributo de conjuração, que ajuda a determinar a CD dos testes de resistência das magias que conjuram.",
+  "chaves": [
+   "atributo de conjuração do bardo",
+   "conjuração carisma",
+   "bardo",
+   "paladino",
+   "feiticeiro",
+   "bruxo",
+   "spellcasting ability"
+  ]
+ },
+ {
+  "id": 122,
+  "nome": "Tempo: minutos, horas, dias e rodadas (Time)",
+  "tipo": "Regra",
+  "texto": "Quando é importante controlar a passagem do tempo, o Mestre determina quanto tempo uma tarefa exige. Ele pode usar uma escala diferente conforme o contexto da situação.\n\n- **Minutos:** em uma masmorra, o movimento dos aventureiros acontece em uma escala de **minutos**. Eles levam cerca de um minuto para avançar com cautela por um corredor longo, mais um minuto para procurar armadilhas na porta do fim do corredor e uns bons dez minutos para vasculhar a câmara seguinte atrás de algo interessante ou valioso.\n- **Horas:** em uma cidade ou nos ermos, uma escala de **horas** costuma ser mais adequada. Aventureiros ansiosos para chegar à torre solitária no coração da floresta percorrem às pressas quinze milhas (24 km) em pouco menos de quatro horas.\n- **Dias:** para viagens longas, uma escala de **dias** funciona melhor. Seguindo a estrada de Portal de Baldur a Águas Profundas, os aventureiros passam quatro dias sem incidentes até que uma emboscada de goblins interrompe a jornada.\n- **Rodadas:** em combate e em outras situações aceleradas, o jogo usa **rodadas**, um intervalo de 6 segundos.",
+  "chaves": [
+   "tempo",
+   "passagem do tempo",
+   "duração da rodada",
+   "quanto dura uma rodada",
+   "time"
+  ]
+ },
+ {
+  "id": 124,
+  "nome": "Deslocamento: o que é (Speed)",
+  "tipo": "Regra",
+  "texto": "Todo personagem e monstro tem um deslocamento, que é a distância em pés que ele consegue andar em 1 rodada. Esse número pressupõe arrancadas curtas e enérgicas em meio a uma situação de risco de vida.\n\nPara saber quanto um personagem ou monstro percorre em um minuto, uma hora ou um dia, veja a página \"Ritmo de viagem\".",
+  "chaves": [
+   "deslocamento",
+   "velocidade",
+   "speed",
+   "quanto ando por rodada"
+  ]
+ },
+ {
+  "id": 128,
+  "nome": "Tipos especiais de movimento (Special Types of Movement)",
+  "tipo": "Regra",
+  "texto": "Mover-se por masmorras perigosas ou áreas selvagens muitas vezes envolve mais do que simplesmente andar. Os aventureiros podem precisar escalar, rastejar, nadar ou saltar para chegar aonde querem.\n\nVeja as páginas \"Escalar, nadar e rastejar\", \"Salto em distância\" e \"Salto em altura\".",
+  "chaves": [
+   "movimento especial",
+   "escalar",
+   "rastejar",
+   "nadar",
+   "saltar",
+   "special movement"
+  ]
+ },
+ {
+  "id": 129,
+  "coberto_por": "Escalar, nadar e rastejar (Climbing, Swimming, and Crawling)"
+ },
+ {
+  "id": 130,
+  "nome": "Saltar: distância e altura (Jumping)",
+  "tipo": "Regra",
+  "texto": "⚠️ **Correção oficial (errata):** o salto em altura tem mínimo de 0 pés. A impressão antiga não dizia esse mínimo.\n\nA sua Força determina o quanto você consegue saltar.\n\n**Salto em distância (Long Jump).** Você cobre um número de pés de até o seu valor de Força, se andar pelo menos 10 pés (3 m) imediatamente antes do salto. No salto em distância parado, você cobre só metade disso. Nos dois casos, cada pé saltado custa um pé de deslocamento.\n\nEsta regra pressupõe que a altura do salto não importa, como ao saltar um riacho ou um abismo. A critério do Mestre, você precisa passar em um teste de Força (Atletismo) CD 10 para passar por cima de um obstáculo baixo (de altura até um quarto da distância do salto), como uma cerca viva ou um muro baixo. Se falhar, você bate nele.\n\nQuando cai em terreno difícil, você precisa passar em um teste de Destreza (Acrobacia) CD 10 para cair de pé. Se falhar, você fica caído.\n\n**Salto em altura (High Jump).** Você sobe um número de pés igual a 3 + o seu modificador de Força (mínimo de 0), se andar pelo menos 10 pés (3 m) imediatamente antes do salto. No salto em altura parado, você sobe só metade disso. Nos dois casos, cada pé saltado custa um pé de deslocamento. Em algumas circunstâncias, o Mestre pode permitir um teste de Força (Atletismo) para saltar mais alto do que o normal.\n\nVocê pode estender os braços até metade da sua altura acima de si durante o salto. Assim, alcança uma distância igual à altura do salto mais 1,5 vez a sua altura.",
+  "chaves": [
+   "saltar",
+   "pular",
+   "salto",
+   "pulo",
+   "jump",
+   "jumping",
+   "long jump",
+   "high jump"
+  ]
+ },
+ {
+  "id": 131,
+  "nome": "O ambiente (The Environment)",
+  "tipo": "Regra",
+  "texto": "Por natureza, aventurar-se envolve entrar em lugares escuros, perigosos e cheios de mistérios a explorar. As regras de ambiente cobrem algumas das formas mais importantes como os aventureiros interagem com esses lugares.",
+  "chaves": [
+   "ambiente",
+   "exploração",
+   "environment"
+  ]
+ },
+ {
+  "id": 134,
+  "nome": "Visão e luz (Vision and Light)",
+  "tipo": "Regra",
+  "texto": "⚠️ **Correção oficial (errata):** fica como cego quem tenta **ver algo naquela área** muito obscurecida. A impressão antiga dizia que era quem estava **dentro** dela.\n\nAs tarefas mais básicas de uma aventura (notar perigo, achar objetos escondidos, acertar um inimigo em combate e escolher o alvo de uma magia, para citar algumas) dependem muito da capacidade de enxergar. A escuridão e outros efeitos que obscurecem a visão podem atrapalhar bastante.\n\nUma área pode estar levemente ou muito obscurecida.\n\n- **Levemente obscurecida**, como penumbra, neblina esparsa ou folhagem moderada: as criaturas têm desvantagem em testes de Sabedoria (Percepção) que dependam da visão.\n- **Muito obscurecida**, como escuridão, neblina opaca ou folhagem densa: bloqueia a visão por completo. Uma criatura fica, na prática, com a condição cego quando tenta ver algo naquela área.\n\nA presença ou ausência de luz em um ambiente cria três categorias de iluminação: luz plena, penumbra e escuridão.\n\n**Luz plena (bright light):** a maioria das criaturas enxerga normalmente. Até dias nublados fornecem luz plena, assim como tochas, lanternas, fogueiras e outras fontes de iluminação dentro de um raio específico.\n\n**Penumbra (dim light)**, também chamada de sombras: cria uma área levemente obscurecida. Em geral, é a fronteira entre uma fonte de luz plena, como uma tocha, e a escuridão em volta. A luz suave do crepúsculo e do amanhecer também conta como penumbra. Uma lua cheia especialmente brilhante pode banhar a terra em penumbra.\n\n**Escuridão (darkness):** cria uma área muito obscurecida. Os personagens enfrentam escuridão ao ar livre à noite (até na maioria das noites de luar), dentro de uma masmorra sem iluminação ou de uma câmara subterrânea, ou em uma área de escuridão mágica.",
+  "chaves": [
+   "visão",
+   "luz",
+   "iluminação",
+   "penumbra",
+   "escuridão",
+   "obscurecido",
+   "vision",
+   "light"
+  ]
+ },
+ {
+  "id": 138,
+  "coberto_por": "Comida e fome (Food)"
+ },
+ {
+  "id": 142,
+  "nome": "Descansar: curto e longo (Resting)",
+  "tipo": "Regra",
+  "texto": "⚠️ **Correção oficial (errata):** **outras criaturas**, e não só os aventureiros, também podem fazer descanso curto e longo.\n\nPor mais heroicos que sejam, os aventureiros não conseguem passar todas as horas do dia em plena exploração, interação social e combate. Eles precisam de descanso: tempo para dormir e comer, cuidar dos ferimentos, renovar a mente e o espírito para a conjuração e se preparar para novas aventuras.\n\nOs aventureiros, assim como as outras criaturas, podem fazer descansos curtos no meio do dia e um descanso longo para encerrá-lo.",
+  "chaves": [
+   "descansar",
+   "descanso",
+   "rest",
+   "resting"
+  ]
+ },
+ {
+  "id": 145,
+  "nome": "Entre aventuras: a passagem do tempo (Between Adventures)",
+  "tipo": "Regra",
+  "texto": "Entre viagens a masmorras e batalhas contra males antigos, os aventureiros precisam de tempo para descansar, se recuperar e se preparar para a próxima aventura. Muitos também usam esse tempo para outras tarefas, como fabricar armas e armaduras, pesquisar ou gastar o ouro que ganharam com esforço.\n\nEm alguns casos, a passagem do tempo acontece sem alarde nem descrição. Ao começar uma nova aventura, o Mestre pode simplesmente declarar que certo tempo passou e deixar você descrever em termos gerais o que o seu personagem andou fazendo. Em outros momentos, o Mestre pode querer controlar exatamente quanto tempo passa, enquanto acontecimentos além da sua percepção seguem em andamento.",
+  "chaves": [
+   "entre aventuras",
+   "tempo livre",
+   "tempo entre sessões",
+   "between adventures",
+   "downtime"
+  ]
+ },
+ {
+  "id": 153,
+  "nome": "O que é uma magia (What Is a Spell?)",
+  "tipo": "Regra",
+  "texto": "Uma magia é um efeito mágico distinto, uma única moldagem das energias mágicas que permeiam o multiverso em uma expressão específica e limitada. Ao conjurar uma magia, o personagem puxa com cuidado os fios invisíveis da magia bruta que permeia o mundo, prende-os em um padrão específico, faz com que vibrem de determinada maneira e então os solta para liberar o efeito desejado, na maioria dos casos em questão de segundos.\n\nMagias podem ser ferramentas versáteis, armas ou proteções. Podem causar dano ou desfazê-lo, impor ou remover condições, drenar energia vital e devolver a vida aos mortos.\n\nIncontáveis milhares de magias foram criadas ao longo da história do multiverso, e muitas delas foram esquecidas há muito tempo. Algumas talvez ainda estejam registradas em grimórios que se desfazem, escondidos em ruínas antigas, ou presas na mente de deuses mortos. Ou talvez um dia sejam reinventadas por um personagem que tenha acumulado poder e sabedoria suficientes para isso.",
+  "chaves": [
+   "o que é magia",
+   "magia",
+   "spell",
+   "what is a spell"
+  ]
+ },
+ {
+  "id": 161,
+  "nome": "Como ler a descrição de uma magia (Casting a Spell)",
+  "tipo": "Regra",
+  "texto": "Quando um personagem conjura qualquer magia, valem as mesmas regras básicas, seja qual for a classe do personagem ou o efeito da magia.\n\nA descrição de cada magia começa com um bloco de informações: nome, nível, escola de magia, tempo de conjuração, alcance, componentes e duração. O restante descreve o efeito da magia.",
+  "chaves": [
+   "conjurar magia",
+   "ler magia",
+   "descrição da magia",
+   "lançar magia",
+   "casting a spell"
+  ]
+ },
+ {
+  "id": 164,
+  "coberto_por": "Tempo de conjuração (Casting Time)"
+ },
+ {
+  "id": 165,
+  "coberto_por": "Tempo de conjuração (Casting Time)"
+ },
+ {
+  "id": 166,
+  "coberto_por": "Alcance da magia (Range)"
+ },
+ {
+  "id": 167,
+  "coberto_por": "Componentes verbais, somáticos e materiais (Components: V, S, M)"
+ },
+ {
+  "id": 168,
+  "coberto_por": "Componentes verbais, somáticos e materiais (Components: V, S, M)"
+ },
+ {
+  "id": 169,
+  "coberto_por": "Componentes verbais, somáticos e materiais (Components: V, S, M)"
+ },
+ {
+  "id": 170,
+  "coberto_por": "Componentes verbais, somáticos e materiais (Components: V, S, M)"
+ },
+ {
+  "id": 172,
+  "coberto_por": "Duração da magia (Duration)"
+ },
+ {
+  "id": 175,
+  "coberto_por": "Caminho livre até o alvo e linha de efeito (Clear Path to the Target)"
+ },
+ {
+  "id": 176,
+  "coberto_por": "Alvos da magia (Targets)"
+ },
+ {
+  "id": 178,
+  "coberto_por": "Áreas de efeito (Areas of Effect)"
+ },
+ {
+  "id": 179,
+  "coberto_por": "Áreas de efeito (Areas of Effect)"
+ },
+ {
+  "id": 180,
+  "nome": "Cilindro, área de efeito (Cylinder)",
+  "tipo": "Regra",
+  "texto": "O ponto de origem de um cilindro é o centro de um círculo com o raio indicado na descrição da magia. O círculo precisa estar no chão ou na altura do efeito da magia. A energia do cilindro se expande em linhas retas do ponto de origem até o perímetro do círculo, formando a base do cilindro. O efeito da magia então sobe a partir da base, ou desce a partir do topo, por uma distância igual à altura do cilindro.\n\nO ponto de origem de um cilindro faz parte da área de efeito dele.",
+  "chaves": [
+   "cilindro",
+   "cylinder",
+   "área cilíndrica"
+  ]
+ },
+ {
+  "id": 181,
+  "coberto_por": "Áreas de efeito (Areas of Effect)"
+ },
+ {
+  "id": 182,
+  "coberto_por": "Áreas de efeito (Areas of Effect)"
+ },
+ {
+  "id": 183,
+  "coberto_por": "CD das suas magias (Spell Save DC)"
+ },
+ {
+  "id": 184,
+  "coberto_por": "Ataque mágico (Spell Attack)"
+ },
+ {
+  "id": 186,
+  "nome": "Escolas de magia em detalhe (The Schools of Magic)",
+  "tipo": "Regra",
+  "texto": "As academias de magia agrupam as magias em oito categorias, chamadas escolas de magia. Estudiosos, sobretudo magos, aplicam essas categorias a todas as magias, por acreditarem que toda magia funciona essencialmente do mesmo modo, venha ela de estudo rigoroso ou da dádiva de uma divindade.\n\nAs escolas ajudam a descrever as magias; não têm regras próprias, embora algumas regras se refiram a elas.\n\n**Abjuração (Abjuration):** magias de natureza protetora, embora algumas tenham usos agressivos. Criam barreiras mágicas, anulam efeitos nocivos, ferem invasores ou banem criaturas para outros planos de existência.\n\n**Conjuração (Conjuration):** magias que envolvem o transporte de objetos e criaturas de um lugar para outro. Algumas invocam criaturas ou objetos para perto do conjurador; outras permitem que ele se teletransporte. Algumas criam objetos ou efeitos do nada.\n\n**Adivinhação (Divination):** magias que revelam informações, sejam segredos há muito esquecidos, vislumbres do futuro, a localização de coisas escondidas, a verdade por trás de ilusões ou visões de pessoas e lugares distantes.\n\n**Encantamento (Enchantment):** magias que afetam a mente dos outros, influenciando ou controlando o comportamento deles. Podem fazer inimigos verem o conjurador como amigo, forçar criaturas a tomar certa atitude ou até controlar outra criatura como uma marionete.\n\n**Evocação (Evocation):** magias que manipulam energia mágica para produzir um efeito desejado. Algumas criam explosões de fogo ou raios. Outras canalizam energia positiva para curar ferimentos.\n\n**Ilusão (Illusion):** magias que enganam os sentidos ou a mente dos outros. Fazem as pessoas verem coisas que não existem, deixarem de notar coisas que existem, ouvirem ruídos imaginários ou se lembrarem de coisas que nunca aconteceram. Algumas criam imagens ilusórias que qualquer criatura pode ver, mas as mais insidiosas plantam uma imagem diretamente na mente de uma criatura.\n\n**Necromancia (Necromancy):** magias que manipulam as energias da vida e da morte. Podem conceder uma reserva extra de força vital, drenar a energia vital de outra criatura, criar mortos-vivos ou até trazer os mortos de volta à vida. Criar mortos-vivos com magias de necromancia como *animar mortos* (animate dead) não é um ato bom, e só conjuradores malignos usam essas magias com frequência.\n\n**Transmutação (Transmutation):** magias que mudam as propriedades de uma criatura, um objeto ou um ambiente. Podem transformar um inimigo em uma criatura inofensiva, aumentar a força de um aliado, fazer um objeto se mover ao comando do conjurador ou ampliar a capacidade natural de cura de uma criatura para que ela se recupere rápido de ferimentos.",
+  "chaves": [
+   "escolas de magia",
+   "escola de magia",
+   "schools of magic",
+   "abjuração",
+   "evocação",
+   "necromancia",
+   "ilusão"
+  ]
+ },
+ {
+  "id": 187,
+  "nome": "Tabela de câmbio das moedas (Standard Exchange Rates)",
+  "tipo": "Regra",
+  "texto": "Quanto vale uma moeda de cada tipo, convertida nas outras. Siglas: pc = cobre (cp em inglês), pp = prata (sp), pe = electro (ep), po = ouro (gp), pl = platina (pp em inglês).\n\n- **1 de cobre (pc):** 1 pc · 1/10 pp · 1/50 pe · 1/100 po · 1/1.000 pl\n- **1 de prata (pp):** 10 pc · 1 pp · 1/5 pe · 1/10 po · 1/100 pl\n- **1 de electro (pe):** 50 pc · 5 pp · 1 pe · 1/2 po · 1/20 pl\n- **1 de ouro (po):** 100 pc · 10 pp · 2 pe · 1 po · 1/10 pl\n- **1 de platina (pl):** 1.000 pc · 100 pp · 20 pe · 10 po · 1 pl",
+  "chaves": [
+   "câmbio",
+   "converter moedas",
+   "tabela de moedas",
+   "exchange rates",
+   "electro",
+   "platina"
+  ]
+ },
+ {
+  "id": 188,
+  "nome": "Sintonização com itens mágicos (Attunement)",
+  "tipo": "Regra",
+  "texto": "Alguns itens mágicos exigem que a criatura forme um vínculo com eles antes de usar as propriedades mágicas. Esse vínculo se chama sintonização, e certos itens têm um pré-requisito para ela. Se o pré-requisito for uma classe, a criatura precisa ser membro dessa classe para se sintonizar com o item. (Se for uma classe conjuradora, um monstro se qualifica se tiver espaços de magia e usar a lista de magias dessa classe.) Se o pré-requisito for ser conjurador, a criatura se qualifica se puder conjurar pelo menos uma magia usando os próprios traços ou características, sem depender de um item mágico ou algo parecido.\n\n**Sem sintonização.** Sem se sintonizar com um item que exige sintonização, a criatura recebe só os benefícios não mágicos dele, a menos que a descrição diga outra coisa. Por exemplo, um escudo mágico que exige sintonização dá os benefícios de um escudo normal a uma criatura não sintonizada, mas nenhuma das propriedades mágicas.\n\n**Como se sintonizar.** A criatura precisa passar um descanso curto concentrada só naquele item e em contato físico com ele (não pode ser o mesmo descanso curto usado para descobrir as propriedades do item). Essa dedicação pode ser treino com a arma (para uma arma), meditação (para um item maravilhoso) ou outra atividade adequada. Se o descanso curto for interrompido, a tentativa falha. Caso contrário, ao fim do descanso curto, a criatura entende de forma intuitiva como ativar as propriedades mágicas do item, incluindo as palavras de comando necessárias.\n\n**Limites.** Um item só pode estar sintonizado com uma criatura por vez, e uma criatura só pode estar sintonizada com no máximo três itens mágicos por vez. Qualquer tentativa de se sintonizar com um quarto item falha; a criatura precisa antes encerrar a sintonização com algum item. Além disso, uma criatura não pode se sintonizar com mais de uma cópia do mesmo item. Por exemplo, não pode se sintonizar com mais de um *anel de proteção* (ring of protection) por vez.\n\n**Fim da sintonização.** Termina se a criatura deixar de cumprir os pré-requisitos, se o item ficar a mais de 100 pés (30 m) de distância por pelo menos 24 horas, se a criatura morrer ou se outra criatura se sintonizar com o item. A criatura também pode encerrar a sintonização por vontade própria, passando outro descanso curto concentrada no item, a menos que ele seja amaldiçoado.",
+  "chaves": [
+   "sintonização",
+   "sintonizar",
+   "sintonia",
+   "attunement",
+   "item mágico",
+   "limite de itens"
+  ]
+ },
+ {
+  "id": 189,
+  "nome": "Vestir e empunhar itens mágicos (Wearing and Wielding Items)",
+  "tipo": "Regra",
+  "texto": "Usar as propriedades de um item mágico pode exigir vesti-lo ou empunhá-lo. Um item mágico feito para ser vestido precisa ser colocado da forma prevista: botas nos pés, luvas nas mãos, chapéus e elmos na cabeça e anéis no dedo. A armadura mágica precisa ser vestida, o escudo preso ao braço, o manto preso aos ombros. A arma precisa ser segurada.\n\nNa maioria dos casos, um item mágico feito para ser vestido serve em uma criatura de qualquer tamanho ou porte. Muitas roupas mágicas são feitas para se ajustar com facilidade, ou se ajustam magicamente a quem as veste. Existem raras exceções. Se a história der um bom motivo para um item servir só em criaturas de certo tamanho ou forma, o Mestre pode decidir que ele não se ajusta. Por exemplo, uma armadura feita por drow pode servir só em elfos. Anões podem fazer itens que só pessoas com tamanho e forma de anão conseguem usar.\n\nQuando um não humanoide tenta vestir um item, o Mestre decide se ele funciona como previsto. Um anel colocado em um tentáculo pode funcionar, mas uma criatura do povo-serpente com cauda de cobra no lugar das pernas não pode calçar botas.",
+  "chaves": [
+   "vestir item mágico",
+   "empunhar",
+   "tamanho do item mágico",
+   "item serve",
+   "wearing items"
+  ]
+ },
+ {
+  "id": 190,
+  "nome": "Vários itens mágicos do mesmo tipo (Multiple Items of the Same Kind)",
+  "tipo": "Regra",
+  "texto": "O bom senso determina se dá para usar mais de um item mágico de certo tipo. Normalmente, um personagem não pode usar mais de um par de calçados, um par de luvas ou manoplas, um par de braçadeiras, uma armadura, um item de cabeça e um manto. O Mestre pode abrir exceções: um personagem talvez possa usar uma tiara por baixo do elmo, por exemplo, ou sobrepor dois mantos.",
+  "chaves": [
+   "dois mantos",
+   "dois itens iguais",
+   "quantos itens mágicos",
+   "multiple items"
+  ]
+ },
+ {
+  "id": 191,
+  "nome": "Itens mágicos em par (Paired Items)",
+  "tipo": "Regra",
+  "texto": "Itens que vêm em par, como botas, braçadeiras, manoplas e luvas, só dão os benefícios se as duas peças do par estiverem vestidas. Por exemplo, um personagem que usa uma bota de caminhar e saltar (boot of striding and springing) em um pé e uma bota élfica (boot of elvenkind) no outro não recebe o benefício de nenhuma das duas.",
+  "chaves": [
+   "par de botas",
+   "par de luvas",
+   "itens em par",
+   "paired items"
+  ]
+ },
+ {
+  "id": 192,
+  "nome": "Ativar um item mágico (Activating an Item)",
+  "tipo": "Regra",
+  "texto": "Ativar alguns itens mágicos exige que o usuário faça algo especial, como segurar o item e dizer uma palavra de comando. A descrição de cada categoria ou de cada item detalha como ele é ativado. Certos itens usam as regras de palavra de comando, consumíveis, magias em itens e cargas (veja as páginas próprias).\n\nSe um item exige uma ação para ser ativado, essa ação não faz parte da ação Usar um Objeto. Por isso, uma característica como Mãos Rápidas (Fast Hands), do ladino, não pode ser usada para ativar o item.",
+  "chaves": [
+   "ativar item mágico",
+   "usar item mágico",
+   "ação para item mágico",
+   "mãos rápidas",
+   "activating an item"
+  ]
+ },
+ {
+  "id": 193,
+  "nome": "Palavra de comando de item mágico (Command Word)",
+  "tipo": "Regra",
+  "texto": "Uma palavra de comando é uma palavra ou frase que precisa ser dita para um item funcionar. Um item mágico que exige palavra de comando não pode ser ativado em uma área onde o som é impedido, como na área da magia *silêncio* (silence).",
+  "chaves": [
+   "palavra de comando",
+   "command word",
+   "ativar item",
+   "silêncio"
+  ]
+ },
+ {
+  "id": 194,
+  "nome": "Itens mágicos consumíveis (Consumables)",
+  "tipo": "Regra",
+  "texto": "Alguns itens se gastam quando são ativados. Uma poção ou um elixir precisa ser engolido; um óleo precisa ser aplicado ao corpo. A escrita some do pergaminho quando ele é lido. Depois de usado, um item consumível perde a magia.",
+  "chaves": [
+   "consumível",
+   "poção",
+   "elixir",
+   "pergaminho",
+   "óleo",
+   "consumable"
+  ]
+ },
+ {
+  "id": 195,
+  "nome": "Magias conjuradas por itens mágicos (Spells from Magic Items)",
+  "tipo": "Regra",
+  "texto": "Alguns itens mágicos permitem que o usuário conjure uma magia a partir do item. A magia é conjurada no nível mais baixo possível, não gasta nenhum espaço de magia do usuário e não exige componentes, a menos que a descrição do item diga outra coisa. A magia usa o tempo de conjuração, o alcance e a duração normais, e o usuário do item precisa se concentrar se a magia exigir concentração. Muitos itens, como poções, dispensam a conjuração e dão direto os efeitos da magia, com a duração normal. Certos itens são exceções a essas regras e mudam o tempo de conjuração, a duração ou outras partes da magia.\n\nUm item mágico, como certos cajados, pode exigir que você use o seu próprio atributo de conjuração ao conjurar uma magia pelo item. Se você tiver mais de um atributo de conjuração, escolhe qual usar com o item. Se não tiver nenhum (talvez você seja um ladino com a característica Usar Dispositivo Mágico, Use Magic Device), o seu modificador de atributo de conjuração é +0 para o item, e o seu bônus de proficiência se aplica.",
+  "chaves": [
+   "magia de item",
+   "conjurar pelo item",
+   "cajado",
+   "varinha",
+   "item mágico com magia",
+   "spells from items"
+  ]
+ },
+ {
+  "id": 196,
+  "nome": "Cargas de itens mágicos (Charges)",
+  "tipo": "Regra",
+  "texto": "Alguns itens mágicos têm cargas que precisam ser gastas para ativar as propriedades deles. O número de cargas restantes é revelado quando a magia *identificar* (identify) é conjurada no item e também quando uma criatura se sintoniza com ele. Além disso, quando um item recupera cargas, a criatura sintonizada com ele fica sabendo quantas foram recuperadas.",
+  "chaves": [
+   "cargas",
+   "carga",
+   "recuperar cargas",
+   "charges"
+  ]
+ },
+ {
+  "id": 837,
+  "coberto_por": "Anão (Dwarf)"
+ },
+ {
+  "id": 838,
+  "coberto_por": "Anão (Dwarf)"
+ },
+ {
+  "id": 839,
+  "coberto_por": "Anão (Dwarf)"
+ },
+ {
+  "id": 840,
+  "coberto_por": "Anão (Dwarf)"
+ },
+ {
+  "id": 841,
+  "coberto_por": "Anão (Dwarf)"
+ },
+ {
+  "id": 842,
+  "coberto_por": "Elfo (Elf)"
+ },
+ {
+  "id": 843,
+  "coberto_por": "Elfo (Elf)"
+ },
+ {
+  "id": 844,
+  "nome": "Transe do elfo (Trance)",
+  "tipo": "Traço: Elfo",
+  "texto": "Elfos não precisam dormir. Em vez disso, meditam profundamente, permanecendo semiconscientes, por 4 horas por dia. (A palavra em Comum para essa meditação é \"transe\".) Enquanto medita, você pode sonhar, de certo modo; esses sonhos são, na verdade, exercícios mentais que se tornaram reflexos após anos de prática. Depois de descansar assim, você recebe o mesmo benefício que um humano recebe de 8 horas de sono.",
+  "chaves": [
+   "transe",
+   "trance",
+   "elfo dormir",
+   "meditar",
+   "sono do elfo"
+  ]
+ },
+ {
+  "id": 845,
+  "coberto_por": "Elfo (Elf)"
+ },
+ {
+  "id": 846,
+  "coberto_por": "Elfo (Elf)"
+ },
+ {
+  "id": 847,
+  "coberto_por": "Elfo (Elf)"
+ },
+ {
+  "id": 849,
+  "coberto_por": "Pequenino (Halfling)"
+ },
+ {
+  "id": 850,
+  "coberto_por": "Pequenino (Halfling)"
+ },
+ {
+  "id": 851,
+  "coberto_por": "Pequenino (Halfling)"
+ },
+ {
+  "id": 852,
+  "coberto_por": "Draconato (Dragonborn)"
+ },
+ {
+  "id": 853,
+  "coberto_por": "Draconato (Dragonborn)"
+ },
+ {
+  "id": 854,
+  "coberto_por": "Draconato (Dragonborn)"
+ },
+ {
+  "id": 855,
+  "coberto_por": "Draconato (Dragonborn)"
+ },
+ {
+  "id": 856,
+  "coberto_por": "Draconato (Dragonborn)"
+ },
+ {
+  "id": 857,
+  "coberto_por": "Draconato (Dragonborn)"
+ },
+ {
+  "id": 858,
+  "coberto_por": "Draconato (Dragonborn)"
+ },
+ {
+  "id": 859,
+  "coberto_por": "Draconato (Dragonborn)"
+ },
+ {
+  "id": 860,
+  "coberto_por": "Draconato (Dragonborn)"
+ },
+ {
+  "id": 861,
+  "coberto_por": "Draconato (Dragonborn)"
+ },
+ {
+  "id": 862,
+  "coberto_por": "Draconato (Dragonborn)"
+ },
+ {
+  "id": 863,
+  "coberto_por": "Draconato (Dragonborn)"
+ },
+ {
+  "id": 864,
+  "coberto_por": "Draconato (Dragonborn)"
+ },
+ {
+  "id": 865,
+  "coberto_por": "Gnomo (Gnome)"
+ },
+ {
+  "id": 866,
+  "coberto_por": "Gnomo (Gnome)"
+ },
+ {
+  "id": 867,
+  "nome": "Engenhoqueiro (Tinker)",
+  "tipo": "Traço: Gnomo das rochas",
+  "texto": "Você tem proficiência com ferramentas de artesão (ferramentas de funileiro, tinker's tools). Usando essas ferramentas, você pode gastar 1 hora e 10 po em materiais para construir um aparelho mecânico Miúdo (CA 5, 1 PV). O aparelho para de funcionar depois de 24 horas (a menos que você gaste 1 hora consertando-o para mantê-lo funcionando) ou quando você usa a sua ação para desmontá-lo; nesse momento, você pode recuperar os materiais usados para criá-lo. Você pode ter até três desses aparelhos ativos ao mesmo tempo.\n\nAo criar um aparelho, escolha uma das opções:\n\n- **Brinquedo mecânico (Clockwork Toy):** um animal, monstro ou pessoa de corda, como um sapo, rato, pássaro, dragão ou soldado. Quando colocado no chão, ele anda 5 pés (1,5 m) em cada um dos seus turnos, em uma direção aleatória. Faz os ruídos próprios da criatura que representa.\n- **Acendedor (Fire Starter):** produz uma chama em miniatura, que você pode usar para acender uma vela, uma tocha ou uma fogueira. Usar o aparelho exige a sua ação.\n- **Caixa de música (Music Box):** quando aberta, toca uma única canção em volume moderado. Ela para de tocar quando chega ao fim da canção ou quando é fechada.",
+  "chaves": [
+   "engenhoqueiro",
+   "tinker",
+   "funileiro",
+   "brinquedo mecânico",
+   "caixa de música",
+   "acendedor",
+   "gnomo das rochas"
+  ]
+ },
+ {
+  "id": 868,
+  "coberto_por": "Meio-Elfo (Half-Elf)"
+ },
+ {
+  "id": 869,
+  "coberto_por": "Meio-Orc (Half-Orc)"
+ },
+ {
+  "id": 870,
+  "coberto_por": "Meio-Orc (Half-Orc)"
+ },
+ {
+  "id": 871,
+  "coberto_por": "Meio-Orc (Half-Orc)"
+ },
+ {
+  "id": 872,
+  "coberto_por": "Tiefling (Tiefling)"
+ },
+ {
+  "id": 873,
+  "coberto_por": "Tiefling (Tiefling)"
+ }
+]

@@ -1,0 +1,1499 @@
+[
+ {
+  "id": 540,
+  "nome": "Conjuração do Bardo (Bard Spellcasting)",
+  "tipo": "Bardo 1",
+  "texto": "Você aprendeu a desembaraçar e remodelar o tecido da realidade em harmonia com os seus desejos e a sua música. As suas magias fazem parte do seu vasto repertório: uma magia que você consegue afinar para cada situação.\n\n__Como funciona__\n- **Atributo de conjuração:** Carisma. CD das magias = 8 + bônus de proficiência + modificador de Carisma. Ataque mágico = bônus de proficiência + modificador de Carisma.\n- **No 1º nível:** você conhece 2 truques e 4 magias de 1º nível da lista de Bardo. Aprende mais conforme a tabela da classe.\n- **Trocar magia:** ao subir um nível de Bardo, você pode trocar uma magia conhecida por outra da lista de Bardo, de um nível para o qual tenha espaços.\n- **Espaços de magia:** voltam todos no descanso longo.\n- **Rituais:** você pode conjurar como ritual uma magia de Bardo que conheça e que tenha a marca de ritual.\n- **Foco:** um instrumento musical.",
+  "chaves": [
+   "conjuração do bardo",
+   "magias do bardo",
+   "bard spellcasting",
+   "cd de magia do bardo",
+   "truques do bardo"
+  ]
+ },
+ {
+  "id": 541,
+  "nome": "Inspiração de Bardo d6 (Bardic Inspiration, d6)",
+  "tipo": "Bardo 1",
+  "texto": "Você pode inspirar os outros com palavras ou música emocionantes. Para isso, use uma ação bônus no seu turno e escolha uma criatura, que não seja você, a até 60 pés (18 m) e que possa ouvir você. Essa criatura ganha um dado de Inspiração de Bardo, um d6.\n\nUma vez, nos 10 minutos seguintes, a criatura pode rolar o dado e somar o resultado a um teste de atributo, uma jogada de ataque ou um teste de resistência que ela fizer. Ela pode esperar até depois de rolar o d20 para decidir usar o dado de Inspiração de Bardo, mas precisa decidir antes de o Mestre dizer se a jogada teve sucesso ou falhou. Depois de rolado, o dado é perdido. Uma criatura só pode ter um dado de Inspiração de Bardo por vez.\n\nVocê pode usar esta característica um número de vezes igual ao seu modificador de Carisma (mínimo de uma vez). Você recupera todos os usos gastos ao terminar um descanso longo.\n\nO seu dado de Inspiração de Bardo muda em certos níveis desta classe: vira d8 no 5º nível, d10 no 10º nível e d12 no 15º nível.",
+  "chaves": [
+   "inspiração de bardo",
+   "inspiração bárdica",
+   "bardic inspiration",
+   "dado de inspiração",
+   "inspiração d6"
+  ]
+ },
+ {
+  "id": 542,
+  "nome": "Pau para Toda Obra (Jack of All Trades)",
+  "tipo": "Bardo 2",
+  "texto": "A partir do 2º nível, você pode somar metade do seu bônus de proficiência, arredondada para baixo, a qualquer teste de atributo que fizer e que ainda não inclua o seu bônus de proficiência.",
+  "chaves": [
+   "pau para toda obra",
+   "faz-tudo",
+   "versatilidade",
+   "jack of all trades",
+   "metade da proficiência bardo"
+  ]
+ },
+ {
+  "id": 543,
+  "nome": "Canção de Descanso d6 (Song of Rest, d6)",
+  "tipo": "Bardo 2",
+  "texto": "⚠️ **Correção oficial (errata):** o bônus vale para quem recupera pontos de vida **gastando um ou mais Dados de Vida** no fim do descanso curto. A impressão antiga não exigia gastar Dados de Vida.\n\nA partir do 2º nível, você pode usar música ou oratória reconfortante para ajudar a revitalizar os seus aliados feridos durante um descanso curto. Se você ou criaturas amigáveis que possam ouvir a sua apresentação recuperarem pontos de vida no fim do descanso curto gastando um ou mais Dados de Vida, cada uma dessas criaturas recupera 1d6 pontos de vida extras.\n\nOs pontos de vida extras aumentam em certos níveis desta classe: para 1d8 no 9º nível, para 1d10 no 13º nível e para 1d12 no 17º nível.",
+  "chaves": [
+   "canção de descanso",
+   "canção do descanso",
+   "song of rest",
+   "cura no descanso curto bardo"
+  ]
+ },
+ {
+  "id": 544,
+  "nome": "Colégio de Bardo (Bard College)",
+  "tipo": "Bardo 3",
+  "texto": "No 3º nível, você se aprofunda nas técnicas avançadas de um colégio de bardo à sua escolha, como o Colégio do Conhecimento (College of Lore). A sua escolha concede características no 3º nível e de novo no 6º e no 14º nível.",
+  "chaves": [
+   "colégio de bardo",
+   "subclasse de bardo",
+   "bard college",
+   "colégio do conhecimento",
+   "college of lore"
+  ]
+ },
+ {
+  "id": 545,
+  "nome": "Proficiências Bônus do Colégio do Conhecimento (College of Lore Bonus Proficiencies)",
+  "tipo": "Bardo 3",
+  "texto": "Ao entrar no Colégio do Conhecimento (College of Lore), no 3º nível, você ganha proficiência em três perícias à sua escolha.",
+  "chaves": [
+   "proficiências bônus bardo",
+   "proficiências adicionais",
+   "bonus proficiencies",
+   "três perícias bardo",
+   "colégio do conhecimento"
+  ]
+ },
+ {
+  "id": 546,
+  "nome": "Palavras Cortantes (Cutting Words)",
+  "tipo": "Bardo 3",
+  "texto": "Também no 3º nível, você aprende a usar a sua astúcia para distrair, confundir e minar de outras formas a confiança e a competência dos outros.\n\nQuando uma criatura que você possa ver, a até 60 pés (18 m) de você, fizer uma jogada de ataque, um teste de atributo ou uma jogada de dano, você pode usar a sua reação para gastar um dos seus usos de Inspiração de Bardo: role um dado de Inspiração de Bardo e subtraia o resultado da jogada da criatura.\n\nVocê pode escolher usar esta característica depois que a criatura fizer a jogada, mas antes de o Mestre determinar se a jogada de ataque ou o teste de atributo teve sucesso ou falhou, ou antes de a criatura causar o dano. A criatura é imune se não puder ouvir você ou se for imune a ser enfeitiçada.",
+  "chaves": [
+   "palavras cortantes",
+   "palavras de interrupção",
+   "cutting words",
+   "diminuir ataque do inimigo bardo",
+   "colégio do conhecimento"
+  ]
+ },
+ {
+  "id": 547,
+  "nome": "Especialização do Bardo (Bard Expertise)",
+  "tipo": "Bardo 3",
+  "texto": "No 3º nível, escolha duas das perícias em que você é proficiente. O seu bônus de proficiência é dobrado em qualquer teste de atributo que você fizer usando uma dessas proficiências escolhidas. No 10º nível, você pode escolher mais duas perícias em que seja proficiente para receber esse benefício.",
+  "chaves": [
+   "especialização do bardo",
+   "aptidão",
+   "bard expertise",
+   "dobrar proficiência bardo"
+  ]
+ },
+ {
+  "id": 549,
+  "nome": "Inspiração de Bardo d8 (Bardic Inspiration, d8)",
+  "tipo": "Bardo 5",
+  "texto": "**A partir do 5º nível de Bardo, o seu dado de Inspiração de Bardo é um d8** (no texto abaixo, o d6 é o dado inicial).\n\nVocê pode inspirar os outros com palavras ou música emocionantes. Para isso, use uma ação bônus no seu turno e escolha uma criatura, que não seja você, a até 60 pés (18 m) e que possa ouvir você. Essa criatura ganha um dado de Inspiração de Bardo, um d6.\n\nUma vez, nos 10 minutos seguintes, a criatura pode rolar o dado e somar o resultado a um teste de atributo, uma jogada de ataque ou um teste de resistência que ela fizer. Ela pode esperar até depois de rolar o d20 para decidir usar o dado de Inspiração de Bardo, mas precisa decidir antes de o Mestre dizer se a jogada teve sucesso ou falhou. Depois de rolado, o dado é perdido. Uma criatura só pode ter um dado de Inspiração de Bardo por vez.\n\nVocê pode usar esta característica um número de vezes igual ao seu modificador de Carisma (mínimo de uma vez). Você recupera todos os usos gastos ao terminar um descanso longo.\n\nO seu dado de Inspiração de Bardo muda em certos níveis desta classe: vira d8 no 5º nível, d10 no 10º nível e d12 no 15º nível.",
+  "chaves": [
+   "inspiração de bardo d8",
+   "inspiração bárdica d8",
+   "bardic inspiration d8",
+   "dado de inspiração nível 5"
+  ]
+ },
+ {
+  "id": 550,
+  "nome": "Fonte de Inspiração (Font of Inspiration)",
+  "tipo": "Bardo 5",
+  "texto": "A partir do momento em que chega ao 5º nível, você recupera todos os usos gastos de Inspiração de Bardo ao terminar um descanso curto ou longo.",
+  "chaves": [
+   "fonte de inspiração",
+   "font of inspiration",
+   "recuperar inspiração de bardo",
+   "inspiração no descanso curto"
+  ]
+ },
+ {
+  "id": 551,
+  "nome": "Contraencanto (Countercharm)",
+  "tipo": "Bardo 6",
+  "texto": "No 6º nível, você ganha a capacidade de usar notas musicais ou palavras de poder para atrapalhar efeitos que influenciam a mente. Com uma ação, você pode começar uma apresentação que dura até o fim do seu próximo turno. Durante esse tempo, você e todas as criaturas amigáveis a até 30 pés (9 m) de você têm vantagem em testes de resistência contra ficar amedrontado ou enfeitiçado. A criatura precisa poder ouvir você para receber esse benefício. A apresentação termina antes se você ficar incapacitado ou silenciado, ou se você a encerrar por vontade própria (sem gastar ação).",
+  "chaves": [
+   "contraencanto",
+   "contra-encantamento",
+   "countercharm",
+   "vantagem contra medo bardo",
+   "proteger de enfeitiçar"
+  ]
+ },
+ {
+  "id": 552,
+  "nome": "Colégio de Bardo: característica do 6º nível (Bard College feature)",
+  "tipo": "Bardo 6",
+  "texto": "No 3º nível, você se aprofunda nas técnicas avançadas de um colégio de bardo à sua escolha, como o Colégio do Conhecimento (College of Lore). A sua escolha concede características no 3º nível e de novo no 6º e no 14º nível.\n\n**No 6º nível, você recebe a característica do colégio que escolheu.** No Colégio do Conhecimento, é Segredos Mágicos Adicionais (Additional Magical Secrets).",
+  "chaves": [
+   "colégio de bardo nível 6",
+   "bard college feature",
+   "característica do colégio",
+   "subclasse de bardo nível 6"
+  ]
+ },
+ {
+  "id": 553,
+  "nome": "Segredos Mágicos Adicionais (Additional Magical Secrets)",
+  "tipo": "Bardo 6",
+  "texto": "No 6º nível, você aprende duas magias à sua escolha de qualquer classe. Cada magia escolhida precisa ser de um nível que você possa conjurar, como mostra a tabela do Bardo, ou um truque. As magias escolhidas contam como magias de Bardo para você, mas não contam no número de magias de Bardo que você conhece.",
+  "chaves": [
+   "segredos mágicos adicionais",
+   "additional magical secrets",
+   "magias de outra classe bardo",
+   "colégio do conhecimento nível 6"
+  ]
+ },
+ {
+  "id": 554,
+  "nome": "Canção de Descanso d8 (Song of Rest, d8)",
+  "tipo": "Bardo 9",
+  "texto": "⚠️ **Correção oficial (errata):** o bônus vale para quem recupera pontos de vida **gastando um ou mais Dados de Vida** no fim do descanso curto. A impressão antiga não exigia gastar Dados de Vida.\n\n**A partir do 9º nível de Bardo, a cura extra é de 1d8** (no texto abaixo, 1d6 é o valor inicial).\n\nA partir do 2º nível, você pode usar música ou oratória reconfortante para ajudar a revitalizar os seus aliados feridos durante um descanso curto. Se você ou criaturas amigáveis que possam ouvir a sua apresentação recuperarem pontos de vida no fim do descanso curto gastando um ou mais Dados de Vida, cada uma dessas criaturas recupera 1d6 pontos de vida extras.\n\nOs pontos de vida extras aumentam em certos níveis desta classe: para 1d8 no 9º nível, para 1d10 no 13º nível e para 1d12 no 17º nível.",
+  "chaves": [
+   "canção de descanso d8",
+   "canção do descanso d8",
+   "song of rest d8",
+   "canção de descanso nível 9"
+  ]
+ },
+ {
+  "id": 555,
+  "nome": "Inspiração de Bardo d10 (Bardic Inspiration, d10)",
+  "tipo": "Bardo 10",
+  "texto": "**A partir do 10º nível de Bardo, o seu dado de Inspiração de Bardo é um d10** (no texto abaixo, o d6 é o dado inicial).\n\nVocê pode inspirar os outros com palavras ou música emocionantes. Para isso, use uma ação bônus no seu turno e escolha uma criatura, que não seja você, a até 60 pés (18 m) e que possa ouvir você. Essa criatura ganha um dado de Inspiração de Bardo, um d6.\n\nUma vez, nos 10 minutos seguintes, a criatura pode rolar o dado e somar o resultado a um teste de atributo, uma jogada de ataque ou um teste de resistência que ela fizer. Ela pode esperar até depois de rolar o d20 para decidir usar o dado de Inspiração de Bardo, mas precisa decidir antes de o Mestre dizer se a jogada teve sucesso ou falhou. Depois de rolado, o dado é perdido. Uma criatura só pode ter um dado de Inspiração de Bardo por vez.\n\nVocê pode usar esta característica um número de vezes igual ao seu modificador de Carisma (mínimo de uma vez). Você recupera todos os usos gastos ao terminar um descanso longo.\n\nO seu dado de Inspiração de Bardo muda em certos níveis desta classe: vira d8 no 5º nível, d10 no 10º nível e d12 no 15º nível.",
+  "chaves": [
+   "inspiração de bardo d10",
+   "inspiração bárdica d10",
+   "bardic inspiration d10",
+   "dado de inspiração nível 10"
+  ]
+ },
+ {
+  "id": 556,
+  "nome": "Segredos Mágicos (Magical Secrets)",
+  "tipo": "Bardo 10",
+  "texto": "Ao chegar ao 10º nível, você já saqueou conhecimento mágico de uma ampla gama de disciplinas. Escolha duas magias de quaisquer classes, inclusive desta (podem ser de classes diferentes). Cada magia escolhida precisa ser de um nível que você possa conjurar, como mostra a tabela do Bardo, ou um truque.\n\nAs magias escolhidas contam como magias de Bardo para você e já estão incluídas no número da coluna Magias Conhecidas da tabela do Bardo.\n\nVocê aprende mais duas magias de quaisquer classes no 14º nível e de novo no 18º nível.",
+  "chaves": [
+   "segredos mágicos",
+   "magical secrets",
+   "magias de outra classe bardo",
+   "bardo nível 10"
+  ]
+ },
+ {
+  "id": 557,
+  "nome": "Canção de Descanso d10 (Song of Rest, d10)",
+  "tipo": "Bardo 13",
+  "texto": "⚠️ **Correção oficial (errata):** o bônus vale para quem recupera pontos de vida **gastando um ou mais Dados de Vida** no fim do descanso curto. A impressão antiga não exigia gastar Dados de Vida.\n\n**A partir do 13º nível de Bardo, a cura extra é de 1d10** (no texto abaixo, 1d6 é o valor inicial).\n\nA partir do 2º nível, você pode usar música ou oratória reconfortante para ajudar a revitalizar os seus aliados feridos durante um descanso curto. Se você ou criaturas amigáveis que possam ouvir a sua apresentação recuperarem pontos de vida no fim do descanso curto gastando um ou mais Dados de Vida, cada uma dessas criaturas recupera 1d6 pontos de vida extras.\n\nOs pontos de vida extras aumentam em certos níveis desta classe: para 1d8 no 9º nível, para 1d10 no 13º nível e para 1d12 no 17º nível.",
+  "chaves": [
+   "canção de descanso d10",
+   "canção do descanso d10",
+   "song of rest d10",
+   "canção de descanso nível 13"
+  ]
+ },
+ {
+  "id": 558,
+  "nome": "Perícia Inigualável (Peerless Skill)",
+  "tipo": "Bardo 14",
+  "texto": "A partir do 14º nível, quando você fizer um teste de atributo, pode gastar um uso de Inspiração de Bardo. Role um dado de Inspiração de Bardo e some o resultado ao seu teste de atributo. Você pode escolher fazer isso depois de rolar o dado do teste de atributo, mas antes de o Mestre dizer se você teve sucesso ou falhou.",
+  "chaves": [
+   "perícia inigualável",
+   "habilidade incomparável",
+   "peerless skill",
+   "usar inspiração em si mesmo",
+   "colégio do conhecimento nível 14"
+  ]
+ },
+ {
+  "id": 559,
+  "nome": "Inspiração de Bardo d12 (Bardic Inspiration, d12)",
+  "tipo": "Bardo 15",
+  "texto": "**A partir do 15º nível de Bardo, o seu dado de Inspiração de Bardo é um d12** (no texto abaixo, o d6 é o dado inicial).\n\nVocê pode inspirar os outros com palavras ou música emocionantes. Para isso, use uma ação bônus no seu turno e escolha uma criatura, que não seja você, a até 60 pés (18 m) e que possa ouvir você. Essa criatura ganha um dado de Inspiração de Bardo, um d6.\n\nUma vez, nos 10 minutos seguintes, a criatura pode rolar o dado e somar o resultado a um teste de atributo, uma jogada de ataque ou um teste de resistência que ela fizer. Ela pode esperar até depois de rolar o d20 para decidir usar o dado de Inspiração de Bardo, mas precisa decidir antes de o Mestre dizer se a jogada teve sucesso ou falhou. Depois de rolado, o dado é perdido. Uma criatura só pode ter um dado de Inspiração de Bardo por vez.\n\nVocê pode usar esta característica um número de vezes igual ao seu modificador de Carisma (mínimo de uma vez). Você recupera todos os usos gastos ao terminar um descanso longo.\n\nO seu dado de Inspiração de Bardo muda em certos níveis desta classe: vira d8 no 5º nível, d10 no 10º nível e d12 no 15º nível.",
+  "chaves": [
+   "inspiração de bardo d12",
+   "inspiração bárdica d12",
+   "bardic inspiration d12",
+   "dado de inspiração nível 15"
+  ]
+ },
+ {
+  "id": 560,
+  "nome": "Canção de Descanso d12 (Song of Rest, d12)",
+  "tipo": "Bardo 17",
+  "texto": "⚠️ **Correção oficial (errata):** o bônus vale para quem recupera pontos de vida **gastando um ou mais Dados de Vida** no fim do descanso curto. A impressão antiga não exigia gastar Dados de Vida.\n\n**A partir do 17º nível de Bardo, a cura extra é de 1d12** (no texto abaixo, 1d6 é o valor inicial).\n\nA partir do 2º nível, você pode usar música ou oratória reconfortante para ajudar a revitalizar os seus aliados feridos durante um descanso curto. Se você ou criaturas amigáveis que possam ouvir a sua apresentação recuperarem pontos de vida no fim do descanso curto gastando um ou mais Dados de Vida, cada uma dessas criaturas recupera 1d6 pontos de vida extras.\n\nOs pontos de vida extras aumentam em certos níveis desta classe: para 1d8 no 9º nível, para 1d10 no 13º nível e para 1d12 no 17º nível.",
+  "chaves": [
+   "canção de descanso d12",
+   "canção do descanso d12",
+   "song of rest d12",
+   "canção de descanso nível 17"
+  ]
+ },
+ {
+  "id": 561,
+  "nome": "Inspiração Superior (Superior Inspiration)",
+  "tipo": "Bardo 20",
+  "texto": "No 20º nível, quando você rolar iniciativa e não tiver mais nenhum uso de Inspiração de Bardo, recupera um uso.",
+  "chaves": [
+   "inspiração superior",
+   "superior inspiration",
+   "bardo nível 20"
+  ]
+ },
+ {
+  "id": 562,
+  "nome": "Conjuração do Clérigo (Cleric Spellcasting)",
+  "tipo": "Clérigo 1",
+  "texto": "Como um canal do poder divino, você pode conjurar magias de Clérigo.\n\n__Como funciona__\n- **Atributo de conjuração:** Sabedoria. CD das magias = 8 + bônus de proficiência + modificador de Sabedoria. Ataque mágico = bônus de proficiência + modificador de Sabedoria.\n- **Truques:** você conhece 3 no 1º nível e aprende mais conforme a tabela da classe.\n- **Magias preparadas:** modificador de Sabedoria + nível de Clérigo (mínimo de uma magia), escolhidas da lista de Clérigo, de níveis para os quais você tenha espaços. Conjurar uma magia não a tira da lista de preparadas.\n- **Trocar a lista:** ao terminar um descanso longo, com oração e meditação: pelo menos 1 minuto por nível de magia, para cada magia da lista.\n- **Espaços de magia:** voltam todos no descanso longo.\n- **Rituais:** você pode conjurar como ritual uma magia de Clérigo que esteja preparada e que tenha a marca de ritual.\n- **Foco:** um símbolo sagrado.",
+  "chaves": [
+   "conjuração do clérigo",
+   "magias do clérigo",
+   "cleric spellcasting",
+   "magias preparadas clérigo",
+   "cd de magia do clérigo"
+  ]
+ },
+ {
+  "id": 563,
+  "nome": "Domínio Divino (Divine Domain)",
+  "tipo": "Clérigo 1",
+  "texto": "Escolha um domínio ligado à sua divindade: Conhecimento, Vida, Luz, Natureza, Tempestade, Trapaça ou Guerra, por exemplo. O SRD (o documento de regras de licença aberta) só detalha o domínio da Vida. Os outros domínios estão nos livros oficiais ou em produtos de outras editoras.\n\nO seu domínio concede magias de domínio e outras características quando você o escolhe, no 1º nível. Ele também dá outras formas de usar Canalizar Divindade quando você ganha essa característica, no 2º nível, e benefícios adicionais no 6º, no 8º e no 17º nível.",
+  "chaves": [
+   "domínio divino",
+   "divine domain",
+   "subclasse de clérigo",
+   "domínio da vida",
+   "domínios do clérigo"
+  ]
+ },
+ {
+  "id": 564,
+  "nome": "Magias de Domínio (Domain Spells)",
+  "tipo": "Clérigo 1",
+  "texto": "Cada domínio tem uma lista de magias, as magias de domínio, que você ganha nos níveis de Clérigo indicados na descrição do domínio. Depois que você ganha uma magia de domínio, ela está sempre preparada e não conta no número de magias que você pode preparar por dia.\n\nSe você tiver uma magia de domínio que não aparece na lista de magias de Clérigo, ela ainda assim é uma magia de Clérigo para você.",
+  "chaves": [
+   "magias de domínio",
+   "domain spells",
+   "magias sempre preparadas clérigo",
+   "lista do domínio"
+  ]
+ },
+ {
+  "id": 565,
+  "nome": "Proficiência Bônus do Domínio da Vida (Life Domain Bonus Proficiency)",
+  "tipo": "Clérigo 1",
+  "texto": "Ao escolher este domínio, no 1º nível, você ganha proficiência com armaduras pesadas.",
+  "chaves": [
+   "proficiência bônus clérigo",
+   "bonus proficiency",
+   "armadura pesada clérigo",
+   "domínio da vida"
+  ]
+ },
+ {
+  "id": 566,
+  "nome": "Discípulo da Vida (Disciple of Life)",
+  "tipo": "Clérigo 1",
+  "texto": "Também a partir do 1º nível, as suas magias de cura são mais eficazes. Sempre que você usar uma magia de 1º nível ou superior para restaurar pontos de vida de uma criatura, ela recupera pontos de vida adicionais iguais a 2 + o nível da magia.",
+  "chaves": [
+   "discípulo da vida",
+   "disciple of life",
+   "cura extra clérigo",
+   "domínio da vida"
+  ]
+ },
+ {
+  "id": 567,
+  "nome": "Canalizar Divindade do Clérigo, 1 uso (Cleric Channel Divinity, 1/rest)",
+  "tipo": "Clérigo 2",
+  "texto": "No 2º nível, você ganha a capacidade de canalizar energia divina diretamente da sua divindade e de usá-la para alimentar efeitos mágicos. Você começa com dois desses efeitos: Expulsar Mortos-Vivos (Turn Undead) e um efeito determinado pelo seu domínio. Alguns domínios concedem efeitos adicionais conforme você sobe de nível, como indica a descrição do domínio.\n\nQuando usa Canalizar Divindade, você escolhe qual efeito criar. Depois, precisa terminar um descanso curto ou longo para usar Canalizar Divindade de novo.\n\nAlguns efeitos de Canalizar Divindade exigem testes de resistência. Quando você usa um efeito assim desta classe, a CD é igual à CD das suas magias de Clérigo.\n\nA partir do 6º nível, você pode usar Canalizar Divindade duas vezes entre descansos e, a partir do 18º nível, três vezes entre descansos. Ao terminar um descanso curto ou longo, você recupera os usos gastos.",
+  "chaves": [
+   "canalizar divindade do clérigo",
+   "canalizar divindade",
+   "channel divinity",
+   "usos de canalizar divindade",
+   "channel divinity cleric"
+  ]
+ },
+ {
+  "id": 568,
+  "nome": "Canalizar Divindade: Expulsar Mortos-Vivos (Channel Divinity: Turn Undead)",
+  "tipo": "Clérigo 2",
+  "texto": "Com uma ação, você ergue o seu símbolo sagrado e diz uma prece de repreensão aos mortos-vivos. Cada morto-vivo que possa ver ou ouvir você, a até 30 pés (9 m) de você, precisa fazer um teste de resistência de Sabedoria. Se falhar, a criatura fica expulsa por 1 minuto ou até sofrer qualquer dano.\n\nUma criatura expulsa precisa gastar os turnos dela tentando se afastar o máximo possível de você e não pode se mover por vontade própria para um espaço a até 30 pés (9 m) de você. Ela também não pode usar reações. Como ação, só pode usar Disparada (Dash) ou tentar escapar de um efeito que a impeça de se mover. Se não houver para onde ir, a criatura pode usar a ação Esquivar (Dodge).",
+  "chaves": [
+   "expulsar mortos-vivos",
+   "afastar mortos-vivos",
+   "turn undead",
+   "canalizar divindade expulsar",
+   "espantar mortos-vivos"
+  ]
+ },
+ {
+  "id": 569,
+  "nome": "Domínio Divino: característica do 2º nível (Divine Domain feature)",
+  "tipo": "Clérigo 2",
+  "texto": "**No 2º nível, você recebe a opção de Canalizar Divindade do seu domínio.** No domínio da Vida, é Preservar a Vida (Preserve Life).\n\nEscolha um domínio ligado à sua divindade: Conhecimento, Vida, Luz, Natureza, Tempestade, Trapaça ou Guerra, por exemplo. O SRD (o documento de regras de licença aberta) só detalha o domínio da Vida. Os outros domínios estão nos livros oficiais ou em produtos de outras editoras.\n\nO seu domínio concede magias de domínio e outras características quando você o escolhe, no 1º nível. Ele também dá outras formas de usar Canalizar Divindade quando você ganha essa característica, no 2º nível, e benefícios adicionais no 6º, no 8º e no 17º nível.",
+  "chaves": [
+   "domínio divino nível 2",
+   "divine domain feature",
+   "característica do domínio",
+   "canalizar divindade do domínio"
+  ]
+ },
+ {
+  "id": 570,
+  "nome": "Canalizar Divindade: Preservar a Vida (Channel Divinity: Preserve Life)",
+  "tipo": "Clérigo 2",
+  "texto": "A partir do 2º nível, você pode usar Canalizar Divindade para curar quem está gravemente ferido.\n\nCom uma ação, você ergue o seu símbolo sagrado e evoca energia de cura capaz de restaurar um número de pontos de vida igual a cinco vezes o seu nível de Clérigo.\n\nEscolha quaisquer criaturas a até 30 pés (9 m) de você e divida esses pontos de vida entre elas. Esta característica não pode levar uma criatura acima da metade do máximo de pontos de vida dela. Você não pode usá-la em um morto-vivo nem em um constructo.",
+  "chaves": [
+   "preservar a vida",
+   "preservar vida",
+   "preserve life",
+   "cura em grupo canalizar divindade",
+   "domínio da vida nível 2"
+  ]
+ },
+ {
+  "id": 572,
+  "nome": "Destruir Mortos-Vivos, ND 1/2 ou menor (Destroy Undead, CR 1/2 or below)",
+  "tipo": "Clérigo 5",
+  "texto": "**No 5º nível de Clérigo, o limite é ND 1/2 ou menor.**\n\nA partir do 5º nível, quando um morto-vivo falha no teste de resistência contra a sua característica Expulsar Mortos-Vivos (Turn Undead), a criatura é destruída na hora se o nível de desafio (ND) dela for igual ou menor que um certo limite.\n\n__Limite por nível de Clérigo__\n- **5º:** ND 1/2 ou menor\n- **8º:** ND 1 ou menor\n- **11º:** ND 2 ou menor\n- **14º:** ND 3 ou menor\n- **17º:** ND 4 ou menor",
+  "chaves": [
+   "destruir mortos-vivos nd 1/2",
+   "destruir mortos-vivos nível 5",
+   "destroy undead cr 1/2",
+   "destruir mortos-vivos",
+   "destroy undead"
+  ]
+ },
+ {
+  "id": 573,
+  "nome": "Canalizar Divindade do Clérigo, 2 usos (Cleric Channel Divinity, 2/rest)",
+  "tipo": "Clérigo 6",
+  "texto": "A partir do 6º nível, você pode usar Canalizar Divindade duas vezes entre descansos e, a partir do 18º nível, três vezes entre descansos. Ao terminar um descanso curto ou longo, você recupera os usos gastos.",
+  "chaves": [
+   "canalizar divindade 2 usos",
+   "canalizar divindade nível 6",
+   "channel divinity 2/rest",
+   "canalizar divindade duas vezes"
+  ]
+ },
+ {
+  "id": 574,
+  "nome": "Curandeiro Abençoado (Blessed Healer)",
+  "tipo": "Clérigo 6",
+  "texto": "A partir do 6º nível, as magias de cura que você conjura nos outros também curam você. Quando você conjura uma magia de 1º nível ou superior que restaura pontos de vida de uma criatura que não seja você, você recupera pontos de vida iguais a 2 + o nível da magia.",
+  "chaves": [
+   "curandeiro abençoado",
+   "blessed healer",
+   "curar a si mesmo ao curar outro",
+   "domínio da vida nível 6"
+  ]
+ },
+ {
+  "id": 575,
+  "nome": "Destruir Mortos-Vivos, ND 1 ou menor (Destroy Undead, CR 1 or below)",
+  "tipo": "Clérigo 8",
+  "texto": "**No 8º nível de Clérigo, o limite é ND 1 ou menor.**\n\nA partir do 5º nível, quando um morto-vivo falha no teste de resistência contra a sua característica Expulsar Mortos-Vivos (Turn Undead), a criatura é destruída na hora se o nível de desafio (ND) dela for igual ou menor que um certo limite.\n\n__Limite por nível de Clérigo__\n- **5º:** ND 1/2 ou menor\n- **8º:** ND 1 ou menor\n- **11º:** ND 2 ou menor\n- **14º:** ND 3 ou menor\n- **17º:** ND 4 ou menor",
+  "chaves": [
+   "destruir mortos-vivos nd 1",
+   "destruir mortos-vivos nível 8",
+   "destroy undead cr 1"
+  ]
+ },
+ {
+  "id": 576,
+  "nome": "Golpe Divino do Domínio da Vida (Life Domain Divine Strike)",
+  "tipo": "Clérigo 8",
+  "texto": "No 8º nível, você ganha a capacidade de imbuir os seus golpes com arma de energia divina. Uma vez em cada um dos seus turnos, quando você acertar uma criatura com um ataque com arma, pode fazer o ataque causar 1d8 de dano radiante extra ao alvo. Quando você chega ao 14º nível, o dano extra aumenta para 2d8.",
+  "chaves": [
+   "golpe divino",
+   "ataque divino",
+   "divine strike",
+   "dano radiante extra clérigo",
+   "domínio da vida nível 8"
+  ]
+ },
+ {
+  "id": 577,
+  "nome": "Intervenção Divina (Divine Intervention)",
+  "tipo": "Clérigo 10",
+  "texto": "A partir do 10º nível, você pode pedir que a sua divindade intervenha a seu favor quando a sua necessidade for grande.\n\nImplorar a ajuda da sua divindade exige a sua ação. Descreva a ajuda que você busca e role o dado de porcentagem. Se o resultado for igual ou menor que o seu nível de Clérigo, a sua divindade intervém. O Mestre escolhe a natureza da intervenção; o efeito de qualquer magia de Clérigo ou magia de domínio de Clérigo seria apropriado.\n\nSe a sua divindade intervier, você não pode usar esta característica de novo por 7 dias. Caso contrário, pode usá-la de novo depois de terminar um descanso longo.\n\nNo 20º nível, o seu pedido de intervenção tem sucesso automaticamente, sem precisar de jogada.",
+  "chaves": [
+   "intervenção divina",
+   "divine intervention",
+   "pedir ajuda ao deus",
+   "clérigo nível 10"
+  ]
+ },
+ {
+  "id": 578,
+  "nome": "Destruir Mortos-Vivos, ND 2 ou menor (Destroy Undead, CR 2 or below)",
+  "tipo": "Clérigo 11",
+  "texto": "**No 11º nível de Clérigo, o limite é ND 2 ou menor.**\n\nA partir do 5º nível, quando um morto-vivo falha no teste de resistência contra a sua característica Expulsar Mortos-Vivos (Turn Undead), a criatura é destruída na hora se o nível de desafio (ND) dela for igual ou menor que um certo limite.\n\n__Limite por nível de Clérigo__\n- **5º:** ND 1/2 ou menor\n- **8º:** ND 1 ou menor\n- **11º:** ND 2 ou menor\n- **14º:** ND 3 ou menor\n- **17º:** ND 4 ou menor",
+  "chaves": [
+   "destruir mortos-vivos nd 2",
+   "destruir mortos-vivos nível 11",
+   "destroy undead cr 2"
+  ]
+ },
+ {
+  "id": 579,
+  "nome": "Destruir Mortos-Vivos, ND 3 ou menor (Destroy Undead, CR 3 or below)",
+  "tipo": "Clérigo 14",
+  "texto": "**No 14º nível de Clérigo, o limite é ND 3 ou menor.**\n\nA partir do 5º nível, quando um morto-vivo falha no teste de resistência contra a sua característica Expulsar Mortos-Vivos (Turn Undead), a criatura é destruída na hora se o nível de desafio (ND) dela for igual ou menor que um certo limite.\n\n__Limite por nível de Clérigo__\n- **5º:** ND 1/2 ou menor\n- **8º:** ND 1 ou menor\n- **11º:** ND 2 ou menor\n- **14º:** ND 3 ou menor\n- **17º:** ND 4 ou menor",
+  "chaves": [
+   "destruir mortos-vivos nd 3",
+   "destruir mortos-vivos nível 14",
+   "destroy undead cr 3"
+  ]
+ },
+ {
+  "id": 580,
+  "nome": "Destruir Mortos-Vivos, ND 4 ou menor (Destroy Undead, CR 4 or below)",
+  "tipo": "Clérigo 17",
+  "texto": "**No 17º nível de Clérigo, o limite é ND 4 ou menor.**\n\nA partir do 5º nível, quando um morto-vivo falha no teste de resistência contra a sua característica Expulsar Mortos-Vivos (Turn Undead), a criatura é destruída na hora se o nível de desafio (ND) dela for igual ou menor que um certo limite.\n\n__Limite por nível de Clérigo__\n- **5º:** ND 1/2 ou menor\n- **8º:** ND 1 ou menor\n- **11º:** ND 2 ou menor\n- **14º:** ND 3 ou menor\n- **17º:** ND 4 ou menor",
+  "chaves": [
+   "destruir mortos-vivos nd 4",
+   "destruir mortos-vivos nível 17",
+   "destroy undead cr 4"
+  ]
+ },
+ {
+  "id": 581,
+  "nome": "Cura Suprema (Supreme Healing)",
+  "tipo": "Clérigo 17",
+  "texto": "A partir do 17º nível, quando você normalmente rolaria um ou mais dados para restaurar pontos de vida com uma magia, em vez disso usa o maior número possível de cada dado. Por exemplo, em vez de restaurar 2d6 pontos de vida de uma criatura, você restaura 12.",
+  "chaves": [
+   "cura suprema",
+   "supreme healing",
+   "cura máxima clérigo",
+   "domínio da vida nível 17"
+  ]
+ },
+ {
+  "id": 582,
+  "nome": "Canalizar Divindade do Clérigo, 3 usos (Cleric Channel Divinity, 3/rest)",
+  "tipo": "Clérigo 18",
+  "texto": "A partir do 6º nível, você pode usar Canalizar Divindade duas vezes entre descansos e, a partir do 18º nível, três vezes entre descansos. Ao terminar um descanso curto ou longo, você recupera os usos gastos.",
+  "chaves": [
+   "canalizar divindade 3 usos",
+   "canalizar divindade nível 18",
+   "channel divinity 3/rest",
+   "canalizar divindade três vezes"
+  ]
+ },
+ {
+  "id": 583,
+  "nome": "Intervenção Divina Aprimorada (Divine Intervention Improvement)",
+  "tipo": "Clérigo 20",
+  "texto": "No 20º nível, o seu pedido de intervenção tem sucesso automaticamente, sem precisar de jogada.",
+  "chaves": [
+   "intervenção divina aprimorada",
+   "intervenção divina nível 20",
+   "divine intervention improvement",
+   "intervenção automática"
+  ]
+ },
+ {
+  "id": 609,
+  "nome": "Estilo de Luta do Guerreiro (Fighter Fighting Style)",
+  "tipo": "Guerreiro 1",
+  "texto": "Você adota um estilo de luta específico como a sua especialidade. Escolha uma das opções abaixo. Você não pode escolher a mesma opção de Estilo de Luta mais de uma vez, mesmo que mais tarde possa escolher de novo.\n\n__Opções__\n- Arquearia (Archery)\n- Defesa (Defense)\n- Duelismo (Dueling)\n- Combate com Armas Grandes (Great Weapon Fighting)\n- Proteção (Protection)\n- Combate com Duas Armas (Two-Weapon Fighting)",
+  "chaves": [
+   "estilo de luta do guerreiro",
+   "estilo de luta",
+   "fighting style",
+   "fighter fighting style",
+   "opções de estilo de luta"
+  ]
+ },
+ {
+  "id": 610,
+  "nome": "Estilo de Luta: Arquearia (Fighting Style: Archery)",
+  "tipo": "Guerreiro 1",
+  "texto": "Você ganha +2 de bônus nas jogadas de ataque que fizer com armas à distância.",
+  "chaves": [
+   "estilo arquearia",
+   "arquearia",
+   "archery",
+   "+2 ataque à distância"
+  ]
+ },
+ {
+  "id": 611,
+  "nome": "Estilo de Luta: Defesa (Fighting Style: Defense)",
+  "tipo": "Guerreiro 1",
+  "texto": "Enquanto estiver usando armadura, você ganha +1 de bônus na CA.",
+  "chaves": [
+   "estilo defesa",
+   "fighting style defense",
+   "defense",
+   "+1 na CA"
+  ]
+ },
+ {
+  "id": 612,
+  "nome": "Estilo de Luta: Duelismo (Fighting Style: Dueling)",
+  "tipo": "Guerreiro 1",
+  "texto": "Quando estiver empunhando uma arma corpo a corpo em uma mão e nenhuma outra arma, você ganha +2 de bônus nas jogadas de dano com essa arma.",
+  "chaves": [
+   "estilo duelismo",
+   "duelismo",
+   "dueling",
+   "duelo",
+   "+2 no dano"
+  ]
+ },
+ {
+  "id": 613,
+  "nome": "Estilo de Luta: Combate com Armas Grandes (Fighting Style: Great Weapon Fighting)",
+  "tipo": "Guerreiro 1",
+  "texto": "Quando tirar 1 ou 2 em um dado de dano de um ataque feito com uma arma corpo a corpo que você esteja empunhando com as duas mãos, você pode rolar o dado de novo e precisa usar o novo resultado, mesmo que seja 1 ou 2. A arma precisa ter a propriedade duas mãos ou versátil para você receber esse benefício.",
+  "chaves": [
+   "estilo armas grandes",
+   "combate com armas grandes",
+   "great weapon fighting",
+   "rolar dano de novo"
+  ]
+ },
+ {
+  "id": 614,
+  "nome": "Estilo de Luta: Proteção (Fighting Style: Protection)",
+  "tipo": "Guerreiro 1",
+  "texto": "Quando uma criatura que você possa ver atacar um alvo que não seja você e que esteja a até 5 pés (1,5 m) de você, você pode usar a sua reação para impor desvantagem na jogada de ataque. Você precisa estar empunhando um escudo.",
+  "chaves": [
+   "estilo proteção",
+   "fighting style protection",
+   "proteger aliado com escudo",
+   "desvantagem com escudo"
+  ]
+ },
+ {
+  "id": 615,
+  "nome": "Estilo de Luta: Combate com Duas Armas (Fighting Style: Two-Weapon Fighting)",
+  "tipo": "Guerreiro 1",
+  "texto": "Quando lutar com duas armas, você pode somar o seu modificador de atributo ao dano do segundo ataque.",
+  "chaves": [
+   "estilo duas armas",
+   "estilo de luta duas armas",
+   "two-weapon fighting style",
+   "modificador no segundo ataque"
+  ]
+ },
+ {
+  "id": 616,
+  "nome": "Retomar o Fôlego (Second Wind)",
+  "tipo": "Guerreiro 1",
+  "texto": "Você tem uma reserva limitada de vigor à qual pode recorrer para se proteger. No seu turno, você pode usar uma ação bônus para recuperar pontos de vida iguais a 1d10 + o seu nível de Guerreiro. Depois de usar esta característica, você precisa terminar um descanso curto ou longo antes de usá-la de novo.",
+  "chaves": [
+   "retomar o fôlego",
+   "segundo fôlego",
+   "recuperar fôlego",
+   "second wind",
+   "cura do guerreiro"
+  ]
+ },
+ {
+  "id": 617,
+  "nome": "Surto de Ação, 1 uso (Action Surge, 1 use)",
+  "tipo": "Guerreiro 2",
+  "texto": "A partir do 2º nível, você pode ir além dos seus limites normais por um momento. No seu turno, você pode realizar uma ação adicional, além da sua ação normal e de uma possível ação bônus.\n\nDepois de usar esta característica, você precisa terminar um descanso curto ou longo antes de usá-la de novo. A partir do 17º nível, você pode usá-la duas vezes antes de um descanso, mas só uma vez no mesmo turno.",
+  "chaves": [
+   "surto de ação",
+   "action surge",
+   "ação extra guerreiro",
+   "duas ações no turno"
+  ]
+ },
+ {
+  "id": 618,
+  "nome": "Arquétipo Marcial (Martial Archetype)",
+  "tipo": "Guerreiro 3",
+  "texto": "No 3º nível, você escolhe um arquétipo que se esforça para imitar nos seus estilos e técnicas de combate, como o Campeão (Champion). O arquétipo escolhido concede características no 3º nível e de novo no 7º, no 10º, no 15º e no 18º nível.",
+  "chaves": [
+   "arquétipo marcial",
+   "martial archetype",
+   "subclasse de guerreiro",
+   "campeão",
+   "champion"
+  ]
+ },
+ {
+  "id": 619,
+  "nome": "Crítico Aprimorado (Improved Critical)",
+  "tipo": "Guerreiro 3",
+  "texto": "A partir do momento em que escolhe este arquétipo (Campeão), no 3º nível, os seus ataques com arma são acertos críticos com um resultado de 19 ou 20 na jogada.",
+  "chaves": [
+   "crítico aprimorado",
+   "improved critical",
+   "crítico no 19",
+   "campeão nível 3"
+  ]
+ },
+ {
+  "id": 621,
+  "nome": "Ataque Extra do Guerreiro (Fighter Extra Attack)",
+  "tipo": "Guerreiro 5",
+  "texto": "A partir do 5º nível, você pode atacar duas vezes, em vez de uma, sempre que usar a ação Atacar no seu turno. O número de ataques aumenta para três quando você chega ao 11º nível nesta classe e para quatro quando chega ao 20º nível nesta classe.",
+  "chaves": [
+   "ataque extra do guerreiro",
+   "ataque extra guerreiro",
+   "fighter extra attack",
+   "dois ataques guerreiro",
+   "quantos ataques guerreiro"
+  ]
+ },
+ {
+  "id": 622,
+  "nome": "Atleta Notável (Remarkable Athlete)",
+  "tipo": "Guerreiro 7",
+  "texto": "A partir do 7º nível, você pode somar metade do seu bônus de proficiência (arredondada para cima) a qualquer teste de Força, Destreza ou Constituição que fizer e que ainda não use o seu bônus de proficiência. Além disso, quando você fizer um salto em distância com corrida, a distância que consegue cobrir aumenta em um número de pés igual ao seu modificador de Força (cada pé = 0,3 m).",
+  "chaves": [
+   "atleta notável",
+   "atleta extraordinário",
+   "remarkable athlete",
+   "campeão nível 7"
+  ]
+ },
+ {
+  "id": 623,
+  "nome": "Arquétipo Marcial: característica do 7º nível (Martial Archetype feature)",
+  "tipo": "Guerreiro 7",
+  "texto": "No 3º nível, você escolhe um arquétipo que se esforça para imitar nos seus estilos e técnicas de combate, como o Campeão (Champion). O arquétipo escolhido concede características no 3º nível e de novo no 7º, no 10º, no 15º e no 18º nível.\n\n**No 7º nível, você recebe a característica do arquétipo que escolheu.** No Campeão, é Atleta Notável (Remarkable Athlete).",
+  "chaves": [
+   "arquétipo marcial nível 7",
+   "martial archetype feature",
+   "subclasse de guerreiro nível 7",
+   "característica do arquétipo"
+  ]
+ },
+ {
+  "id": 624,
+  "nome": "Indomável, 1 uso (Indomitable, 1 use)",
+  "tipo": "Guerreiro 9",
+  "texto": "A partir do 9º nível, você pode rolar de novo um teste de resistência em que falhou. Se fizer isso, precisa usar o novo resultado e não pode usar esta característica de novo até terminar um descanso longo. Você pode usá-la duas vezes entre descansos longos a partir do 13º nível e três vezes entre descansos longos a partir do 17º nível.",
+  "chaves": [
+   "indomável",
+   "indomitable",
+   "rolar de novo teste de resistência",
+   "guerreiro nível 9"
+  ]
+ },
+ {
+  "id": 625,
+  "nome": "Estilo de Luta Adicional (Additional Fighting Style)",
+  "tipo": "Guerreiro 10",
+  "texto": "No 10º nível, você pode escolher uma segunda opção da característica de classe Estilo de Luta.",
+  "chaves": [
+   "estilo de luta adicional",
+   "additional fighting style",
+   "segundo estilo de luta",
+   "campeão nível 10"
+  ]
+ },
+ {
+  "id": 626,
+  "nome": "Ataque Extra do Guerreiro, 3 ataques (Fighter Extra Attack 2)",
+  "tipo": "Guerreiro 11",
+  "texto": "**No 11º nível de Guerreiro, são três ataques por ação Atacar.**\n\nA partir do 5º nível, você pode atacar duas vezes, em vez de uma, sempre que usar a ação Atacar no seu turno. O número de ataques aumenta para três quando você chega ao 11º nível nesta classe e para quatro quando chega ao 20º nível nesta classe.",
+  "chaves": [
+   "ataque extra 2",
+   "ataque extra guerreiro nível 11",
+   "extra attack 2",
+   "três ataques guerreiro"
+  ]
+ },
+ {
+  "id": 627,
+  "nome": "Indomável, 2 usos (Indomitable, 2 uses)",
+  "tipo": "Guerreiro 13",
+  "texto": "**No 13º nível de Guerreiro, você tem 2 usos.**\n\nA partir do 9º nível, você pode rolar de novo um teste de resistência em que falhou. Se fizer isso, precisa usar o novo resultado e não pode usar esta característica de novo até terminar um descanso longo. Você pode usá-la duas vezes entre descansos longos a partir do 13º nível e três vezes entre descansos longos a partir do 17º nível.",
+  "chaves": [
+   "indomável 2 usos",
+   "indomável nível 13",
+   "indomitable 2 uses"
+  ]
+ },
+ {
+  "id": 628,
+  "nome": "Crítico Superior (Superior Critical)",
+  "tipo": "Guerreiro 15",
+  "texto": "A partir do 15º nível, os seus ataques com arma são acertos críticos com um resultado de 18 a 20 na jogada.",
+  "chaves": [
+   "crítico superior",
+   "superior critical",
+   "crítico no 18",
+   "campeão nível 15"
+  ]
+ },
+ {
+  "id": 629,
+  "nome": "Surto de Ação, 2 usos (Action Surge, 2 uses)",
+  "tipo": "Guerreiro 17",
+  "texto": "**No 17º nível de Guerreiro, você tem 2 usos.**\n\nA partir do 2º nível, você pode ir além dos seus limites normais por um momento. No seu turno, você pode realizar uma ação adicional, além da sua ação normal e de uma possível ação bônus.\n\nDepois de usar esta característica, você precisa terminar um descanso curto ou longo antes de usá-la de novo. A partir do 17º nível, você pode usá-la duas vezes antes de um descanso, mas só uma vez no mesmo turno.",
+  "chaves": [
+   "surto de ação 2 usos",
+   "surto de ação nível 17",
+   "action surge 2 uses"
+  ]
+ },
+ {
+  "id": 630,
+  "nome": "Indomável, 3 usos (Indomitable, 3 uses)",
+  "tipo": "Guerreiro 17",
+  "texto": "**No 17º nível de Guerreiro, você tem 3 usos.**\n\nA partir do 9º nível, você pode rolar de novo um teste de resistência em que falhou. Se fizer isso, precisa usar o novo resultado e não pode usar esta característica de novo até terminar um descanso longo. Você pode usá-la duas vezes entre descansos longos a partir do 13º nível e três vezes entre descansos longos a partir do 17º nível.",
+  "chaves": [
+   "indomável 3 usos",
+   "indomável nível 17",
+   "indomitable 3 uses"
+  ]
+ },
+ {
+  "id": 631,
+  "nome": "Sobrevivente (Survivor)",
+  "tipo": "Guerreiro 18",
+  "texto": "No 18º nível, você alcança o auge da resistência em batalha. No começo de cada um dos seus turnos, você recupera pontos de vida iguais a 5 + o seu modificador de Constituição se não tiver mais da metade dos seus pontos de vida. Você não recebe esse benefício se estiver com 0 pontos de vida.",
+  "chaves": [
+   "sobrevivente",
+   "survivor",
+   "regenerar guerreiro",
+   "campeão nível 18"
+  ]
+ },
+ {
+  "id": 632,
+  "nome": "Ataque Extra do Guerreiro, 4 ataques (Fighter Extra Attack 3)",
+  "tipo": "Guerreiro 20",
+  "texto": "**No 20º nível de Guerreiro, são quatro ataques por ação Atacar.**\n\nA partir do 5º nível, você pode atacar duas vezes, em vez de uma, sempre que usar a ação Atacar no seu turno. O número de ataques aumenta para três quando você chega ao 11º nível nesta classe e para quatro quando chega ao 20º nível nesta classe.",
+  "chaves": [
+   "ataque extra 3",
+   "ataque extra guerreiro nível 20",
+   "extra attack 3",
+   "quatro ataques guerreiro"
+  ]
+ },
+ {
+  "id": 633,
+  "nome": "Defesa sem Armadura do Monge (Monk Unarmored Defense)",
+  "tipo": "Monge 1",
+  "texto": "A partir do 1º nível, enquanto você não estiver usando armadura nem empunhando um escudo, a sua CA é igual a 10 + o seu modificador de Destreza + o seu modificador de Sabedoria.",
+  "chaves": [
+   "defesa sem armadura do monge",
+   "defesa sem armadura monge",
+   "monk unarmored defense",
+   "ca do monge"
+  ]
+ },
+ {
+  "id": 634,
+  "nome": "Artes Marciais (Martial Arts)",
+  "tipo": "Monge 1",
+  "texto": "No 1º nível, a sua prática de artes marciais dá a você o domínio de estilos de combate que usam ataques desarmados e armas de monge, que são as espadas curtas e quaisquer armas corpo a corpo simples que não tenham a propriedade duas mãos ou pesada.\n\nVocê ganha os benefícios abaixo enquanto estiver desarmado ou empunhando só armas de monge e não estiver usando armadura nem empunhando um escudo:\n\n- Você pode usar Destreza em vez de Força nas jogadas de ataque e de dano dos seus ataques desarmados e armas de monge.\n- Você pode rolar um d4 no lugar do dano normal do seu ataque desarmado ou arma de monge. Esse dado muda conforme você ganha níveis de Monge: 1d6 no 5º nível, 1d8 no 11º e 1d10 no 17º.\n- Quando você usa a ação Atacar com um ataque desarmado ou uma arma de monge no seu turno, pode fazer um ataque desarmado com uma ação bônus. Por exemplo, se você usar a ação Atacar e atacar com um bordão, também pode fazer um ataque desarmado com uma ação bônus, desde que ainda não tenha usado uma ação bônus neste turno.\n\nCertos mosteiros usam formas especiais das armas de monge. Por exemplo, você pode usar uma clava feita de dois pedaços de madeira ligados por uma corrente curta (chamada nunchaku) ou uma foice curta com a lâmina mais curta e mais reta (chamada kama). Qualquer que seja o nome que você use para uma arma de monge, pode usar as estatísticas de jogo daquela arma.",
+  "chaves": [
+   "artes marciais",
+   "martial arts",
+   "arma de monge",
+   "ataque desarmado monge",
+   "dano desarmado do monge",
+   "ataque bônus do monge"
+  ]
+ },
+ {
+  "id": 635,
+  "nome": "Ki (Ki)",
+  "tipo": "Monge 2",
+  "texto": "A partir do 2º nível, o seu treinamento permite que você domine a energia mística do ki. O seu acesso a essa energia é representado por um número de pontos de ki, igual ao seu nível de Monge.\n\nVocê pode gastar esses pontos para alimentar várias características de ki. Você começa conhecendo três: Rajada de Golpes (Flurry of Blows), Defesa Paciente (Patient Defense) e Passo do Vento (Step of the Wind). Você aprende mais características de ki conforme ganha níveis nesta classe.\n\nQuando você gasta um ponto de ki, ele fica indisponível até você terminar um descanso curto ou longo; no fim do descanso, você traz de volta para si todo o ki gasto. Você precisa passar pelo menos 30 minutos do descanso meditando para recuperar os seus pontos de ki.\n\nAlgumas das suas características de ki exigem que o alvo faça um teste de resistência para resistir aos efeitos. A CD é calculada assim:\n\n**CD do ki = 8 + o seu bônus de proficiência + o seu modificador de Sabedoria**",
+  "chaves": [
+   "ki",
+   "chi",
+   "pontos de ki",
+   "ki points",
+   "cd do ki",
+   "recuperar ki"
+  ]
+ },
+ {
+  "id": 636,
+  "nome": "Rajada de Golpes (Flurry of Blows)",
+  "tipo": "Monge 2",
+  "texto": "Imediatamente depois de usar a ação Atacar no seu turno, você pode gastar 1 ponto de ki para fazer dois ataques desarmados com uma ação bônus.",
+  "chaves": [
+   "rajada de golpes",
+   "torrente de golpes",
+   "flurry of blows",
+   "dois ataques desarmados"
+  ]
+ },
+ {
+  "id": 637,
+  "nome": "Defesa Paciente (Patient Defense)",
+  "tipo": "Monge 2",
+  "texto": "Você pode gastar 1 ponto de ki para usar a ação Esquivar (Dodge) como ação bônus no seu turno.",
+  "chaves": [
+   "defesa paciente",
+   "patient defense",
+   "esquivar com ação bônus",
+   "esquiva do monge"
+  ]
+ },
+ {
+  "id": 638,
+  "nome": "Passo do Vento (Step of the Wind)",
+  "tipo": "Monge 2",
+  "texto": "Você pode gastar 1 ponto de ki para usar a ação Desengajar (Disengage) ou Disparada (Dash) como ação bônus no seu turno, e a sua distância de salto é dobrada nesse turno.",
+  "chaves": [
+   "passo do vento",
+   "step of the wind",
+   "disparada bônus monge",
+   "desengajar monge",
+   "salto dobrado"
+  ]
+ },
+ {
+  "id": 639,
+  "nome": "Movimento sem Armadura (Unarmored Movement)",
+  "tipo": "Monge 2",
+  "texto": "A partir do 2º nível, o seu deslocamento aumenta em 10 pés (3 m) enquanto você não estiver usando armadura nem empunhando um escudo. Esse bônus aumenta em certos níveis de Monge:\n\n- **2º nível:** +10 pés (3 m)\n- **6º nível:** +15 pés (4,5 m)\n- **10º nível:** +20 pés (6 m)\n- **14º nível:** +25 pés (7,5 m)\n- **18º nível:** +30 pés (9 m)\n\nNo 9º nível, você ganha a capacidade de se mover por superfícies verticais e sobre líquidos no seu turno sem cair durante o movimento.",
+  "chaves": [
+   "movimento sem armadura",
+   "unarmored movement",
+   "deslocamento do monge",
+   "andar na parede",
+   "andar sobre a água monge"
+  ]
+ },
+ {
+  "id": 640,
+  "nome": "Tradição Monástica (Monastic Tradition)",
+  "tipo": "Monge 3",
+  "texto": "Ao chegar ao 3º nível, você se compromete com uma tradição monástica, como o Caminho da Mão Aberta (Way of the Open Hand). A sua tradição concede características no 3º nível e de novo no 6º, no 11º e no 17º nível.",
+  "chaves": [
+   "tradição monástica",
+   "monastic tradition",
+   "subclasse de monge",
+   "caminho da mão aberta",
+   "way of the open hand"
+  ]
+ },
+ {
+  "id": 641,
+  "nome": "Defletir Projéteis (Deflect Missiles)",
+  "tipo": "Monge 3",
+  "texto": "A partir do 3º nível, você pode usar a sua reação para desviar ou apanhar o projétil quando for atingido por um ataque à distância com arma. Ao fazer isso, o dano que você sofre do ataque é reduzido em 1d10 + o seu modificador de Destreza + o seu nível de Monge.\n\nSe você reduzir o dano a 0, pode apanhar o projétil se ele for pequeno o bastante para ser segurado em uma mão e você tiver pelo menos uma mão livre. Se apanhar um projétil dessa forma, você pode gastar 1 ponto de ki para fazer um ataque à distância com a arma ou munição que acabou de apanhar, como parte da mesma reação. Você faz esse ataque com proficiência, sejam quais forem as suas proficiências com armas, e o projétil conta como arma de monge para o ataque, que tem alcance normal de 20 pés (6 m) e alcance longo de 60 pés (18 m).",
+  "chaves": [
+   "defletir projéteis",
+   "desviar projéteis",
+   "deflect missiles",
+   "apanhar flecha",
+   "pegar flecha monge"
+  ]
+ },
+ {
+  "id": 642,
+  "nome": "Técnica da Mão Aberta (Open Hand Technique)",
+  "tipo": "Monge 3",
+  "texto": "A partir do momento em que escolhe esta tradição, no 3º nível, você pode manipular o ki do inimigo quando usa o seu. Sempre que acertar uma criatura com um dos ataques concedidos pela sua Rajada de Golpes (Flurry of Blows), você pode impor um destes efeitos ao alvo:\n\n- Ele precisa ter sucesso em um teste de resistência de Destreza ou fica caído.\n- Ele precisa fazer um teste de resistência de Força. Se falhar, você pode empurrá-lo até 15 pés (4,5 m) para longe de você.\n- Ele não pode usar reações até o fim do seu próximo turno (o turno do Monge).",
+  "chaves": [
+   "técnica da mão aberta",
+   "open hand technique",
+   "derrubar com rajada de golpes",
+   "empurrar monge",
+   "mão aberta nível 3"
+  ]
+ },
+ {
+  "id": 644,
+  "nome": "Queda Lenta (Slow Fall)",
+  "tipo": "Monge 4",
+  "texto": "A partir do 4º nível, quando cair, você pode usar a sua reação para reduzir qualquer dano de queda que sofrer em um valor igual a cinco vezes o seu nível de Monge.",
+  "chaves": [
+   "queda lenta",
+   "slow fall",
+   "dano de queda monge",
+   "reduzir queda"
+  ]
+ },
+ {
+  "id": 645,
+  "nome": "Ataque Extra do Monge (Monk Extra Attack)",
+  "tipo": "Monge 5",
+  "texto": "A partir do 5º nível, você pode atacar duas vezes, em vez de uma, sempre que usar a ação Atacar no seu turno.",
+  "chaves": [
+   "ataque extra do monge",
+   "ataque extra monge",
+   "monk extra attack",
+   "dois ataques monge"
+  ]
+ },
+ {
+  "id": 646,
+  "nome": "Ataque Atordoante (Stunning Strike)",
+  "tipo": "Monge 5",
+  "texto": "A partir do 5º nível, você pode interferir no fluxo de ki do corpo de um oponente. Quando acertar outra criatura com um ataque corpo a corpo com arma, você pode gastar 1 ponto de ki para tentar um ataque atordoante. O alvo precisa ter sucesso em um teste de resistência de Constituição ou fica atordoado até o fim do seu próximo turno (o turno do Monge).",
+  "chaves": [
+   "ataque atordoante",
+   "golpe atordoante",
+   "stunning strike",
+   "atordoar monge"
+  ]
+ },
+ {
+  "id": 647,
+  "nome": "Golpes Imbuídos de Ki (Ki-Empowered Strikes)",
+  "tipo": "Monge 6",
+  "texto": "A partir do 6º nível, os seus ataques desarmados contam como mágicos para superar resistência e imunidade a ataques e danos não mágicos.",
+  "chaves": [
+   "golpes imbuídos de ki",
+   "golpes de ki",
+   "ki empowered strikes",
+   "ki-empowered strikes",
+   "ataque desarmado mágico"
+  ]
+ },
+ {
+  "id": 648,
+  "nome": "Tradição Monástica: característica do 6º nível (Monastic Tradition feature)",
+  "tipo": "Monge 6",
+  "texto": "Ao chegar ao 3º nível, você se compromete com uma tradição monástica, como o Caminho da Mão Aberta (Way of the Open Hand). A sua tradição concede características no 3º nível e de novo no 6º, no 11º e no 17º nível.\n\n**No 6º nível, você recebe a característica da tradição que escolheu.** No Caminho da Mão Aberta, é Integridade Corporal (Wholeness of Body).",
+  "chaves": [
+   "tradição monástica nível 6",
+   "monastic tradition feature",
+   "subclasse de monge nível 6",
+   "característica da tradição"
+  ]
+ },
+ {
+  "id": 649,
+  "nome": "Integridade Corporal (Wholeness of Body)",
+  "tipo": "Monge 6",
+  "texto": "No 6º nível, você ganha a capacidade de curar a si mesmo. Com uma ação, você pode recuperar pontos de vida iguais a três vezes o seu nível de Monge. Você precisa terminar um descanso longo antes de usar esta característica de novo.",
+  "chaves": [
+   "integridade corporal",
+   "wholeness of body",
+   "cura do monge",
+   "mão aberta nível 6"
+  ]
+ },
+ {
+  "id": 650,
+  "nome": "Evasão do Monge (Monk Evasion)",
+  "tipo": "Monge 7",
+  "texto": "No 7º nível, a sua agilidade instintiva permite que você se esquive de certos efeitos de área, como o sopro elétrico de um dragão azul ou a magia *bola de fogo* (fireball). Quando você sofre um efeito que permite fazer um teste de resistência de Destreza para sofrer só metade do dano, você não sofre nenhum dano se tiver sucesso no teste e sofre só metade do dano se falhar.",
+  "chaves": [
+   "evasão do monge",
+   "evasão",
+   "monk evasion",
+   "metade do dano destreza"
+  ]
+ },
+ {
+  "id": 651,
+  "nome": "Mente Tranquila (Stillness of Mind)",
+  "tipo": "Monge 7",
+  "texto": "A partir do 7º nível, você pode usar a sua ação para encerrar um efeito em si mesmo que esteja deixando você enfeitiçado ou amedrontado.",
+  "chaves": [
+   "mente tranquila",
+   "quietude mental",
+   "stillness of mind",
+   "acabar com medo monge"
+  ]
+ },
+ {
+  "id": 652,
+  "nome": "Pureza Corporal (Purity of Body)",
+  "tipo": "Monge 10",
+  "texto": "No 10º nível, o seu domínio do ki que flui em você o torna imune a doenças e a veneno.",
+  "chaves": [
+   "pureza corporal",
+   "purity of body",
+   "imune a veneno monge",
+   "imune a doença monge"
+  ]
+ },
+ {
+  "id": 653,
+  "nome": "Tranquilidade (Tranquility)",
+  "tipo": "Monge 11",
+  "texto": "A partir do 11º nível, você pode entrar em uma meditação especial que o envolve em uma aura de paz. No fim de um descanso longo, você ganha o efeito da magia *santuário* (sanctuary), que dura até o começo do seu próximo descanso longo (a magia pode terminar antes, como de costume). A CD do teste de resistência da magia é igual a 8 + o seu modificador de Sabedoria + o seu bônus de proficiência.",
+  "chaves": [
+   "tranquilidade",
+   "tranquility",
+   "santuário do monge",
+   "mão aberta nível 11"
+  ]
+ },
+ {
+  "id": 654,
+  "nome": "Idioma do Sol e da Lua (Tongue of the Sun and Moon)",
+  "tipo": "Monge 13",
+  "texto": "A partir do 13º nível, você aprende a tocar o ki de outras mentes, de modo que entende todos os idiomas falados. Além disso, qualquer criatura que consiga entender um idioma consegue entender o que você diz.",
+  "chaves": [
+   "idioma do sol e da lua",
+   "língua do sol e da lua",
+   "tongue of the sun and moon",
+   "entender todos os idiomas monge"
+  ]
+ },
+ {
+  "id": 655,
+  "nome": "Alma de Diamante (Diamond Soul)",
+  "tipo": "Monge 14",
+  "texto": "A partir do 14º nível, o seu domínio do ki concede a você proficiência em todos os testes de resistência.\n\nAlém disso, sempre que fizer um teste de resistência e falhar, você pode gastar 1 ponto de ki para rolar de novo e ficar com o segundo resultado.",
+  "chaves": [
+   "alma de diamante",
+   "diamond soul",
+   "proficiência em todas as resistências",
+   "monge nível 14"
+  ]
+ },
+ {
+  "id": 656,
+  "nome": "Corpo Atemporal do Monge (Monk Timeless Body)",
+  "tipo": "Monge 15",
+  "texto": "No 15º nível, o seu ki sustenta você: você não sofre nenhuma das fraquezas da velhice e não pode ser envelhecido por magia. Ainda assim, você pode morrer de velhice. Além disso, você não precisa mais de comida nem de água.",
+  "chaves": [
+   "corpo atemporal do monge",
+   "corpo atemporal",
+   "monk timeless body",
+   "não precisa comer monge"
+  ]
+ },
+ {
+  "id": 657,
+  "nome": "Palma Vibrante (Quivering Palm)",
+  "tipo": "Monge 17",
+  "texto": "No 17º nível, você ganha a capacidade de criar vibrações letais no corpo de alguém. Quando acertar uma criatura com um ataque desarmado, você pode gastar 3 pontos de ki para iniciar essas vibrações imperceptíveis, que duram um número de dias igual ao seu nível de Monge. As vibrações são inofensivas, a menos que você use a sua ação para encerrá-las. Para isso, você e o alvo precisam estar no mesmo plano de existência. Quando você usa essa ação, a criatura precisa fazer um teste de resistência de Constituição. Se falhar, ela é reduzida a 0 pontos de vida. Se tiver sucesso, sofre 10d10 de dano necrótico.\n\nVocê só pode ter uma criatura sob o efeito desta característica por vez. Você pode escolher encerrar as vibrações de forma inofensiva, sem usar uma ação.",
+  "chaves": [
+   "palma vibrante",
+   "palma trêmula",
+   "quivering palm",
+   "mão aberta nível 17",
+   "vibrações letais"
+  ]
+ },
+ {
+  "id": 658,
+  "nome": "Corpo Vazio (Empty Body)",
+  "tipo": "Monge 18",
+  "texto": "A partir do 18º nível, você pode usar a sua ação para gastar 4 pontos de ki e ficar invisível por 1 minuto. Durante esse tempo, você também tem resistência a todos os danos, exceto dano de energia.\n\nAlém disso, você pode gastar 8 pontos de ki para conjurar a magia *projeção astral* (astral projection), sem precisar de componentes materiais. Quando faz isso, você não pode levar nenhuma outra criatura junto.",
+  "chaves": [
+   "corpo vazio",
+   "empty body",
+   "invisível monge",
+   "projeção astral monge",
+   "monge nível 18"
+  ]
+ },
+ {
+  "id": 659,
+  "nome": "Autoperfeição (Perfect Self)",
+  "tipo": "Monge 20",
+  "texto": "No 20º nível, quando você rolar iniciativa e não tiver mais nenhum ponto de ki, recupera 4 pontos de ki.",
+  "chaves": [
+   "autoperfeição",
+   "perfect self",
+   "recuperar ki na iniciativa",
+   "monge nível 20"
+  ]
+ },
+ {
+  "id": 742,
+  "nome": "Conjuração do Feiticeiro (Sorcerer Spellcasting)",
+  "tipo": "Feiticeiro 1",
+  "texto": "Um acontecimento no seu passado, ou na vida de um dos seus pais ou ancestrais, deixou uma marca permanente em você e o encheu de magia arcana. Essa fonte de magia, seja qual for a origem, alimenta as suas magias.\n\n__Como funciona__\n- **Atributo de conjuração:** Carisma. CD das magias = 8 + bônus de proficiência + modificador de Carisma. Ataque mágico = bônus de proficiência + modificador de Carisma.\n- **No 1º nível:** você conhece 4 truques e 2 magias de 1º nível da lista de Feiticeiro. Aprende mais conforme a tabela da classe.\n- **Trocar magia:** ao subir um nível de Feiticeiro, você pode trocar uma magia conhecida por outra da lista de Feiticeiro, de um nível para o qual tenha espaços.\n- **Espaços de magia:** voltam todos no descanso longo.\n- **Foco:** um foco arcano.",
+  "chaves": [
+   "conjuração do feiticeiro",
+   "magias do feiticeiro",
+   "sorcerer spellcasting",
+   "cd de magia do feiticeiro",
+   "truques do feiticeiro"
+  ]
+ },
+ {
+  "id": 743,
+  "nome": "Origem de Feitiçaria (Sorcerous Origin)",
+  "tipo": "Feiticeiro 1",
+  "texto": "Escolha uma origem de feitiçaria, que descreve a fonte do seu poder mágico inato, como a Linhagem Dracônica (Draconic Bloodline).\n\nA sua escolha concede características quando você a faz, no 1º nível, e de novo no 6º, no 14º e no 18º nível.",
+  "chaves": [
+   "origem de feitiçaria",
+   "sorcerous origin",
+   "subclasse de feiticeiro",
+   "linhagem dracônica",
+   "draconic bloodline"
+  ]
+ },
+ {
+  "id": 744,
+  "nome": "Ancestral Dracônico (Dragon Ancestor)",
+  "tipo": "Feiticeiro 1",
+  "texto": "No 1º nível, você escolhe um tipo de dragão como ancestral. O tipo de dano associado a cada dragão é usado por características que você ganha mais tarde.\n\n__Dragão e tipo de dano__\n- **Negro:** ácido\n- **Azul:** elétrico\n- **Latão:** fogo\n- **Bronze:** elétrico\n- **Cobre:** ácido\n- **Ouro:** fogo\n- **Verde:** veneno\n- **Vermelho:** fogo\n- **Prata:** frio\n- **Branco:** frio\n\nVocê sabe falar, ler e escrever Dracônico. Além disso, sempre que fizer um teste de Carisma ao interagir com dragões, o seu bônus de proficiência é dobrado se ele se aplicar ao teste.",
+  "chaves": [
+   "ancestral dracônico",
+   "dragon ancestor",
+   "ancestralidade dracônica feiticeiro",
+   "tipo de dano do dragão",
+   "draconic ancestry sorcerer"
+  ]
+ },
+ {
+  "id": 745,
+  "nome": "Ancestral Dracônico Negro: dano ácido (Dragon Ancestor: Black - Acid Damage)",
+  "tipo": "Feiticeiro 1",
+  "texto": "**Ancestral: dragão negro. Tipo de dano: ácido.**\n\nNo 1º nível, você escolhe um tipo de dragão como ancestral. O tipo de dano associado a cada dragão é usado por características que você ganha mais tarde.\n\nVocê sabe falar, ler e escrever Dracônico. Além disso, sempre que fizer um teste de Carisma ao interagir com dragões, o seu bônus de proficiência é dobrado se ele se aplicar ao teste.",
+  "chaves": [
+   "ancestral dracônico negro",
+   "ancestral dragão negro",
+   "dragon ancestor black",
+   "feiticeiro dragão negro"
+  ]
+ },
+ {
+  "id": 746,
+  "nome": "Ancestral Dracônico Azul: dano elétrico (Dragon Ancestor: Blue - Lightning Damage)",
+  "tipo": "Feiticeiro 1",
+  "texto": "**Ancestral: dragão azul. Tipo de dano: elétrico.**\n\nNo 1º nível, você escolhe um tipo de dragão como ancestral. O tipo de dano associado a cada dragão é usado por características que você ganha mais tarde.\n\nVocê sabe falar, ler e escrever Dracônico. Além disso, sempre que fizer um teste de Carisma ao interagir com dragões, o seu bônus de proficiência é dobrado se ele se aplicar ao teste.",
+  "chaves": [
+   "ancestral dracônico azul",
+   "ancestral dragão azul",
+   "dragon ancestor blue",
+   "feiticeiro dragão azul"
+  ]
+ },
+ {
+  "id": 747,
+  "nome": "Ancestral Dracônico Latão: dano de fogo (Dragon Ancestor: Brass - Fire Damage)",
+  "tipo": "Feiticeiro 1",
+  "texto": "**Ancestral: dragão de latão. Tipo de dano: fogo.**\n\nNo 1º nível, você escolhe um tipo de dragão como ancestral. O tipo de dano associado a cada dragão é usado por características que você ganha mais tarde.\n\nVocê sabe falar, ler e escrever Dracônico. Além disso, sempre que fizer um teste de Carisma ao interagir com dragões, o seu bônus de proficiência é dobrado se ele se aplicar ao teste.",
+  "chaves": [
+   "ancestral dracônico latão",
+   "ancestral dragão de latão",
+   "dragon ancestor brass",
+   "feiticeiro dragão de latão"
+  ]
+ },
+ {
+  "id": 748,
+  "nome": "Ancestral Dracônico Bronze: dano elétrico (Dragon Ancestor: Bronze - Lightning Damage)",
+  "tipo": "Feiticeiro 1",
+  "texto": "**Ancestral: dragão de bronze. Tipo de dano: elétrico.**\n\nNo 1º nível, você escolhe um tipo de dragão como ancestral. O tipo de dano associado a cada dragão é usado por características que você ganha mais tarde.\n\nVocê sabe falar, ler e escrever Dracônico. Além disso, sempre que fizer um teste de Carisma ao interagir com dragões, o seu bônus de proficiência é dobrado se ele se aplicar ao teste.",
+  "chaves": [
+   "ancestral dracônico bronze",
+   "ancestral dragão de bronze",
+   "dragon ancestor bronze",
+   "feiticeiro dragão de bronze"
+  ]
+ },
+ {
+  "id": 749,
+  "nome": "Ancestral Dracônico Cobre: dano ácido (Dragon Ancestor: Copper - Acid Damage)",
+  "tipo": "Feiticeiro 1",
+  "texto": "**Ancestral: dragão de cobre. Tipo de dano: ácido.**\n\nNo 1º nível, você escolhe um tipo de dragão como ancestral. O tipo de dano associado a cada dragão é usado por características que você ganha mais tarde.\n\nVocê sabe falar, ler e escrever Dracônico. Além disso, sempre que fizer um teste de Carisma ao interagir com dragões, o seu bônus de proficiência é dobrado se ele se aplicar ao teste.",
+  "chaves": [
+   "ancestral dracônico cobre",
+   "ancestral dragão de cobre",
+   "dragon ancestor copper",
+   "feiticeiro dragão de cobre"
+  ]
+ },
+ {
+  "id": 750,
+  "nome": "Ancestral Dracônico Ouro: dano de fogo (Dragon Ancestor: Gold - Fire Damage)",
+  "tipo": "Feiticeiro 1",
+  "texto": "**Ancestral: dragão de ouro. Tipo de dano: fogo.**\n\nNo 1º nível, você escolhe um tipo de dragão como ancestral. O tipo de dano associado a cada dragão é usado por características que você ganha mais tarde.\n\nVocê sabe falar, ler e escrever Dracônico. Além disso, sempre que fizer um teste de Carisma ao interagir com dragões, o seu bônus de proficiência é dobrado se ele se aplicar ao teste.",
+  "chaves": [
+   "ancestral dracônico ouro",
+   "ancestral dragão de ouro",
+   "dragon ancestor gold",
+   "feiticeiro dragão de ouro"
+  ]
+ },
+ {
+  "id": 751,
+  "nome": "Ancestral Dracônico Verde: dano de veneno (Dragon Ancestor: Green - Poison Damage)",
+  "tipo": "Feiticeiro 1",
+  "texto": "**Ancestral: dragão verde. Tipo de dano: veneno.**\n\nNo 1º nível, você escolhe um tipo de dragão como ancestral. O tipo de dano associado a cada dragão é usado por características que você ganha mais tarde.\n\nVocê sabe falar, ler e escrever Dracônico. Além disso, sempre que fizer um teste de Carisma ao interagir com dragões, o seu bônus de proficiência é dobrado se ele se aplicar ao teste.",
+  "chaves": [
+   "ancestral dracônico verde",
+   "ancestral dragão verde",
+   "dragon ancestor green",
+   "feiticeiro dragão verde"
+  ]
+ },
+ {
+  "id": 752,
+  "nome": "Ancestral Dracônico Vermelho: dano de fogo (Dragon Ancestor: Red - Fire Damage)",
+  "tipo": "Feiticeiro 1",
+  "texto": "**Ancestral: dragão vermelho. Tipo de dano: fogo.**\n\nNo 1º nível, você escolhe um tipo de dragão como ancestral. O tipo de dano associado a cada dragão é usado por características que você ganha mais tarde.\n\nVocê sabe falar, ler e escrever Dracônico. Além disso, sempre que fizer um teste de Carisma ao interagir com dragões, o seu bônus de proficiência é dobrado se ele se aplicar ao teste.",
+  "chaves": [
+   "ancestral dracônico vermelho",
+   "ancestral dragão vermelho",
+   "dragon ancestor red",
+   "feiticeiro dragão vermelho"
+  ]
+ },
+ {
+  "id": 753,
+  "nome": "Ancestral Dracônico Prata: dano de frio (Dragon Ancestor: Silver - Cold Damage)",
+  "tipo": "Feiticeiro 1",
+  "texto": "**Ancestral: dragão de prata. Tipo de dano: frio.**\n\nNo 1º nível, você escolhe um tipo de dragão como ancestral. O tipo de dano associado a cada dragão é usado por características que você ganha mais tarde.\n\nVocê sabe falar, ler e escrever Dracônico. Além disso, sempre que fizer um teste de Carisma ao interagir com dragões, o seu bônus de proficiência é dobrado se ele se aplicar ao teste.",
+  "chaves": [
+   "ancestral dracônico prata",
+   "ancestral dragão de prata",
+   "dragon ancestor silver",
+   "feiticeiro dragão de prata"
+  ]
+ },
+ {
+  "id": 754,
+  "nome": "Ancestral Dracônico Branco: dano de frio (Dragon Ancestor: White - Cold Damage)",
+  "tipo": "Feiticeiro 1",
+  "texto": "**Ancestral: dragão branco. Tipo de dano: frio.**\n\nNo 1º nível, você escolhe um tipo de dragão como ancestral. O tipo de dano associado a cada dragão é usado por características que você ganha mais tarde.\n\nVocê sabe falar, ler e escrever Dracônico. Além disso, sempre que fizer um teste de Carisma ao interagir com dragões, o seu bônus de proficiência é dobrado se ele se aplicar ao teste.",
+  "chaves": [
+   "ancestral dracônico branco",
+   "ancestral dragão branco",
+   "dragon ancestor white",
+   "feiticeiro dragão branco"
+  ]
+ },
+ {
+  "id": 755,
+  "nome": "Resiliência Dracônica (Draconic Resilience)",
+  "tipo": "Feiticeiro 1",
+  "texto": "Conforme a magia flui pelo seu corpo, ela faz surgir traços físicos dos seus ancestrais dragões. No 1º nível, o seu máximo de pontos de vida aumenta em 1, e aumenta em 1 de novo sempre que você ganha um nível nesta classe.\n\nAlém disso, partes da sua pele são cobertas por um brilho fino de escamas parecidas com as de dragão. Quando você não está usando armadura, a sua CA é igual a 13 + o seu modificador de Destreza.",
+  "chaves": [
+   "resiliência dracônica",
+   "draconic resilience",
+   "ca do feiticeiro dracônico",
+   "escamas de dragão feiticeiro",
+   "pv extra feiticeiro"
+  ]
+ },
+ {
+  "id": 756,
+  "nome": "Fonte de Magia (Font of Magic)",
+  "tipo": "Feiticeiro 2",
+  "texto": "No 2º nível, você acessa uma fonte profunda de magia dentro de si. Essa fonte é representada por pontos de feitiçaria, que permitem criar vários efeitos mágicos.\n\n__Pontos de feitiçaria (Sorcery Points)__\nVocê tem 2 pontos de feitiçaria e ganha mais ao chegar a níveis mais altos, como mostra a coluna Pontos de Feitiçaria da tabela do Feiticeiro (o total é igual ao seu nível de Feiticeiro). Você nunca pode ter mais pontos de feitiçaria do que a tabela mostra para o seu nível. Você recupera todos os pontos de feitiçaria gastos ao terminar um descanso longo.",
+  "chaves": [
+   "fonte de magia",
+   "font of magic",
+   "pontos de feitiçaria",
+   "sorcery points",
+   "recuperar pontos de feitiçaria"
+  ]
+ },
+ {
+  "id": 757,
+  "nome": "Conjuração Flexível: criar espaços de magia (Flexible Casting: Creating Spell Slots)",
+  "tipo": "Feiticeiro 2",
+  "texto": "⚠️ **Correção oficial (errata):** o espaço de magia criado com esta característica **desaparece no fim do descanso longo**. A impressão antiga não dizia isso.\n\nCom uma ação bônus no seu turno, você pode transformar pontos de feitiçaria não gastos em um espaço de magia. A lista abaixo mostra o custo para criar um espaço de cada nível. Você não pode criar espaços de magia acima do 5º nível.\n\n__Custo em pontos de feitiçaria__\n- **Espaço de 1º nível:** 2 pontos\n- **Espaço de 2º nível:** 3 pontos\n- **Espaço de 3º nível:** 5 pontos\n- **Espaço de 4º nível:** 6 pontos\n- **Espaço de 5º nível:** 7 pontos\n\nQualquer espaço de magia criado com esta característica desaparece quando você termina um descanso longo.",
+  "chaves": [
+   "criar espaços de magia",
+   "conjuração flexível",
+   "flexible casting",
+   "creating spell slots",
+   "trocar pontos por espaço de magia"
+  ]
+ },
+ {
+  "id": 758,
+  "nome": "Conjuração Flexível: converter espaço em pontos (Flexible Casting: Converting a Spell Slot)",
+  "tipo": "Feiticeiro 2",
+  "texto": "Com uma ação bônus no seu turno, você pode gastar um espaço de magia e ganhar um número de pontos de feitiçaria igual ao nível do espaço.",
+  "chaves": [
+   "converter espaço de magia",
+   "conjuração flexível converter",
+   "converting spell slot",
+   "trocar espaço por pontos de feitiçaria"
+  ]
+ },
+ {
+  "id": 759,
+  "nome": "Metamágica (Metamagic)",
+  "tipo": "Feiticeiro 3",
+  "texto": "No 3º nível, você ganha a capacidade de moldar as suas magias conforme a sua necessidade. Você ganha duas opções de Metamágica à sua escolha, entre as listadas abaixo. Ganha mais uma no 10º nível e outra no 17º nível.\n\nVocê só pode usar uma opção de Metamágica em uma magia ao conjurá-la, a menos que a opção diga o contrário.\n\n__Opções__\n- Magia Cuidadosa (Careful Spell)\n- Magia Distante (Distant Spell)\n- Magia Potencializada (Empowered Spell)\n- Magia Estendida (Extended Spell)\n- Magia Intensificada (Heightened Spell)\n- Magia Acelerada (Quickened Spell)\n- Magia Sutil (Subtle Spell)\n- Magia Duplicada (Twinned Spell)",
+  "chaves": [
+   "metamágica",
+   "metamagia",
+   "metamagic",
+   "opções de metamágica",
+   "feiticeiro nível 3"
+  ]
+ },
+ {
+  "id": 760,
+  "nome": "Metamágica: Magia Cuidadosa (Metamagic: Careful Spell)",
+  "tipo": "Feiticeiro 3",
+  "texto": "Quando conjurar uma magia que force outras criaturas a fazer um teste de resistência, você pode proteger algumas dessas criaturas da força total da magia. Para isso, gaste 1 ponto de feitiçaria e escolha um número dessas criaturas até o seu modificador de Carisma (mínimo de uma criatura). Uma criatura escolhida tem sucesso automático no teste de resistência contra a magia.",
+  "chaves": [
+   "magia cuidadosa",
+   "careful spell",
+   "proteger aliados da magia",
+   "metamágica cuidadosa"
+  ]
+ },
+ {
+  "id": 761,
+  "nome": "Metamágica: Magia Distante (Metamagic: Distant Spell)",
+  "tipo": "Feiticeiro 3",
+  "texto": "Quando conjurar uma magia com alcance de 5 pés (1,5 m) ou mais, você pode gastar 1 ponto de feitiçaria para dobrar o alcance da magia.\n\nQuando conjurar uma magia com alcance de toque, você pode gastar 1 ponto de feitiçaria para fazer o alcance da magia ser de 30 pés (9 m).",
+  "chaves": [
+   "magia distante",
+   "distant spell",
+   "dobrar alcance da magia",
+   "magia de toque à distância"
+  ]
+ },
+ {
+  "id": 762,
+  "nome": "Metamágica: Magia Potencializada (Metamagic: Empowered Spell)",
+  "tipo": "Feiticeiro 3",
+  "texto": "Quando rolar o dano de uma magia, você pode gastar 1 ponto de feitiçaria para rolar de novo um número de dados de dano até o seu modificador de Carisma (mínimo de um). Você precisa usar os novos resultados.\n\nVocê pode usar Magia Potencializada mesmo que já tenha usado outra opção de Metamágica durante a conjuração da magia.",
+  "chaves": [
+   "magia potencializada",
+   "magia potente",
+   "empowered spell",
+   "rolar dano da magia de novo"
+  ]
+ },
+ {
+  "id": 763,
+  "nome": "Metamágica: Magia Estendida (Metamagic: Extended Spell)",
+  "tipo": "Feiticeiro 3",
+  "texto": "Quando conjurar uma magia com duração de 1 minuto ou mais, você pode gastar 1 ponto de feitiçaria para dobrar a duração dela, até o máximo de 24 horas.",
+  "chaves": [
+   "magia estendida",
+   "magia prolongada",
+   "extended spell",
+   "dobrar duração da magia"
+  ]
+ },
+ {
+  "id": 764,
+  "nome": "Metamágica: Magia Intensificada (Metamagic: Heightened Spell)",
+  "tipo": "Feiticeiro 3",
+  "texto": "Quando conjurar uma magia que force uma criatura a fazer um teste de resistência para resistir aos efeitos dela, você pode gastar 3 pontos de feitiçaria para dar a um alvo da magia desvantagem no primeiro teste de resistência que ele fizer contra a magia.",
+  "chaves": [
+   "magia intensificada",
+   "magia elevada",
+   "heightened spell",
+   "desvantagem no teste de resistência feiticeiro"
+  ]
+ },
+ {
+  "id": 765,
+  "nome": "Metamágica: Magia Acelerada (Metamagic: Quickened Spell)",
+  "tipo": "Feiticeiro 3",
+  "texto": "Quando conjurar uma magia com tempo de conjuração de 1 ação, você pode gastar 2 pontos de feitiçaria para mudar o tempo de conjuração para 1 ação bônus nesta conjuração.",
+  "chaves": [
+   "magia acelerada",
+   "quickened spell",
+   "magia com ação bônus feiticeiro",
+   "acelerar magia"
+  ]
+ },
+ {
+  "id": 766,
+  "nome": "Metamágica: Magia Sutil (Metamagic: Subtle Spell)",
+  "tipo": "Feiticeiro 3",
+  "texto": "Quando conjurar uma magia, você pode gastar 1 ponto de feitiçaria para conjurá-la sem nenhum componente somático ou verbal.",
+  "chaves": [
+   "magia sutil",
+   "subtle spell",
+   "conjurar sem gestos",
+   "conjurar em silêncio"
+  ]
+ },
+ {
+  "id": 767,
+  "nome": "Metamágica: Magia Duplicada (Metamagic: Twinned Spell)",
+  "tipo": "Feiticeiro 3",
+  "texto": "⚠️ **Correção oficial (errata):** a magia precisa ser **incapaz de ter mais de um alvo** no nível atual dela. A impressão antiga não trazia essa regra nem os exemplos.\n\nQuando conjurar uma magia que tenha como alvo só uma criatura e que não tenha alcance pessoal, você pode gastar um número de pontos de feitiçaria igual ao nível da magia para ter como alvo uma segunda criatura dentro do alcance com a mesma magia (1 ponto de feitiçaria se a magia for um truque).\n\nPara servir, a magia precisa ser incapaz de ter mais de uma criatura como alvo no nível atual dela. Por exemplo, *mísseis mágicos* (magic missile) e *raio ardente* (scorching ray) não servem, mas *raio de gelo* (ray of frost) serve.",
+  "chaves": [
+   "magia duplicada",
+   "magia geminada",
+   "magia gêmea",
+   "twinned spell",
+   "dois alvos feiticeiro"
+  ]
+ },
+ {
+  "id": 769,
+  "nome": "Origem de Feitiçaria: característica do 6º nível (Sorcerous Origin feature)",
+  "tipo": "Feiticeiro 6",
+  "texto": "Escolha uma origem de feitiçaria, que descreve a fonte do seu poder mágico inato, como a Linhagem Dracônica (Draconic Bloodline).\n\nA sua escolha concede características quando você a faz, no 1º nível, e de novo no 6º, no 14º e no 18º nível.\n\n**No 6º nível, você recebe a característica da origem que escolheu.** Na Linhagem Dracônica, é Afinidade Elemental (Elemental Affinity).",
+  "chaves": [
+   "origem de feitiçaria nível 6",
+   "sorcerous origin feature",
+   "subclasse de feiticeiro nível 6",
+   "característica da origem"
+  ]
+ },
+ {
+  "id": 770,
+  "nome": "Afinidade Elemental (Elemental Affinity)",
+  "tipo": "Feiticeiro 6",
+  "texto": "⚠️ **Correção oficial (errata):** o modificador de Carisma entra em **uma jogada de dano** da magia. A impressão antiga dizia só para somá-lo ao dano.\n\nA partir do 6º nível, quando conjurar uma magia que cause dano do tipo associado à sua ancestralidade dracônica, você pode somar o seu modificador de Carisma a uma jogada de dano dessa magia. Ao mesmo tempo, você pode gastar 1 ponto de feitiçaria para ganhar resistência a esse tipo de dano por 1 hora.",
+  "chaves": [
+   "afinidade elemental",
+   "elemental affinity",
+   "somar carisma no dano feiticeiro",
+   "linhagem dracônica nível 6"
+  ]
+ },
+ {
+  "id": 771,
+  "nome": "Asas de Dragão (Dragon Wings)",
+  "tipo": "Feiticeiro 14",
+  "texto": "No 14º nível, você ganha a capacidade de fazer brotar das costas um par de asas de dragão, e recebe deslocamento de voo igual ao seu deslocamento atual. Você pode criar as asas com uma ação bônus no seu turno. Elas duram até você dispensá-las com uma ação bônus no seu turno.\n\nVocê não pode manifestar as asas enquanto estiver usando armadura, a menos que ela tenha sido feita para acomodá-las, e roupas que não foram feitas para acomodar as asas podem ser destruídas quando você as manifesta.",
+  "chaves": [
+   "asas de dragão",
+   "asas dracônicas",
+   "dragon wings",
+   "voar feiticeiro",
+   "linhagem dracônica nível 14"
+  ]
+ },
+ {
+  "id": 772,
+  "nome": "Presença Dracônica (Draconic Presence)",
+  "tipo": "Feiticeiro 18",
+  "texto": "A partir do 18º nível, você pode canalizar a presença terrível do seu ancestral dragão e deixar quem está ao seu redor fascinado ou amedrontado. Com uma ação, você pode gastar 5 pontos de feitiçaria para usar esse poder e exalar uma aura de fascínio ou de medo (à sua escolha) até uma distância de 60 pés (18 m). Por 1 minuto, ou até você perder a concentração (como se estivesse conjurando uma magia de concentração), cada criatura hostil que começar o turno dela nessa aura precisa ter sucesso em um teste de resistência de Sabedoria ou fica enfeitiçada (se você escolheu fascínio) ou amedrontada (se você escolheu medo) até a aura terminar. Uma criatura que tenha sucesso nesse teste fica imune à sua aura por 24 horas.",
+  "chaves": [
+   "presença dracônica",
+   "draconic presence",
+   "aura de medo feiticeiro",
+   "linhagem dracônica nível 18"
+  ]
+ },
+ {
+  "id": 773,
+  "nome": "Restauração Mística (Sorcerous Restoration)",
+  "tipo": "Feiticeiro 20",
+  "texto": "No 20º nível, você recupera 4 pontos de feitiçaria gastos sempre que termina um descanso curto.",
+  "chaves": [
+   "restauração mística",
+   "restauração de feitiçaria",
+   "sorcerous restoration",
+   "recuperar pontos de feitiçaria descanso curto"
+  ]
+ }
+]

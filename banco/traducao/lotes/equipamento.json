@@ -1,0 +1,1590 @@
+[
+ {
+  "id": 874,
+  "nome": "Club",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Weapon\n**Custo:** 1 sp\n**Peso:** 2 lb\n**Dano:** 1d4 Bludgeoning\n**Propriedades:** Light, Monk",
+  "pdf": []
+ },
+ {
+  "id": 875,
+  "nome": "Dagger",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Weapon\n**Custo:** 2 gp\n**Peso:** 1 lb\n**Dano:** 1d4 Piercing\n**Propriedades:** Finesse, Light, Thrown, Monk",
+  "pdf": []
+ },
+ {
+  "id": 876,
+  "nome": "Greatclub",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Weapon\n**Custo:** 2 sp\n**Peso:** 10 lb\n**Dano:** 1d8 Bludgeoning\n**Propriedades:** Two-Handed",
+  "pdf": []
+ },
+ {
+  "id": 877,
+  "nome": "Handaxe",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Weapon\n**Custo:** 5 gp\n**Peso:** 2 lb\n**Dano:** 1d6 Slashing\n**Propriedades:** Light, Thrown, Monk",
+  "pdf": []
+ },
+ {
+  "id": 878,
+  "nome": "Javelin",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Weapon\n**Custo:** 5 sp\n**Peso:** 2 lb\n**Dano:** 1d6 Piercing\n**Propriedades:** Thrown, Monk",
+  "pdf": []
+ },
+ {
+  "id": 879,
+  "nome": "Light hammer",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Weapon\n**Custo:** 2 gp\n**Peso:** 2 lb\n**Dano:** 1d4 Bludgeoning\n**Propriedades:** Light, Thrown, Monk",
+  "pdf": []
+ },
+ {
+  "id": 880,
+  "nome": "Mace",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Weapon\n**Custo:** 5 gp\n**Peso:** 4 lb\n**Dano:** 1d6 Bludgeoning\n**Propriedades:** Monk",
+  "pdf": []
+ },
+ {
+  "id": 881,
+  "nome": "Quarterstaff",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Weapon\n**Custo:** 2 sp\n**Peso:** 4 lb\n**Dano:** 1d6 Bludgeoning\n**Duas mãos:** 1d8\n**Propriedades:** Versatile, Monk",
+  "pdf": []
+ },
+ {
+  "id": 882,
+  "nome": "Sickle",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Weapon\n**Custo:** 1 gp\n**Peso:** 2 lb\n**Dano:** 1d4 Slashing\n**Propriedades:** Light, Monk",
+  "pdf": []
+ },
+ {
+  "id": 883,
+  "nome": "Spear",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Weapon\n**Custo:** 1 gp\n**Peso:** 3 lb\n**Dano:** 1d6 Piercing\n**Duas mãos:** 1d8\n**Propriedades:** Thrown, Versatile, Monk",
+  "pdf": []
+ },
+ {
+  "id": 884,
+  "nome": "Crossbow, light",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Weapon\n**Custo:** 25 gp\n**Peso:** 5 lb\n**Dano:** 1d8 Piercing\n**Propriedades:** Ammunition, Loading, Two-Handed",
+  "pdf": []
+ },
+ {
+  "id": 885,
+  "nome": "Dart",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Weapon\n**Custo:** 5 cp\n**Peso:** 0.25 lb\n**Dano:** 1d4 Piercing\n**Propriedades:** Finesse, Thrown",
+  "pdf": []
+ },
+ {
+  "id": 886,
+  "nome": "Shortbow",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Weapon\n**Custo:** 25 gp\n**Peso:** 2 lb\n**Dano:** 1d6 Piercing\n**Propriedades:** Ammunition, Two-Handed",
+  "pdf": []
+ },
+ {
+  "id": 887,
+  "nome": "Sling",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Weapon\n**Custo:** 1 sp\n**Dano:** 1d4 Bludgeoning\n**Propriedades:** Ammunition",
+  "pdf": []
+ },
+ {
+  "id": 888,
+  "nome": "Battleaxe",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Weapon\n**Custo:** 10 gp\n**Peso:** 4 lb\n**Dano:** 1d8 Slashing\n**Duas mãos:** 1d10\n**Propriedades:** Versatile",
+  "pdf": []
+ },
+ {
+  "id": 889,
+  "nome": "Flail",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Weapon\n**Custo:** 10 gp\n**Peso:** 2 lb\n**Dano:** 1d8 Bludgeoning",
+  "pdf": []
+ },
+ {
+  "id": 890,
+  "nome": "Glaive",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Weapon\n**Custo:** 20 gp\n**Peso:** 6 lb\n**Dano:** 1d10 Slashing\n**Propriedades:** Heavy, Reach, Two-Handed",
+  "pdf": []
+ },
+ {
+  "id": 891,
+  "nome": "Greataxe",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Weapon\n**Custo:** 30 gp\n**Peso:** 7 lb\n**Dano:** 1d12 Slashing\n**Propriedades:** Heavy, Two-Handed",
+  "pdf": []
+ },
+ {
+  "id": 892,
+  "nome": "Greatsword",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Weapon\n**Custo:** 50 gp\n**Peso:** 6 lb\n**Dano:** 2d6 Slashing\n**Propriedades:** Heavy, Two-Handed",
+  "pdf": []
+ },
+ {
+  "id": 893,
+  "nome": "Halberd",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Weapon\n**Custo:** 20 gp\n**Peso:** 6 lb\n**Dano:** 1d10 Slashing\n**Propriedades:** Heavy, Reach, Two-Handed",
+  "pdf": []
+ },
+ {
+  "id": 894,
+  "nome": "Lance",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Weapon\n**Custo:** 10 gp\n**Peso:** 6 lb\n**Dano:** 1d12 Piercing\n**Propriedades:** Reach, Special",
+  "pdf": []
+ },
+ {
+  "id": 895,
+  "nome": "Longsword",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Weapon\n**Custo:** 15 gp\n**Peso:** 3 lb\n**Dano:** 1d8 Slashing\n**Duas mãos:** 1d10\n**Propriedades:** Versatile",
+  "pdf": []
+ },
+ {
+  "id": 896,
+  "nome": "Maul",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Weapon\n**Custo:** 10 gp\n**Peso:** 10 lb\n**Dano:** 2d6 Bludgeoning\n**Propriedades:** Heavy, Two-Handed",
+  "pdf": []
+ },
+ {
+  "id": 897,
+  "nome": "Morningstar",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Weapon\n**Custo:** 15 gp\n**Peso:** 4 lb\n**Dano:** 1d8 Piercing",
+  "pdf": []
+ },
+ {
+  "id": 898,
+  "nome": "Pike",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Weapon\n**Custo:** 5 gp\n**Peso:** 18 lb\n**Dano:** 1d10 Piercing\n**Propriedades:** Heavy, Reach, Two-Handed",
+  "pdf": []
+ },
+ {
+  "id": 899,
+  "nome": "Rapier",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Weapon\n**Custo:** 25 gp\n**Peso:** 2 lb\n**Dano:** 1d8 Piercing\n**Propriedades:** Finesse",
+  "pdf": []
+ },
+ {
+  "id": 900,
+  "nome": "Scimitar",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Weapon\n**Custo:** 25 gp\n**Peso:** 3 lb\n**Dano:** 1d6 Slashing\n**Propriedades:** Finesse, Light",
+  "pdf": []
+ },
+ {
+  "id": 901,
+  "nome": "Shortsword",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Weapon\n**Custo:** 10 gp\n**Peso:** 2 lb\n**Dano:** 1d6 Piercing\n**Propriedades:** Finesse, Light, Monk",
+  "pdf": []
+ },
+ {
+  "id": 902,
+  "nome": "Trident",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Weapon\n**Custo:** 5 gp\n**Peso:** 4 lb\n**Dano:** 1d6 Piercing\n**Duas mãos:** 1d8\n**Propriedades:** Thrown, Versatile",
+  "pdf": []
+ },
+ {
+  "id": 903,
+  "nome": "War pick",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Weapon\n**Custo:** 5 gp\n**Peso:** 2 lb\n**Dano:** 1d8 Piercing",
+  "pdf": []
+ },
+ {
+  "id": 904,
+  "nome": "Warhammer",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Weapon\n**Custo:** 15 gp\n**Peso:** 2 lb\n**Dano:** 1d8 Bludgeoning\n**Duas mãos:** 1d10\n**Propriedades:** Versatile",
+  "pdf": []
+ },
+ {
+  "id": 905,
+  "nome": "Whip",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Weapon\n**Custo:** 2 gp\n**Peso:** 3 lb\n**Dano:** 1d4 Slashing\n**Propriedades:** Finesse, Reach",
+  "pdf": []
+ },
+ {
+  "id": 906,
+  "nome": "Blowgun",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Weapon\n**Custo:** 10 gp\n**Peso:** 1 lb\n**Dano:** 1 Piercing\n**Propriedades:** Ammunition, Loading",
+  "pdf": []
+ },
+ {
+  "id": 907,
+  "nome": "Crossbow, hand",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Weapon\n**Custo:** 75 gp\n**Peso:** 3 lb\n**Dano:** 1d6 Piercing\n**Propriedades:** Ammunition, Light, Loading",
+  "pdf": []
+ },
+ {
+  "id": 908,
+  "nome": "Crossbow, heavy",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Weapon\n**Custo:** 50 gp\n**Peso:** 18 lb\n**Dano:** 1d10 Piercing\n**Propriedades:** Ammunition, Heavy, Loading, Two-Handed",
+  "pdf": []
+ },
+ {
+  "id": 909,
+  "nome": "Longbow",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Weapon\n**Custo:** 50 gp\n**Peso:** 2 lb\n**Dano:** 1d8 Piercing\n**Propriedades:** Ammunition, Heavy, Two-Handed",
+  "pdf": []
+ },
+ {
+  "id": 911,
+  "nome": "Padded Armor",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Armor\n**Custo:** 5 gp\n**Peso:** 8 lb\n**CA:** 11 + Des\n**Furtividade:** desvantagem",
+  "pdf": []
+ },
+ {
+  "id": 912,
+  "nome": "Leather Armor",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Armor\n**Custo:** 10 gp\n**Peso:** 10 lb\n**CA:** 11 + Des",
+  "pdf": []
+ },
+ {
+  "id": 913,
+  "nome": "Studded Leather Armor",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Armor\n**Custo:** 45 gp\n**Peso:** 13 lb\n**CA:** 12 + Des",
+  "pdf": []
+ },
+ {
+  "id": 914,
+  "nome": "Hide Armor",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Armor\n**Custo:** 10 gp\n**Peso:** 12 lb\n**CA:** 12 + Des (máx. 2)",
+  "pdf": []
+ },
+ {
+  "id": 915,
+  "nome": "Chain Shirt",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Armor\n**Custo:** 50 gp\n**Peso:** 20 lb\n**CA:** 13 + Des (máx. 2)",
+  "pdf": []
+ },
+ {
+  "id": 916,
+  "nome": "Scale Mail",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Armor\n**Custo:** 50 gp\n**Peso:** 45 lb\n**CA:** 14 + Des (máx. 2)\n**Furtividade:** desvantagem",
+  "pdf": []
+ },
+ {
+  "id": 917,
+  "nome": "Breastplate",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Armor\n**Custo:** 400 gp\n**Peso:** 20 lb\n**CA:** 14 + Des (máx. 2)",
+  "pdf": []
+ },
+ {
+  "id": 918,
+  "nome": "Half Plate Armor",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Armor\n**Custo:** 750 gp\n**Peso:** 40 lb\n**CA:** 15 + Des (máx. 2)\n**Furtividade:** desvantagem",
+  "pdf": []
+ },
+ {
+  "id": 919,
+  "nome": "Ring Mail",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Armor\n**Custo:** 30 gp\n**Peso:** 40 lb\n**CA:** 14\n**Furtividade:** desvantagem",
+  "pdf": []
+ },
+ {
+  "id": 920,
+  "nome": "Chain Mail",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Armor\n**Custo:** 75 gp\n**Peso:** 55 lb\n**CA:** 16\n**Força mínima:** 13\n**Furtividade:** desvantagem",
+  "pdf": []
+ },
+ {
+  "id": 921,
+  "nome": "Splint Armor",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Armor\n**Custo:** 200 gp\n**Peso:** 60 lb\n**CA:** 17\n**Força mínima:** 15\n**Furtividade:** desvantagem",
+  "pdf": []
+ },
+ {
+  "id": 922,
+  "nome": "Plate Armor",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Armor\n**Custo:** 1500 gp\n**Peso:** 65 lb\n**CA:** 18\n**Força mínima:** 15\n**Furtividade:** desvantagem",
+  "pdf": []
+ },
+ {
+  "id": 924,
+  "nome": "Abacus",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 2 gp\n**Peso:** 2 lb",
+  "pdf": []
+ },
+ {
+  "id": 927,
+  "nome": "Alms box",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 0 cp\n\nA small box for alms, typically found in a priest's pack.",
+  "pdf": []
+ },
+ {
+  "id": 928,
+  "nome": "Arrow",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 1 gp\n**Peso:** 1 lb",
+  "pdf": []
+ },
+ {
+  "id": 929,
+  "nome": "Block of incense",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 0 cp\n\nA block of incense, typically found in a priest's pack.",
+  "pdf": []
+ },
+ {
+  "id": 930,
+  "nome": "Blowgun needle",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 1 gp\n**Peso:** 1 lb",
+  "pdf": []
+ },
+ {
+  "id": 931,
+  "nome": "Censer",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 0 cp\n\nA censer, typically found in a priest's pack.",
+  "pdf": []
+ },
+ {
+  "id": 932,
+  "nome": "Crossbow bolt",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 1 gp\n**Peso:** 1.5 lb",
+  "pdf": []
+ },
+ {
+  "id": 933,
+  "nome": "Sling bullet",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 4 cp\n**Peso:** 1.5 lb",
+  "pdf": []
+ },
+ {
+  "id": 934,
+  "nome": "Amulet",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 5 gp\n**Peso:** 1 lb\n\nA holy symbol is a representation of a god or pantheon. It might be an amulet depicting a symbol representing a deity, the same symbol carefully engraved or inlaid as an emblem on a shield, or a tiny box holding a fragment of a sacred relic.\nAppendix B lists the symbols commonly associated with many gods in the multiverse. A cleric or paladin can use a holy symbol as a spellcasting focus. To use the symbol in this way, the caster must hold it in hand, wear it visibly, or bear it on a shield.",
+  "pdf": []
+ },
+ {
+  "id": 936,
+  "nome": "Crystal",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 10 gp\n**Peso:** 1 lb\n\nAn arcane focus is a special item--an orb, a crystal, a rod, a specially constructed staff, a wand-like length of wood, or some similar item--designed to channel the power of arcane spells. A sorcerer, warlock, or wizard can use such an item as a spellcasting focus.",
+  "pdf": []
+ },
+ {
+  "id": 937,
+  "nome": "Orb",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 20 gp\n**Peso:** 3 lb\n\nAn arcane focus is a special item--an orb, a crystal, a rod, a specially constructed staff, a wand-like length of wood, or some similar item--designed to channel the power of arcane spells. A sorcerer, warlock, or wizard can use such an item as a spellcasting focus.",
+  "pdf": []
+ },
+ {
+  "id": 938,
+  "nome": "Rod",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 10 gp\n**Peso:** 2 lb\n\nAn arcane focus is a special item--an orb, a crystal, a rod, a specially constructed staff, a wand-like length of wood, or some similar item--designed to channel the power of arcane spells. A sorcerer, warlock, or wizard can use such an item as a spellcasting focus.",
+  "pdf": []
+ },
+ {
+  "id": 939,
+  "nome": "Staff",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 5 gp\n**Peso:** 4 lb\n\nAn arcane focus is a special item--an orb, a crystal, a rod, a specially constructed staff, a wand-like length of wood, or some similar item--designed to channel the power of arcane spells. A sorcerer, warlock, or wizard can use such an item as a spellcasting focus.",
+  "pdf": []
+ },
+ {
+  "id": 940,
+  "nome": "Wand",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 10 gp\n**Peso:** 1 lb\n\nAn arcane focus is a special item--an orb, a crystal, a rod, a specially constructed staff, a wand-like length of wood, or some similar item--designed to channel the power of arcane spells. A sorcerer, warlock, or wizard can use such an item as a spellcasting focus.",
+  "pdf": []
+ },
+ {
+  "id": 941,
+  "nome": "Backpack",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 2 gp\n**Peso:** 5 lb",
+  "pdf": []
+ },
+ {
+  "id": 942,
+  "nome": "Ball bearings (bag of 1,000)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 1 gp\n**Peso:** 2 lb\n\nAs an action, you can spill these tiny metal balls from their pouch to cover a level, square area that is 10 feet on a side.\nA creature moving across the covered area must succeed on a DC 10 Dexterity saving throw or fall prone.\nA creature moving through the area at half speed doesn't need to make the save.",
+  "pdf": []
+ },
+ {
+  "id": 943,
+  "nome": "Barrel",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 2 gp\n**Peso:** 70 lb",
+  "pdf": []
+ },
+ {
+  "id": 944,
+  "nome": "Basket",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 4 sp\n**Peso:** 2 lb",
+  "pdf": []
+ },
+ {
+  "id": 945,
+  "nome": "Bedroll",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 1 gp\n**Peso:** 7 lb",
+  "pdf": []
+ },
+ {
+  "id": 946,
+  "nome": "Bell",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 1 gp",
+  "pdf": []
+ },
+ {
+  "id": 947,
+  "nome": "Blanket",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 5 sp\n**Peso:** 3 lb",
+  "pdf": []
+ },
+ {
+  "id": 948,
+  "nome": "Block and tackle",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 1 gp\n**Peso:** 5 lb\n\nA set of pulleys with a cable threaded through them and a hook to attach to objects, a block and tackle allows you to hoist up to four times the weight you can normally lift.",
+  "pdf": []
+ },
+ {
+  "id": 949,
+  "nome": "Book",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 25 gp\n**Peso:** 5 lb\n\nA book might contain poetry, historical accounts, information pertaining to a particular field of lore, diagrams and notes on gnomish contraptions, or just about anything else that can be represented using text or pictures. A book of spells is a spellbook (described later in this section).",
+  "pdf": []
+ },
+ {
+  "id": 950,
+  "nome": "Bottle, glass",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 2 gp\n**Peso:** 2 lb",
+  "pdf": []
+ },
+ {
+  "id": 951,
+  "nome": "Bucket",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 5 cp\n**Peso:** 2 lb",
+  "pdf": []
+ },
+ {
+  "id": 952,
+  "nome": "Caltrops",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 5 cp\n**Peso:** 2 lb\n\nAs an action, you can spread a bag of caltrops to cover a square area that is 5 feet on a side.\nAny creature that enters the area must succeed on a DC 15 Dexterity saving throw or stop moving this turn and take 1 piercing damage.\nTaking this damage reduces the creature's walking speed by 10 feet until the creature regains at least 1 hit point.\nA creature moving through the area at half speed doesn't need to make the save.",
+  "pdf": []
+ },
+ {
+  "id": 953,
+  "nome": "Candle",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 1 cp\n\nFor 1 hour, a candle sheds bright light in a 5-foot radius and dim light for an additional 5 feet.",
+  "pdf": []
+ },
+ {
+  "id": 954,
+  "nome": "Case, crossbow bolt",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 1 gp\n**Peso:** 1 lb\n\nThis wooden case can hold up to twenty crossbow bolts.",
+  "pdf": []
+ },
+ {
+  "id": 955,
+  "nome": "Case, map or scroll",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 1 gp\n**Peso:** 1 lb\n\nThis cylindrical leather case can hold up to ten rolled-up sheets of paper or five rolled-up sheets of parchment.",
+  "pdf": []
+ },
+ {
+  "id": 956,
+  "nome": "Chain (10 feet)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 5 gp\n**Peso:** 10 lb\n\nA chain has 10 hit points. It can be burst with a successful DC 20 Strength check.",
+  "pdf": []
+ },
+ {
+  "id": 957,
+  "nome": "Chalk (1 piece)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 1 cp",
+  "pdf": []
+ },
+ {
+  "id": 958,
+  "nome": "Chest",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 5 gp\n**Peso:** 25 lb",
+  "pdf": []
+ },
+ {
+  "id": 959,
+  "nome": "Clothes, common",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 5 sp\n**Peso:** 3 lb",
+  "pdf": []
+ },
+ {
+  "id": 960,
+  "nome": "Clothes, costume",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 5 gp\n**Peso:** 4 lb",
+  "pdf": []
+ },
+ {
+  "id": 961,
+  "nome": "Clothes, fine",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 15 gp\n**Peso:** 6 lb",
+  "pdf": []
+ },
+ {
+  "id": 962,
+  "nome": "Clothes, traveler's",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 2 gp\n**Peso:** 4 lb",
+  "pdf": []
+ },
+ {
+  "id": 964,
+  "nome": "Crowbar",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 2 gp\n**Peso:** 5 lb\n\nUsing a crowbar grants advantage to Strength checks where the crowbar's leverage can be applied.",
+  "pdf": []
+ },
+ {
+  "id": 965,
+  "nome": "Sprig of mistletoe",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 1 gp\n\nA druidic focus might be a sprig of mistletoe or holly, a wand or scepter made of yew or another special wood, a staff drawn whole out of a living tree, or a totem object incorporating feathers, fur, bones, and teeth from sacred animals. A druid can use such an object as a spellcasting focus.",
+  "pdf": []
+ },
+ {
+  "id": 966,
+  "nome": "Totem",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 1 gp\n\nA druidic focus might be a sprig of mistletoe or holly, a wand or scepter made of yew or another special wood, a staff drawn whole out of a living tree, or a totem object incorporating feathers, fur, bones, and teeth from sacred animals. A druid can use such an object as a spellcasting focus.",
+  "pdf": []
+ },
+ {
+  "id": 967,
+  "nome": "Wooden staff",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 5 gp\n**Peso:** 4 lb\n\nA druidic focus might be a sprig of mistletoe or holly, a wand or scepter made of yew or another special wood, a staff drawn whole out of a living tree, or a totem object incorporating feathers, fur, bones, and teeth from sacred animals. A druid can use such an object as a spellcasting focus.",
+  "pdf": []
+ },
+ {
+  "id": 968,
+  "nome": "Yew wand",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 10 gp\n**Peso:** 1 lb\n\nA druidic focus might be a sprig of mistletoe or holly, a wand or scepter made of yew or another special wood, a staff drawn whole out of a living tree, or a totem object incorporating feathers, fur, bones, and teeth from sacred animals. A druid can use such an object as a spellcasting focus.",
+  "pdf": []
+ },
+ {
+  "id": 969,
+  "nome": "Emblem",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 5 gp\n\nA holy symbol is a representation of a god or pantheon. It might be an amulet depicting a symbol representing a deity, the same symbol carefully engraved or inlaid as an emblem on a shield, or a tiny box holding a fragment of a sacred relic.\nAppendix B lists the symbols commonly associated with many gods in the multiverse. A cleric or paladin can use a holy symbol as a spellcasting focus. To use the symbol in this way, the caster must hold it in hand, wear it visibly, or bear it on a shield.",
+  "pdf": []
+ },
+ {
+  "id": 970,
+  "nome": "Fishing tackle",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 1 gp\n**Peso:** 4 lb\n\nThis kit includes a wooden rod, silken line, corkwood bobbers, steel hooks, lead sinkers, velvet lures, and narrow netting.",
+  "pdf": []
+ },
+ {
+  "id": 971,
+  "nome": "Flask or tankard",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 2 cp\n**Peso:** 1 lb",
+  "pdf": []
+ },
+ {
+  "id": 972,
+  "nome": "Grappling hook",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 2 gp\n**Peso:** 4 lb",
+  "pdf": []
+ },
+ {
+  "id": 973,
+  "nome": "Hammer",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 1 gp\n**Peso:** 3 lb",
+  "pdf": []
+ },
+ {
+  "id": 974,
+  "nome": "Hammer, sledge",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 2 gp\n**Peso:** 10 lb",
+  "pdf": []
+ },
+ {
+  "id": 976,
+  "nome": "Hourglass",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 25 gp\n**Peso:** 1 lb",
+  "pdf": []
+ },
+ {
+  "id": 977,
+  "nome": "Hunting trap",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 5 gp\n**Peso:** 25 lb\n\nWhen you use your action to set it, this trap forms a saw-toothed steel ring that snaps shut when a creature steps on a pressure plate in the center. The trap is affixed by a heavy chain to an immobile object, such as a tree or a spike driven into the ground.\nA creature that steps on the plate must succeed on a DC 13 Dexterity saving throw or take 1d4 piercing damage and stop moving. Thereafter, until the creature breaks free of the trap, its movement is limited by the length of the chain (typically 3 feet long).\nA creature can use its action to make a DC 13 Strength check, freeing itself or another creature within its reach on a success. Each failed check deals 1 piercing damage to the trapped creature.",
+  "pdf": []
+ },
+ {
+  "id": 978,
+  "nome": "Ink (1 ounce bottle)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 10 gp",
+  "pdf": []
+ },
+ {
+  "id": 979,
+  "nome": "Ink pen",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 2 cp",
+  "pdf": []
+ },
+ {
+  "id": 980,
+  "nome": "Jug or pitcher",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 2 cp\n**Peso:** 4 lb",
+  "pdf": []
+ },
+ {
+  "id": 981,
+  "nome": "Climber's Kit",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 25 gp\n**Peso:** 12 lb\n\nA climber's kit includes special pitons, boot tips, gloves, and a harness. You can use the climber's kit as an action to anchor yourself; when you do, you can't fall more than 25 feet from the point where you anchored yourself, and you can't climb more than 25 feet away from that point without undoing the anchor.",
+  "pdf": []
+ },
+ {
+  "id": 982,
+  "nome": "Disguise Kit",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 25 gp\n**Peso:** 3 lb\n\nThis pouch of cosmetics, hair dye, and small props lets you create disguises that change your physical appearance. Proficiency with this kit lets you add your proficiency bonus to any ability checks you make to create a visual disguise.",
+  "pdf": []
+ },
+ {
+  "id": 983,
+  "nome": "Forgery Kit",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 15 gp\n**Peso:** 5 lb\n\nThis small box contains a variety of papers and parchments, pens and inks, seals and sealing wax, gold and silver leaf, and other supplies necessary to create convincing forgeries of physical documents. Proficiency with this kit lets you add your proficiency bonus to any ability checks you make to create a physical forgery of a document.",
+  "pdf": []
+ },
+ {
+  "id": 984,
+  "nome": "Herbalism Kit",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 5 gp\n**Peso:** 3 lb\n\nThis kit contains a variety of instruments such as clippers, mortar and pestle, and pouches and vials used by herbalists to create remedies and potions. Proficiency with this kit lets you add your proficiency bonus to any ability checks you make to identify or apply herbs. Also, proficiency with this kit is required to create antitoxin and potions of healing.",
+  "pdf": []
+ },
+ {
+  "id": 986,
+  "nome": "Mess Kit",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 2 sp\n**Peso:** 1 lb\n\nThis tin box contains a cup and simple cutlery. The box clamps together, and one side can be used as a cooking pan and the other as a plate or shallow bowl.",
+  "pdf": []
+ },
+ {
+  "id": 987,
+  "nome": "Poisoner's Kit",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 50 gp\n**Peso:** 2 lb\n\nA poisoner's kit includes the vials, chemicals, and other equipment necessary for the creation of poisons. Proficiency with this kit lets you add your proficiency bonus to any ability checks you make to craft or use poisons.",
+  "pdf": []
+ },
+ {
+  "id": 988,
+  "nome": "Ladder (10-foot)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 1 sp\n**Peso:** 25 lb",
+  "pdf": []
+ },
+ {
+  "id": 989,
+  "nome": "Lamp",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 5 sp\n**Peso:** 1 lb\n\nA lamp casts bright light in a 15-foot radius and dim light for an additional 30 feet. Once lit, it burns for 6 hours on a flask (1 pint) of oil.",
+  "pdf": []
+ },
+ {
+  "id": 990,
+  "nome": "Lantern, bullseye",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 10 gp\n**Peso:** 2 lb\n\nA bullseye lantern casts bright light in a 60-foot cone and dim light for an additional 60 feet. Once lit, it burns for 6 hours on a flask (1 pint) of oil.",
+  "pdf": []
+ },
+ {
+  "id": 991,
+  "nome": "Lantern, hooded",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 5 gp\n**Peso:** 2 lb\n\nA hooded lantern casts bright light in a 30-foot radius and dim light for an additional 30 feet. Once lit, it burns for 6 hours on a flask (1 pint) of oil. As an action, you can lower the hood, reducing the light to dim light in a 5-foot radius.",
+  "pdf": []
+ },
+ {
+  "id": 992,
+  "nome": "Little bag of sand",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 0 cp\n\nA small bag of sand, typically found in a scholar's pack.",
+  "pdf": []
+ },
+ {
+  "id": 993,
+  "nome": "Lock",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 10 gp\n**Peso:** 1 lb\n\nA key is provided with the lock. Without the key, a creature proficient with thieves' tools can pick this lock with a successful DC 15 Dexterity check. Your GM may decide that better locks are available for higher prices.",
+  "pdf": []
+ },
+ {
+  "id": 994,
+  "nome": "Magnifying glass",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 100 gp\n\nThis lens allows a closer look at small objects. It is also useful as a substitute for flint and steel when starting fires. Lighting a fire with a magnifying glass requires light as bright as sunlight to focus, tinder to ignite, and about 5 minutes for the fire to ignite.\nA magnifying glass grants advantage on any ability check made to appraise or inspect an item that is small or highly detailed.",
+  "pdf": []
+ },
+ {
+  "id": 995,
+  "nome": "Manacles",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 2 gp\n**Peso:** 6 lb\n\nThese metal restraints can bind a Small or Medium creature. Escaping the manacles requires a successful DC 20 Dexterity check. Breaking them requires a successful DC 20 Strength check.\nEach set of manacles comes with one key. Without the key, a creature proficient with thieves' tools can pick the manacles' lock with a successful DC 15 Dexterity check. Manacles have 15 hit points.",
+  "pdf": []
+ },
+ {
+  "id": 996,
+  "nome": "Mirror, steel",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 5 gp\n**Peso:** 0.5 lb",
+  "pdf": []
+ },
+ {
+  "id": 998,
+  "nome": "Paper (one sheet)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 2 sp",
+  "pdf": []
+ },
+ {
+  "id": 999,
+  "nome": "Parchment (one sheet)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 1 sp",
+  "pdf": []
+ },
+ {
+  "id": 1000,
+  "nome": "Perfume (vial)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 5 gp",
+  "pdf": []
+ },
+ {
+  "id": 1001,
+  "nome": "Pick, miner's",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 2 gp\n**Peso:** 10 lb",
+  "pdf": []
+ },
+ {
+  "id": 1002,
+  "nome": "Piton",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 5 cp\n**Peso:** 0.25 lb",
+  "pdf": []
+ },
+ {
+  "id": 1003,
+  "nome": "Poison, basic (vial)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 100 gp\n\nYou can use the poison in this vial to coat one slashing or piercing weapon or up to three pieces of ammunition. Applying the poison takes an action. A creature hit by the poisoned weapon or ammunition must make a DC 10 Constitution saving throw or take 1d4 poison damage. Once applied, the poison retains potency for 1 minute before drying.",
+  "pdf": []
+ },
+ {
+  "id": 1004,
+  "nome": "Pole (10-foot)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 5 cp\n**Peso:** 7 lb",
+  "pdf": []
+ },
+ {
+  "id": 1005,
+  "nome": "Pot, iron",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 2 gp\n**Peso:** 10 lb",
+  "pdf": []
+ },
+ {
+  "id": 1006,
+  "nome": "Pouch",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 5 sp\n**Peso:** 1 lb\n\nA cloth or leather pouch can hold up to 20 sling bullets or 50 blowgun needles, among other things. A compartmentalized pouch for holding spell components is called a component pouch (described earlier in this section).",
+  "pdf": []
+ },
+ {
+  "id": 1007,
+  "nome": "Quiver",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 1 gp\n**Peso:** 1 lb\n\nA quiver can hold up to 20 arrows.",
+  "pdf": []
+ },
+ {
+  "id": 1008,
+  "nome": "Ram, portable",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 4 gp\n**Peso:** 35 lb\n\nYou can use a portable ram to break down doors. When doing so, you gain a +4 bonus on the Strength check. One other character can help you use the ram, giving you advantage on this check.",
+  "pdf": []
+ },
+ {
+  "id": 1009,
+  "nome": "Rations (1 day)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 5 sp\n**Peso:** 2 lb\n\nRations consist of dry foods suitable for extended travel, including jerky, dried fruit, hardtack, and nuts.",
+  "pdf": []
+ },
+ {
+  "id": 1010,
+  "nome": "Reliquary",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 5 gp\n**Peso:** 2 lb\n\nA holy symbol is a representation of a god or pantheon. It might be an amulet depicting a symbol representing a deity, the same symbol carefully engraved or inlaid as an emblem on a shield, or a tiny box holding a fragment of a sacred relic.\nAppendix B lists the symbols commonly associated with many gods in the multiverse. A cleric or paladin can use a holy symbol as a spellcasting focus. To use the symbol in this way, the caster must hold it in hand, wear it visibly, or bear it on a shield.",
+  "pdf": []
+ },
+ {
+  "id": 1011,
+  "nome": "Robes",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 1 gp\n**Peso:** 4 lb",
+  "pdf": []
+ },
+ {
+  "id": 1012,
+  "nome": "Rope, hempen (50 feet)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 1 gp\n**Peso:** 10 lb\n\nRope, whether made of hemp or silk, has 2 hit points and can be burst with a DC 17 Strength check.",
+  "pdf": []
+ },
+ {
+  "id": 1013,
+  "nome": "Rope, silk (50 feet)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 10 gp\n**Peso:** 5 lb\n\nRope, whether made of hemp or silk, has 2 hit points and can be burst with a DC 17 Strength check.",
+  "pdf": []
+ },
+ {
+  "id": 1014,
+  "nome": "Sack",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 1 cp\n**Peso:** 0.5 lb",
+  "pdf": []
+ },
+ {
+  "id": 1015,
+  "nome": "Scale, merchant's",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 5 gp\n**Peso:** 3 lb\n\nA scale includes a small balance, pans, and a suitable assortment of weights up to 2 pounds. With it, you can measure the exact weight of small objects, such as raw precious metals or trade goods, to help determine their worth.",
+  "pdf": []
+ },
+ {
+  "id": 1016,
+  "nome": "Sealing wax",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 5 sp",
+  "pdf": []
+ },
+ {
+  "id": 1017,
+  "nome": "Shovel",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 2 gp\n**Peso:** 5 lb",
+  "pdf": []
+ },
+ {
+  "id": 1018,
+  "nome": "Signal whistle",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 5 cp",
+  "pdf": []
+ },
+ {
+  "id": 1019,
+  "nome": "Signet ring",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 5 gp",
+  "pdf": []
+ },
+ {
+  "id": 1020,
+  "nome": "Small knife",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 0 cp\n\nA small knife, typically found in a scholar's pack.",
+  "pdf": []
+ },
+ {
+  "id": 1021,
+  "nome": "Soap",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 2 cp",
+  "pdf": []
+ },
+ {
+  "id": 1023,
+  "nome": "Spike, iron",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 1 sp\n**Peso:** 5 lb",
+  "pdf": []
+ },
+ {
+  "id": 1024,
+  "nome": "Spyglass",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 1000 gp\n**Peso:** 1 lb\n\nObjects viewed through a spyglass are magnified to twice their size.",
+  "pdf": []
+ },
+ {
+  "id": 1025,
+  "nome": "String (10 feet)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 0 cp\n\nA 10-foot length of string, typically found in a burglar's pack.",
+  "pdf": []
+ },
+ {
+  "id": 1026,
+  "nome": "Tent, two-person",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 2 gp\n**Peso:** 20 lb\n\nA simple and portable canvas shelter, a tent sleeps two.",
+  "pdf": []
+ },
+ {
+  "id": 1027,
+  "nome": "Tinderbox",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 5 sp\n**Peso:** 1 lb\n\nThis small container holds flint, fire steel, and tinder (usually dry cloth soaked in light oil) used to kindle a fire. Using it to light a torch--or anything else with abundant, exposed fuel--takes an action.\nLighting any other fire takes 1 minute.",
+  "pdf": []
+ },
+ {
+  "id": 1028,
+  "nome": "Torch",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 1 cp\n**Peso:** 1 lb\n\nA torch burns for 1 hour, providing bright light in a 20-foot radius and dim light for an additional 20 feet. If you make a melee attack with a burning torch and hit, it deals 1 fire damage.",
+  "pdf": []
+ },
+ {
+  "id": 1029,
+  "nome": "Vestments",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 0 cp\n\nReligious clothing, typically found in a priest's pack.",
+  "pdf": []
+ },
+ {
+  "id": 1030,
+  "nome": "Vial",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 1 gp",
+  "pdf": []
+ },
+ {
+  "id": 1031,
+  "nome": "Waterskin",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 2 sp\n**Peso:** 5 lb",
+  "pdf": []
+ },
+ {
+  "id": 1032,
+  "nome": "Whetstone",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 1 cp\n**Peso:** 1 lb",
+  "pdf": []
+ },
+ {
+  "id": 1033,
+  "nome": "Burglar's Pack",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 16 gp",
+  "pdf": []
+ },
+ {
+  "id": 1034,
+  "nome": "Diplomat's Pack",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 39 gp",
+  "pdf": []
+ },
+ {
+  "id": 1035,
+  "nome": "Dungeoneer's Pack",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 12 gp",
+  "pdf": []
+ },
+ {
+  "id": 1036,
+  "nome": "Entertainer's Pack",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 40 gp",
+  "pdf": []
+ },
+ {
+  "id": 1037,
+  "nome": "Explorer's Pack",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 10 gp",
+  "pdf": []
+ },
+ {
+  "id": 1038,
+  "nome": "Priest's Pack",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 19 gp",
+  "pdf": []
+ },
+ {
+  "id": 1039,
+  "nome": "Scholar's Pack",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Adventuring Gear\n**Custo:** 40 gp",
+  "pdf": []
+ },
+ {
+  "id": 1040,
+  "nome": "Alchemist's Supplies",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Tools\n**Custo:** 50 gp\n**Peso:** 8 lb\n\nThese special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency.",
+  "pdf": []
+ },
+ {
+  "id": 1041,
+  "nome": "Brewer's Supplies",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Tools\n**Custo:** 20 gp\n**Peso:** 9 lb\n\nThese special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency.",
+  "pdf": []
+ },
+ {
+  "id": 1042,
+  "nome": "Calligrapher's Supplies",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Tools\n**Custo:** 10 gp\n**Peso:** 5 lb\n\nThese special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency.",
+  "pdf": []
+ },
+ {
+  "id": 1043,
+  "nome": "Carpenter's Tools",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Tools\n**Custo:** 8 gp\n**Peso:** 6 lb\n\nThese special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency.",
+  "pdf": []
+ },
+ {
+  "id": 1044,
+  "nome": "Cartographer's Tools",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Tools\n**Custo:** 15 gp\n**Peso:** 6 lb\n\nThese special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency.",
+  "pdf": []
+ },
+ {
+  "id": 1045,
+  "nome": "Cobbler's Tools",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Tools\n**Custo:** 5 gp\n**Peso:** 5 lb\n\nThese special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency.",
+  "pdf": []
+ },
+ {
+  "id": 1046,
+  "nome": "Cook's utensils",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Tools\n**Custo:** 1 gp\n**Peso:** 8 lb\n\nThese special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency.",
+  "pdf": []
+ },
+ {
+  "id": 1047,
+  "nome": "Glassblower's Tools",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Tools\n**Custo:** 30 gp\n**Peso:** 5 lb\n\nThese special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency.",
+  "pdf": []
+ },
+ {
+  "id": 1048,
+  "nome": "Jeweler's Tools",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Tools\n**Custo:** 25 gp\n**Peso:** 2 lb\n\nThese special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency.",
+  "pdf": []
+ },
+ {
+  "id": 1049,
+  "nome": "Leatherworker's Tools",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Tools\n**Custo:** 5 gp\n**Peso:** 5 lb\n\nThese special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency.",
+  "pdf": []
+ },
+ {
+  "id": 1050,
+  "nome": "Mason's Tools",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Tools\n**Custo:** 10 gp\n**Peso:** 8 lb\n\nThese special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency.",
+  "pdf": []
+ },
+ {
+  "id": 1051,
+  "nome": "Painter's Supplies",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Tools\n**Custo:** 10 gp\n**Peso:** 5 lb\n\nThese special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency.",
+  "pdf": []
+ },
+ {
+  "id": 1052,
+  "nome": "Potter's Tools",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Tools\n**Custo:** 10 gp\n**Peso:** 3 lb\n\nThese special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency.",
+  "pdf": []
+ },
+ {
+  "id": 1053,
+  "nome": "Smith's Tools",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Tools\n**Custo:** 20 gp\n**Peso:** 8 lb\n\nThese special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency.",
+  "pdf": []
+ },
+ {
+  "id": 1054,
+  "nome": "Tinker's Tools",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Tools\n**Custo:** 50 gp\n**Peso:** 10 lb\n\nThese special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency.",
+  "pdf": []
+ },
+ {
+  "id": 1055,
+  "nome": "Weaver's Tools",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Tools\n**Custo:** 1 gp\n**Peso:** 5 lb\n\nThese special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency.",
+  "pdf": []
+ },
+ {
+  "id": 1056,
+  "nome": "Woodcarver's Tools",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Tools\n**Custo:** 1 gp\n**Peso:** 5 lb\n\nThese special tools include the items needed to pursue a craft or trade. The table shows examples of the most common types of tools, each providing items related to a single craft. Proficiency with a set of artisan's tools lets you add your proficiency bonus to any ability checks you make using the tools in your craft. Each type of artisan's tools requires a separate proficiency.",
+  "pdf": []
+ },
+ {
+  "id": 1057,
+  "nome": "Dice Set",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Tools\n**Custo:** 1 sp\n\nThis item encompasses a wide range of game pieces, including dice and decks of cards (for games such as Three-Dragon Ante). A few common examples appear on the Tools table, but other kinds of gaming sets exist. If you are proficient with a gaming set, you can add your proficiency bonus to ability checks you make to play a game with that set. Each type of gaming set requires a separate proficiency.",
+  "pdf": []
+ },
+ {
+  "id": 1058,
+  "nome": "Playing Card Set",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Tools\n**Custo:** 5 sp\n\nThis item encompasses a wide range of game pieces, including dice and decks of cards (for games such as Three-Dragon Ante). A few common examples appear on the Tools table, but other kinds of gaming sets exist. If you are proficient with a gaming set, you can add your proficiency bonus to ability checks you make to play a game with that set. Each type of gaming set requires a separate proficiency.",
+  "pdf": []
+ },
+ {
+  "id": 1059,
+  "nome": "Bagpipes",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Tools\n**Custo:** 30 gp\n**Peso:** 6 lb\n\nSeveral of the most common types of musical instruments are shown on the table as examples. If you have proficiency with a given musical instrument, you can add your proficiency bonus to any ability checks you make to play music with the instrument. A bard can use a musical instrument as a spellcasting focus. Each type of musical instrument requires a separate proficiency.",
+  "pdf": []
+ },
+ {
+  "id": 1060,
+  "nome": "Drum",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Tools\n**Custo:** 6 gp\n**Peso:** 3 lb\n\nSeveral of the most common types of musical instruments are shown on the table as examples. If you have proficiency with a given musical instrument, you can add your proficiency bonus to any ability checks you make to play music with the instrument. A bard can use a musical instrument as a spellcasting focus. Each type of musical instrument requires a separate proficiency.",
+  "pdf": []
+ },
+ {
+  "id": 1061,
+  "nome": "Dulcimer",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Tools\n**Custo:** 25 gp\n**Peso:** 10 lb\n\nSeveral of the most common types of musical instruments are shown on the table as examples. If you have proficiency with a given musical instrument, you can add your proficiency bonus to any ability checks you make to play music with the instrument. A bard can use a musical instrument as a spellcasting focus. Each type of musical instrument requires a separate proficiency.",
+  "pdf": []
+ },
+ {
+  "id": 1062,
+  "nome": "Flute",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Tools\n**Custo:** 2 gp\n**Peso:** 1 lb\n\nSeveral of the most common types of musical instruments are shown on the table as examples. If you have proficiency with a given musical instrument, you can add your proficiency bonus to any ability checks you make to play music with the instrument. A bard can use a musical instrument as a spellcasting focus. Each type of musical instrument requires a separate proficiency.",
+  "pdf": []
+ },
+ {
+  "id": 1063,
+  "nome": "Lute",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Tools\n**Custo:** 35 gp\n**Peso:** 2 lb\n\nSeveral of the most common types of musical instruments are shown on the table as examples. If you have proficiency with a given musical instrument, you can add your proficiency bonus to any ability checks you make to play music with the instrument. A bard can use a musical instrument as a spellcasting focus. Each type of musical instrument requires a separate proficiency.",
+  "pdf": []
+ },
+ {
+  "id": 1064,
+  "nome": "Lyre",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Tools\n**Custo:** 30 gp\n**Peso:** 2 lb\n\nSeveral of the most common types of musical instruments are shown on the table as examples. If you have proficiency with a given musical instrument, you can add your proficiency bonus to any ability checks you make to play music with the instrument. A bard can use a musical instrument as a spellcasting focus. Each type of musical instrument requires a separate proficiency.",
+  "pdf": []
+ },
+ {
+  "id": 1065,
+  "nome": "Horn",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Tools\n**Custo:** 3 gp\n**Peso:** 2 lb\n\nSeveral of the most common types of musical instruments are shown on the table as examples. If you have proficiency with a given musical instrument, you can add your proficiency bonus to any ability checks you make to play music with the instrument. A bard can use a musical instrument as a spellcasting focus. Each type of musical instrument requires a separate proficiency.",
+  "pdf": []
+ },
+ {
+  "id": 1066,
+  "nome": "Pan flute",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Tools\n**Custo:** 12 gp\n**Peso:** 2 lb\n\nSeveral of the most common types of musical instruments are shown on the table as examples. If you have proficiency with a given musical instrument, you can add your proficiency bonus to any ability checks you make to play music with the instrument. A bard can use a musical instrument as a spellcasting focus. Each type of musical instrument requires a separate proficiency.",
+  "pdf": []
+ },
+ {
+  "id": 1067,
+  "nome": "Shawm",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Tools\n**Custo:** 2 gp\n**Peso:** 1 lb\n\nSeveral of the most common types of musical instruments are shown on the table as examples. If you have proficiency with a given musical instrument, you can add your proficiency bonus to any ability checks you make to play music with the instrument. A bard can use a musical instrument as a spellcasting focus. Each type of musical instrument requires a separate proficiency.",
+  "pdf": []
+ },
+ {
+  "id": 1068,
+  "nome": "Viol",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Tools\n**Custo:** 30 gp\n**Peso:** 1 lb\n\nSeveral of the most common types of musical instruments are shown on the table as examples. If you have proficiency with a given musical instrument, you can add your proficiency bonus to any ability checks you make to play music with the instrument. A bard can use a musical instrument as a spellcasting focus. Each type of musical instrument requires a separate proficiency.",
+  "pdf": []
+ },
+ {
+  "id": 1069,
+  "nome": "Navigator's Tools",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Tools\n**Custo:** 25 gp\n**Peso:** 2 lb\n\nThis set of instruments is used for navigation at sea. Proficiency with navigator's tools lets you chart a ship's course and follow navigation charts. In addition, these tools allow you to add your proficiency bonus to any ability check you make to avoid getting lost at sea.",
+  "pdf": []
+ },
+ {
+  "id": 1071,
+  "nome": "Camel",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Mounts and Vehicles\n**Custo:** 50 gp",
+  "pdf": []
+ },
+ {
+  "id": 1072,
+  "nome": "Donkey",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Mounts and Vehicles\n**Custo:** 8 gp",
+  "pdf": []
+ },
+ {
+  "id": 1073,
+  "nome": "Mule",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Mounts and Vehicles\n**Custo:** 8 gp",
+  "pdf": [
+   308
+  ]
+ },
+ {
+  "id": 1074,
+  "nome": "Elephant",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Mounts and Vehicles\n**Custo:** 200 gp",
+  "pdf": []
+ },
+ {
+  "id": 1075,
+  "nome": "Horse, draft",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Mounts and Vehicles\n**Custo:** 50 gp",
+  "pdf": []
+ },
+ {
+  "id": 1076,
+  "nome": "Horse, riding",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Mounts and Vehicles\n**Custo:** 75 gp",
+  "pdf": []
+ },
+ {
+  "id": 1077,
+  "nome": "Mastiff",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Mounts and Vehicles\n**Custo:** 25 gp",
+  "pdf": [
+   308
+  ]
+ },
+ {
+  "id": 1078,
+  "nome": "Pony",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Mounts and Vehicles\n**Custo:** 30 gp",
+  "pdf": []
+ },
+ {
+  "id": 1079,
+  "nome": "Warhorse",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Mounts and Vehicles\n**Custo:** 400 gp",
+  "pdf": [
+   312
+  ]
+ },
+ {
+  "id": 1080,
+  "nome": "Barding: Padded",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Mounts and Vehicles\n**Custo:** 20 gp\n**Peso:** 16 lb\n\nBarding is armor designed to protect an animal's head, neck, chest, and body. Any type of armor shown on the Armor table can be purchased as barding. The cost is four times the equivalent armor made for humanoids, and it weighs twice as much.",
+  "pdf": []
+ },
+ {
+  "id": 1081,
+  "nome": "Barding: Leather",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Mounts and Vehicles\n**Custo:** 40 gp\n**Peso:** 20 lb\n\nBarding is armor designed to protect an animal's head, neck, chest, and body. Any type of armor shown on the Armor table can be purchased as barding. The cost is four times the equivalent armor made for humanoids, and it weighs twice as much.",
+  "pdf": []
+ },
+ {
+  "id": 1082,
+  "nome": "Barding: Studded Leather",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Mounts and Vehicles\n**Custo:** 180 gp\n**Peso:** 26 lb\n\nBarding is armor designed to protect an animal's head, neck, chest, and body. Any type of armor shown on the Armor table can be purchased as barding. The cost is four times the equivalent armor made for humanoids, and it weighs twice as much.",
+  "pdf": []
+ },
+ {
+  "id": 1083,
+  "nome": "Barding: Hide",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Mounts and Vehicles\n**Custo:** 40 gp\n**Peso:** 24 lb\n\nBarding is armor designed to protect an animal's head, neck, chest, and body. Any type of armor shown on the Armor table can be purchased as barding. The cost is four times the equivalent armor made for humanoids, and it weighs twice as much.",
+  "pdf": []
+ },
+ {
+  "id": 1084,
+  "nome": "Barding: Chain shirt",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Mounts and Vehicles\n**Custo:** 200 gp\n**Peso:** 40 lb\n\nBarding is armor designed to protect an animal's head, neck, chest, and body. Any type of armor shown on the Armor table can be purchased as barding. The cost is four times the equivalent armor made for humanoids, and it weighs twice as much.",
+  "pdf": []
+ },
+ {
+  "id": 1085,
+  "nome": "Barding: Scale mail",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Mounts and Vehicles\n**Custo:** 200 gp\n**Peso:** 90 lb\n\nBarding is armor designed to protect an animal's head, neck, chest, and body. Any type of armor shown on the Armor table can be purchased as barding. The cost is four times the equivalent armor made for humanoids, and it weighs twice as much.",
+  "pdf": []
+ },
+ {
+  "id": 1086,
+  "nome": "Barding: Breastplate",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Mounts and Vehicles\n**Custo:** 1600 gp\n**Peso:** 40 lb\n\nBarding is armor designed to protect an animal's head, neck, chest, and body. Any type of armor shown on the Armor table can be purchased as barding. The cost is four times the equivalent armor made for humanoids, and it weighs twice as much.",
+  "pdf": []
+ },
+ {
+  "id": 1087,
+  "nome": "Barding: Half plate",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Mounts and Vehicles\n**Custo:** 3000 gp\n**Peso:** 80 lb\n\nBarding is armor designed to protect an animal's head, neck, chest, and body. Any type of armor shown on the Armor table can be purchased as barding. The cost is four times the equivalent armor made for humanoids, and it weighs twice as much.",
+  "pdf": []
+ },
+ {
+  "id": 1088,
+  "nome": "Barding: Ring mail",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Mounts and Vehicles\n**Custo:** 12 gp\n**Peso:** 80 lb\n\nBarding is armor designed to protect an animal's head, neck, chest, and body. Any type of armor shown on the Armor table can be purchased as barding. The cost is four times the equivalent armor made for humanoids, and it weighs twice as much.",
+  "pdf": []
+ },
+ {
+  "id": 1089,
+  "nome": "Barding: Chain mail",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Mounts and Vehicles\n**Custo:** 300 gp\n**Peso:** 110 lb\n\nBarding is armor designed to protect an animal's head, neck, chest, and body. Any type of armor shown on the Armor table can be purchased as barding. The cost is four times the equivalent armor made for humanoids, and it weighs twice as much.",
+  "pdf": []
+ },
+ {
+  "id": 1090,
+  "nome": "Barding: Splint",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Mounts and Vehicles\n**Custo:** 800 gp\n**Peso:** 120 lb\n\nBarding is armor designed to protect an animal's head, neck, chest, and body. Any type of armor shown on the Armor table can be purchased as barding. The cost is four times the equivalent armor made for humanoids, and it weighs twice as much.",
+  "pdf": []
+ },
+ {
+  "id": 1091,
+  "nome": "Barding: Plate",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Mounts and Vehicles\n**Custo:** 6000 gp\n**Peso:** 130 lb\n\nBarding is armor designed to protect an animal's head, neck, chest, and body. Any type of armor shown on the Armor table can be purchased as barding. The cost is four times the equivalent armor made for humanoids, and it weighs twice as much.",
+  "pdf": []
+ },
+ {
+  "id": 1092,
+  "nome": "Bit and bridle",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Mounts and Vehicles\n**Custo:** 2 gp\n**Peso:** 1 lb",
+  "pdf": []
+ },
+ {
+  "id": 1093,
+  "nome": "Carriage",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Mounts and Vehicles\n**Custo:** 100 gp\n**Peso:** 600 lb",
+  "pdf": []
+ },
+ {
+  "id": 1094,
+  "nome": "Cart",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Mounts and Vehicles\n**Custo:** 15 gp\n**Peso:** 200 lb",
+  "pdf": []
+ },
+ {
+  "id": 1095,
+  "nome": "Chariot",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Mounts and Vehicles\n**Custo:** 250 gp\n**Peso:** 100 lb",
+  "pdf": []
+ },
+ {
+  "id": 1096,
+  "nome": "Animal Feed (1 day)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Mounts and Vehicles\n**Custo:** 5 cp\n**Peso:** 10 lb",
+  "pdf": []
+ },
+ {
+  "id": 1097,
+  "nome": "Saddle, Exotic",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Mounts and Vehicles\n**Custo:** 60 gp\n**Peso:** 50 lb\n\nAn exotic saddle is required for riding any aquatic or flying mount.",
+  "pdf": []
+ },
+ {
+  "id": 1098,
+  "nome": "Saddle, Military",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Mounts and Vehicles\n**Custo:** 20 gp\n**Peso:** 30 lb\n\nA military saddle braces the rider, helping you keep your seat on an active mount in battle. It gives you advantage on any check you make to remain mounted.",
+  "pdf": []
+ },
+ {
+  "id": 1099,
+  "nome": "Saddle, Pack",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Mounts and Vehicles\n**Custo:** 5 gp\n**Peso:** 15 lb",
+  "pdf": []
+ },
+ {
+  "id": 1100,
+  "nome": "Saddle, Riding",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Mounts and Vehicles\n**Custo:** 10 gp\n**Peso:** 25 lb",
+  "pdf": []
+ },
+ {
+  "id": 1101,
+  "nome": "Saddlebags",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Mounts and Vehicles\n**Custo:** 4 gp\n**Peso:** 8 lb",
+  "pdf": []
+ },
+ {
+  "id": 1102,
+  "nome": "Sled",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Mounts and Vehicles\n**Custo:** 20 gp\n**Peso:** 300 lb",
+  "pdf": []
+ },
+ {
+  "id": 1103,
+  "nome": "Stabling (1 day)",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Mounts and Vehicles\n**Custo:** 5 sp",
+  "pdf": []
+ },
+ {
+  "id": 1104,
+  "nome": "Wagon",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Mounts and Vehicles\n**Custo:** 35 gp\n**Peso:** 400 lb",
+  "pdf": []
+ },
+ {
+  "id": 1105,
+  "nome": "Galley",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Mounts and Vehicles\n**Custo:** 30000 gp",
+  "pdf": []
+ },
+ {
+  "id": 1106,
+  "nome": "Keelboat",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Mounts and Vehicles\n**Custo:** 3000 gp\n\nKeelboats and rowboats are used on lakes and rivers. If going downstream, add the speed of the current (typically 3 miles per hour) to the speed of the vehicle. These vehicles can't be rowed against any significant current, but they can be pulled upstream by draft animals on the shores. A rowboat weighs 100 pounds, in case adventurers carry it over land.",
+  "pdf": []
+ },
+ {
+  "id": 1107,
+  "nome": "Longship",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Mounts and Vehicles\n**Custo:** 10000 gp",
+  "pdf": []
+ },
+ {
+  "id": 1108,
+  "nome": "Rowboat",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Mounts and Vehicles\n**Custo:** 50 gp\n\nKeelboats and rowboats are used on lakes and rivers. If going downstream, add the speed of the current (typically 3 miles per hour) to the speed of the vehicle. These vehicles can't be rowed against any significant current, but they can be pulled upstream by draft animals on the shores. A rowboat weighs 100 pounds, in case adventurers carry it over land.",
+  "pdf": []
+ },
+ {
+  "id": 1109,
+  "nome": "Sailing ship",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Mounts and Vehicles\n**Custo:** 10000 gp",
+  "pdf": []
+ },
+ {
+  "id": 1110,
+  "nome": "Warship",
+  "tipo": "Equipamento",
+  "texto": "**Categoria:** Mounts and Vehicles\n**Custo:** 25000 gp",
+  "pdf": []
+ }
+]
