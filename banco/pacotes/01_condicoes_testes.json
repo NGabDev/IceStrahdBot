@@ -1,0 +1,796 @@
+[
+ {
+  "nome": "Como as condições funcionam (Conditions)",
+  "tipo": "Regra",
+  "texto": "Uma condição dura até ser desfeita ou até acabar o tempo dado pelo efeito que a causou. Ter a mesma condição duas vezes não piora o efeito.\n\n- **Duração:** quem define é a magia, ataque ou habilidade que aplicou a condição. Algumas têm um jeito próprio de acabar, como ficar de pé para deixar de estar caído.\n- **Mesma condição de duas fontes:** cada uma conta o seu próprio tempo, mas os efeitos não se somam.\n- **Exceção:** a exaustão tem níveis e, essa sim, piora.\n- Nem toda condição atrapalha: invisível costuma ajudar.\n\n__Exemplo__\nDois efeitos deixam você envenenado, um por 1 minuto e outro por 1 hora. A desvantagem é uma só, e você continua envenenado até o de 1 hora acabar.",
+  "pdf": [
+   "291",
+   "292"
+  ],
+  "chaves": [
+   "condições",
+   "conditions",
+   "condição acumula",
+   "duração da condição",
+   "lista de condições",
+   "status"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Cego (Blinded)",
+  "tipo": "Condição",
+  "texto": "Você não enxerga: ataca com desvantagem, e quem ataca você tem vantagem.\n\n- Falha automaticamente em qualquer teste de atributo que **dependa da visão**.\n- Jogadas de ataque **contra você: vantagem**.\n- **Suas** jogadas de ataque: **desvantagem**.\n\n__Erros comuns__\n- Achar que o cego não pode atacar: pode, com desvantagem.\n- Falhar em todo teste: só nos que exigem ver. Um teste de Percepção para ouvir continua normal.",
+  "pdf": [
+   "291"
+  ],
+  "chaves": [
+   "cego",
+   "cegueira",
+   "blinded",
+   "blind",
+   "não enxergo",
+   "condição cego"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Enfeitiçado (Charmed)",
+  "tipo": "Condição",
+  "texto": "Você não pode atacar quem o enfeitiçou, e essa criatura tem vantagem para lidar socialmente com você.\n\n- Não pode **atacar** o enfeitiçador nem escolhê-lo como **alvo de habilidades ou efeitos mágicos que causem mal**.\n- O enfeitiçador tem **vantagem** em testes de atributo para **interagir socialmente** com você.\n\n__Erros comuns__\n- Tratar como controle mental: a condição, sozinha, não faz você obedecer. Se a magia ou habilidade faz algo além disso, está escrito nela.\n- Estender a proteção aos aliados do enfeitiçador: a condição só fala dele.",
+  "pdf": [
+   "291"
+  ],
+  "chaves": [
+   "enfeitiçado",
+   "encantado",
+   "charmed",
+   "charm",
+   "condição enfeitiçado",
+   "controle mental"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Surdo (Deafened)",
+  "tipo": "Condição",
+  "texto": "Você não ouve e falha automaticamente em qualquer teste de atributo que **dependa da audição**.\n\n- É só isso: a condição não muda jogadas de ataque nem testes de resistência.\n\n__Exemplo__\nEscutar uma conversa atrás da porta: falha automática. Procurar pegadas com os olhos: teste normal.",
+  "pdf": [
+   "291"
+  ],
+  "chaves": [
+   "surdo",
+   "surdez",
+   "deafened",
+   "deaf",
+   "não ouço",
+   "condição surdo"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Amedrontado (Frightened)",
+  "tipo": "Condição",
+  "texto": "Enquanto a fonte do medo estiver na sua linha de visão, você tem desvantagem em testes de atributo e ataques. E não pode chegar mais perto dela por vontade própria.\n\n- **Desvantagem** em **testes de atributo** e **jogadas de ataque** enquanto a fonte do medo estiver na sua linha de visão.\n- Não pode, por vontade própria, **se aproximar** da fonte do medo.\n\n__Erros comuns__\n- Obrigar a fugir: a condição só impede de se aproximar. Correr só se o efeito que causou o medo mandar.\n- Aplicar desvantagem em testes de resistência: a condição não faz isso.\n- Achar que a desvantagem vale só contra quem assusta: vale para qualquer alvo, enquanto a fonte estiver na linha de visão.",
+  "pdf": [
+   "291"
+  ],
+  "chaves": [
+   "amedrontado",
+   "com medo",
+   "medo",
+   "assustado",
+   "frightened",
+   "fear",
+   "condição amedrontado"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Agarrado (Grappled)",
+  "tipo": "Condição",
+  "texto": "Seu deslocamento vira **0**, e nenhum bônus de deslocamento ajuda.\n\nA condição termina se:\n- quem agarra ficar **incapacitado**; ou\n- um efeito tirar você do **alcance** de quem (ou do que) o agarra, como ser arremessado por uma magia.\n\n__Erros comuns__\n- Dar desvantagem nos ataques ou vantagem para quem ataca você: isso é **contido** (restrained), não agarrado.\n- Achar que não dá para agir: você continua podendo atacar, lançar magias e usar outras ações.\n\nComo agarrar e como escapar: veja a regra de agarrar em combate.",
+  "pdf": [
+   "291"
+  ],
+  "chaves": [
+   "agarrado",
+   "grappled",
+   "condição agarrado",
+   "preso por alguém",
+   "deslocamento 0",
+   "efeitos de estar agarrado"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Incapacitado (Incapacitated)",
+  "tipo": "Condição",
+  "texto": "Você não pode realizar **ações nem reações**.\n\n- **Ação bônus:** também não, porque o que tira suas ações tira a ação bônus.\n- **Concentração:** ficar incapacitado encerra a concentração numa magia.\n- A condição, sozinha, não zera o deslocamento nem dá vantagem a quem ataca você.\n- Paralisado, petrificado, atordoado e inconsciente **incluem** estar incapacitado, com mais efeitos por cima.",
+  "pdf": [
+   "291",
+   "190",
+   "204"
+  ],
+  "chaves": [
+   "incapacitado",
+   "incapacitated",
+   "sem ações",
+   "sem reação",
+   "perder concentração incapacitado",
+   "condição incapacitado"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Invisível (Invisible)",
+  "tipo": "Condição",
+  "texto": "Ninguém vê você sem magia ou um sentido especial. Você ataca com vantagem, e atacam você com desvantagem.\n\n- Para **se esconder**, você conta como em área muito obscurecida.\n- Ainda pode ser **localizado** pelo barulho que faz ou pelos rastros que deixa.\n- Jogadas de ataque **contra você: desvantagem**.\n- **Suas** jogadas de ataque: **vantagem**.\n\n__Erros comuns__\n- Achar que invisível é o mesmo que escondido: para que não saibam onde você está, ainda é preciso se esconder com Destreza (Furtividade) e ficar em silêncio.\n- Achar que não podem atacar você: podem, com desvantagem, se escolherem o lugar certo.",
+  "pdf": [
+   "292",
+   "178",
+   "195"
+  ],
+  "chaves": [
+   "invisível",
+   "invisibilidade",
+   "invisible",
+   "invisibility",
+   "ficar invisível",
+   "condição invisível"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Paralisado (Paralyzed)",
+  "tipo": "Condição",
+  "texto": "Você não age, não se move e não fala. Quem o acerta de perto faz um acerto crítico.\n\n- Está **incapacitado** (sem ações nem reações) e não pode se mover nem falar.\n- **Falha automaticamente** em testes de resistência de **Força e Destreza**.\n- Jogadas de ataque contra você têm **vantagem**.\n- Todo ataque que **acertar** é **crítico** se o atacante estiver a até **5 pés (1,5 m)**.\n\n__Erros comuns__\n- Pular a jogada de ataque: ainda é preciso acertar.\n- Dar crítico automático a um arqueiro distante: só a até 5 pés (1,5 m).\n- Falhar em todas as resistências: só Força e Destreza. As demais são roladas normalmente.",
+  "pdf": [
+   "292"
+  ],
+  "chaves": [
+   "paralisado",
+   "paralisia",
+   "paralyzed",
+   "crítico automático",
+   "condição paralisado",
+   "não consigo me mexer"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Petrificado (Petrified)",
+  "tipo": "Condição",
+  "texto": "Você vira uma substância sólida e inerte, em geral pedra, junto com os objetos **não mágicos** que veste ou carrega.\n\n- Seu peso fica **10 vezes** maior, e você para de envelhecer.\n- Está **incapacitado**, não se move, não fala e não percebe o que há em volta.\n- Jogadas de ataque contra você têm **vantagem**.\n- **Falha automaticamente** em testes de resistência de **Força e Destreza**.\n- Tem **resistência a todo dano**.\n- É **imune a veneno e doença**. Os que já estavam no corpo ficam suspensos, não são curados.\n\n__Erros comuns__\n- Dar crítico automático a quem ataca de perto: isso é de paralisado e inconsciente, não de petrificado.",
+  "pdf": [
+   "292"
+  ],
+  "chaves": [
+   "petrificado",
+   "petrificação",
+   "petrified",
+   "virar pedra",
+   "estátua",
+   "condição petrificado"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Envenenado (Poisoned)",
+  "tipo": "Condição",
+  "texto": "Você tem **desvantagem** em **jogadas de ataque** e em **testes de atributo**.\n\n- Inclui testes com perícia, porque são testes de atributo.\n- **Não** afeta testes de resistência.\n- A condição, sozinha, não causa dano. Se houver dano, ele vem do efeito que envenenou você.",
+  "pdf": [
+   "293"
+  ],
+  "chaves": [
+   "envenenado",
+   "veneno",
+   "poisoned",
+   "poison",
+   "condição envenenado",
+   "desvantagem por veneno"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Caído (Prone)",
+  "tipo": "Condição",
+  "texto": "No chão, você só se move rastejando e ataca com desvantagem. Quem está perto ataca você com vantagem; quem está longe, com desvantagem.\n\n- **Movimento:** só rastejar, a menos que se levante, o que encerra a condição.\n- **Suas** jogadas de ataque: **desvantagem**.\n- **Contra você:** **vantagem** se o atacante estiver a até **5 pés (1,5 m)**; se estiver mais longe, **desvantagem**.\n\n__Erros comuns__\n- Dar vantagem a quem atira de longe: além de 5 pés (1,5 m) é desvantagem.\n- Olhar o tipo de ataque: o que conta é a distância. Um tiro a até 5 pés (1,5 m) recebe a vantagem de alvo caído, mas atirar com um inimigo ao lado também traz desvantagem, e as duas se anulam.\n\nO custo de levantar e de rastejar está na regra sobre deitar, levantar e rastejar.",
+  "pdf": [
+   "293",
+   "196"
+  ],
+  "chaves": [
+   "caído",
+   "prone",
+   "no chão",
+   "derrubado",
+   "atacar alvo caído",
+   "condição caído"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Contido (Restrained)",
+  "tipo": "Condição",
+  "texto": "Você está preso no lugar: deslocamento 0, ataca com desvantagem e é atacado com vantagem.\n\n- Seu deslocamento vira **0**, e nenhum bônus de deslocamento ajuda.\n- Jogadas de ataque **contra você: vantagem**.\n- **Suas** jogadas de ataque: **desvantagem**.\n- **Desvantagem** em testes de resistência de **Destreza**.\n\n__Erros comuns__\n- Confundir com **agarrado** (grappled), que só zera o deslocamento.\n- Achar que não dá para agir: contido não é incapacitado. Você ainda tem ações e reações.",
+  "pdf": [
+   "293"
+  ],
+  "chaves": [
+   "contido",
+   "impedido",
+   "restrained",
+   "preso em teia",
+   "amarrado",
+   "condição contido"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Atordoado (Stunned)",
+  "tipo": "Condição",
+  "texto": "Você perde ações e movimento e fica fácil de acertar.\n\n- Está **incapacitado** (sem ações nem reações), não se move e só consegue falar **com hesitação**.\n- **Falha automaticamente** em testes de resistência de **Força e Destreza**.\n- Jogadas de ataque contra você têm **vantagem**.\n\n__Erros comuns__\n- Dar crítico automático de perto: isso é de paralisado e inconsciente, não de atordoado.",
+  "pdf": [
+   "293"
+  ],
+  "chaves": [
+   "atordoado",
+   "stunned",
+   "stun",
+   "atordoamento",
+   "condição atordoado"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Inconsciente (Unconscious)",
+  "tipo": "Condição",
+  "texto": "Você apaga: larga o que segura, cai no chão e não percebe nada.\n\n- Está **incapacitado**, não se move, não fala e não percebe o que há em volta.\n- **Larga** o que estiver segurando e fica **caído**.\n- **Falha automaticamente** em testes de resistência de **Força e Destreza**.\n- Jogadas de ataque contra você têm **vantagem**.\n- Todo ataque que **acertar** é **crítico** se o atacante estiver a até **5 pés (1,5 m)**.\n\n__Exemplo__\nUm arqueiro a 60 pés (18 m) atira em alguém inconsciente. O alvo inconsciente dá vantagem, mas também está caído, o que dá desvantagem a essa distância. As duas se anulam: rola-se 1d20 normal, sem crítico automático.",
+  "pdf": [
+   "293",
+   "174"
+  ],
+  "chaves": [
+   "inconsciente",
+   "desmaiado",
+   "unconscious",
+   "apagado",
+   "dormindo",
+   "condição inconsciente"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Exaustão (Exhaustion)",
+  "tipo": "Condição",
+  "texto": "A exaustão tem **6 níveis**, e os efeitos **se somam**: você sofre o do nível atual e os de todos os anteriores.\n\n- **Nível 1:** desvantagem em testes de atributo\n- **Nível 2:** deslocamento reduzido à metade\n- **Nível 3:** desvantagem em jogadas de ataque e testes de resistência\n- **Nível 4:** máximo de PV reduzido à metade\n- **Nível 5:** deslocamento reduzido a 0\n- **Nível 6:** morte\n\n__Ganhar níveis__\n- O efeito diz quantos níveis causa. Se você já tem exaustão, os novos se somam aos atuais.\n- Causas citadas no livro: fome, sede, marcha forçada, frio ou calor extremos por muito tempo.\n\n__Recuperar__\n- **Descanso longo:** tira **1 nível**, desde que você também tenha comido e bebido algo.\n- **Voltar dos mortos** também tira **1 nível**.\n- Outros efeitos tiram quantos níveis disserem. Abaixo do nível 1, tudo acaba.\n- Exaustão por **falta de comida ou água** só sai depois que você consumir a quantidade completa exigida.\n\n__Exemplo__\nNo nível 2 você anda metade **e** tem desvantagem em testes de atributo.\n\nCorreção oficial: a impressão antiga não dizia que voltar dos mortos reduz 1 nível.",
+  "pdf": [
+   "292",
+   "182",
+   "186"
+  ],
+  "chaves": [
+   "exaustão",
+   "exhaustion",
+   "níveis de exaustão",
+   "cansaço",
+   "recuperar exaustão",
+   "tirar exaustão",
+   "fadiga"
+  ],
+  "fonte": "PHB 2014 + errata"
+ },
+ {
+  "nome": "Valores de atributo e modificadores (Ability Scores and Modifiers)",
+  "tipo": "Regra",
+  "texto": "O modificador é **(valor − 10) ÷ 2, arredondado para baixo**. É ele que entra nas jogadas, não o valor.\n\n- 1: **−5**\n- 2–3: **−4**\n- 4–5: **−3**\n- 6–7: **−2**\n- 8–9: **−1**\n- 10–11: **+0**\n- 12–13: **+1**\n- 14–15: **+2**\n- 16–17: **+3**\n- 18–19: **+4**\n- 20–21: **+5**\n- 22–23: **+6**\n- 24–25: **+7**\n- 26–27: **+8**\n- 28–29: **+9**\n- 30: **+10**\n\n__Referências__\n- 10 ou 11 é a média humana.\n- Aventureiros podem chegar a **20**; monstros e seres divinos, a **30**.\n\n__Erros comuns__\n- Arredondar para cima: 15 dá +2, não +3. E 9 dá −1, não 0.",
+  "pdf": [
+   "174"
+  ],
+  "chaves": [
+   "modificador",
+   "modificador de atributo",
+   "ability modifier",
+   "ability score",
+   "tabela de atributos",
+   "valor de atributo",
+   "calcular modificador"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Vantagem e desvantagem (Advantage and Disadvantage)",
+  "tipo": "Regra",
+  "texto": "Role **2d20**. Com vantagem, use o **maior**; com desvantagem, o **menor**. Vale para testes de atributo, testes de resistência e jogadas de ataque.\n\n- **Não acumula:** com duas ou mais fontes de vantagem (ou de desvantagem), você ainda rola só 1 d20 extra.\n- **Anulam-se:** se há pelo menos uma de cada, você não tem nenhuma e rola 1d20. Não importa quantas existam de cada lado.\n- **Rolar de novo:** se algo permite repetir ou substituir o d20, como a Sorte do halfling, isso vale para **só um** dos dados, à sua escolha.\n- **De onde vêm:** habilidades, ações, magias, inspiração ou decisão do Mestre.\n\n__Exemplo__\nSaíram 17 e 5: com vantagem vale 17; com desvantagem, 5.\n\n__Erros comuns__\n- Contar fontes: três desvantagens e uma vantagem dão uma jogada normal, não desvantagem.\n- Rolar 3d20 por ter duas vantagens.",
+  "pdf": [
+   "174"
+  ],
+  "chaves": [
+   "vantagem",
+   "desvantagem",
+   "advantage",
+   "disadvantage",
+   "rolar dois d20",
+   "vantagem acumula",
+   "vantagem e desvantagem juntas"
+  ],
+  "fonte": "PHB 2014 + errata"
+ },
+ {
+  "nome": "Bônus de proficiência (Proficiency Bonus)",
+  "tipo": "Regra",
+  "texto": "O bônus depende do **nível total do personagem** e entra nas jogadas em que você é proficiente.\n\n- Níveis 1–4: **+2**\n- Níveis 5–8: **+3**\n- Níveis 9–12: **+4**\n- Níveis 13–16: **+5**\n- Níveis 17–20: **+6**\n\n__Regra__\n- Entra em testes de atributo, testes de resistência e jogadas de ataque, quando você tem a proficiência.\n- **Só uma vez** por jogada ou número, mesmo que duas regras permitam somá-lo.\n- Pode ser dobrado ou reduzido à metade por uma habilidade, como a Especialização do ladino. Também só se multiplica ou divide **uma vez**.\n- Dobrar o bônus num teste em que você não tem proficiência não dá nada: o bônus ali é 0.\n\n__Exemplo__\nNível 5, Sabedoria +2 e proficiência em Percepção: teste de Sabedoria (Percepção) com 1d20 + 5.",
+  "pdf": [
+   "174",
+   "175",
+   "16",
+   "164"
+  ],
+  "chaves": [
+   "bônus de proficiência",
+   "proficiência",
+   "proficiency bonus",
+   "proficiency",
+   "proficiência por nível",
+   "dobrar proficiência"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Testes passivos (Passive Checks)",
+  "tipo": "Regra",
+  "texto": "Um teste passivo não usa dado: o total é **10 + todos os modificadores** que entrariam no teste.\n\n- Com **vantagem**: **+5**. Com **desvantagem**: **−5**.\n- Serve para a média de algo feito repetidamente, ou para o Mestre saber em segredo se você consegue, sem rolar.\n- O mais usado é a **Percepção passiva**: 10 + Sabedoria + proficiência em Percepção, se tiver. O Mestre a compara com a Furtividade de quem se esconde.\n- **Viajando em ritmo rápido:** −5 na Percepção passiva para notar ameaças escondidas.\n\n__Exemplo__\nNível 1, Sabedoria 15 (+2) e proficiência em Percepção (+2): Percepção passiva **14**. Com vantagem, 19.",
+  "pdf": [
+   "176",
+   "178",
+   "183"
+  ],
+  "chaves": [
+   "teste passivo",
+   "percepção passiva",
+   "passive perception",
+   "passive check",
+   "10 + modificadores",
+   "calcular percepção passiva"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Trabalhar em equipe (Working Together)",
+  "tipo": "Regra",
+  "texto": "Quando dois ou mais personagens fazem a mesma tarefa juntos, **um deles rola com vantagem**: quem lidera ou quem tem o maior modificador de atributo.\n\n- Só ajuda quem **conseguiria tentar a tarefa sozinho**. Se ela exige uma proficiência que você não tem, você não pode ajudar.\n- A ajuda precisa **fazer diferença**. Enfiar linha na agulha não fica mais fácil a dois.\n- **Em combate**, é preciso gastar a ação **Ajudar** (Help).\n\n__Exemplo__\nO livro usa a fechadura: abri-la exige proficiência em ferramentas de ladrão. Sem ela, você não ajuda quem está abrindo.\n\n__Erros comuns__\n- Somar os bônus dos dois: a ajuda dá vantagem, não bônus.\n- Confundir com **teste em grupo**, em que todos rolam.",
+  "pdf": [
+   "176"
+  ],
+  "chaves": [
+   "trabalhar em equipe",
+   "trabalho em equipe",
+   "working together",
+   "ajudar fora de combate",
+   "ajudar em teste",
+   "cooperar"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Teste em grupo (Group Checks)",
+  "tipo": "Regra",
+  "texto": "Todos do grupo fazem o teste. Se **pelo menos metade** passar, o **grupo inteiro** passa; senão, o grupo inteiro falha.\n\n- É o Mestre quem pede. Serve para quando todos têm sucesso ou fracassam juntos.\n- Os mais habilidosos cobrem os que não são.\n\n__Exemplo__\nCinco personagens atravessam um pântano com Sabedoria (Sobrevivência). Três passam e dois falham: o grupo todo evita os perigos. Num grupo de quatro, bastam dois.\n\n__Erros comuns__\n- Exigir mais da metade: metade exata já basta.\n- Usar quando só uma pessoa faz a tarefa com ajuda: isso é trabalhar em equipe.",
+  "pdf": [
+   "176"
+  ],
+  "chaves": [
+   "teste em grupo",
+   "teste de grupo",
+   "group check",
+   "metade do grupo",
+   "todos rolam",
+   "furtividade em grupo"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Testes de resistência (Saving Throws)",
+  "tipo": "Regra",
+  "texto": "Role **1d20 + modificador do atributo pedido**, mais o bônus de proficiência se você for proficiente naquela resistência. Igualar ou passar a CD é sucesso.\n\n- **Quando:** para resistir a magia, armadilha, veneno, doença ou ameaça parecida. Em geral você não escolhe fazer: o efeito obriga.\n- **Proficiência:** cada classe dá pelo menos **duas** resistências.\n- **CD:** vem do efeito. A de uma magia depende do atributo de conjuração e da proficiência de quem a lançou.\n- **Resultado:** o próprio efeito diz. Passar costuma evitar ou reduzir o mal.\n- Vantagem, desvantagem e bônus de situação valem aqui.\n\n__Exemplo__\nDestreza +3 e proficiência nessa resistência, nível 1: 1d20 + 5.\n\n__Erros comuns__\n- Usar a perícia: ser proficiente em Acrobacia não ajuda na resistência de Destreza.\n- Dar sucesso automático no 20 natural: essa regra é das **jogadas de ataque**, não das resistências comuns. Os testes contra a morte têm regra própria.",
+  "pdf": [
+   "180",
+   "174",
+   "195",
+   "8",
+   "198"
+  ],
+  "chaves": [
+   "teste de resistência",
+   "saving throw",
+   "save",
+   "salvaguarda",
+   "resistência de Destreza",
+   "proficiência em resistência",
+   "CD de resistência"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Capacidade de carga (Carrying Capacity)",
+  "tipo": "Regra",
+  "texto": "Você carrega até **Força × 15 libras**. Para empurrar, arrastar ou levantar, o limite é o dobro: **Força × 30 libras**.\n\n- Aqui entra o **valor** de Força, não o modificador. 1 libra ≈ 0,45 kg.\n- **Empurrar ou arrastar** mais do que a sua capacidade de carga reduz o deslocamento a **5 pés (1,5 m)**.\n- **Tamanho:** dobre os limites para cada categoria acima de Médio. Para Miúdo, use a metade. Pequeno usa os limites normais.\n\n__Exemplo__\nForça 15: carrega até 225 libras (cerca de 102 kg) e empurra, arrasta ou levanta até 450 libras (cerca de 204 kg).\n\n__Erros comuns__\n- Aplicar penalidade por peso antes do limite: isso só existe na regra opcional de sobrecarga.",
+  "pdf": [
+   "177"
+  ],
+  "chaves": [
+   "capacidade de carga",
+   "carrying capacity",
+   "quanto peso carrego",
+   "peso",
+   "empurrar arrastar levantar",
+   "push drag lift",
+   "levantar peso"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Variante opcional: sobrecarga (Encumbrance)",
+  "tipo": "Regra",
+  "texto": "**Regra opcional:** só vale se o Mestre a adotar. O peso passa a atrapalhar antes do limite de carga.\n\n- **Acima de Força × 5 libras: sobrecarregado.** Deslocamento **−10 pés (3 m)**.\n- **Acima de Força × 10 libras, até o limite de Força × 15: muito sobrecarregado.** Deslocamento **−20 pés (6 m)** e **desvantagem** em testes de atributo, jogadas de ataque e testes de resistência que usem **Força, Destreza ou Constituição**.\n- Com esta variante, **ignore a coluna Força da tabela de armaduras**.\n\n__Exemplo__\nForça 15: até 75 libras (cerca de 34 kg), nada muda. Acima de 75, −10 pés (3 m). Acima de 150 (cerca de 68 kg), −20 pés (6 m) e as desvantagens. O limite continua 225.\n\n__Erros comuns__\n- Somar −10 e −20: a segunda faixa substitui a primeira.",
+  "pdf": [
+   "177"
+  ],
+  "chaves": [
+   "sobrecarga",
+   "sobrecarregado",
+   "encumbrance",
+   "encumbered",
+   "heavily encumbered",
+   "excesso de peso",
+   "regra opcional de peso"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Esconder-se: quando dá e quem percebe (Hiding)",
+  "tipo": "Regra",
+  "texto": "O **Mestre decide** se a situação permite se esconder. Se permitir, faça um teste de **Destreza (Furtividade)**: esse total vale até acharem você ou você parar de se esconder.\n\n- **Não dá** para se esconder de quem vê você **claramente**.\n- **Barulho** entrega sua posição, como gritar ou derrubar um vaso.\n- **Invisível:** sempre pode tentar, mas precisa ficar em silêncio, e seus rastros ainda podem ser notados.\n\n__Quem percebe você__\n- **Quem procura ativamente:** Sabedoria (Percepção) contra o seu total de Furtividade.\n- **Quem não procura:** o Mestre compara o seu total com a **Percepção passiva** da criatura.\n\n__Em combate__\n- Usa a ação **Esconder**, salvo habilidade que mude isso.\n- Se você sai do esconderijo e se aproxima, a criatura em geral vê você. O Mestre pode permitir que continue escondido se ela estiver distraída, e aí você ataca com vantagem.\n\n__Exemplo__\nVocê tirou 16 em Furtividade. Um guarda que não está procurando ninguém, com Percepção passiva 12, não nota você.\n\nCorreção oficial: a impressão antiga dizia só que não dá para se esconder de quem pode ver você, sem o \"claramente\" nem a decisão do Mestre.",
+  "pdf": [
+   "178",
+   "193"
+  ],
+  "chaves": [
+   "esconder-se",
+   "me esconder",
+   "hiding",
+   "posso me esconder",
+   "furtividade contra percepção",
+   "esconder em combate",
+   "escondido"
+  ],
+  "fonte": "PHB 2014 + errata"
+ },
+ {
+  "nome": "Atletismo (Athletics)",
+  "tipo": "Perícia",
+  "texto": "**Atributo: Força.** Serve para situações difíceis ao **escalar, saltar ou nadar**.\n\n__Exemplos__\n- Subir um penhasco íngreme ou escorregadio, ou se segurar enquanto algo tenta derrubar você.\n- Saltar uma distância fora do comum ou fazer uma manobra no meio do salto.\n- Nadar em correnteza forte, mar agitado ou entre muitas algas.\n- **Em combate:** agarrar e empurrar criaturas, e resistir a isso.\n\n__Erros comuns__\n- Usar para arrombar porta, romper amarras ou tombar estátua: o livro trata como teste de Força, sem perícia.\n\nVariante opcional: o Mestre pode pedir a perícia com outro atributo, como **Constituição (Atletismo)** para nadar uma longa distância.",
+  "pdf": [
+   "176",
+   "177",
+   "196"
+  ],
+  "chaves": [
+   "atletismo",
+   "athletics",
+   "escalar",
+   "nadar",
+   "saltar",
+   "perícia de Força"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Acrobacia (Acrobatics)",
+  "tipo": "Perícia",
+  "texto": "**Atributo: Destreza.** Serve para **ficar de pé** em situação complicada e para manobras acrobáticas.\n\n__Exemplos__\n- Correr sobre gelo, andar na corda bamba ou se equilibrar no convés de um navio balançando.\n- Mergulhos, rolamentos, cambalhotas e piruetas.\n- Cair de pé ao saltar para terreno difícil: **CD 10**; se falhar, você fica caído.\n- **Em combate:** o alvo pode escolher Acrobacia ou Atletismo para resistir a ser agarrado ou empurrado.\n\n__Erros comuns__\n- Usar para escalar, saltar longe ou nadar: isso é **Força (Atletismo)**.",
+  "pdf": [
+   "177",
+   "183",
+   "196"
+  ],
+  "chaves": [
+   "acrobacia",
+   "acrobatics",
+   "equilíbrio",
+   "cambalhota",
+   "pirueta",
+   "perícia de Destreza"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Prestidigitação (Sleight of Hand)",
+  "tipo": "Perícia",
+  "texto": "**Atributo: Destreza.** Serve para **truques com as mãos** sem que percebam.\n\n__Exemplos__\n- Plantar um objeto em outra pessoa.\n- Esconder algo no próprio corpo.\n- Tirar a bolsa de moedas de alguém ou pegar algo do bolso alheio.\n\n__Erros comuns__\n- Usar para abrir fechadura ou desarmar armadilha: o livro lista os dois como testes de Destreza fora desta perícia.\n- Confundir com o truque mágico Prestidigitação (Prestidigitation), que é uma magia.",
+  "pdf": [
+   "177",
+   "178"
+  ],
+  "chaves": [
+   "prestidigitação",
+   "sleight of hand",
+   "roubar bolso",
+   "bater carteira",
+   "furtar",
+   "esconder objeto",
+   "truque de mãos"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Furtividade (Stealth)",
+  "tipo": "Perícia",
+  "texto": "**Atributo: Destreza.** Serve para **não ser visto nem ouvido**.\n\n__Exemplos__\n- Esconder-se de inimigos.\n- Passar por guardas sem chamar atenção.\n- Sair de um lugar sem ninguém notar.\n- Chegar perto de alguém sem ser percebido.\n\n__Na mesa__\n- O total é comparado com a Percepção de quem procura, ou com a **Percepção passiva** de quem não está procurando.\n- Armaduras marcadas com \"Desvantagem\" na coluna Furtividade dão **desvantagem** nesse teste.\n- Em viagem, o grupo pode andar furtivamente em **ritmo lento**, fora de campo aberto.",
+  "pdf": [
+   "178",
+   "183",
+   "145"
+  ],
+  "chaves": [
+   "furtividade",
+   "stealth",
+   "andar em silêncio",
+   "passar despercebido",
+   "furtivo",
+   "sneak"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Arcanismo (Arcana)",
+  "tipo": "Perícia",
+  "texto": "**Atributo: Inteligência.** Mede o que você **lembra sobre magia**.\n\n__Assuntos__\n- Magias e itens mágicos.\n- Símbolos místicos.\n- Tradições de magia.\n- Os planos de existência e seus habitantes.\n\n__Exemplo__\nLembrar o que significa um símbolo arcano gravado na porta.\n\n__Erros comuns__\n- Usar para deuses, ritos e símbolos sagrados: isso é **Religião**.",
+  "pdf": [
+   "178"
+  ],
+  "chaves": [
+   "arcanismo",
+   "arcana",
+   "conhecimento de magia",
+   "símbolo mágico",
+   "planos de existência",
+   "itens mágicos"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "História (History)",
+  "tipo": "Perícia",
+  "texto": "**Atributo: Inteligência.** Mede o que você **lembra sobre o passado**.\n\n__Assuntos__\n- Acontecimentos históricos e guerras recentes.\n- Pessoas lendárias.\n- Reinos antigos e civilizações perdidas.\n- Disputas do passado.\n\n__Exemplo__\nLembrar a qual reino antigo pertencia um brasão.",
+  "pdf": [
+   "178",
+   "179"
+  ],
+  "chaves": [
+   "história",
+   "history",
+   "conhecimento histórico",
+   "reino antigo",
+   "lenda",
+   "civilização perdida"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Investigação (Investigation)",
+  "tipo": "Perícia",
+  "texto": "**Atributo: Inteligência.** Serve para **procurar pistas e tirar conclusões** delas.\n\n__Exemplos__\n- Deduzir onde um objeto está escondido.\n- Descobrir pela ferida que tipo de arma a causou.\n- Achar o ponto fraco de um túnel, que pode fazê-lo desabar.\n- Vasculhar pergaminhos antigos atrás de uma informação.\n\n__Investigação ou Percepção?__\n- **Percepção (Sabedoria):** notar algo com os sentidos.\n- **Investigação (Inteligência):** entender o que as pistas indicam.\n- Na ação **Procurar**, o Mestre pode pedir uma ou outra, conforme o que você faz.",
+  "pdf": [
+   "179",
+   "194"
+  ],
+  "chaves": [
+   "investigação",
+   "investigation",
+   "procurar pistas",
+   "deduzir",
+   "investigação ou percepção",
+   "vasculhar"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Natureza (Nature)",
+  "tipo": "Perícia",
+  "texto": "**Atributo: Inteligência.** Mede o que você **lembra sobre o mundo natural**.\n\n__Assuntos__\n- Terrenos.\n- Plantas e animais.\n- Clima.\n- Ciclos naturais.\n\n__Exemplo__\nLembrar se uma planta é venenosa.\n\n__Erros comuns__\n- Confundir com **Sobrevivência** (Sabedoria), que é a prática: seguir rastros, caçar, prever o tempo e guiar o grupo.",
+  "pdf": [
+   "179"
+  ],
+  "chaves": [
+   "natureza",
+   "nature",
+   "plantas",
+   "animais",
+   "conhecimento da natureza",
+   "natureza ou sobrevivência"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Religião (Religion)",
+  "tipo": "Perícia",
+  "texto": "**Atributo: Inteligência.** Mede o que você **lembra sobre fé e divindades**.\n\n__Assuntos__\n- Divindades.\n- Ritos e orações.\n- Hierarquias religiosas.\n- Símbolos sagrados.\n- Práticas de cultos secretos.\n\n__Exemplo__\nReconhecer de qual divindade é um símbolo sagrado.\n\n__Erros comuns__\n- Rolar com Sabedoria: o atributo é **Inteligência**, mesmo para clérigos.",
+  "pdf": [
+   "179"
+  ],
+  "chaves": [
+   "religião",
+   "religion",
+   "deuses",
+   "divindade",
+   "símbolo sagrado",
+   "culto",
+   "ritos"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Adestrar Animais (Animal Handling)",
+  "tipo": "Perícia",
+  "texto": "**Atributo: Sabedoria.** Serve para **acalmar, controlar e entender** animais.\n\n__Exemplos__\n- Acalmar um animal doméstico.\n- Impedir que a montaria se assuste.\n- Perceber a intenção de um animal.\n- Controlar a montaria numa manobra arriscada.\n\nSó há teste quando existe dúvida sobre o resultado; quem pede é o Mestre.",
+  "pdf": [
+   "179"
+  ],
+  "chaves": [
+   "adestrar animais",
+   "lidar com animais",
+   "animal handling",
+   "acalmar animal",
+   "montaria",
+   "cavalo"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Intuição (Insight)",
+  "tipo": "Perícia",
+  "texto": "**Atributo: Sabedoria.** Serve para descobrir as **verdadeiras intenções** de uma criatura.\n\n__Exemplos__\n- Perceber se alguém está mentindo.\n- Prever o que alguém fará em seguida.\n\n__Como funciona__\nVocê se guia por linguagem corporal, jeito de falar e mudanças de comportamento.\n\n__Erros comuns__\n- Tratar como leitura de pensamento: o teste indica intenções, não revela o segredo em si.",
+  "pdf": [
+   "179"
+  ],
+  "chaves": [
+   "intuição",
+   "insight",
+   "detectar mentira",
+   "está mentindo",
+   "ler intenções",
+   "perspicácia"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Medicina (Medicine)",
+  "tipo": "Perícia",
+  "texto": "**Atributo: Sabedoria.** Serve para **estabilizar** quem está morrendo ou **diagnosticar** uma doença.\n\n__Exemplos__\n- Estabilizar uma criatura inconsciente com 0 PV: gasta a sua ação, **CD 10**.\n- Descobrir que doença alguém tem.\n\n__Erros comuns__\n- Achar que recupera PV: estabilizar não cura. A criatura continua inconsciente com 0 PV, mas deixa de fazer testes contra a morte.\n- Rolar com Inteligência: o atributo é **Sabedoria**.",
+  "pdf": [
+   "179",
+   "198"
+  ],
+  "chaves": [
+   "medicina",
+   "medicine",
+   "estabilizar",
+   "primeiros socorros",
+   "diagnosticar doença",
+   "tratar ferido"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Percepção (Perception)",
+  "tipo": "Perícia",
+  "texto": "**Atributo: Sabedoria.** Serve para **ver, ouvir ou notar** a presença de algo.\n\n__Exemplos__\n- Escutar uma conversa atrás da porta ou embaixo de uma janela.\n- Ouvir monstros se movendo em silêncio na floresta.\n- Ver uma emboscada, alguém nas sombras ou luz sob uma porta secreta.\n\n__Na mesa__\n- **Procurar algo escondido:** diga **onde** procura. Se a chave está dentro da gaveta e você só olha as paredes, não acha, seja qual for o resultado.\n- **Penumbra, névoa leve ou folhagem moderada:** desvantagem nos testes que dependem da **visão**.\n- **Sem procurar:** o Mestre usa a sua **Percepção passiva**.\n\n__Erros comuns__\n- Usar para deduzir a partir de pistas: isso é **Investigação**.",
+  "pdf": [
+   "179",
+   "178",
+   "184"
+  ],
+  "chaves": [
+   "percepção",
+   "perception",
+   "notar",
+   "ouvir",
+   "procurar porta secreta",
+   "ver emboscada",
+   "escutar"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Sobrevivência (Survival)",
+  "tipo": "Perícia",
+  "texto": "**Atributo: Sabedoria.** Serve para **se virar na natureza**.\n\n__Exemplos__\n- Rastrear, caçar e achar comida e água na viagem.\n- Orientar o grupo para que não se perca.\n- Prever o tempo e escapar de perigos do terreno.\n- Reconhecer que criaturas vivem na região.\n\n__Na viagem__\nQuem está navegando, rastreando ou procurando comida não usa a Percepção passiva para ajudar o grupo a notar ameaças.",
+  "pdf": [
+   "179",
+   "184"
+  ],
+  "chaves": [
+   "sobrevivência",
+   "survival",
+   "rastrear",
+   "seguir rastros",
+   "caçar",
+   "procurar comida",
+   "navegar"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Enganação (Deception)",
+  "tipo": "Perícia",
+  "texto": "**Atributo: Carisma.** Serve para **esconder a verdade** de forma convincente, com palavras ou atitudes.\n\n__Exemplos__\n- Contar uma mentira sem se entregar.\n- Aplicar um golpe ou blefar numa aposta.\n- Sustentar um disfarce diante de alguém.\n- Tranquilizar com garantias falsas quem está desconfiado.\n\nVale também para enganar por ambiguidade, sem mentir de fato.",
+  "pdf": [
+   "179"
+  ],
+  "chaves": [
+   "enganação",
+   "deception",
+   "mentir",
+   "blefar",
+   "blefe",
+   "enganar",
+   "disfarce"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Intimidação (Intimidation)",
+  "tipo": "Perícia",
+  "texto": "**Atributo: Carisma.** Serve para influenciar alguém com **ameaças, hostilidade ou violência**.\n\n__Exemplos__\n- Arrancar informação de um prisioneiro.\n- Fazer bandidos de rua desistirem da briga.\n- Usar uma garrafa quebrada para alguém poderoso repensar uma decisão.\n\n__Variante opcional__\nO Mestre pode pedir a perícia com outro atributo. O exemplo do livro é **Força (Intimidação)**, para quem assusta com uma demonstração de força bruta.\n\n__Erros comuns__\n- Achar que causa a condição amedrontado: a perícia não aplica condição.",
+  "pdf": [
+   "180",
+   "176"
+  ],
+  "chaves": [
+   "intimidação",
+   "intimidation",
+   "ameaçar",
+   "assustar alguém",
+   "intimidar com Força",
+   "interrogar"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Atuação (Performance)",
+  "tipo": "Perícia",
+  "texto": "**Atributo: Carisma.** Mede o quanto você **agrada uma plateia**.\n\n__Exemplos__\n- Música.\n- Dança.\n- Teatro.\n- Contar histórias.\n- Outras formas de entretenimento.\n\n__Erros comuns__\n- Usar para mentir ou se passar por alguém: isso é **Enganação**.",
+  "pdf": [
+   "180"
+  ],
+  "chaves": [
+   "atuação",
+   "performance",
+   "cantar",
+   "dançar",
+   "tocar música",
+   "apresentação",
+   "entreter"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Persuasão (Persuasion)",
+  "tipo": "Perícia",
+  "texto": "**Atributo: Carisma.** Serve para influenciar alguém com **tato, educação ou boa vontade**.\n\n__Exemplos__\n- Convencer um camareiro a deixar o grupo ver o rei.\n- Negociar a paz entre tribos em guerra.\n- Inspirar uma multidão.\n- Fazer amizade, pedir algo com cordialidade ou mostrar boa etiqueta.\n\n__Qual perícia social?__\n- **Persuasão:** em geral, de boa-fé.\n- **Enganação:** escondendo a verdade.\n- **Intimidação:** com ameaça ou violência.",
+  "pdf": [
+   "180"
+  ],
+  "chaves": [
+   "persuasão",
+   "persuasion",
+   "convencer",
+   "negociar",
+   "diplomacia",
+   "pedir com educação"
+  ],
+  "fonte": "PHB 2014"
+ }
+]

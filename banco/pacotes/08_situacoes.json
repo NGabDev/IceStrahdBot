@@ -1,0 +1,61 @@
+[
+ {
+  "nome": "Quem pode usar cada besta (Crossbow Proficiency by Class)",
+  "tipo": "Equipamento",
+  "texto": "Proficiência em bestas (crossbows) pela classe, segundo o Livro do Jogador.\n\n- **Leve, de mão e pesada:** Bárbaro, Guerreiro, Paladino e Patrulheiro.\n- **Leve e de mão:** Bardo e Ladino.\n- **Só a leve:** Bruxo, Clérigo, Feiticeiro, Mago e Monge.\n- **Nenhuma:** Druida.\n\n__Como funciona__\n- Sem proficiência você ainda pode atirar, mas não soma o bônus de proficiência no ataque.\n- Raça ou talento também podem dar a proficiência.\n- A besta leve é arma simples; a de mão e a pesada são marciais.",
+  "pdf": [
+   "48",
+   "53",
+   "58",
+   "66",
+   "72",
+   "78",
+   "85",
+   "91",
+   "96",
+   "101",
+   "108",
+   "114"
+  ],
+  "chaves": [
+   "quem pode usar besta",
+   "usar besta",
+   "proficiência em besta",
+   "bestas",
+   "crossbow",
+   "crossbows",
+   "besta por classe"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Tocar um instrumento (Playing an Instrument)",
+  "tipo": "Regra",
+  "texto": "Para tocar bem diante dos outros, faça um teste de **Carisma (Atuação, Performance)** contra a CD que o Mestre definir.\n\n- **Proficiência no instrumento:** soma o seu bônus de proficiência nos testes para tocar música com ele.\n- Cada instrumento é uma proficiência separada: saber alaúde não dá proficiência em piano.\n- O livro não traz o piano na tabela de instrumentos. A tabela é só de exemplos, então vale a mesma regra.\n- Sem proficiência você pode tentar, sem somar o bônus.\n\n__Erros comuns__\n- Somar a proficiência duas vezes por ter a perícia Atuação e o instrumento.",
+  "pdf": [
+   "155",
+   "180"
+  ],
+  "chaves": [
+   "tocar piano",
+   "piano",
+   "tocar instrumento",
+   "tocar música",
+   "instrumento",
+   "tocar alaúde"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Errata: complemento (PHB Errata, other items)",
+  "tipo": "Errata",
+  "texto": "Outras correções oficiais do Livro do Jogador, já aplicadas nas páginas de cada assunto. Procure pelo nome para ver a regra corrigida.\n\n- **Raça e classe:** Anão (martelo leve), Trapaceiro Arcano, Conjuração Menor, Magia de Pacto e Livro de Segredos Antigos.\n- **Talentos:** Explorador de Masmorras, Mestre em Armadura Pesada, Mestre em Armas e Adepto Marcial.\n- **Regras:** Visão no escuro, Sufocar, Truques e Vantagem e desvantagem.\n- **Magias:** Convocar Montaria, Convocar Relâmpagos, Glifo de Vigilância, Nevasca, Lentidão e Servo Invisível.",
+  "pdf": [],
+  "chaves": [
+   "errata",
+   "correção oficial",
+   "correções"
+  ],
+  "fonte": "Errata oficial do PHB, https://media.wizards.com/2021/dnd/downloads/PH-Errata.pdf"
+ }
+]

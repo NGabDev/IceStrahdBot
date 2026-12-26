@@ -1,0 +1,827 @@
+[
+ {
+  "nome": "Bárbaro, visão geral dos níveis 1 a 5 (Barbarian)",
+  "tipo": "Bárbaro 1",
+  "texto": "O Bárbaro é o combatente que luta em Fúria: tem o maior dado de vida (d12), aguenta dano físico e bate mais forte com Força.\n\n__Base da classe__\n- **Dado de vida:** 1d12 por nível. PV no 1º nível: 12 + mod. de Constituição. Depois: 1d12 (ou 7) + mod. de Constituição por nível.\n- **Testes de resistência:** Força e Constituição.\n- **Armaduras:** leves, médias e escudos. **Armas:** simples e marciais. **Ferramentas:** nenhuma.\n- **Perícias (escolha 2):** Adestrar Animais, Atletismo, Intimidação, Natureza, Percepção, Sobrevivência.\n\n__Equipamento inicial__\n- Machado grande **ou** qualquer arma marcial corpo a corpo.\n- Duas machadinhas **ou** qualquer arma simples.\n- Pacote de explorador e 4 azagaias.\n\n__O que ganha em cada nível__\n- **1º** (proficiência +2; 2 Fúrias; dano da Fúria +2): Fúria, Defesa sem Armadura.\n- **2º** (+2; 2 Fúrias; +2): Ataque Descuidado, Sentido de Perigo.\n- **3º** (+2; 3 Fúrias; +2): Caminho Primitivo (Berserker ou Guerreiro Totêmico).\n- **4º** (+2; 3 Fúrias; +2): Aumento no Valor de Atributo.\n- **5º** (+3; 3 Fúrias; +2): Ataque Extra, Movimento Rápido.",
+  "pdf": [
+   "48",
+   "49",
+   "50"
+  ],
+  "chaves": [
+   "bárbaro",
+   "barbarian",
+   "tabela do bárbaro",
+   "dado de vida do bárbaro",
+   "equipamento inicial do bárbaro",
+   "perícias do bárbaro",
+   "quantas fúrias"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Fúria (Rage)",
+  "tipo": "Bárbaro 1",
+  "texto": "Com uma **ação bônus**, você entra em Fúria por até 1 minuto: bate mais forte com Força e recebe metade do dano físico.\n\n__Benefícios (só sem armadura pesada)__\n- Vantagem em testes de Força e em testes de resistência de Força.\n- **+2 de dano** em ataques corpo a corpo com arma que usem Força (+2 do 1º ao 8º nível).\n- Resistência a dano de concussão, perfurante e cortante.\n\n__Limites__\n- Em Fúria você não conjura magias nem mantém concentração.\n- **Usos:** 2 no 1º e 2º níveis; 3 do 3º ao 5º. Voltam no **descanso longo**.\n- **Acaba antes** se você cair inconsciente ou se o seu turno terminar sem que, desde o seu último turno, você tenha atacado uma criatura hostil ou sofrido dano. Você também pode encerrá-la com uma ação bônus.\n\n__Exemplo__\nBárbaro com Força +3 acerta com machado grande em Fúria: 1d12 + 3 + 2. Se levar 11 de dano cortante, sofre 5.\n\n__Erros comuns__\n- Somar o bônus em arma arremessada, ataque à distância ou ataque com Destreza.\n- Achar que é preciso acertar para manter a Fúria: basta atacar uma criatura hostil.\n- Achar que a Fúria dá vantagem no ataque: ela vale para testes e testes de resistência de Força, não para jogadas de ataque.",
+  "pdf": [
+   "48",
+   "49"
+  ],
+  "chaves": [
+   "fúria",
+   "rage",
+   "entrar em fúria",
+   "dano da fúria",
+   "bônus de dano da fúria",
+   "resistência do bárbaro",
+   "quanto dura a fúria",
+   "usos de fúria"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Defesa sem Armadura do Bárbaro (Barbarian Unarmored Defense)",
+  "tipo": "Bárbaro 1",
+  "texto": "Sem usar armadura, a sua CA é **10 + mod. de Destreza + mod. de Constituição**.\n\n- Pode usar **escudo** e manter o benefício (some o +2 do escudo).\n- Não gasta ação nem uso: vale sempre que você está sem armadura.\n- Quem já tem Defesa sem Armadura não a ganha de novo por outra classe.\n\n__Exemplo__\nDestreza 14 (+2) e Constituição 16 (+3): CA 15. Com escudo, 17.\n\n__Erros comuns__\n- Somar a CA de uma armadura a esta conta: vestiu armadura, vale a regra da armadura.",
+  "pdf": [
+   "49",
+   "165"
+  ],
+  "chaves": [
+   "defesa sem armadura",
+   "unarmored defense",
+   "CA do bárbaro",
+   "CA sem armadura",
+   "bárbaro com escudo",
+   "classe de armadura constituição"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Ataque Descuidado (Reckless Attack)",
+  "tipo": "Bárbaro 2",
+  "texto": "No **primeiro ataque do seu turno**, você pode atacar de forma descuidada: ganha vantagem, mas também fica mais fácil de acertar.\n\n- **Ganha:** vantagem nas jogadas de ataque corpo a corpo com arma que usem **Força**, durante este turno.\n- **Paga:** até o começo do seu próximo turno, as jogadas de ataque contra você têm vantagem.\n- Sem limite de usos e sem gastar ação. Não precisa estar em Fúria.\n\n__Erros comuns__\n- Decidir depois de já ter feito o primeiro ataque do turno.\n- Usar com ataque à distância, arremesso ou ataque baseado em Destreza.\n- Esquecer que a vantagem contra você vale para todo atacante, não só para o alvo.",
+  "pdf": [
+   "49"
+  ],
+  "chaves": [
+   "ataque descuidado",
+   "ataque imprudente",
+   "reckless attack",
+   "vantagem do bárbaro",
+   "atacar descuidadamente",
+   "reckless"
+  ],
+  "fonte": "PHB 2014 + Sage Advice Compendium 2.7 (https://media.wizards.com/2020/dnd/downloads/SA-Compendium.pdf)"
+ },
+ {
+  "nome": "Sentido de Perigo (Danger Sense)",
+  "tipo": "Bárbaro 2",
+  "texto": "Você tem **vantagem em testes de resistência de Destreza** contra efeitos que consegue ver, como armadilhas e magias.\n\n- Não funciona se você estiver **cego, surdo ou incapacitado**.\n- É passivo: sem ação e sem limite de usos.\n\n__Exemplo__\nVocê vê o conjurador lançar *bola de fogo*: rola o teste de resistência de Destreza com vantagem.\n\n__Erros comuns__\n- Aplicar a um efeito que você não vê, como uma armadilha totalmente escondida.\n- Aplicar a testes de atributo de Destreza ou à iniciativa: vale só para teste de resistência.",
+  "pdf": [
+   "49"
+  ],
+  "chaves": [
+   "sentido de perigo",
+   "danger sense",
+   "vantagem em destreza",
+   "resistência de destreza do bárbaro",
+   "armadilha bárbaro"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Caminho Primitivo (Primal Path)",
+  "tipo": "Bárbaro 3",
+  "texto": "No 3º nível, você escolhe o caminho que define a sua Fúria. É a subclasse do Bárbaro.\n\n- **Opções do Livro do Jogador:** Caminho do Berserker (Path of the Berserker) e Caminho do Guerreiro Totêmico (Path of the Totem Warrior).\n- Dá características no **3º** nível e depois no 6º, 10º e 14º.\n- Entre o 3º e o 5º nível, só contam as do 3º: o caminho não dá nada no 4º nem no 5º.",
+  "pdf": [
+   "49",
+   "50",
+   "51"
+  ],
+  "chaves": [
+   "caminho primitivo",
+   "primal path",
+   "subclasse do bárbaro",
+   "escolher caminho",
+   "subclasse barbarian"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Ataque Extra do Bárbaro (Barbarian Extra Attack)",
+  "tipo": "Bárbaro 5",
+  "texto": "Ao usar a ação **Atacar** no seu turno, você ataca **duas vezes** em vez de uma.\n\n- Cada ataque tem a sua jogada, e os alvos podem ser diferentes.\n- O bônus de dano da Fúria entra em cada acerto que cumprir as condições dela.\n- Se você tem Ataque Extra por mais de uma classe, eles **não se somam**.\n\n__Erros comuns__\n- Usar na reação: ataque de oportunidade continua sendo um só, porque não é a ação Atacar.",
+  "pdf": [
+   "50",
+   "165"
+  ],
+  "chaves": [
+   "ataque extra bárbaro",
+   "extra attack barbarian",
+   "dois ataques bárbaro",
+   "atacar duas vezes",
+   "quantos ataques bárbaro"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Movimento Rápido (Fast Movement)",
+  "tipo": "Bárbaro 5",
+  "texto": "O seu deslocamento aumenta em **10 pés (3 m)** enquanto você não estiver usando **armadura pesada**.\n\n- É permanente: não gasta ação e não depende da Fúria.\n- Armadura leve, média e escudo não atrapalham.\n\n__Exemplo__\nDeslocamento de 30 pés (9 m) passa a 40 pés (12 m).",
+  "pdf": [
+   "50"
+  ],
+  "chaves": [
+   "movimento rápido",
+   "fast movement",
+   "deslocamento do bárbaro",
+   "velocidade do bárbaro",
+   "10 pés a mais"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Caminho do Berserker (Path of the Berserker)",
+  "tipo": "Bárbaro 3",
+  "texto": "O Berserker pode entrar em **Frenesi** quando usa a Fúria: ganha um ataque a mais por turno e paga com exaustão no fim.\n\n__Frenesi (Frenzy), 3º nível__\n- Você decide ao entrar em Fúria. Não tem usos próprios: gasta a Fúria normal.\n- Enquanto a Fúria durar, em cada turno seu **depois desse**, pode fazer **um ataque corpo a corpo com arma** usando a **ação bônus**.\n- Quando a Fúria acaba, você sofre **1 nível de exaustão**.\n\n__5º nível__\n- O caminho não dá nada. A próxima característica dele vem no 6º.\n\n__Erros comuns__\n- Fazer o ataque bônus no mesmo turno em que entrou em Fúria: começa no turno seguinte.\n- Achar que toda Fúria causa exaustão: só a Fúria com Frenesi.\n- Exigir a ação Atacar antes: o ataque com ação bônus não depende dela.",
+  "pdf": [
+   "50"
+  ],
+  "chaves": [
+   "berserker",
+   "frenesi",
+   "frenzy",
+   "path of the berserker",
+   "exaustão da fúria",
+   "caminho do furioso",
+   "ataque com ação bônus bárbaro"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Caminho do Guerreiro Totêmico (Path of the Totem Warrior)",
+  "tipo": "Bárbaro 3",
+  "texto": "Você segue um espírito animal que reforça a sua Fúria. No 3º nível ganha duas características.\n\n__Buscador Espiritual (Spirit Seeker)__\n- Conjura *sentido bestial* (beast sense) e *falar com animais* (speak with animals), **somente como rituais**.\n\n__Espírito Totêmico (Totem Spirit)__\nEscolha um animal; vale **em Fúria**:\n- **Urso (Bear):** resistência a todo tipo de dano, menos psíquico.\n- **Águia (Eagle):** sem armadura pesada, os outros têm desvantagem nos ataques de oportunidade contra você, e você pode usar Disparada com a ação bônus.\n- **Lobo (Wolf):** seus amigos têm vantagem em ataques corpo a corpo contra criaturas hostis a até 5 pés (1,5 m) de você.\n\nVocê precisa fazer ou obter um objeto totêmico com alguma parte do animal (pelo, pena, garra, dente ou osso). O animal pode ser um parente do listado, mais comum na sua terra.\n\n__5º nível__\n- O caminho não dá nada. A próxima característica vem no 6º.\n\n__Erros comuns__\n- Usar o benefício do animal fora da Fúria.\n- Lobo: achar que a vantagem é sua. É dos seus amigos.\n- Conjurar as magias durante a Fúria: em Fúria não se conjura.",
+  "pdf": [
+   "51",
+   "49"
+  ],
+  "chaves": [
+   "totem",
+   "guerreiro totêmico",
+   "totem warrior",
+   "urso",
+   "águia",
+   "lobo",
+   "espírito totêmico",
+   "buscador espiritual",
+   "spirit seeker",
+   "resistência a todo dano"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Paladino, visão geral dos níveis 1 a 5 (Paladin)",
+  "tipo": "Paladino 1",
+  "texto": "O Paladino combina combate com qualquer armadura, cura pelo toque e magia divina com Carisma, a partir do 2º nível.\n\n__Base da classe__\n- **Dado de vida:** 1d10 por nível. PV no 1º nível: 10 + mod. de Constituição. Depois: 1d10 (ou 6) + mod. de Constituição por nível.\n- **Testes de resistência:** Sabedoria e Carisma.\n- **Armaduras:** todas e escudos. **Armas:** simples e marciais. **Ferramentas:** nenhuma.\n- **Perícias (escolha 2):** Atletismo, Intimidação, Intuição, Medicina, Persuasão, Religião.\n\n__Equipamento inicial__\n- Uma arma marcial e um escudo **ou** duas armas marciais.\n- 5 azagaias **ou** qualquer arma simples corpo a corpo.\n- Pacote de sacerdote **ou** pacote de explorador.\n- Cota de malha (chain mail) e um símbolo sagrado.\n\n__O que ganha em cada nível__\n- **1º** (proficiência +2; sem espaços de magia): Sentido Divino, Cura pelas Mãos.\n- **2º** (+2; 2 espaços de 1º): Estilo de Luta, Conjuração, Destruição Divina.\n- **3º** (+2; 3 espaços de 1º): Saúde Divina, Juramento Sagrado (com magias de juramento e Canalizar Divindade).\n- **4º** (+2; 3 espaços de 1º): Aumento no Valor de Atributo.\n- **5º** (+3; 4 espaços de 1º e 2 de 2º): Ataque Extra.\n\nO Paladino **prepara** magias; por isso a tabela dele não tem coluna de magias conhecidas.",
+  "pdf": [
+   "84",
+   "85"
+  ],
+  "chaves": [
+   "paladino",
+   "paladin",
+   "tabela do paladino",
+   "dado de vida do paladino",
+   "espaços de magia do paladino",
+   "equipamento inicial do paladino",
+   "perícias do paladino"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Sentido Divino (Divine Sense)",
+  "tipo": "Paladino 1",
+  "texto": "Com uma **ação**, você percebe celestiais, corruptores (fiends) e mortos-vivos a até **60 pés (18 m)**, até o fim do seu próximo turno.\n\n- Você sabe o **lugar** e o **tipo** (celestial, corruptor ou morto-vivo), mas não a identidade.\n- **Cobertura total** bloqueia a percepção.\n- No mesmo raio, também percebe lugares e objetos consagrados ou profanados, como pela magia *consagrar* (hallow).\n- **Usos:** 1 + mod. de Carisma. Voltam no **descanso longo**.\n\n__Exemplo__\nCarisma 16 (+3): 4 usos por descanso longo.\n\n__Erros comuns__\n- Usar para descobrir se uma pessoa é má: a característica detecta tipo de criatura, não alinhamento.\n- Esperar achar algo atrás de uma parede que dê cobertura total.",
+  "pdf": [
+   "85"
+  ],
+  "chaves": [
+   "sentido divino",
+   "divine sense",
+   "detectar morto-vivo",
+   "detectar corruptor",
+   "sentir o mal",
+   "detectar celestial",
+   "paladino detectar"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Cura pelas Mãos (Lay on Hands)",
+  "tipo": "Paladino 1",
+  "texto": "Você tem uma reserva de cura de **5 × seu nível de Paladino** em PV. Com uma **ação**, toca uma criatura e gasta quanto quiser do que resta.\n\n- **Reserva:** 5 no 1º nível, 10 no 2º, 15 no 3º, 20 no 4º, 25 no 5º. Volta no **descanso longo**.\n- **Doença ou veneno:** em vez de curar PV, gaste **5 pontos** para curar uma doença ou neutralizar um veneno. Dá para tratar vários no mesmo uso, pagando 5 por cada.\n- Não funciona em **mortos-vivos nem constructos**.\n- Não é magia: não gasta espaço.\n\n__Exemplo__\nPaladino de nível 3 (15 pontos) cura 6 PV de um aliado. Restam 9: pode neutralizar um veneno (5) e ainda curar 4 PV.\n\n__Erros comuns__\n- Rolar dado: a cura é o número que você escolher.\n- Somar Carisma à reserva.\n- Achar que é um uso por dia: use quantas vezes quiser, até a reserva acabar.",
+  "pdf": [
+   "85"
+  ],
+  "chaves": [
+   "cura pelas mãos",
+   "imposição de mãos",
+   "lay on hands",
+   "reserva de cura",
+   "curar doença",
+   "neutralizar veneno",
+   "cura do paladino"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Estilo de Luta do Paladino (Paladin Fighting Style)",
+  "tipo": "Paladino 2",
+  "texto": "No 2º nível, você escolhe **um** estilo. Não pode pegar o mesmo estilo duas vezes.\n\n- **Defesa (Defense):** +1 na CA enquanto usa armadura.\n- **Duelismo (Dueling):** +2 no dano com uma arma corpo a corpo empunhada em uma mão, sem nenhuma outra arma.\n- **Combate com Armas Grandes (Great Weapon Fighting):** ao tirar 1 ou 2 em um dado de dano de arma corpo a corpo empunhada com **as duas mãos**, pode rolar o dado de novo; fica o novo resultado. A arma precisa ser de duas mãos ou versátil. Vale só para os dados da arma, não para os da Destruição Divina.\n- **Proteção (Protection):** quando uma criatura que você vê ataca **outro alvo** a até 5 pés (1,5 m) de você, use a **reação** para dar desvantagem ao ataque. Exige empunhar **escudo**.\n\n__Erros comuns__\n- Duelismo: achar que escudo impede o bônus. Pode usar escudo (resposta oficial); uma segunda arma, não.\n- Armas Grandes: rolar de novo uma segunda vez se sair 1 ou 2 outra vez.\n- Proteção: usar para defender a si mesmo.",
+  "pdf": [
+   "85"
+  ],
+  "chaves": [
+   "estilo de luta do paladino",
+   "fighting style paladin",
+   "duelismo",
+   "dueling",
+   "armas grandes",
+   "great weapon fighting",
+   "proteção com escudo",
+   "protection",
+   "defesa +1 CA"
+  ],
+  "fonte": "PHB 2014 + Sage Advice Compendium 2.7 (https://media.wizards.com/2020/dnd/downloads/SA-Compendium.pdf)"
+ },
+ {
+  "nome": "Conjuração do Paladino (Paladin Spellcasting)",
+  "tipo": "Paladino 2",
+  "texto": "A partir do 2º nível, você **prepara** magias da lista de Paladino e as conjura com **Carisma**. O Paladino não tem truques.\n\n- **Magias preparadas:** mod. de Carisma + metade do nível de Paladino, arredondada para baixo (mínimo 1).\n- **Espaços:** 2º nível: 2 de 1º. 3º e 4º: 3 de 1º. 5º: 4 de 1º e 2 de 2º. Voltam no **descanso longo**.\n- **CD das magias:** 8 + proficiência + mod. de Carisma.\n- **Ataque com magia:** proficiência + mod. de Carisma.\n- **Trocar a lista:** ao terminar um descanso longo, com pelo menos 1 minuto por nível de cada magia.\n- **Foco:** símbolo sagrado.\n\nSó dá para preparar magia de nível para o qual você tem espaço. Conjurar não tira a magia da lista.\n\n__Exemplo__\nNível 4 e Carisma 16 (+3): 3 + 2 = 5 magias preparadas, todas de 1º nível. CD 8 + 2 + 3 = 13.\n\n__Erros comuns__\n- Contar as magias do juramento nesse limite: elas estão sempre preparadas e não contam.\n- Ter magia no 1º nível: a Conjuração começa no 2º.",
+  "pdf": [
+   "84",
+   "85",
+   "86"
+  ],
+  "chaves": [
+   "conjuração do paladino",
+   "magias do paladino",
+   "paladin spellcasting",
+   "quantas magias preparar",
+   "CD de magia do paladino",
+   "símbolo sagrado",
+   "espaços do paladino"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Destruição Divina (Divine Smite)",
+  "tipo": "Paladino 2",
+  "texto": "Quando você **acerta** um ataque corpo a corpo com arma, pode gastar um **espaço de magia** para causar dano radiante extra, somado ao dano da arma.\n\n- **Espaço de 1º:** +2d8. **2º:** +3d8. **3º:** +4d8. **4º ou mais:** +5d8 (o máximo).\n- **Contra morto-vivo ou corruptor (fiend):** +1d8 a mais, até **6d8**.\n- Você decide **depois de saber que acertou**. Não gasta ação, ação bônus nem reação.\n- Não é magia: não pede concentração e não há limite por turno, só os espaços.\n\n__Exemplo__\nPaladino de nível 2 com espada longa acerta um esqueleto e gasta um espaço de 1º: 1d8 + Força da espada + 3d8 radiante. Num acerto crítico, os dados da Destruição também são dobrados.\n\n__Erros comuns__\n- Usar com arco, arma arremessada ou ataque desarmado: só ataque corpo a corpo com arma.\n- Confundir com as magias de destruição (searing smite, wrathful smite), que são magias e seguem as regras delas. As duas podem valer no mesmo ataque corpo a corpo com arma.\n\nCorreção oficial: a impressão antiga dizia que só servia espaço de magia de Paladino e não dava o teto de 6d8. Vale **qualquer** espaço de magia seu.",
+  "pdf": [
+   "86",
+   "197"
+  ],
+  "chaves": [
+   "destruição divina",
+   "divine smite",
+   "smite",
+   "golpe divino",
+   "dano radiante paladino",
+   "castigo divino",
+   "smite crítico",
+   "2d8 radiante"
+  ],
+  "fonte": "PHB 2014 + errata + Sage Advice Compendium 2.7 (https://media.wizards.com/2020/dnd/downloads/SA-Compendium.pdf)"
+ },
+ {
+  "nome": "Saúde Divina (Divine Health)",
+  "tipo": "Paladino 3",
+  "texto": "A partir do 3º nível, você é **imune a doenças**.\n\n- É permanente: sem ação e sem usos.\n- Vale só para você, não para os aliados. Para curar a doença de outra pessoa, use Cura pelas Mãos (5 pontos).\n\n__Erros comuns__\n- Estender a imunidade a veneno: a característica fala só de doença.",
+  "pdf": [
+   "86",
+   "85"
+  ],
+  "chaves": [
+   "saúde divina",
+   "divine health",
+   "imune a doença",
+   "imunidade a doenças",
+   "paladino doença"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Juramento Sagrado (Sacred Oath)",
+  "tipo": "Paladino 3",
+  "texto": "No 3º nível, você faz o juramento que define o seu Paladino. É a subclasse.\n\n- **Opções do Livro do Jogador:** Devoção (Devotion), Anciões (Ancients) e Vingança (Vengeance).\n- Dá características no **3º** nível e depois no 7º, 15º e 20º. Inclui magias de juramento e Canalizar Divindade.\n\n__Magias de juramento (Oath Spells)__\n- Entram no 3º e no 5º nível (e depois no 9º, 13º e 17º).\n- Estão **sempre preparadas** e **não contam** no limite de magias preparadas.\n- Contam como magias de Paladino para você, mesmo fora da lista da classe.\n- Conjurar uma delas gasta espaço de magia normalmente.\n\n__Quebrar o juramento__\n- Em geral, o Paladino busca absolvição e faz penitência. Se violar de propósito e sem arrependimento, as consequências ficam a critério do Mestre.",
+  "pdf": [
+   "86",
+   "87"
+  ],
+  "chaves": [
+   "juramento sagrado",
+   "sacred oath",
+   "subclasse do paladino",
+   "magias de juramento",
+   "oath spells",
+   "quebrar juramento",
+   "breaking your oath"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Canalizar Divindade do Paladino (Paladin Channel Divinity)",
+  "tipo": "Paladino 3",
+  "texto": "O seu juramento dá **duas opções** de Canalizar Divindade. Você tem **1 uso**, que volta no **descanso curto ou longo**.\n\n- Escolha qual opção usar na hora em que canaliza. O uso é o mesmo para as duas.\n- Se o efeito pedir teste de resistência, a CD é a das suas magias de Paladino: 8 + proficiência + mod. de Carisma.\n- Não gasta espaço de magia.\n\n__Opções por juramento__\n- **Devoção:** Arma Sagrada; Expulsar os Profanos.\n- **Anciões:** Fúria da Natureza; Expulsar os Infiéis.\n- **Vingança:** Abjurar Inimigo; Voto de Inimizade.\n\n__Erros comuns__\n- Usar as duas opções sem descansar entre elas.",
+  "pdf": [
+   "86",
+   "87",
+   "88",
+   "89"
+  ],
+  "chaves": [
+   "canalizar divindade do paladino",
+   "channel divinity paladin",
+   "usos de canalizar",
+   "recuperar canalizar divindade",
+   "CD do canalizar"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Ataque Extra do Paladino (Paladin Extra Attack)",
+  "tipo": "Paladino 5",
+  "texto": "Ao usar a ação **Atacar** no seu turno, você ataca **duas vezes** em vez de uma.\n\n- Cada ataque tem a sua jogada, e os alvos podem ser diferentes.\n- Você pode usar Destruição Divina em cada acerto corpo a corpo com arma, gastando um espaço por vez.\n- Se você tem Ataque Extra por mais de uma classe, eles **não se somam**.\n\n__Erros comuns__\n- Conjurar uma magia com a ação e ainda atacar duas vezes: a característica só vale com a ação Atacar.",
+  "pdf": [
+   "86",
+   "165"
+  ],
+  "chaves": [
+   "ataque extra paladino",
+   "extra attack paladin",
+   "dois ataques paladino",
+   "quantos ataques paladino",
+   "dois smites no turno"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Juramento de Devoção (Oath of Devotion)",
+  "tipo": "Paladino 3",
+  "texto": "É o juramento do cavaleiro clássico: honestidade, coragem, compaixão, honra e dever.\n\n__Magias de juramento__\n- **3º nível:** *proteção contra o bem e o mal* (protection from evil and good), *santuário* (sanctuary).\n- **5º nível:** *restauração menor* (lesser restoration), *zona da verdade* (zone of truth).\n\n__Canalizar Divindade (1 uso por descanso curto ou longo)__\n- **Arma Sagrada (Sacred Weapon):** ação. Por 1 minuto, uma arma que você segura soma o seu mod. de Carisma às **jogadas de ataque** (mínimo +1). Ela emite luz plena em 20 pés (6 m) e penumbra por mais 20 pés (6 m), e conta como mágica. Acaba se você não estiver mais segurando ou carregando a arma ou se cair inconsciente. Pode encerrar no seu turno, junto com outra ação.\n- **Expulsar os Profanos (Turn the Unholy):** ação, com o símbolo sagrado. Cada **corruptor ou morto-vivo** a até 30 pés (9 m) que possa ver ou ouvir você faz teste de resistência de Sabedoria. Se falhar, fica expulso por 1 minuto ou até sofrer dano.\n\n__Criatura expulsa__\n- Gasta os turnos fugindo, não entra por vontade própria a 30 pés (9 m) de você e não usa reações. A ação dela só serve para Disparada ou para escapar do que a prende; sem ter para onde ir, pode usar Esquivar.\n\n__Erros comuns__\n- Somar o Carisma da Arma Sagrada ao dano: é só na jogada de ataque.",
+  "pdf": [
+   "86",
+   "87"
+  ],
+  "chaves": [
+   "juramento de devoção",
+   "oath of devotion",
+   "arma sagrada",
+   "sacred weapon",
+   "expulsar os profanos",
+   "turn the unholy",
+   "paladino expulsar morto-vivo"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Juramento dos Anciões (Oath of the Ancients)",
+  "tipo": "Paladino 3",
+  "texto": "É o juramento de quem protege a luz, a vida e a beleza do mundo. Os princípios são acender, abrigar e preservar a luz, e ser a luz para os outros.\n\n__Magias de juramento__\n- **3º nível:** *golpe constritor* (ensnaring strike), *falar com animais* (speak with animals).\n- **5º nível:** *raio lunar* (moonbeam), *passo nebuloso* (misty step).\n\n__Canalizar Divindade (1 uso por descanso curto ou longo)__\n- **Fúria da Natureza (Nature's Wrath):** ação. Vinhas espectrais atacam uma criatura que você vê a até 10 pés (3 m). Ela faz teste de resistência de Força ou Destreza, à escolha dela, ou fica **contida** (restrained). Repete o teste no fim de cada turno dela e se solta se passar.\n- **Expulsar os Infiéis (Turn the Faithless):** ação, com o símbolo sagrado. Cada **fada ou corruptor** (fey, fiend) a até 30 pés (9 m) que possa ouvir você faz teste de resistência de Sabedoria. Se falhar, fica expulso por 1 minuto ou até sofrer dano. Enquanto dura, a forma verdadeira aparece, se estava oculta por ilusão ou mudança de forma.\n\n__Criatura expulsa__\n- Gasta os turnos fugindo, não entra por vontade própria a 30 pés (9 m) de você e não usa reações. A ação dela só serve para Disparada ou para escapar do que a prende; sem ter para onde ir, pode usar Esquivar.\n\n__Erros comuns__\n- Usar Expulsar os Infiéis contra mortos-vivos: aqui são fadas e corruptores.",
+  "pdf": [
+   "87",
+   "88"
+  ],
+  "chaves": [
+   "juramento dos anciões",
+   "juramento dos antigos",
+   "oath of the ancients",
+   "fúria da natureza",
+   "nature's wrath",
+   "expulsar os infiéis",
+   "turn the faithless"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Juramento de Vingança (Oath of Vengeance)",
+  "tipo": "Paladino 3",
+  "texto": "É o juramento de quem pune grandes culpados. Os princípios são enfrentar o mal maior, não ter piedade dos inimigos jurados, usar os meios que forem precisos e reparar o dano causado por eles.\n\n__Magias de juramento__\n- **3º nível:** *perdição* (bane), *marca do caçador* (hunter's mark).\n- **5º nível:** *imobilizar pessoa* (hold person), *passo nebuloso* (misty step).\n\n__Canalizar Divindade (1 uso por descanso curto ou longo)__\n- **Abjurar Inimigo (Abjure Enemy):** ação, com o símbolo sagrado. Uma criatura que você vê a até 60 pés (18 m) faz teste de resistência de Sabedoria, a menos que seja imune a ficar amedrontada. Corruptores e mortos-vivos fazem com desvantagem.\n  - Falhou: **amedrontada** por 1 minuto ou até sofrer dano, com deslocamento 0 e sem ganhar bônus de deslocamento.\n  - Passou: deslocamento pela metade por 1 minuto ou até sofrer dano.\n- **Voto de Inimizade (Vow of Enmity):** **ação bônus**. Escolha uma criatura que você vê a até 10 pés (3 m). Você tem **vantagem nas jogadas de ataque** contra ela por 1 minuto, ou até ela cair a 0 PV ou ficar inconsciente.\n\n__Erros comuns__\n- Pedir teste de resistência ou concentração no Voto de Inimizade: não há nenhum dos dois.\n- Dar a vantagem do Voto aos aliados: é só sua.",
+  "pdf": [
+   "88",
+   "89"
+  ],
+  "chaves": [
+   "juramento de vingança",
+   "oath of vengeance",
+   "voto de inimizade",
+   "vow of enmity",
+   "abjurar inimigo",
+   "abjure enemy",
+   "paladino vingador"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Patrulheiro, visão geral dos níveis 1 a 5 (Ranger)",
+  "tipo": "Patrulheiro 1",
+  "texto": "O Patrulheiro é o caçador das terras selvagens: rastreia, luta bem com arco ou armas corpo a corpo e conjura com Sabedoria a partir do 2º nível.\n\n__Base da classe__\n- **Dado de vida:** 1d10 por nível. PV no 1º nível: 10 + mod. de Constituição. Depois: 1d10 (ou 6) + mod. de Constituição por nível.\n- **Testes de resistência:** Força e Destreza.\n- **Armaduras:** leves, médias e escudos. **Armas:** simples e marciais. **Ferramentas:** nenhuma.\n- **Perícias (escolha 3):** Adestrar Animais, Atletismo, Furtividade, Intuição, Investigação, Natureza, Percepção, Sobrevivência.\n\n__Equipamento inicial__\n- Brunea (scale mail) **ou** armadura de couro.\n- Duas espadas curtas **ou** duas armas simples corpo a corpo.\n- Pacote de explorador de masmorras **ou** pacote de explorador.\n- Arco longo e aljava com 20 flechas.\n\n__O que ganha em cada nível__\n- **1º** (proficiência +2; sem magia): Inimigo Favorito, Explorador Natural.\n- **2º** (+2; 2 magias conhecidas; 2 espaços de 1º): Estilo de Luta, Conjuração.\n- **3º** (+2; 3 magias; 3 espaços de 1º): Arquétipo de Patrulheiro, Consciência Primitiva.\n- **4º** (+2; 3 magias; 3 espaços de 1º): Aumento no Valor de Atributo.\n- **5º** (+3; 4 magias; 4 espaços de 1º e 2 de 2º): Ataque Extra.",
+  "pdf": [
+   "91",
+   "92"
+  ],
+  "chaves": [
+   "patrulheiro",
+   "ranger",
+   "tabela do patrulheiro",
+   "dado de vida do patrulheiro",
+   "equipamento inicial do ranger",
+   "perícias do patrulheiro",
+   "magias conhecidas do ranger"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Inimigo Favorito (Favored Enemy)",
+  "tipo": "Patrulheiro 1",
+  "texto": "Você escolhe um tipo de criatura que conhece bem: rastreia melhor e lembra mais sobre ela. **Não dá bônus de ataque nem de dano** neste nível.\n\n- **Tipos:** aberrações, bestas, celestiais, constructos, dragões, elementais, fadas, corruptores, gigantes, monstruosidades, limos, plantas ou mortos-vivos. Ou **duas raças de humanoides**, como gnolls e orcs.\n- **Vantagem** em testes de Sabedoria (Sobrevivência) para rastrear esses inimigos.\n- **Vantagem** em testes de Inteligência para lembrar informações sobre eles.\n- **Idioma:** aprende um idioma falado por eles, se falarem algum.\n- Escolhe mais um inimigo, com idioma, no 6º e no 14º nível.\n\n__Erros comuns__\n- Escolher \"humanoides\" como tipo inteiro: são só duas raças.\n- Confundir com a magia *marca do caçador* (hunter's mark), que é a que aumenta o dano.",
+  "pdf": [
+   "92"
+  ],
+  "chaves": [
+   "inimigo favorito",
+   "inimigo predileto",
+   "favored enemy",
+   "rastrear inimigo",
+   "idioma do patrulheiro",
+   "vantagem para rastrear"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Explorador Natural (Natural Explorer)",
+  "tipo": "Patrulheiro 1",
+  "texto": "Você escolhe um **terreno favorito** e viaja melhor nele: ártico, costa, deserto, floresta, pradaria, montanha, pântano ou Subterrâneo (Underdark).\n\n- **Testes:** em teste de Inteligência ou Sabedoria ligado ao terreno favorito, o bônus de proficiência é **dobrado**, se você já é proficiente na perícia usada.\n\n__Viajando 1 hora ou mais no terreno favorito__\n- Terreno difícil não atrasa a viagem do grupo.\n- O grupo não se perde, a não ser por magia.\n- Você continua alerta ao perigo mesmo fazendo outra coisa, como rastrear ou forragear.\n- **Sozinho**, pode andar furtivamente em ritmo normal.\n- Ao forragear, encontra o dobro de comida.\n- Ao rastrear, descobre o número exato, o tamanho e há quanto tempo as criaturas passaram.\n\nEscolhe mais um terreno no 6º e no 10º nível.\n\n__Erros comuns__\n- Ignorar terreno difícil no combate: o benefício é de viagem de 1 hora ou mais.\n- Dobrar a proficiência em perícia que você não tem.",
+  "pdf": [
+   "92"
+  ],
+  "chaves": [
+   "explorador natural",
+   "natural explorer",
+   "terreno favorito",
+   "favored terrain",
+   "viagem do patrulheiro",
+   "não se perder",
+   "forragear"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Estilo de Luta do Patrulheiro (Ranger Fighting Style)",
+  "tipo": "Patrulheiro 2",
+  "texto": "No 2º nível, você escolhe **um** estilo. Não pode pegar o mesmo estilo duas vezes.\n\n- **Arquearia (Archery):** +2 nas **jogadas de ataque** com armas à distância.\n- **Defesa (Defense):** +1 na CA enquanto usa armadura.\n- **Duelismo (Dueling):** +2 no dano com uma arma corpo a corpo empunhada em uma mão, sem nenhuma outra arma.\n- **Combate com Duas Armas (Two-Weapon Fighting):** soma o seu modificador de atributo ao dano do **segundo ataque**, o da ação bônus.\n\n__Exemplo__\nDestreza +3 e proficiência +2, com arco longo e Arquearia: ataque +7, dano 1d8 + 3.\n\n__Erros comuns__\n- Somar o +2 da Arquearia ao dano.\n- Usar Arquearia com adaga arremessada: ela é arma corpo a corpo com a propriedade arremesso, não arma à distância.",
+  "pdf": [
+   "92"
+  ],
+  "chaves": [
+   "estilo de luta do patrulheiro",
+   "fighting style ranger",
+   "arquearia",
+   "archery",
+   "combate com duas armas estilo",
+   "duelismo ranger",
+   "+2 no ataque com arco"
+  ],
+  "fonte": "PHB 2014 + Sage Advice Compendium 2.7 (https://media.wizards.com/2020/dnd/downloads/SA-Compendium.pdf)"
+ },
+ {
+  "nome": "Conjuração do Patrulheiro (Ranger Spellcasting)",
+  "tipo": "Patrulheiro 2",
+  "texto": "A partir do 2º nível, você **conhece** algumas magias da lista de Patrulheiro e as conjura com **Sabedoria**. Não prepara magias e não tem truques.\n\n- **Magias conhecidas:** 2 no 2º nível; 3 no 3º e no 4º; 4 no 5º.\n- **Espaços:** 2º nível: 2 de 1º. 3º e 4º: 3 de 1º. 5º: 4 de 1º e 2 de 2º. Voltam no **descanso longo**.\n- **CD das magias:** 8 + proficiência + mod. de Sabedoria.\n- **Ataque com magia:** proficiência + mod. de Sabedoria.\n- **Trocar magia:** ao subir de nível nesta classe, pode trocar **uma** magia conhecida por outra da lista, de nível para o qual tenha espaço.\n\n__Exemplo__\nNível 3 e Sabedoria 14 (+2): 3 magias de 1º nível, CD 8 + 2 + 2 = 12.\n\n__Erros comuns__\n- Trocar as magias a cada descanso longo, como o Druida: o Patrulheiro só troca ao subir de nível.\n- Ter magia no 1º nível: a Conjuração começa no 2º.",
+  "pdf": [
+   "91",
+   "92",
+   "93"
+  ],
+  "chaves": [
+   "conjuração do patrulheiro",
+   "magias do ranger",
+   "ranger spellcasting",
+   "magias conhecidas do patrulheiro",
+   "CD de magia do ranger",
+   "trocar magia patrulheiro"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Arquétipo de Patrulheiro (Ranger Archetype)",
+  "tipo": "Patrulheiro 3",
+  "texto": "No 3º nível, você escolhe o arquétipo que quer seguir. É a subclasse do Patrulheiro.\n\n- **Opções do Livro do Jogador:** Caçador (Hunter) e Mestre das Feras (Beast Master).\n- Dá características no **3º** nível e depois no 7º, 11º e 15º.\n- Entre o 3º e o 5º nível, só contam as do 3º: o arquétipo não dá nada no 4º nem no 5º.",
+  "pdf": [
+   "93",
+   "94"
+  ],
+  "chaves": [
+   "arquétipo de patrulheiro",
+   "ranger archetype",
+   "subclasse do patrulheiro",
+   "subclasse ranger",
+   "escolher arquétipo ranger"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Consciência Primitiva (Primeval Awareness)",
+  "tipo": "Patrulheiro 3",
+  "texto": "Com uma **ação** e **um espaço de magia de Patrulheiro**, você sente se há certos tipos de criatura na região.\n\n- **Tipos:** aberrações, celestiais, dragões, elementais, fadas, corruptores e mortos-vivos.\n- **Alcance:** 1 milha (1,6 km), ou até 6 milhas (9,6 km) no seu terreno favorito.\n- **Duração:** 1 minuto por nível do espaço gasto.\n- **Não revela** o lugar nem a quantidade.\n\n__Erros comuns__\n- Esperar a direção ou a distância: você só sabe se há ou não.\n- Procurar bestas, humanoides, gigantes ou monstruosidades: não estão na lista.",
+  "pdf": [
+   "93"
+  ],
+  "chaves": [
+   "consciência primitiva",
+   "percepção primitiva",
+   "primeval awareness",
+   "sentir criaturas",
+   "detectar criaturas ranger",
+   "espaço de magia ranger"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Ataque Extra do Patrulheiro (Ranger Extra Attack)",
+  "tipo": "Patrulheiro 5",
+  "texto": "Ao usar a ação **Atacar** no seu turno, você ataca **duas vezes** em vez de uma.\n\n- Vale para arma corpo a corpo e à distância. Cada ataque tem a sua jogada, e os alvos podem ser diferentes.\n- **Mestre das Feras:** ao gastar a ação para mandar a besta Atacar, você também pode fazer **um** ataque com arma.\n- Se você tem Ataque Extra por mais de uma classe, eles **não se somam**.\n\n__Exemplo__\nCom duas armas leves: dois ataques com a ação Atacar e mais um com a ação bônus, no total três.",
+  "pdf": [
+   "93",
+   "94",
+   "165",
+   "196"
+  ],
+  "chaves": [
+   "ataque extra patrulheiro",
+   "extra attack ranger",
+   "dois ataques ranger",
+   "quantos ataques patrulheiro",
+   "duas flechas por turno"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Caçador (Hunter)",
+  "tipo": "Patrulheiro 3",
+  "texto": "O Caçador aprende técnicas contra ameaças grandes ou numerosas. No 3º nível, escolhe **uma** opção de **Presa do Caçador (Hunter's Prey)**.\n\n- **Assassino de Colossos (Colossus Slayer):** ao acertar um ataque com arma numa criatura que está **abaixo do máximo de PV**, causa +1d8 de dano. **Uma vez por turno.**\n- **Matador de Gigantes (Giant Killer):** quando uma criatura **Grande ou maior** a até 5 pés (1,5 m) acerta ou erra um ataque contra você, use a **reação** para atacá-la logo depois. Precisa vê-la.\n- **Destruidor de Hordas (Horde Breaker):** uma vez em cada turno seu, ao atacar com arma, faça outro ataque com a **mesma arma** contra **outra criatura** a até 5 pés (1,5 m) do alvo original e dentro do alcance da arma.\n\n__5º nível__\n- O arquétipo não dá nada. A próxima característica vem no 7º.\n\n__Exemplo__\nCom Assassino de Colossos, a sua flecha acerta um ogro que já estava ferido: soma +1d8. Se acertar outra no mesmo turno, não soma de novo.\n\n__Erros comuns__\n- Aplicar o +1d8 num alvo com PV cheios.\n- Usar Destruidor de Hordas duas vezes contra o mesmo alvo.\n- Gastar ação bônus em Destruidor de Hordas: não precisa.",
+  "pdf": [
+   "94"
+  ],
+  "chaves": [
+   "caçador",
+   "hunter",
+   "presa do caçador",
+   "hunter's prey",
+   "assassino de colossos",
+   "colossus slayer",
+   "matador de gigantes",
+   "giant killer",
+   "destruidor de hordas",
+   "horde breaker"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Mestre das Feras (Beast Master)",
+  "tipo": "Patrulheiro 3",
+  "texto": "No 3º nível, você ganha o **Companheiro do Patrulheiro (Ranger's Companion)**: uma besta que viaja e luta com você.\n\n__Escolha e números__\n- Besta **Média ou menor**, com nível de desafio **1/4 ou menos** (exemplos do livro: falcão, mastim, pantera).\n- Some o seu bônus de proficiência à CA, aos ataques e ao dano dela, e aos testes de resistência e perícias em que ela é proficiente.\n- **PV máximos:** o normal dela ou 4 × seu nível de Patrulheiro, o que for maior.\n\n__Em combate__\n- Age na **sua iniciativa**.\n- **Mover:** você comanda sem gastar ação.\n- **Atacar, Disparada, Desengajar ou Ajudar:** você gasta a **sua ação** para comandar.\n- **Sem comando:** ela usa Esquivar.\n- **Reação dela** (como ataque de oportunidade): não precisa de comando.\n- Se você estiver incapacitado ou ausente, ela age sozinha para proteger você e a si mesma.\n- **5º nível (Ataque Extra):** ao mandá-la Atacar, você também faz um ataque com arma.\n\n__Fora do combate__\n- Só com ela, no terreno favorito, você anda furtivamente em ritmo normal.\n- Ela pode gastar Dados de Vida no descanso curto.\n- Se morrer, 8 horas de vínculo mágico com outra besta não hostil dão um novo companheiro.\n\n__Exemplo__\nNível 3: uma besta com 4 PV passa a ter 12.\n\nCorreção oficial: a impressão antiga dizia que a besta não agia sem comando e listava Esquivar entre os comandos.",
+  "pdf": [
+   "94"
+  ],
+  "chaves": [
+   "mestre das feras",
+   "beast master",
+   "companheiro animal",
+   "companheiro do patrulheiro",
+   "ranger's companion",
+   "comandar a besta",
+   "besta do ranger",
+   "pet do ranger"
+  ],
+  "fonte": "PHB 2014 + errata"
+ },
+ {
+  "nome": "Ladino, visão geral dos níveis 1 a 5 (Rogue)",
+  "tipo": "Ladino 1",
+  "texto": "O Ladino vive de perícia, furtividade e golpes precisos: dobra a proficiência em algumas perícias e causa dano extra com o Ataque Furtivo.\n\n__Base da classe__\n- **Dado de vida:** 1d8 por nível. PV no 1º nível: 8 + mod. de Constituição. Depois: 1d8 (ou 5) + mod. de Constituição por nível.\n- **Testes de resistência:** Destreza e Inteligência.\n- **Armaduras:** leves. **Armas:** simples, bestas de mão, espadas longas, rapieiras e espadas curtas. **Ferramentas:** ferramentas de ladrão.\n- **Perícias (escolha 4):** Acrobacia, Atletismo, Atuação, Enganação, Furtividade, Intimidação, Intuição, Investigação, Percepção, Persuasão, Prestidigitação.\n\n__Equipamento inicial__\n- Rapieira **ou** espada curta.\n- Arco curto e aljava com 20 flechas **ou** espada curta.\n- Pacote de assaltante, de explorador de masmorras **ou** de explorador.\n- Armadura de couro, duas adagas e ferramentas de ladrão.\n\n__O que ganha em cada nível__\n- **1º** (proficiência +2; Ataque Furtivo 1d6): Especialização, Ataque Furtivo, Gíria de Ladrão.\n- **2º** (+2; 1d6): Ação Ardilosa.\n- **3º** (+2; 2d6): Arquétipo de Ladino.\n- **4º** (+2; 2d6): Aumento no Valor de Atributo.\n- **5º** (+3; 3d6): Esquiva Sobrenatural.\n\nO Ladino **não ganha Ataque Extra**.",
+  "pdf": [
+   "96",
+   "97"
+  ],
+  "chaves": [
+   "ladino",
+   "rogue",
+   "tabela do ladino",
+   "dado de vida do ladino",
+   "equipamento inicial do ladino",
+   "perícias do ladino",
+   "ladino ataque extra"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Especialização do Ladino (Rogue Expertise)",
+  "tipo": "Ladino 1",
+  "texto": "No 1º nível, escolha **duas** perícias em que você já é proficiente, ou **uma** perícia e as **ferramentas de ladrão**. O bônus de proficiência é **dobrado** nos testes de atributo que usem essas escolhas.\n\n- Mais duas escolhas no 6º nível.\n- É permanente: sem ação e sem usos.\n\n__Exemplo__\nNível 1, Destreza +3 e Especialização em Furtividade: 3 + (2 × 2) = +7. No 5º nível, com proficiência +3: +9.\n\n__Erros comuns__\n- Escolher perícia em que você não é proficiente.\n- Dobrar o modificador de atributo: só a proficiência dobra.\n- Aplicar a ataques ou testes de resistência: vale só para testes de atributo.",
+  "pdf": [
+   "97"
+  ],
+  "chaves": [
+   "especialização",
+   "expertise",
+   "dobrar proficiência",
+   "proficiência dobrada",
+   "especialização em furtividade",
+   "especialização ferramentas de ladrão"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Ataque Furtivo (Sneak Attack)",
+  "tipo": "Ladino 1",
+  "texto": "**Uma vez por turno**, ao acertar um ataque com arma de **acuidade** (finesse) ou **à distância**, você causa dano extra se tiver vantagem ou se outro inimigo do alvo estiver colado nele.\n\n- **Dano extra:** 1d6 no 1º e 2º níveis; 2d6 no 3º e 4º; 3d6 no 5º.\n\n__Precisa de uma destas condições__\n- Você tem **vantagem** na jogada de ataque; **ou**\n- Outro inimigo do alvo (um aliado seu, por exemplo) está a até 5 pés (1,5 m) dele e não está incapacitado, e você **não tem desvantagem** no ataque.\n\n__Exemplo__\nO guerreiro luta corpo a corpo com o orc. Você acerta o orc com arco curto, sem desvantagem: 1d6 + Destreza + Ataque Furtivo, mesmo sem estar escondido.\n\n__Erros comuns__\n- Achar que precisa estar escondido ou atacar pelas costas.\n- Usar com arma sem acuidade corpo a corpo, como clava ou espada longa.\n- Usar duas vezes no mesmo turno. O limite é por **turno**, não por rodada: num ataque de oportunidade, no turno de outro, vale de novo se as condições existirem (resposta oficial). Como a reação é uma por rodada, raramente passa de duas vezes na rodada.\n- Esquecer que, no acerto crítico, os dados do Ataque Furtivo também dobram.",
+  "pdf": [
+   "96",
+   "97",
+   "197"
+  ],
+  "chaves": [
+   "ataque furtivo",
+   "sneak attack",
+   "dano furtivo",
+   "quando posso usar ataque furtivo",
+   "aliado perto do alvo",
+   "arma de acuidade",
+   "furtivo no arco",
+   "1d6 extra"
+  ],
+  "fonte": "PHB 2014 + Sage Advice Compendium 2.7 (https://media.wizards.com/2020/dnd/downloads/SA-Compendium.pdf)"
+ },
+ {
+  "nome": "Gíria de Ladrão (Thieves' Cant)",
+  "tipo": "Ladino 1",
+  "texto": "Você conhece uma mistura secreta de dialeto, jargão e código que esconde mensagens em conversas comuns.\n\n- Só quem também conhece a gíria entende a mensagem.\n- Passar uma mensagem assim leva **quatro vezes mais tempo** do que dizê-la abertamente.\n- Você também entende **sinais e símbolos secretos** com recados curtos: área perigosa, território de uma guilda, saque por perto, gente fácil de enganar ou casa segura para quem foge.\n\n__Erros comuns__\n- Tratar como idioma completo para qualquer conversa rápida: é lento e escondido em outra fala.",
+  "pdf": [
+   "97"
+  ],
+  "chaves": [
+   "gíria de ladrão",
+   "jargão de ladrão",
+   "thieves' cant",
+   "língua dos ladrões",
+   "código dos ladrões",
+   "sinais secretos"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Ação Ardilosa (Cunning Action)",
+  "tipo": "Ladino 2",
+  "texto": "Em cada turno seu no combate, você pode usar a **ação bônus** para **Disparada, Desengajar ou Esconder**.\n\n- Sem limite de usos.\n- A sua ação normal continua livre, para atacar, por exemplo.\n- É uma ação bônus só por turno: se usar aqui, não sobra para o ataque da segunda arma.\n- Para Esconder, valem as regras normais: teste de Destreza (Furtividade), e o Mestre decide se dá para se esconder ali.\n\n__Exemplo__\nAtacar com a rapieira, Desengajar com a ação bônus e recuar sem provocar ataque de oportunidade.\n\n__Erros comuns__\n- Usar para Esquivar, Ajudar ou Atacar: só as três ações da lista.\n\nCorreção oficial (Esconder): a impressão antiga não dizia que o Mestre decide quando dá para se esconder.",
+  "pdf": [
+   "97",
+   "178",
+   "193"
+  ],
+  "chaves": [
+   "ação ardilosa",
+   "ação astuta",
+   "cunning action",
+   "ação bônus do ladino",
+   "esconder ação bônus",
+   "desengajar ação bônus",
+   "disparada ação bônus"
+  ],
+  "fonte": "PHB 2014 + errata"
+ },
+ {
+  "nome": "Arquétipo de Ladino (Roguish Archetype)",
+  "tipo": "Ladino 3",
+  "texto": "No 3º nível, você escolhe o arquétipo que quer seguir. É a subclasse do Ladino.\n\n- **Opções do Livro do Jogador:** Ladrão (Thief), Assassino (Assassin) e Trapaceiro Arcano (Arcane Trickster).\n- Dá características no **3º** nível e depois no 9º, 13º e 17º.\n- Entre o 3º e o 5º nível, o Ladrão e o Assassino só contam com as do 3º. O Trapaceiro Arcano também ganha magia e espaço no 4º.",
+  "pdf": [
+   "97",
+   "98",
+   "99"
+  ],
+  "chaves": [
+   "arquétipo de ladino",
+   "roguish archetype",
+   "subclasse do ladino",
+   "subclasse rogue",
+   "escolher arquétipo ladino"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Esquiva Sobrenatural (Uncanny Dodge)",
+  "tipo": "Ladino 5",
+  "texto": "Quando um atacante **que você vê** acerta você com um ataque, use a **reação** para reduzir o dano desse ataque à **metade**.\n\n- Sem limite de usos além da reação, que é uma por rodada e volta no começo do seu turno.\n- Vale para qualquer ataque que acerte: corpo a corpo, à distância ou ataque com magia.\n\n__Exemplo__\nUm ogro acerta e causa 13 de dano: você sofre 6.\n\n__Erros comuns__\n- Usar contra efeito de teste de resistência, como *bola de fogo*: não é um ataque que acerta.\n- Usar contra atacante que você não vê.\n- Usar duas vezes na mesma rodada: gastou a reação, acabou.\n- Confundir com a ação Esquivar (Dodge) ou com Evasão (Evasion), que vem no 7º nível.",
+  "pdf": [
+   "97",
+   "191"
+  ],
+  "chaves": [
+   "esquiva sobrenatural",
+   "uncanny dodge",
+   "metade do dano",
+   "reação do ladino",
+   "reduzir dano pela metade",
+   "esquiva do ladino"
+  ],
+  "fonte": "PHB 2014 + Sage Advice Compendium 2.7 (https://media.wizards.com/2020/dnd/downloads/SA-Compendium.pdf)"
+ },
+ {
+  "nome": "Ladrão (Thief)",
+  "tipo": "Ladino 3",
+  "texto": "O Ladrão é especialista em agilidade, arrombamento e exploração. No 3º nível, ganha duas características.\n\n__Mãos Rápidas (Fast Hands)__\nA ação bônus da Ação Ardilosa também serve para:\n- teste de Destreza (**Prestidigitação**);\n- desarmar armadilha ou abrir fechadura com **ferramentas de ladrão**;\n- a ação **Usar um Objeto**.\n\n__Trabalho no Segundo Andar (Second-Story Work)__\n- **Escalar** não custa deslocamento extra.\n- No salto **com corrida**, a distância aumenta em pés igual ao mod. de Destreza (cada pé, 0,3 m).\n\n__5º nível__\n- O arquétipo não dá nada. A próxima característica vem no 9º.\n\n__Exemplo__\nDestreza +4: o salto com corrida ganha 4 pés (1,2 m).\n\n__Erros comuns__\n- Somar a Destreza ao salto parado: é só com corrida.\n- Ativar item mágico com Mãos Rápidas: isso não é a ação Usar um Objeto (resposta oficial).",
+  "pdf": [
+   "98"
+  ],
+  "chaves": [
+   "ladrão",
+   "thief",
+   "mãos rápidas",
+   "fast hands",
+   "second-story work",
+   "escalar ladino",
+   "usar objeto ação bônus",
+   "abrir fechadura ação bônus"
+  ],
+  "fonte": "PHB 2014 + Sage Advice Compendium 2.7 (https://media.wizards.com/2020/dnd/downloads/SA-Compendium.pdf)"
+ },
+ {
+  "nome": "Assassino (Assassin)",
+  "tipo": "Ladino 3",
+  "texto": "O Assassino é mais letal quando pega o inimigo desprevenido. No 3º nível, ganha duas características.\n\n__Proficiências Bônus (Bonus Proficiencies)__\n- Kit de disfarce e kit de venenos.\n\n__Assassinar (Assassinate)__\n- **Vantagem** nas jogadas de ataque contra criatura que **ainda não teve um turno** neste combate.\n- Todo ataque seu que **acerta** uma criatura **surpresa** é um **acerto crítico**.\n\n__5º nível__\n- O arquétipo não dá nada. A próxima característica vem no 9º.\n\n__Exemplo__\nVocê age antes do guarda, que não está surpreso: tem vantagem, e com ela o Ataque Furtivo, mas o crítico só vem com 20 natural. Se ele estiver surpreso e você acertar, é crítico.\n\n__Erros comuns__\n- Tratar \"ainda não agiu\" como \"surpreso\": são condições diferentes. A surpresa é decidida pelo Mestre no começo do combate e acaba no fim do primeiro turno da criatura.\n- Achar que o crítico dispensa acertar: a jogada ainda precisa atingir a CA.",
+  "pdf": [
+   "98",
+   "190",
+   "97"
+  ],
+  "chaves": [
+   "assassino",
+   "assassin",
+   "assassinar",
+   "assassinate",
+   "crítico automático",
+   "crítico em surpreso",
+   "atacar antes",
+   "kit de venenos",
+   "kit de disfarce"
+  ],
+  "fonte": "PHB 2014 + Sage Advice Compendium 2.7 (https://media.wizards.com/2020/dnd/downloads/SA-Compendium.pdf)"
+ },
+ {
+  "nome": "Trapaceiro Arcano (Arcane Trickster)",
+  "tipo": "Ladino 3",
+  "texto": "O Trapaceiro Arcano junta furtividade e magia de **Mago**, conjurada com **Inteligência**.\n\n__Conjuração (Spellcasting)__\n- **Truques:** 3: *mãos mágicas* (mage hand) e mais 2 de Mago.\n- **3º nível:** 3 magias conhecidas; 2 espaços de 1º.\n- **4º e 5º níveis:** 4 magias conhecidas; 3 espaços de 1º.\n- **Escolas:** das 3 primeiras magias, pelo menos 2 são de encantamento ou ilusão; a outra pode ser de qualquer escola. A do 4º nível é de encantamento ou ilusão.\n- **CD:** 8 + proficiência + mod. de Inteligência. **Ataque com magia:** proficiência + mod. de Inteligência.\n- Espaços: voltam no **descanso longo**.\n- **Ao subir de nível de Ladino,** pode trocar 1 magia por outra de Mago, de nível para o qual tenha espaço. A nova é de encantamento ou ilusão, a não ser que troque a magia de escola livre do 3º nível: aí pode ser de qualquer escola.\n\n__Mãos Mágicas Ardilosas (Mage Hand Legerdemain)__\nAo conjurar *mãos mágicas*, pode deixar a mão **invisível** e usá-la para:\n- pôr um objeto que ela segura num recipiente que outra criatura veste ou carrega;\n- tirar um objeto de um recipiente assim;\n- abrir fechaduras e desarmar armadilhas à distância, com ferramentas de ladrão.\n\nPara não ser notado, passe num teste de Destreza (Prestidigitação) contra Sabedoria (Percepção) da criatura. A ação bônus da Ação Ardilosa também controla a mão.\n\n__Erros comuns__\n- Ganhar espaço de 2º nível no 5º: só vem no 7º.\n\nCorreção oficial: a impressão antiga não liberava essa troca para a magia do 3º nível.",
+  "pdf": [
+   "98",
+   "99"
+  ],
+  "chaves": [
+   "trapaceiro arcano",
+   "arcane trickster",
+   "mãos mágicas ardilosas",
+   "mage hand legerdemain",
+   "magias do ladino",
+   "ladino mago",
+   "mão invisível",
+   "conjuração do ladino"
+  ],
+  "fonte": "PHB 2014 + errata (https://media.wizards.com/2021/dnd/downloads/PH-Errata.pdf)"
+ },
+ {
+  "nome": "Aumento no Valor de Atributo das classes marciais (Ability Score Improvement)",
+  "tipo": "Regra",
+  "texto": "No **4º nível**, Bárbaro, Paladino, Patrulheiro e Ladino aumentam **um atributo em 2** ou **dois atributos em 1**.\n\n- Nenhum atributo passa de **20** com esta característica.\n- Se a mesa usa a regra opcional de **talentos**, você pode pegar um talento no lugar do aumento.\n- **Próximos aumentos:** 8º, 12º, 16º e 19º nível. O Ladino tem um a mais, no 10º.\n- O nível que conta é o **da classe**, não o total do personagem.\n\n__Exemplo__\nForça 16 e Constituição 15: +2 em Força (18, mod. +4), ou +1 em cada (17 e 16; o mod. de Constituição sobe para +3).\n\n__Erros comuns__\n- Esquecer de refazer as contas: ataque, dano, CD, CA e PV máximos mudam com o modificador. O aumento do mod. de Constituição vale para todos os níveis já ganhos.",
+  "pdf": [
+   "16",
+   "50",
+   "86",
+   "93",
+   "97",
+   "165",
+   "166"
+  ],
+  "chaves": [
+   "aumento de atributo",
+   "aumento no valor de atributo",
+   "ability score improvement",
+   "ASI",
+   "4º nível",
+   "talento no lugar do atributo",
+   "subir atributo"
+  ],
+  "fonte": "PHB 2014"
+ }
+]

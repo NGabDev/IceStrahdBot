@@ -1,0 +1,680 @@
+[
+ {
+  "nome": "Druida: visão geral, níveis 1 a 5 (Druid)",
+  "tipo": "Druida 1",
+  "texto": "O Druida conjura com **Sabedoria**, prepara magias da lista de Druida e, a partir do 2º nível, vira animais com a Forma Selvagem.\n\n__Base__\n- **PV:** 1d8 por nível. No 1º nível, 8 + mod. de Constituição; depois, 1d8 (ou 5) + mod. de Constituição por nível\n- **Armaduras:** leves, médias e escudos, mas druidas não usam armadura nem escudo de metal\n- **Armas:** clava, adaga, dardo, azagaia, maça, bordão, cimitarra, foice curta, funda e lança\n- **Ferramenta:** kit de herbalismo\n- **Testes de resistência:** Inteligência e Sabedoria\n- **Perícias (escolha 2):** Arcanismo, Lidar com Animais, Intuição, Medicina, Natureza, Percepção, Religião, Sobrevivência\n\n__Equipamento inicial (além do antecedente)__\n- Escudo de madeira **ou** uma arma simples\n- Cimitarra **ou** uma arma simples corpo a corpo\n- Armadura de couro, pacote de explorador e foco druídico\n\n__O que ganha por nível__\n- **1º:** Druídico, Conjuração; 2 truques; 2 espaços de 1º\n- **2º:** Forma Selvagem, Círculo Druídico; 2 truques; 3 espaços de 1º\n- **3º:** magias de 2º nível; 2 truques; 4 de 1º e 2 de 2º\n- **4º:** Forma Selvagem melhora, Aumento no Valor de Habilidade; 3 truques; 4 de 1º e 3 de 2º\n- **5º:** magias de 3º nível; 3 truques; 4 de 1º, 3 de 2º e 2 de 3º\n\nBônus de proficiência: +2 do 1º ao 4º nível, +3 no 5º. Magias preparadas: mod. de Sabedoria + nível de Druida (mínimo 1).",
+  "pdf": [
+   "66",
+   "67",
+   "68"
+  ],
+  "chaves": [
+   "druida",
+   "druid",
+   "dado de vida do druida",
+   "proficiências do druida",
+   "equipamento inicial do druida",
+   "tabela do druida",
+   "espaços de magia do druida"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Druídico (Druidic)",
+  "tipo": "Druida 1",
+  "texto": "Você conhece o Druídico, a língua secreta dos druidas. Pode falá-la e usá-la para deixar mensagens escondidas.\n\n- **Quem sabe Druídico** (você incluído) nota a mensagem automaticamente.\n- **Quem não sabe** nota que ela existe com um teste de Sabedoria (Percepção) **CD 15**, mas não consegue decifrá-la sem magia.",
+  "pdf": [
+   "67"
+  ],
+  "chaves": [
+   "druídico",
+   "druidic",
+   "idioma secreto",
+   "língua dos druidas",
+   "mensagem escondida"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Conjuração do Druida (Druid Spellcasting)",
+  "tipo": "Druida 1",
+  "texto": "Você prepara uma lista de magias de Druida a cada descanso longo e as conjura gastando espaços de magia. O atributo é **Sabedoria**.\n\n- **Quantas prepara:** mod. de Sabedoria + nível de Druida (mínimo 1), de qualquer nível para o qual tenha espaços. A escolha é feita na lista inteira de Druida.\n- **CD das magias:** 8 + bônus de proficiência + mod. de Sabedoria\n- **Ataque mágico:** bônus de proficiência + mod. de Sabedoria\n- **Truques conhecidos:** 2 do 1º ao 3º nível; 3 no 4º e no 5º\n- **Conjurar:** gasta um espaço do nível da magia ou maior. A magia continua preparada depois.\n- **Recuperar espaços:** todos, ao terminar um descanso longo\n- **Trocar a lista:** ao terminar um descanso longo, com pelo menos 1 minuto por nível de cada magia da lista\n- **Rituais:** pode conjurar como ritual a magia de Druida que tenha a marca de ritual **e esteja preparada**\n- **Foco:** pode usar um foco druídico\n\n__Exemplo__\nDruida de 3º nível com Sabedoria 16 (+3): prepara 6 magias, de 1º ou 2º nível, em qualquer combinação.",
+  "pdf": [
+   "66",
+   "67"
+  ],
+  "chaves": [
+   "conjuração do druida",
+   "druid spellcasting",
+   "magias preparadas do druida",
+   "preparar magias druida",
+   "cd de magia do druida",
+   "ritual druida",
+   "foco druídico",
+   "truques do druida"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Forma Selvagem: usos, ND e duração (Wild Shape)",
+  "tipo": "Druida 2",
+  "texto": "Com uma **ação**, você assume magicamente a forma de uma besta **que já tenha visto**. São **2 usos**, recuperados ao terminar um descanso curto ou longo.\n\n__Limite por nível de Druida__\n- **2º e 3º:** ND até **1/4**, sem deslocamento de voo nem de natação (ex.: lobo)\n- **4º ao 7º:** ND até **1/2**, sem deslocamento de voo (ex.: crocodilo)\n- **8º em diante:** ND até **1**, sem essas restrições (ex.: águia gigante)\n\n__Duração__\n- Metade do nível de Druida em horas, arredondada para baixo: 1 h no 2º e 3º níveis; 2 h no 4º e 5º\n- No fim, você volta ao normal, a menos que gaste outro uso\n- Pode voltar antes com uma **ação bônus** no seu turno\n- Volta automaticamente se ficar inconsciente, cair a 0 PV ou morrer\n\n__Erros comuns__\n- Transformar-se com ação bônus: só o Círculo da Lua faz isso. Para os outros, a ação bônus serve só para voltar.\n- Usar bestas de ND 1 antes do 8º nível sem ser do Círculo da Lua.",
+  "pdf": [
+   "67",
+   "68"
+  ],
+  "chaves": [
+   "forma selvagem",
+   "wild shape",
+   "virar animal",
+   "nd da forma selvagem",
+   "duração da forma selvagem",
+   "transformação do druida",
+   "voltar à forma normal",
+   "beast shapes"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Forma Selvagem: o que muda e o que se mantém (Wild Shape Rules)",
+  "tipo": "Druida 2",
+  "texto": "Você usa as estatísticas da besta, mas mantém a mente, as proficiências e a concentração. **Não pode conjurar magias** transformado.\n\n__Mantém__\n- Tendência, personalidade, **Inteligência, Sabedoria e Carisma**\n- Proficiências em perícias e testes de resistência, somadas às da besta. Se as duas têm a mesma e o bônus da ficha da besta é maior, use o dela.\n- Características de classe, raça e outras fontes, se o corpo novo permitir. Sentidos especiais, como visão no escuro, só se a besta também tiver.\n- **Concentração** em magia já conjurada e as ações que ela permite (ex.: *convocar relâmpagos*)\n\n__Muda__\n- **PV e Dados de Vida:** assume os da besta. Ao voltar, retorna aos PV que tinha antes.\n- **Dano excedente:** se voltou por cair a 0 PV, o que sobrou do dano passa para a forma normal\n- **Fala e ações com as mãos:** só o que a besta consegue\n- **Ações lendárias e de covil** da criatura: não pode usar\n\n__Equipamento (você escolhe)__\n- **Cai** no seu espaço, **funde-se** à forma ou é **vestido** por ela\n- O vestido funciona normalmente, se o Mestre achar viável para o corpo do animal; não muda de tamanho nem formato\n- O que não serve cai ou se funde. O fundido não tem efeito até você voltar.\n\n__Exemplo__\nCom 1 PV na forma animal, você sofre 10 de dano: volta ao normal e perde 9 PV. Só fica inconsciente se esse resto levar a forma normal a 0.",
+  "pdf": [
+   "68"
+  ],
+  "chaves": [
+   "pv da forma selvagem",
+   "conjurar em forma selvagem",
+   "equipamento na forma selvagem",
+   "concentração em forma selvagem",
+   "falar transformado",
+   "dano excedente",
+   "wild shape hit points",
+   "wild shape equipment"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Círculo Druídico (Druid Circle)",
+  "tipo": "Druida 2",
+  "texto": "No **2º nível** você escolhe um círculo de druidas, que é a sua subclasse.\n\n- **No Livro do Jogador:** Círculo da Terra e Círculo da Lua\n- **Quando dá características:** 2º, 6º, 10º e 14º níveis\n\n__Erros comuns__\n- Esperar o 3º nível para escolher: no Druida de 2014 a escolha é no 2º.",
+  "pdf": [
+   "68"
+  ],
+  "chaves": [
+   "círculo druídico",
+   "druid circle",
+   "escolher círculo",
+   "subclasse do druida"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Círculo da Terra (Circle of the Land)",
+  "tipo": "Druida 2",
+  "texto": "Círculo ligado a um tipo de terreno: dá um truque, recupera espaços de magia no descanso curto e traz magias sempre preparadas.\n\n- **Truque Adicional (Bonus Cantrip), 2º nível:** aprende mais um truque de Druida, que **não conta** no número de truques conhecidos\n- **Recuperação Natural (Natural Recovery), 2º nível:** durante um descanso curto, recupera espaços gastos cuja soma de níveis seja até metade do nível de Druida, arredondada **para cima** (1 no 2º nível; 2 no 3º e 4º; 3 no 5º). Nenhum de 6º nível ou maior. Uma vez por descanso longo.\n- **Magias de Círculo (Circle Spells), 3º nível:** escolha um terreno. As magias dele ficam **sempre preparadas**, não contam no limite e são magias de Druida para você. Há mais magias no 5º, 7º e 9º níveis.\n- **Passos da Terra (Land's Stride), 6º nível:** terreno difícil não mágico não custa deslocamento extra; atravessa plantas não mágicas sem lentidão nem dano; vantagem em testes de resistência contra plantas mágicas que impedem movimento (ex.: *constrição/entangle*)\n\nCorreção oficial: a impressão antiga não dizia que o truque adicional fica fora do número de truques conhecidos.",
+  "pdf": [
+   "69",
+   "70"
+  ],
+  "chaves": [
+   "círculo da terra",
+   "circle of the land",
+   "recuperação natural",
+   "natural recovery",
+   "truque adicional",
+   "passos da terra",
+   "land's stride"
+  ],
+  "fonte": "PHB 2014 + errata"
+ },
+ {
+  "nome": "Magias de Círculo da Terra, por terreno (Circle Spells)",
+  "tipo": "Druida 3",
+  "texto": "O druida do Círculo da Terra escolhe um terreno e ganha as magias dele no 3º e no 5º nível. Ficam **sempre preparadas** e não contam no limite de preparadas.\n\n- **Ártico:** 3º: *imobilizar pessoa* (hold person), *crescer espinhos* (spike growth). 5º: *nevasca* (sleet storm), *lentidão* (slow)\n- **Costa:** 3º: *reflexos* (mirror image), *passo nebuloso* (misty step). 5º: *respirar na água* (water breathing), *andar na água* (water walk)\n- **Deserto:** 3º: *nublar* (blur), *silêncio* (silence). 5º: *criar alimentos e água* (create food and water), *proteção contra energia* (protection from energy)\n- **Floresta:** 3º: *pele de árvore* (barkskin), *patas de aranha* (spider climb). 5º: *convocar relâmpagos* (call lightning), *ampliar plantas* (plant growth)\n- **Pradaria:** 3º: *invisibilidade* (invisibility), *passos sem pegadas* (pass without trace). 5º: *luz do dia* (daylight), *velocidade* (haste)\n- **Montanha:** 3º: *patas de aranha* (spider climb), *crescer espinhos* (spike growth). 5º: *relâmpago* (lightning bolt), *mesclar-se às rochas* (meld into stone)\n- **Pântano:** 3º: *escuridão* (darkness), *flecha ácida* (Melf's acid arrow). 5º: *andar na água* (water walk), *névoa fétida* (stinking cloud)\n- **Subterrâneo (Underdark):** 3º: *patas de aranha* (spider climb), *teia* (web). 5º: *forma gasosa* (gaseous form), *névoa fétida* (stinking cloud)\n\nHá mais magias no 7º e no 9º nível de Druida.",
+  "pdf": [
+   "69"
+  ],
+  "chaves": [
+   "magias de círculo por terreno",
+   "circle of the land spells",
+   "druida do ártico",
+   "druida da costa",
+   "druida do deserto",
+   "druida da floresta",
+   "druida da montanha",
+   "druida do pântano",
+   "druida underdark"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Círculo da Lua (Circle of the Moon)",
+  "tipo": "Druida 2",
+  "texto": "Círculo voltado à Forma Selvagem em combate: transforma-se com **ação bônus** e em bestas mais fortes.\n\n- **Forma Selvagem de Combate (Combat Wild Shape), 2º nível:** usa Forma Selvagem com ação bônus em vez de ação. Transformado, pode gastar uma ação bônus e **um espaço de magia** para recuperar **1d8 PV por nível do espaço**.\n- **Formas do Círculo (Circle Forms), 2º nível:** o ND máximo passa a ser **1**. As outras restrições continuam: sem voo nem natação no 2º e 3º níveis; sem voo do 4º ao 7º.\n- **Formas do Círculo, 6º nível:** ND máximo igual ao nível de Druida dividido por 3, arredondado para baixo (2 no 6º)\n- **Golpe Primitivo (Primal Strike), 6º nível:** ataques em forma de besta contam como mágicos para vencer resistência e imunidade a ataques e dano não mágicos\n\n__Exemplo__\nTransformado, você gasta um espaço de 2º nível e uma ação bônus: recupera 2d8 PV.\n\n__Erros comuns__\n- Achar que o círculo libera animais voadores no 2º nível: ele só ignora a coluna de ND.",
+  "pdf": [
+   "70"
+  ],
+  "chaves": [
+   "círculo da lua",
+   "circle of the moon",
+   "forma selvagem de combate",
+   "combat wild shape",
+   "formas do círculo",
+   "circle forms",
+   "golpe primitivo",
+   "primal strike"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Bruxo: visão geral, níveis 1 a 5 (Warlock)",
+  "tipo": "Bruxo 1",
+  "texto": "O Bruxo recebe magia de um patrono e conjura com **Carisma**. Tem poucos espaços de magia, todos do mesmo nível, que voltam no descanso curto ou longo.\n\n__Base__\n- **PV:** 1d8 por nível. No 1º nível, 8 + mod. de Constituição; depois, 1d8 (ou 5) + mod. de Constituição por nível\n- **Armaduras:** leves. **Armas:** simples. **Ferramentas:** nenhuma\n- **Testes de resistência:** Sabedoria e Carisma\n- **Perícias (escolha 2):** Arcanismo, Enganação, História, Intimidação, Investigação, Natureza, Religião\n\n__Equipamento inicial (além do antecedente)__\n- Besta leve e 20 virotes **ou** uma arma simples\n- Bolsa de componentes **ou** foco arcano\n- Pacote de estudioso **ou** pacote de explorador de masmorras (dungeoneer's pack)\n- Armadura de couro, uma arma simples e duas adagas\n\n__O que ganha por nível__\n- **1º:** Patrono Transcendental, Magia de Pacto; 2 truques, 2 magias, 1 espaço de 1º\n- **2º:** Invocações Místicas (2); 2 truques, 3 magias, 2 espaços de 1º\n- **3º:** Dádiva do Pacto; 2 truques, 4 magias, 2 espaços de 2º; 2 invocações\n- **4º:** Aumento no Valor de Habilidade; 3 truques, 5 magias, 2 espaços de 2º; 2 invocações\n- **5º:** 3 truques, 6 magias, 2 espaços de 3º; 3 invocações\n\nBônus de proficiência: +2 do 1º ao 4º nível, +3 no 5º.",
+  "pdf": [
+   "107",
+   "108",
+   "109"
+  ],
+  "chaves": [
+   "bruxo",
+   "warlock",
+   "dado de vida do bruxo",
+   "proficiências do bruxo",
+   "equipamento inicial do bruxo",
+   "tabela do bruxo",
+   "magias conhecidas do bruxo",
+   "invocações conhecidas"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Patrono Transcendental (Otherworldly Patron)",
+  "tipo": "Bruxo 1",
+  "texto": "No **1º nível** você escolhe o ser com quem fez o pacto. É a subclasse do Bruxo.\n\n- **No Livro do Jogador:** a Arquifada, o Corruptor e o Grande Antigo\n- **Quando dá características:** 1º, 6º, 10º e 14º níveis\n- **Lista expandida:** cada patrono acrescenta magias à lista de Bruxo **para você escolher** ao aprender uma magia\n\n__Erros comuns__\n- Tratar a lista expandida como magias ganhas de graça: elas contam no número de magias conhecidas.\n- Confundir patrono (1º nível) com Dádiva do Pacto (3º nível). São duas escolhas separadas.",
+  "pdf": [
+   "108",
+   "109"
+  ],
+  "chaves": [
+   "patrono",
+   "otherworldly patron",
+   "patrono do bruxo",
+   "subclasse do bruxo",
+   "lista expandida",
+   "expanded spell list"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Magia de Pacto (Pact Magic)",
+  "tipo": "Bruxo 1",
+  "texto": "Você conhece um número fixo de magias e as conjura com poucos espaços, **todos do mesmo nível**, que voltam ao terminar um descanso **curto ou longo**. O atributo é **Carisma**.\n\n__Espaços e magias conhecidas__\n- **1º nível:** 1 espaço de 1º; 2 magias; 2 truques\n- **2º:** 2 espaços de 1º; 3 magias; 2 truques\n- **3º:** 2 espaços de 2º; 4 magias; 2 truques\n- **4º:** 2 espaços de 2º; 5 magias; 3 truques\n- **5º:** 2 espaços de 3º; 6 magias; 3 truques\n\n__Regras__\n- **CD das magias:** 8 + bônus de proficiência + mod. de Carisma\n- **Ataque mágico:** bônus de proficiência + mod. de Carisma\n- **Aprender:** a magia nova pode ser de qualquer nível até o nível dos seus espaços\n- **Trocar:** ao subir de nível de Bruxo, pode substituir 1 magia de Bruxo conhecida por outra da lista, de um nível para o qual tenha espaços\n- **Foco:** pode usar um foco arcano\n\n__Exemplo__\nNo 5º nível, *raio de bruxa (witch bolt)*, de 1º nível, gasta um espaço de 3º e conta como magia de 3º nível.\n\n__Erros comuns__\n- Preparar magias: o Bruxo não prepara, ele conhece.\n- Procurar espaços de 1º nível no 3º nível de Bruxo: os dois espaços já são de 2º.\n\nCorreção oficial: a impressão antiga usava *onda trovejante (thunderwave)* neste exemplo, magia que não está na lista de Bruxo.",
+  "pdf": [
+   "107",
+   "108"
+  ],
+  "chaves": [
+   "magia de pacto",
+   "pact magic",
+   "espaços do bruxo",
+   "conjuração do bruxo",
+   "warlock spell slots",
+   "magias conhecidas",
+   "trocar magia do bruxo",
+   "cd de magia do bruxo"
+  ],
+  "fonte": "PHB 2014 + errata"
+ },
+ {
+  "nome": "Invocações Místicas: regra geral (Eldritch Invocations)",
+  "tipo": "Bruxo 2",
+  "texto": "Invocações são habilidades mágicas permanentes. Você ganha **duas no 2º nível** e escolhe na lista da classe.\n\n- **Quantas conhece:** 2 do 2º ao 4º nível; 3 no 5º\n- **Trocar:** ao subir de nível de Bruxo, pode substituir uma invocação por outra que poderia aprender naquele nível\n- **Pré-requisitos:** precisa cumpri-los para aprender. Pode pegar a invocação no mesmo momento em que passa a cumpri-los.\n- **Nível exigido:** é o nível **de Bruxo**, não o nível total do personagem\n- **\"À vontade\" (at will):** sem gastar espaço de magia e sem limite de usos\n- **\"Usando um espaço de Bruxo\":** gasta o espaço e só pode repetir depois de um descanso longo\n\n__Exemplo__\nBruxo 3 / Guerreiro 2 não pode aprender uma invocação que pede 5º nível.\n\nCorreção oficial: a impressão antiga não explicava que o pré-requisito de nível se refere ao nível de Bruxo.",
+  "pdf": [
+   "107",
+   "108",
+   "111"
+  ],
+  "chaves": [
+   "invocações místicas",
+   "eldritch invocations",
+   "quantas invocações",
+   "trocar invocação",
+   "pré-requisito de invocação"
+  ],
+  "fonte": "PHB 2014 + errata"
+ },
+ {
+  "nome": "Lista de invocações sem pré-requisito (Eldritch Invocations List)",
+  "tipo": "Bruxo 2",
+  "texto": "Qualquer Bruxo de 2º nível ou mais pode aprender estas invocações. \"À vontade\" quer dizer sem gastar espaço de magia.\n\n- **Armadura de Sombras (Armor of Shadows):** *armadura arcana (mage armor)* em si mesmo, à vontade, sem material\n- **Fala Bestial (Beast Speech):** *falar com animais* à vontade\n- **Influência Enganadora (Beguiling Influence):** proficiência em Enganação e Persuasão\n- **Visão do Diabo (Devil's Sight):** vê normalmente na escuridão, mágica ou não, até 120 pés (36 m)\n- **Visão Mística (Eldritch Sight):** *detectar magia* à vontade\n- **Olhos do Guardião das Runas (Eyes of the Rune Keeper):** lê qualquer escrita\n- **Vigor Abissal (Fiendish Vigor):** *vitalidade falsa (false life)* em si mesmo, à vontade, como magia de 1º nível, sem material\n- **Olhar de Duas Mentes (Gaze of Two Minds):** ação para tocar um humanoide voluntário e perceber pelos sentidos dele até o fim do seu próximo turno; renova com uma ação por turno, no mesmo plano. Enquanto isso, você fica cego e surdo ao que está em volta do seu corpo.\n- **Máscara das Muitas Faces (Mask of Many Faces):** *disfarçar-se (disguise self)* à vontade\n- **Visões Nebulosas (Misty Visions):** *imagem silenciosa* à vontade, sem material\n- **Ladrão dos Cinco Destinos (Thief of Five Fates):** *perdição (bane)* 1 vez por descanso longo, gastando um espaço de Bruxo",
+  "pdf": [
+   "111",
+   "112"
+  ],
+  "chaves": [
+   "lista de invocações",
+   "visão do diabo",
+   "devil's sight",
+   "armadura de sombras",
+   "armor of shadows",
+   "máscara das muitas faces",
+   "mask of many faces",
+   "vigor abissal",
+   "fiendish vigor",
+   "olhar de duas mentes"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Lista de invocações com pré-requisito, até o 5º nível (Eldritch Invocations with Prerequisites)",
+  "tipo": "Bruxo 2",
+  "texto": "Estas invocações pedem um truque, uma Dádiva do Pacto ou o 5º nível de Bruxo.\n\n__Pedem o truque *rajada mística (eldritch blast)*__\n- **Rajada Agonizante (Agonizing Blast):** soma o mod. de Carisma ao dano de *rajada mística* quando acerta\n- **Lança Mística (Eldritch Spear):** o alcance de *rajada mística* passa a 300 pés (90 m)\n- **Rajada Repulsiva (Repelling Blast):** ao acertar com *rajada mística*, pode empurrar a criatura até 10 pés (3 m) em linha reta para longe de você\n\n__Pedem uma Dádiva do Pacto (3º nível)__\n- **Livro de Segredos Antigos (Book of Ancient Secrets), Tomo:** põe no livro 2 magias de 1º nível com a marca de ritual, de qualquer classe (podem ser de listas diferentes). Elas não contam nas magias conhecidas e você as conjura só como ritual, com o livro na mão, a menos que as tenha aprendido por outro meio. Também conjura como ritual as magias de Bruxo conhecidas que tenham a marca. Pode copiar outros rituais achados, de nível até metade do nível de Bruxo (arredondado para cima): 2 horas e 50 po por nível da magia.\n- **Voz do Mestre das Correntes (Voice of the Chain Master), Corrente:** no mesmo plano, fala por telepatia com o familiar, percebe pelos sentidos dele e pode falar por ele com a sua voz\n\n__Pedem 5º nível de Bruxo__\n- **Atolar a Mente (Mire the Mind):** *lentidão (slow)* 1 vez por descanso longo, gastando um espaço de Bruxo\n- **Uno com as Sombras (One with Shadows):** em penumbra ou escuridão, ação para ficar invisível até se mover, agir ou usar reação\n- **Sinal de Mau Agouro (Sign of Ill Omen):** *rogar maldição (bestow curse)* 1 vez por descanso longo, gastando um espaço de Bruxo\n- **Lâmina Sedenta (Thirsting Blade), também pede Lâmina:** ataca duas vezes com a arma do pacto na ação Atacar\n\nCorreção oficial: a impressão antiga não dizia que o nível exigido é o de Bruxo, nem que os 2 rituais do Livro de Segredos Antigos podem vir de listas diferentes.",
+  "pdf": [
+   "111",
+   "112"
+  ],
+  "chaves": [
+   "rajada agonizante",
+   "agonizing blast",
+   "rajada repulsiva",
+   "repelling blast",
+   "lança mística",
+   "eldritch spear",
+   "livro de segredos antigos",
+   "book of ancient secrets",
+   "lâmina sedenta",
+   "thirsting blade"
+  ],
+  "fonte": "PHB 2014 + errata"
+ },
+ {
+  "nome": "Dádiva do Pacto (Pact Boon)",
+  "tipo": "Bruxo 3",
+  "texto": "No **3º nível**, o patrono dá um presente. Você escolhe **um**:\n\n- **Pacto da Corrente (Pact of the Chain):** um familiar com formas especiais\n- **Pacto da Lâmina (Pact of the Blade):** uma arma corpo a corpo criada por magia\n- **Pacto do Tomo (Pact of the Tome):** um livro com três truques extras\n\nA escolha é livre: qualquer patrono combina com qualquer dádiva. Algumas invocações exigem uma dádiva específica.",
+  "pdf": [
+   "108",
+   "109"
+  ],
+  "chaves": [
+   "dádiva do pacto",
+   "pact boon",
+   "escolher pacto",
+   "corrente lâmina ou tomo"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Pacto da Corrente (Pact of the Chain)",
+  "tipo": "Bruxo 3",
+  "texto": "Você aprende *convocar familiar (find familiar)* e pode conjurá-la como ritual. Ela **não conta** nas magias conhecidas.\n\n- **Formas:** as normais da magia ou uma especial: diabrete (imp), pseudodragão, quasit ou sprite\n- **Ataque do familiar:** quando você usa a ação Atacar, pode abrir mão de **um** dos seus ataques para o familiar fazer um ataque, com a **reação dele**\n\n__Erros comuns__\n- O familiar atacar de graça: custa um ataque seu e a reação dele.\n- Trocar o ataque ao conjurar uma magia: a regra pede a ação Atacar.\n\nCorreção oficial: a impressão antiga dizia só que o familiar fazia um ataque próprio, sem citar a reação.",
+  "pdf": [
+   "108"
+  ],
+  "chaves": [
+   "pacto da corrente",
+   "pact of the chain",
+   "familiar do bruxo",
+   "diabrete",
+   "imp",
+   "pseudodragão",
+   "quasit",
+   "sprite",
+   "ataque do familiar"
+  ],
+  "fonte": "PHB 2014 + errata"
+ },
+ {
+  "nome": "Pacto da Lâmina (Pact of the Blade)",
+  "tipo": "Bruxo 3",
+  "texto": "Com uma **ação**, você cria uma arma do pacto na mão vazia. Escolhe a forma de arma **corpo a corpo** a cada vez e é proficiente nela enquanto a empunha.\n\n- **Conta como mágica** para vencer resistência e imunidade a ataques e dano não mágicos\n- **Some** se ficar a mais de 5 pés (1,5 m) de você por 1 minuto ou mais, se você usar a característica de novo, se a dispensar (sem ação) ou se morrer\n\n__Vincular uma arma mágica__\n- Ritual de **1 hora** segurando a arma; cabe num descanso curto\n- Depois, pode dispensá-la para um espaço extradimensional; ela aparece quando você cria a arma do pacto\n- Não funciona com artefato nem arma senciente\n- O vínculo acaba se você morrer, fizer o ritual com outra arma ou usar um ritual de 1 hora para rompê-lo. Se a arma estava guardada, aparece aos seus pés.\n\n__Erros comuns__\n- Criar um arco ou uma besta: a forma criada é sempre corpo a corpo.\n- Achar que o pacto dá ataque extra: isso vem da invocação Lâmina Sedenta, no 5º nível.",
+  "pdf": [
+   "108",
+   "109"
+  ],
+  "chaves": [
+   "pacto da lâmina",
+   "pact of the blade",
+   "arma do pacto",
+   "pact weapon",
+   "vincular arma mágica",
+   "invocar arma"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Pacto do Tomo (Pact of the Tome)",
+  "tipo": "Bruxo 3",
+  "texto": "O patrono lhe dá um grimório, o Livro das Sombras (Book of Shadows), com **três truques** à sua escolha, da lista de qualquer classe.\n\n- Os três podem vir de **listas diferentes**\n- Conjura-os à vontade enquanto o livro estiver **com você**\n- Não contam nos truques conhecidos e são **magias de Bruxo** para você, mesmo fora da lista de Bruxo\n- **Perdeu o livro:** uma cerimônia de 1 hora, durante um descanso curto ou longo, traz outro e destrói o anterior\n- O livro vira cinzas quando você morre\n\n__Erros comuns__\n- Achar que o livro já permite rituais: isso vem da invocação Livro de Segredos Antigos.\n\nCorreção oficial: a impressão antiga não dizia que os truques podem ser de listas diferentes nem que contam como magias de Bruxo.",
+  "pdf": [
+   "109"
+  ],
+  "chaves": [
+   "pacto do tomo",
+   "pact of the tome",
+   "livro das sombras",
+   "book of shadows",
+   "três truques",
+   "perdi o livro das sombras"
+  ],
+  "fonte": "PHB 2014 + errata"
+ },
+ {
+  "nome": "A Arquifada (The Archfey)",
+  "tipo": "Bruxo 1",
+  "texto": "Patrono das fadas: encanta ou assusta quem está perto e, mais tarde, some numa névoa ao ser ferido.\n\n- **Presença Feérica (Fey Presence), 1º nível:** com uma ação, cada criatura num cubo de 10 pés (3 m) que se origina em você faz teste de resistência de Sabedoria contra a sua CD. Quem falha fica **enfeitiçado ou amedrontado** (você escolhe) até o fim do seu próximo turno. 1 uso por descanso curto ou longo.\n- **Fuga Nebulosa (Misty Escape), 6º nível:** ao sofrer dano, use a **reação** para ficar invisível e se teleportar até 60 pés (18 m) para um espaço livre que veja. A invisibilidade dura até o começo do seu próximo turno ou até você atacar ou conjurar. 1 uso por descanso curto ou longo.\n\n__Lista expandida (opções ao aprender magias)__\n- **1º:** *fogo das fadas* (faerie fire), *sono* (sleep)\n- **2º:** *acalmar emoções* (calm emotions), *força fantasmagórica* (phantasmal force)\n- **3º:** *piscar* (blink), *ampliar plantas* (plant growth)\n- Há mais opções de 4º e 5º níveis de magia.\n\n__Erros comuns__\n- Escolher um efeito diferente para cada alvo: a escolha, enfeitiçar ou amedrontar, vale para todos os que falharam.",
+  "pdf": [
+   "109",
+   "110"
+  ],
+  "chaves": [
+   "arquifada",
+   "archfey",
+   "patrono fada",
+   "presença feérica",
+   "fey presence",
+   "fuga nebulosa",
+   "misty escape"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "O Corruptor (The Fiend)",
+  "tipo": "Bruxo 1",
+  "texto": "Patrono dos planos inferiores: dá PV temporários quando você derruba inimigos.\n\n- **Bênção do Obscuro (Dark One's Blessing), 1º nível:** ao reduzir uma criatura **hostil** a 0 PV, ganha PV temporários iguais ao mod. de Carisma + nível de Bruxo (mínimo 1). Sem limite de usos.\n- **Sorte do Obscuro (Dark One's Own Luck), 6º nível:** ao fazer um teste de atributo ou de resistência, soma **1d10**. Pode decidir depois de ver o dado, mas antes de o efeito acontecer. 1 uso por descanso curto ou longo.\n\n__Lista expandida (opções ao aprender magias)__\n- **1º:** *mãos flamejantes* (burning hands), *comando* (command)\n- **2º:** *cegueira/surdez* (blindness/deafness), *raio ardente* (scorching ray)\n- **3º:** *bola de fogo* (fireball), *névoa fétida* (stinking cloud)\n- Há mais opções de 4º e 5º níveis de magia.\n\n__Exemplo__\nBruxo de 3º nível com Carisma 16 (+3) derruba um inimigo: ganha 6 PV temporários.\n\n__Erros comuns__\n- Usar a Sorte do Obscuro numa jogada de ataque: ela vale só para testes de atributo e de resistência.",
+  "pdf": [
+   "110"
+  ],
+  "chaves": [
+   "corruptor",
+   "the fiend",
+   "patrono infernal",
+   "bênção do obscuro",
+   "dark one's blessing",
+   "sorte do obscuro",
+   "dark one's own luck",
+   "pv temporário do bruxo"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "O Grande Antigo (The Great Old One)",
+  "tipo": "Bruxo 1",
+  "texto": "Patrono alheio à realidade: dá telepatia no 1º nível e uma defesa contra ataques no 6º.\n\n- **Mente Desperta (Awakened Mind), 1º nível:** fala por telepatia com qualquer criatura que você **veja** a até 30 pés (9 m). Não precisam ter um idioma em comum, mas ela precisa entender pelo menos um.\n- **Proteção Entrópica (Entropic Ward), 6º nível:** quando uma criatura faz uma jogada de ataque contra você, use a **reação** para impor desvantagem. Se o ataque errar, seu próximo ataque contra ela tem vantagem, se for feito até o fim do seu próximo turno. 1 uso por descanso curto ou longo.\n\n__Lista expandida (opções ao aprender magias)__\n- **1º:** *sussurros dissonantes* (dissonant whispers), *riso histérico* (Tasha's hideous laughter)\n- **2º:** *detectar pensamentos* (detect thoughts), *força fantasmagórica* (phantasmal force)\n- **3º:** *clarividência* (clairvoyance), *mensagem à distância* (sending)\n- Há mais opções de 4º e 5º níveis de magia.\n\n__Erros comuns__\n- Usar a Mente Desperta para ler pensamentos: o texto dá só comunicação.",
+  "pdf": [
+   "110",
+   "111"
+  ],
+  "chaves": [
+   "grande antigo",
+   "great old one",
+   "telepatia do bruxo",
+   "mente desperta",
+   "awakened mind",
+   "proteção entrópica",
+   "entropic ward"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Mago: visão geral, níveis 1 a 5 (Wizard)",
+  "tipo": "Mago 1",
+  "texto": "O Mago conjura com **Inteligência**, guarda as magias num grimório e prepara parte delas a cada dia.\n\n__Base__\n- **PV:** 1d6 por nível. No 1º nível, 6 + mod. de Constituição; depois, 1d6 (ou 4) + mod. de Constituição por nível\n- **Armaduras:** nenhuma. **Ferramentas:** nenhuma\n- **Armas:** adaga, dardo, funda, bordão e besta leve\n- **Testes de resistência:** Inteligência e Sabedoria\n- **Perícias (escolha 2):** Arcanismo, História, Intuição, Investigação, Medicina, Religião\n\n__Equipamento inicial (além do antecedente)__\n- Bordão **ou** adaga\n- Bolsa de componentes **ou** foco arcano\n- Pacote de estudioso **ou** pacote de explorador\n- Grimório\n\n__O que ganha por nível__\n- **1º:** Conjuração, Recuperação Arcana; 3 truques; grimório com 6 magias; 2 espaços de 1º\n- **2º:** Tradição Arcana; 3 truques; +2 magias no grimório; 3 espaços de 1º\n- **3º:** magias de 2º nível; 3 truques; +2 magias; 4 de 1º e 2 de 2º\n- **4º:** Aumento no Valor de Habilidade; 4 truques; +2 magias; 4 de 1º e 3 de 2º\n- **5º:** magias de 3º nível; 4 truques; +2 magias; 4 de 1º, 3 de 2º e 2 de 3º\n\nBônus de proficiência: +2 do 1º ao 4º nível, +3 no 5º. Magias preparadas: mod. de Inteligência + nível de Mago (mínimo 1).",
+  "pdf": [
+   "114",
+   "115",
+   "116"
+  ],
+  "chaves": [
+   "mago",
+   "wizard",
+   "dado de vida do mago",
+   "proficiências do mago",
+   "equipamento inicial do mago",
+   "tabela do mago",
+   "espaços de magia do mago"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Conjuração do Mago (Wizard Spellcasting)",
+  "tipo": "Mago 1",
+  "texto": "Você prepara magias **do seu grimório** e as conjura gastando espaços de magia. O atributo é **Inteligência**.\n\n- **Quantas prepara:** mod. de Inteligência + nível de Mago (mínimo 1), de níveis para os quais tenha espaços\n- **CD das magias:** 8 + bônus de proficiência + mod. de Inteligência\n- **Ataque mágico:** bônus de proficiência + mod. de Inteligência\n- **Truques conhecidos:** 3 do 1º ao 3º nível; 4 no 4º e no 5º\n- **Conjurar:** gasta um espaço do nível da magia ou maior. A magia continua preparada depois.\n- **Recuperar espaços:** todos, ao terminar um descanso longo\n- **Trocar a lista:** ao terminar um descanso longo, estudando o grimório por pelo menos 1 minuto por nível de cada magia da lista\n- **Rituais:** pode conjurar como ritual uma magia de Mago com a marca de ritual que esteja no grimório. **Não precisa estar preparada.**\n- **Foco:** pode usar um foco arcano\n\n__Exemplo__\nMago de 3º nível com Inteligência 16 (+3): prepara 6 magias de 1º ou 2º nível, escolhidas no grimório.\n\n__Erros comuns__\n- Preparar magia que não está no grimório.",
+  "pdf": [
+   "114",
+   "115"
+  ],
+  "chaves": [
+   "conjuração do mago",
+   "wizard spellcasting",
+   "magias preparadas do mago",
+   "preparar magias mago",
+   "ritual do mago",
+   "cd de magia do mago",
+   "truques do mago"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Grimório: aprender e copiar magias (Spellbook)",
+  "tipo": "Mago 1",
+  "texto": "O grimório começa com **6 magias de Mago de 1º nível** e ganha **2 à sua escolha** a cada nível de Mago, de níveis para os quais você tenha espaços. Magias achadas na aventura podem ser copiadas.\n\n__Copiar uma magia nova__\n- Precisa ser magia de Mago de 1º nível ou maior e de um nível que você possa **preparar**\n- **2 horas e 50 po por nível da magia** (componentes gastos nos testes e tintas finas)\n- Depois disso, pode prepará-la como as outras\n\n__Copiar do seu próprio grimório para outro livro__\n- **1 hora e 10 po por nível da magia**\n\n__Perdeu o grimório__\n- As magias que estão **preparadas** podem ser escritas num livro novo pelo mesmo processo (1 hora e 10 po por nível)\n- As outras precisam ser encontradas de novo\n\n__Exemplo__\nCopiar uma magia de 2º nível achada num livro: 4 horas e 100 po. Passar essa magia para um livro reserva: 2 horas e 20 po.\n\n__Erros comuns__\n- Cobrar pelas 2 magias ganhas ao subir de nível: o custo é das copiadas.\n- Copiar magia de outra classe: só vale magia de Mago.\n\nCorreção oficial: a impressão antiga dizia \"de nível para o qual você tem espaços\"; o certo é de nível que você pode preparar.",
+  "pdf": [
+   "115"
+  ],
+  "chaves": [
+   "grimório",
+   "spellbook",
+   "copiar magia",
+   "copiar pergaminho no grimório",
+   "custo de copiar magia",
+   "perdi o grimório",
+   "cópia de segurança do grimório",
+   "aprender magia mago"
+  ],
+  "fonte": "PHB 2014 + errata"
+ },
+ {
+  "nome": "Recuperação Arcana (Arcane Recovery)",
+  "tipo": "Mago 1",
+  "texto": "**Uma vez por dia**, ao terminar um descanso curto, você recupera alguns espaços de magia gastos.\n\n- **Quanto:** a soma dos níveis dos espaços vai até metade do nível de Mago, arredondada **para cima**\n- **1º e 2º níveis:** total 1. **3º e 4º:** total 2. **5º:** total 3\n- **Limite:** nenhum espaço de 6º nível ou maior\n\n__Exemplo__\nMago de 4º nível: recupera um espaço de 2º **ou** dois de 1º.\n\n__Erros comuns__\n- Contar número de espaços em vez de soma de níveis.",
+  "pdf": [
+   "116"
+  ],
+  "chaves": [
+   "recuperação arcana",
+   "arcane recovery",
+   "recuperar espaços de magia",
+   "mago descanso curto"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Tradição Arcana (Arcane Tradition)",
+  "tipo": "Mago 2",
+  "texto": "No **2º nível** você escolhe uma das oito escolas de magia como tradição. É a subclasse do Mago.\n\n- **No Livro do Jogador:** Abjuração, Conjuração, Adivinhação, Encantamento, Evocação, Ilusão, Necromancia e Transmutação\n- **Quando dá características:** 2º, 6º, 10º e 14º níveis\n- **Em comum:** cada escola corta pela metade o ouro e o tempo para copiar magias dela no grimório\n\nA tradição não proíbe magias das outras escolas.",
+  "pdf": [
+   "116",
+   "117",
+   "118",
+   "119",
+   "120"
+  ],
+  "chaves": [
+   "tradição arcana",
+   "arcane tradition",
+   "escola de magia",
+   "subclasse do mago",
+   "savant",
+   "copiar pela metade"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Escola de Abjuração (School of Abjuration)",
+  "tipo": "Mago 2",
+  "texto": "Tradição de proteção: uma barreira mágica absorve o dano no seu lugar.\n\n- **Abjurador Instruído (Abjuration Savant), 2º nível:** gasta metade do ouro e do tempo para copiar magias de abjuração no grimório (1 hora e 25 po por nível da magia nova)\n- **Proteção Arcana (Arcane Ward), 2º nível:** ao conjurar uma magia de abjuração de 1º nível ou maior, pode criar em si uma barreira que dura até o fim de um descanso longo\n  - **PV da barreira:** 2 × nível de Mago + mod. de Inteligência\n  - O dano que você sofreria vai para ela; o que passar de 0 atinge você\n  - Com 0 PV ela não absorve, mas continua existindo. Cada magia de abjuração de 1º nível ou maior devolve a ela **2 × o nível da magia** em PV.\n  - Só pode ser criada uma vez por descanso longo\n- **Proteção Projetada (Projected Ward), 6º nível:** quando uma criatura que você veja a até 30 pés (9 m) sofre dano, use a **reação** para a barreira absorvê-lo; o excesso atinge a criatura\n\n__Exemplo__\nMago de 3º nível com Inteligência 16 (+3): barreira de 9 PV. Uma abjuração de 1º nível conjurada depois devolve 2 PV.\n\n__Erros comuns__\n- Recarregar com truques: precisa ser abjuração de 1º nível ou maior.",
+  "pdf": [
+   "116"
+  ],
+  "chaves": [
+   "escola de abjuração",
+   "school of abjuration",
+   "abjurador",
+   "proteção arcana",
+   "arcane ward",
+   "projected ward",
+   "proteção projetada"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Escola de Conjuração (School of Conjuration)",
+  "tipo": "Mago 2",
+  "texto": "Tradição de criar objetos e teleportar.\n\n- **Conjurador Instruído (Conjuration Savant), 2º nível:** gasta metade do ouro e do tempo para copiar magias de conjuração no grimório (1 hora e 25 po por nível da magia nova)\n- **Conjuração Menor (Minor Conjuration), 2º nível:** com uma **ação**, cria um objeto inanimado na mão ou no chão, num espaço livre que veja a até 10 pés (3 m)\n  - Até 3 pés (0,9 m) de lado e 10 libras (cerca de 4,5 kg)\n  - Precisa ter a forma de um objeto não mágico que você já viu\n  - É visivelmente mágico e emite penumbra até 5 pés (1,5 m)\n  - Some após 1 hora, se você usar a característica de novo ou se o objeto sofrer **ou causar** dano\n- **Transposição Benigna (Benign Transposition), 6º nível:** com uma **ação**, teleporta-se até 30 pés (9 m) para um espaço livre que veja, ou troca de lugar com uma criatura Pequena ou Média **voluntária** nesse alcance. Volta após um descanso longo ou ao conjurar uma magia de conjuração de 1º nível ou maior.\n\nCorreção oficial: a impressão antiga dizia só que o objeto some se sofrer dano.",
+  "pdf": [
+   "117"
+  ],
+  "chaves": [
+   "escola de conjuração",
+   "school of conjuration",
+   "conjurador",
+   "conjuração menor",
+   "minor conjuration",
+   "transposição benigna",
+   "benign transposition"
+  ],
+  "fonte": "PHB 2014 + errata"
+ },
+ {
+  "nome": "Escola de Adivinhação (School of Divination)",
+  "tipo": "Mago 2",
+  "texto": "Tradição de prever o futuro: guarda dois d20 e troca jogadas por eles.\n\n- **Adivinho Instruído (Divination Savant), 2º nível:** gasta metade do ouro e do tempo para copiar magias de adivinhação no grimório (1 hora e 25 po por nível da magia nova)\n- **Portento (Portent), 2º nível:** ao terminar um descanso longo, role **2d20** e anote\n  - Pode trocar por um desses números uma jogada de ataque, teste de resistência ou teste de atributo, seu ou de uma criatura que você **veja**\n  - Decide **antes** da jogada; no máximo uma troca por turno\n  - Cada número serve uma vez; os que sobrarem somem no próximo descanso longo\n- **Adivinhação Especializada (Expert Divination), 6º nível:** ao conjurar uma magia de adivinhação de 2º nível ou maior com um espaço, recupera um espaço gasto de nível **menor** que o da magia, até o 5º\n\n__Exemplo__\nVocê anotou 4 e 17. Antes de o inimigo rolar o teste de resistência, declara que ele usa o 4.\n\n__Erros comuns__\n- Usar o Portento depois de ver o resultado do dado.",
+  "pdf": [
+   "117"
+  ],
+  "chaves": [
+   "escola de adivinhação",
+   "school of divination",
+   "adivinho",
+   "portento",
+   "portent",
+   "trocar o d20",
+   "expert divination",
+   "adivinhação especializada"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Escola de Encantamento (School of Enchantment)",
+  "tipo": "Mago 2",
+  "texto": "Tradição de enfeitiçar mentes: imobiliza um inimigo próximo com o olhar e, depois, desvia ataques.\n\n- **Encantador Instruído (Enchantment Savant), 2º nível:** gasta metade do ouro e do tempo para copiar magias de encantamento no grimório (1 hora e 25 po por nível da magia nova)\n- **Olhar Hipnótico (Hypnotic Gaze), 2º nível:** com uma **ação**, escolha uma criatura que veja a até 5 pés (1,5 m). Se ela puder ver ou ouvir você, faz teste de resistência de Sabedoria contra a sua CD\n  - **Falha:** fica enfeitiçada, incapacitada e com deslocamento 0 até o fim do seu próximo turno\n  - **Manter:** uma ação em cada turno seguinte prolonga até o fim do próximo turno\n  - **Acaba** se você se afastar mais de 5 pés (1,5 m), se ela não puder ver nem ouvir você ou se sofrer dano\n  - Quando acaba, ou se ela passa no teste inicial, não pode usar de novo nela até terminar um descanso longo\n- **Charme Instintivo (Instinctive Charm), 6º nível:** quando uma criatura que você veja a até 30 pés (9 m) ataca você, use a **reação** para desviar o ataque, se houver outra criatura no alcance dele\n  - Ela faz teste de resistência de Sabedoria. Se falhar, ataca a criatura mais próxima dela, sem contar você nem ela mesma\n  - Se passar, não pode usar de novo nela até terminar um descanso longo\n  - Decida antes de saber se o ataque acertou. Quem não pode ser enfeitiçado é imune.",
+  "pdf": [
+   "118"
+  ],
+  "chaves": [
+   "escola de encantamento",
+   "school of enchantment",
+   "encantador",
+   "olhar hipnótico",
+   "hypnotic gaze",
+   "charme instintivo",
+   "instinctive charm"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Escola de Evocação (School of Evocation)",
+  "tipo": "Mago 2",
+  "texto": "Tradição de magias de dano: protege aliados dentro da área das suas evocações.\n\n- **Evocador Instruído (Evocation Savant), 2º nível:** gasta metade do ouro e do tempo para copiar magias de evocação no grimório (1 hora e 25 po por nível da magia nova)\n- **Esculpir Magias (Sculpt Spells), 2º nível:** ao conjurar uma magia de evocação que afete outras criaturas que você veja, escolha **1 + o nível da magia** delas. As escolhidas passam automaticamente no teste de resistência e não sofrem dano se, ao passar, sofreriam metade.\n- **Truque Potente (Potent Cantrip), 6º nível:** quem passa no teste de resistência contra um truque seu de dano ainda sofre **metade do dano**, sem os outros efeitos\n\n__Exemplo__\n*Bola de fogo (fireball)*, de 3º nível: protege até 4 criaturas que você veja.\n\n__Erros comuns__\n- Usar Esculpir Magias com magias de outras escolas: vale só para evocação.\n- Aplicar o Truque Potente a um truque com jogada de ataque que errou: ele fala só de teste de resistência.",
+  "pdf": [
+   "118"
+  ],
+  "chaves": [
+   "escola de evocação",
+   "school of evocation",
+   "evocador",
+   "esculpir magias",
+   "sculpt spells",
+   "truque potente",
+   "potent cantrip",
+   "proteger aliados da bola de fogo"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Escola de Ilusão (School of Illusion)",
+  "tipo": "Mago 2",
+  "texto": "Tradição de enganar os sentidos: melhora a *ilusão menor* e, depois, altera ilusões já criadas.\n\n- **Ilusionista Instruído (Illusion Savant), 2º nível:** gasta metade do ouro e do tempo para copiar magias de ilusão no grimório (1 hora e 25 po por nível da magia nova)\n- **Ilusão Menor Aprimorada (Improved Minor Illusion), 2º nível:** aprende o truque *ilusão menor (minor illusion)*, que não conta nos truques conhecidos. Se já o conhece, aprende outro truque de Mago. Ao conjurá-lo, pode criar **som e imagem** juntos.\n- **Ilusões Maleáveis (Malleable Illusions), 6º nível:** ao conjurar uma ilusão com duração de 1 minuto ou mais, pode usar uma **ação** para mudar a natureza dela, dentro dos limites da magia, desde que veja a ilusão",
+  "pdf": [
+   "119"
+  ],
+  "chaves": [
+   "escola de ilusão",
+   "school of illusion",
+   "ilusionista",
+   "ilusão menor aprimorada",
+   "improved minor illusion",
+   "ilusões maleáveis",
+   "malleable illusions"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Escola de Necromancia (School of Necromancy)",
+  "tipo": "Mago 2",
+  "texto": "Tradição da vida e da morte: recupera PV ao matar com magias e fortalece os mortos-vivos que cria.\n\n- **Necromante Instruído (Necromancy Savant), 2º nível:** gasta metade do ouro e do tempo para copiar magias de necromancia no grimório (1 hora e 25 po por nível da magia nova)\n- **Colheita Sinistra (Grim Harvest), 2º nível:** uma vez por turno, ao matar uma ou mais criaturas com uma magia de 1º nível ou maior, recupera PV iguais a **2 × o nível da magia**, ou **3 ×** se ela for de necromancia. Não vale para constructos nem mortos-vivos.\n- **Servos Mortos-Vivos (Undead Thralls), 6º nível:** *animar mortos (animate dead)* entra no grimório e, ao conjurá-la, você atinge **um cadáver ou pilha de ossos a mais**. Mortos-vivos criados por suas magias de necromancia ganham:\n  - PV máximos + o seu nível de Mago\n  - O seu bônus de proficiência nas jogadas de dano com arma\n\n__Exemplo__\nMatou com uma magia de necromancia de 2º nível: recupera 6 PV. Com uma de outra escola: 4 PV.\n\n__Erros comuns__\n- Usar com truques: a magia precisa ser de 1º nível ou maior.",
+  "pdf": [
+   "119",
+   "120"
+  ],
+  "chaves": [
+   "escola de necromancia",
+   "school of necromancy",
+   "necromante",
+   "colheita sinistra",
+   "grim harvest",
+   "servos mortos-vivos",
+   "undead thralls",
+   "animar mortos"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Escola de Transmutação (School of Transmutation)",
+  "tipo": "Mago 2",
+  "texto": "Tradição de alterar matéria: troca o material de objetos e, depois, cria uma pedra com benefícios.\n\n- **Transmutador Instruído (Transmutation Savant), 2º nível:** gasta metade do ouro e do tempo para copiar magias de transmutação no grimório (1 hora e 25 po por nível da magia nova)\n- **Alquimia Menor (Minor Alchemy), 2º nível:** transforma um objeto não mágico feito só de madeira, pedra (não gema), ferro, cobre ou prata em outro desses materiais\n  - **10 minutos** de trabalho para cada 1 pé cúbico (cubo de 30 cm)\n  - Volta ao normal após **1 hora** ou se você perder a concentração, como numa magia\n- **Pedra do Transmutador (Transmuter's Stone), 6º nível:** em **8 horas**, cria uma pedra que dá um benefício a quem a carrega, você ou outra criatura:\n  - Visão no escuro de 60 pés (18 m)\n  - +10 pés (3 m) de deslocamento, se não estiver sobrecarregado\n  - Proficiência em testes de resistência de Constituição\n  - Resistência a ácido, frio, fogo, elétrico ou trovejante (escolha um)\n  - Com a pedra em sua posse, pode trocar o benefício ao conjurar uma transmutação de 1º nível ou maior. Criar outra pedra desativa a anterior.",
+  "pdf": [
+   "120"
+  ],
+  "chaves": [
+   "escola de transmutação",
+   "school of transmutation",
+   "transmutador",
+   "alquimia menor",
+   "minor alchemy",
+   "pedra do transmutador",
+   "transmuter's stone"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Aumento no Valor de Habilidade: Druida, Bruxo e Mago (Ability Score Improvement)",
+  "tipo": "Druida, Bruxo e Mago 4",
+  "texto": "No **4º nível** da classe, você aumenta **um atributo em 2** ou **dois atributos em 1**.\n\n- **Limite:** esta característica não leva nenhum atributo acima de 20\n- **Repete:** 8º, 12º, 16º e 19º níveis da classe\n- **Conta o nível da classe**, não o nível total do personagem",
+  "pdf": [
+   "68",
+   "109",
+   "116"
+  ],
+  "chaves": [
+   "aumento de atributo do druida",
+   "aumento de atributo do bruxo",
+   "aumento de atributo do mago",
+   "asi druida",
+   "asi bruxo",
+   "asi mago"
+  ],
+  "fonte": "PHB 2014"
+ }
+]

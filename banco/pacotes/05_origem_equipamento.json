@@ -1,0 +1,2029 @@
+[
+ {
+  "nome": "Elfo (Elf)",
+  "tipo": "Raça",
+  "texto": "Elfo recebe **+2 em Destreza**, tamanho Médio, deslocamento 30 pés (9 m), e escolhe uma sub-raça: alto elfo, elfo da floresta ou drow.\n\n- **Visão no escuro (Darkvision):** até 60 pés (18 m), vê na penumbra como em luz plena e no escuro como em penumbra (só tons de cinza).\n- **Sentidos aguçados (Keen Senses):** proficiência em Percepção.\n- **Ancestral feérico (Fey Ancestry):** vantagem nas resistências contra ficar enfeitiçado; magia não faz você dormir.\n- **Transe (Trance):** medita 4 horas em vez de dormir 8.\n- **Idiomas:** Comum e Élfico.\n\n__Alto elfo (High Elf)__\n- **+1 em Inteligência**; proficiência com espadas longa e curta e arcos curto e longo.\n- 1 truque de mago (Inteligência) e 1 idioma extra.\n\n__Elfo da floresta (Wood Elf)__\n- **+1 em Sabedoria**; as mesmas quatro armas do alto elfo.\n- Deslocamento de 35 pés (10,5 m).\n- **Máscara da natureza (Mask of the Wild):** pode tentar se esconder só levemente obscurecido por folhagem, chuva forte, neve, névoa etc.\n\n__Drow, elfo negro (Dark Elf)__ (confirme com o Mestre)\n- **+1 em Carisma**; visão no escuro de 120 pés (36 m); proficiência com rapieira, espada curta e besta de mão.\n- **Sensibilidade à luz solar:** desvantagem em ataques e em Percepção pela visão se você, o alvo ou o que tenta ver está sob sol direto.\n- **Magia drow (Carisma):** truque *luzes dançantes* (dancing lights); no nível 3, *fogo das fadas* (faerie fire) 1 vez; no nível 5, *escuridão* (darkness) 1 vez. Cada uma volta no descanso longo.\n\nCorreção oficial: a impressão antiga dizia \"uma vez por dia\" nas magias do drow.",
+  "pdf": [
+   "24",
+   "25"
+  ],
+  "chaves": [
+   "elfo",
+   "elf",
+   "alto elfo",
+   "high elf",
+   "elfo da floresta",
+   "wood elf",
+   "drow",
+   "transe",
+   "ancestral feérico",
+   "máscara da natureza"
+  ],
+  "fonte": "PHB 2014 + errata"
+ },
+ {
+  "nome": "Pequenino (Halfling)",
+  "tipo": "Raça",
+  "texto": "Pequenino recebe **+2 em Destreza**, tamanho **Pequeno**, deslocamento 25 pés (7,5 m), e escolhe uma sub-raça: pés-leves ou robusto.\n\n- **Sortudo (Lucky):** ao tirar 1 no d20 em jogada de ataque, teste de habilidade ou teste de resistência, pode rolar de novo e precisa usar o novo resultado.\n- **Bravura (Brave):** vantagem nos testes de resistência contra ficar amedrontado.\n- **Agilidade pequenina (Halfling Nimbleness):** pode atravessar o espaço de qualquer criatura de tamanho maior que o seu.\n- **Idiomas:** Comum e Pequenino (Halfling).\n\n__Pés-leves (Lightfoot)__\n- **+1 em Carisma.**\n- **Furtividade natural (Naturally Stealthy):** pode tentar se esconder atrás de uma criatura pelo menos um tamanho maior que você.\n\n__Robusto (Stout)__\n- **+1 em Constituição.**\n- **Resiliência robusta (Stout Resilience):** vantagem nos testes de resistência contra veneno e resistência a dano de veneno.\n\n__Erros comuns__\n- Usar Sortudo em dado de dano: vale só para o d20 dos três tipos de rolagem acima.\n- Terminar o movimento no espaço da outra criatura: a característica só permite atravessar.",
+  "pdf": [
+   "29",
+   "192"
+  ],
+  "chaves": [
+   "pequenino",
+   "halfling",
+   "pés-leves",
+   "lightfoot",
+   "robusto",
+   "stout",
+   "sortudo halfling",
+   "halfling nimbleness",
+   "naturally stealthy"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Humano (Human)",
+  "tipo": "Raça",
+  "texto": "Humano recebe **+1 em todas as seis habilidades**, tamanho Médio e deslocamento 30 pés (9 m).\n\n- **Idiomas:** Comum e mais 1 à escolha.\n- Não tem sub-raças nem visão no escuro.\n- Existe uma versão alternativa, o Humano Variante, que troca o +1 em tudo por outros benefícios e depende do Mestre.",
+  "pdf": [
+   "32"
+  ],
+  "chaves": [
+   "humano",
+   "human",
+   "humano padrão",
+   "standard human",
+   "+1 em tudo"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Humano Variante (Variant Human)",
+  "tipo": "Raça",
+  "texto": "Opção que o Mestre pode permitir quando a campanha usa talentos. Ela **substitui** o +1 em todas as habilidades do humano comum.\n\n- **+1 em duas habilidades diferentes** à sua escolha.\n- **Perícia:** proficiência em 1 perícia à escolha.\n- **Talento:** 1 talento à escolha (é preciso cumprir o pré-requisito dele).\n\nO resto fica igual ao humano: tamanho Médio, deslocamento 30 pés (9 m), Comum e mais 1 idioma.\n\n__Erros comuns__\n- Somar com o +1 em tudo: é um ou outro.\n- Pôr os dois +1 na mesma habilidade: precisam ser diferentes.",
+  "pdf": [
+   "32",
+   "166"
+  ],
+  "chaves": [
+   "humano variante",
+   "variant human",
+   "humano com talento",
+   "talento no nível 1",
+   "vhuman"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Tiefling (Tiefling)",
+  "tipo": "Raça",
+  "texto": "Tiefling recebe **+2 em Carisma e +1 em Inteligência**, tamanho Médio e deslocamento 30 pés (9 m). Não tem sub-raça no Livro do Jogador.\n\n- **Visão no escuro (Darkvision):** até 60 pés (18 m), vê na penumbra como em luz plena e no escuro como em penumbra (só tons de cinza).\n- **Resistência infernal (Hellish Resistance):** resistência a dano de fogo.\n- **Legado infernal (Infernal Legacy)**, com Carisma:\n- Nível 1: truque *taumaturgia* (thaumaturgy).\n- Nível 3: *repreensão infernal* (hellish rebuke) como magia de 2º nível, 1 vez.\n- Nível 5: *escuridão* (darkness), 1 vez.\n- Cada uma dessas magias volta quando você termina um descanso longo.\n- **Idiomas:** Comum e Infernal.\n\nCorreção oficial: a impressão antiga dizia \"uma vez por dia\" em vez de recuperar no descanso longo.",
+  "pdf": [
+   "44"
+  ],
+  "chaves": [
+   "tiefling",
+   "legado infernal",
+   "infernal legacy",
+   "hellish rebuke",
+   "resistência a fogo",
+   "hellish resistance",
+   "taumaturgia"
+  ],
+  "fonte": "PHB 2014 + errata"
+ },
+ {
+  "nome": "Anão (Dwarf)",
+  "tipo": "Raça",
+  "texto": "Anão recebe **+2 em Constituição**, tamanho Médio, deslocamento 25 pés (7,5 m), que armadura pesada não reduz, e escolhe uma sub-raça: da colina ou da montanha.\n\n- **Visão no escuro (Darkvision):** até 60 pés (18 m), vê na penumbra como em luz plena e no escuro como em penumbra (só tons de cinza).\n- **Resiliência anã (Dwarven Resilience):** vantagem nos testes de resistência contra veneno e resistência a dano de veneno.\n- **Armas:** proficiência com machado de batalha, machadinha, martelo leve e martelo de guerra.\n- **Ferramentas:** proficiência com uma à escolha: de ferreiro, de cervejeiro ou de pedreiro.\n- **Conhecimento de pedra (Stonecunning):** em testes de Inteligência (História) sobre a origem de trabalho em pedra, conta como proficiente e soma o **dobro** do bônus de proficiência.\n- **Idiomas:** Comum e Anão.\n\n__Anão da colina (Hill Dwarf)__\n- **+1 em Sabedoria.**\n- **Tenacidade anã (Dwarven Toughness):** +1 PV máximo por nível, já contando o primeiro.\n\n__Anão da montanha (Mountain Dwarf)__\n- **+2 em Força.**\n- Proficiência com armaduras leves e médias.\n\nCorreção oficial: a impressão antiga dizia \"throwing hammer\" no lugar de martelo leve (light hammer).",
+  "pdf": [
+   "21"
+  ],
+  "chaves": [
+   "anão",
+   "dwarf",
+   "anão da colina",
+   "hill dwarf",
+   "anão da montanha",
+   "mountain dwarf",
+   "stonecunning",
+   "resiliência anã",
+   "dwarven toughness"
+  ],
+  "fonte": "PHB 2014 + errata"
+ },
+ {
+  "nome": "Meio-Elfo (Half-Elf)",
+  "tipo": "Raça",
+  "texto": "Meio-elfo recebe **+2 em Carisma e +1 em duas outras habilidades** à escolha, tamanho Médio e deslocamento 30 pés (9 m).\n\n- **Visão no escuro (Darkvision):** até 60 pés (18 m), vê na penumbra como em luz plena e no escuro como em penumbra (só tons de cinza).\n- **Ancestral feérico (Fey Ancestry):** vantagem nas resistências contra ficar enfeitiçado; magia não faz você dormir.\n- **Versatilidade em perícias (Skill Versatility):** proficiência em 2 perícias à escolha.\n- **Idiomas:** Comum, Élfico e mais 1 à escolha.\n\n__Erros comuns__\n- Pôr um dos +1 em Carisma: os dois vão em outras habilidades.\n- Dar Transe ao meio-elfo: essa característica é só do elfo.",
+  "pdf": [
+   "40"
+  ],
+  "chaves": [
+   "meio-elfo",
+   "meio elfo",
+   "half-elf",
+   "half elf",
+   "skill versatility",
+   "versatilidade em perícias"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Meio-Orc (Half-Orc)",
+  "tipo": "Raça",
+  "texto": "Meio-orc recebe **+2 em Força e +1 em Constituição**, tamanho Médio e deslocamento 30 pés (9 m).\n\n- **Visão no escuro (Darkvision):** até 60 pés (18 m), vê na penumbra como em luz plena e no escuro como em penumbra (só tons de cinza).\n- **Ameaçador (Menacing):** proficiência em Intimidação.\n- **Resistência implacável (Relentless Endurance):** quando cai a 0 PV sem morrer na hora, pode ficar com 1 PV. Volta a poder usar depois de um descanso longo.\n- **Ataques selvagens (Savage Attacks):** no acerto crítico com arma corpo a corpo, rola **mais um** dado de dano da arma e soma ao dano extra do crítico.\n- **Idiomas:** Comum e Orc.\n\n__Exemplo__\nCrítico com machado grande (1d12): 2d12 do crítico + 1d12 de Ataques selvagens = 3d12 + modificador.\n\n__Erros comuns__\n- Usar Ataques selvagens com arco ou magia: só ataque corpo a corpo com arma.\n- Com espada grande (2d6), somar 2d6: é um único dado, 1d6.",
+  "pdf": [
+   "42"
+  ],
+  "chaves": [
+   "meio-orc",
+   "meio orc",
+   "half-orc",
+   "half orc",
+   "relentless endurance",
+   "resistência implacável",
+   "savage attacks",
+   "ataques selvagens",
+   "menacing"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Gnomo (Gnome)",
+  "tipo": "Raça",
+  "texto": "Gnomo recebe **+2 em Inteligência**, tamanho **Pequeno**, deslocamento 25 pés (7,5 m), e escolhe uma sub-raça: da floresta ou das rochas.\n\n- **Visão no escuro (Darkvision):** até 60 pés (18 m), vê na penumbra como em luz plena e no escuro como em penumbra (só tons de cinza).\n- **Esperteza gnômica (Gnome Cunning):** vantagem em testes de resistência de Inteligência, Sabedoria e Carisma **contra magia**.\n- **Idiomas:** Comum e Gnômico.\n\n__Gnomo da floresta (Forest Gnome)__\n- **+1 em Destreza.**\n- Truque *ilusão menor* (minor illusion), com Inteligência.\n- **Falar com bestas pequenas:** por sons e gestos, passa ideias simples a bestas Pequenas ou menores.\n\n__Gnomo das rochas (Rock Gnome)__\n- **+1 em Constituição.**\n- **Saber do artífice (Artificer's Lore):** em testes de Inteligência (História) sobre itens mágicos, objetos alquímicos ou tecnologia, soma o dobro do bônus de proficiência no lugar do bônus normal.\n- **Engenhoqueiro (Tinker):** proficiência com ferramentas de funileiro (tinker's tools). Com 1 hora e 10 po de material, monta um aparelho Miúdo (CA 5, 1 PV) que dura 24 horas, salvo se gastar 1 hora consertando. Até 3 ativos; desmontar com uma ação devolve o material.\n- Tipos: **brinquedo** que anda 5 pés (1,5 m) por turno seu em direção aleatória; **acendedor**, que com uma ação acende vela, tocha ou fogueira; **caixa de música**.",
+  "pdf": [
+   "37",
+   "38"
+  ],
+  "chaves": [
+   "gnomo",
+   "gnome",
+   "gnomo da floresta",
+   "forest gnome",
+   "gnomo das rochas",
+   "rock gnome",
+   "gnome cunning",
+   "esperteza gnômica",
+   "tinker"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Draconato (Dragonborn)",
+  "tipo": "Raça",
+  "texto": "Draconato recebe **+2 em Força e +1 em Carisma**, tamanho Médio e deslocamento 30 pés (9 m). Você escolhe um dragão ancestral, que define o sopro e a resistência.\n\n**Sopro (Breath Weapon):** usa uma **ação**; cada criatura na área faz o teste de resistência.\n- CD = 8 + modificador de Constituição + bônus de proficiência.\n- Dano: 2d6; 3d6 no nível 6; 4d6 no nível 11; 5d6 no nível 16. Metade se passar.\n- 1 uso; volta em descanso curto ou longo.\n\n**Resistência a dano:** ao tipo do seu ancestral.\n\n__Linha de 5 por 30 pés (1,5 por 9 m), teste de Destreza__\n- Negro (Black) e cobre (Copper): ácido\n- Azul (Blue) e bronze (Bronze): elétrico\n- Latão (Brass): fogo\n\n__Cone de 15 pés (4,5 m)__\n- Ouro (Gold) e vermelho (Red): fogo, teste de Destreza\n- Verde (Green): veneno, teste de Constituição\n- Prata (Silver) e branco (White): frio, teste de Constituição\n\n**Idiomas:** Comum e Dracônico.\n\n__Erros comuns__\n- Dar visão no escuro: o draconato não tem.\n- Tratar o sopro como um dos ataques da ação Atacar: ele gasta a ação inteira.",
+  "pdf": [
+   "35"
+  ],
+  "chaves": [
+   "draconato",
+   "dragonborn",
+   "sopro",
+   "breath weapon",
+   "ancestral dracônico",
+   "draconic ancestry",
+   "sopro do dragão"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Acólito (Acolyte)",
+  "tipo": "Antecedente",
+  "texto": "Acólito dá proficiência nas perícias **Intuição e Religião**.\n\n- **Ferramentas:** nenhuma\n- **Idiomas:** 2 à escolha\n- **Equipamento:** símbolo sagrado, livro de orações ou roda de orações, 5 varetas de incenso, vestimentas, roupas comuns e bolsa com 15 po\n- **Característica:** **Abrigo dos fiéis (Shelter of the Faithful).** Você pode conduzir cerimônias da sua fé. Você e o grupo podem esperar cura e cuidados gratuitos em templos dela (os componentes materiais são por sua conta). Os fiéis sustentam só você, em estilo de vida modesto. Perto do templo a que está ligado, pode pedir ajuda dos sacerdotes, desde que não seja perigosa e a relação esteja boa.",
+  "pdf": [
+   "128"
+  ],
+  "chaves": [
+   "acólito",
+   "acolyte",
+   "shelter of the faithful",
+   "abrigo dos fiéis",
+   "antecedente religioso"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Charlatão (Charlatan)",
+  "tipo": "Antecedente",
+  "texto": "Charlatão dá proficiência nas perícias **Enganação e Prestidigitação**.\n\n- **Ferramentas:** kit de disfarce e kit de falsificação\n- **Idiomas:** nenhum\n- **Equipamento:** roupas finas, kit de disfarce, material do seu golpe (garrafas com líquido colorido, dados viciados, baralho marcado ou anel de sinete de um duque inventado) e bolsa com 15 po\n- **Característica:** **Identidade falsa (False Identity).** Você tem uma segunda identidade pronta, com documentos, conhecidos e disfarces. Também falsifica documentos, inclusive oficiais e cartas pessoais, se já viu um exemplo do tipo de documento ou da letra.",
+  "pdf": [
+   "129"
+  ],
+  "chaves": [
+   "charlatão",
+   "charlatan",
+   "false identity",
+   "identidade falsa",
+   "golpista"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Criminoso (Criminal)",
+  "tipo": "Antecedente",
+  "texto": "Criminoso dá proficiência nas perícias **Enganação e Furtividade**.\n\n- **Ferramentas:** 1 tipo de jogo e ferramentas de ladrão\n- **Idiomas:** nenhum\n- **Equipamento:** pé de cabra, roupas comuns escuras com capuz e bolsa com 15 po\n- **Característica:** **Contato criminal (Criminal Contact).** Você tem um contato de confiança numa rede de criminosos e sabe trocar mensagens com ele, mesmo a grandes distâncias, por meio de mensageiros, caravaneiros corruptos e marinheiros.\n\n**Variante Espião (Spy):** mesmos benefícios, com história de agente de espionagem.",
+  "pdf": [
+   "130",
+   "131"
+  ],
+  "chaves": [
+   "criminoso",
+   "criminal",
+   "espião",
+   "spy",
+   "criminal contact",
+   "contato criminal"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Artista (Entertainer)",
+  "tipo": "Antecedente",
+  "texto": "Artista dá proficiência nas perícias **Acrobacia e Atuação**.\n\n- **Ferramentas:** kit de disfarce e 1 tipo de instrumento musical\n- **Idiomas:** nenhum\n- **Equipamento:** 1 instrumento musical à escolha, lembrança de um admirador (carta de amor, mecha de cabelo ou bugiganga), fantasia e bolsa com 15 po\n- **Característica:** **Pela demanda popular (By Popular Demand).** Você sempre acha onde se apresentar. Enquanto se apresentar toda noite, tem hospedagem e comida grátis, em padrão modesto ou confortável conforme o lugar. Quem o reconhece na cidade costuma simpatizar com você.\n\n**Variante Gladiador (Gladiator):** apresenta-se onde houver luta como espetáculo e pode trocar o instrumento por uma arma barata e incomum, como tridente ou rede.",
+  "pdf": [
+   "131",
+   "132"
+  ],
+  "chaves": [
+   "artista",
+   "entertainer",
+   "gladiador",
+   "gladiator",
+   "by popular demand",
+   "animador"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Herói do Povo (Folk Hero)",
+  "tipo": "Antecedente",
+  "texto": "Herói do Povo dá proficiência nas perícias **Lidar com Animais e Sobrevivência**.\n\n- **Ferramentas:** 1 tipo de ferramenta de artesão e veículos terrestres\n- **Idiomas:** nenhum\n- **Equipamento:** 1 conjunto de ferramentas de artesão à escolha, pá, panela de ferro, roupas comuns e bolsa com 10 po\n- **Característica:** **Hospitalidade rústica (Rustic Hospitality).** Gente comum lhe dá lugar para se esconder, descansar ou se recuperar, a menos que você tenha se mostrado um perigo. Eles o escondem da lei e de perseguidores, mas não arriscam a vida por você.",
+  "pdf": [
+   "132"
+  ],
+  "chaves": [
+   "herói do povo",
+   "folk hero",
+   "rustic hospitality",
+   "hospitalidade rústica"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Artesão de Guilda (Guild Artisan)",
+  "tipo": "Antecedente",
+  "texto": "Artesão de Guilda dá proficiência nas perícias **Intuição e Persuasão**.\n\n- **Ferramentas:** 1 tipo de ferramenta de artesão\n- **Idiomas:** 1 à escolha\n- **Equipamento:** 1 conjunto de ferramentas de artesão à escolha, carta de apresentação da guilda, roupas de viajante e bolsa com 15 po\n- **Característica:** **Associação à guilda (Guild Membership).** Os colegas oferecem cama e comida se preciso e pagam seu funeral. A guilda o apoia se você for acusado de um crime, quando houver bom argumento de inocência ou justificativa, e pode dar acesso a políticos, às vezes em troca de doações. Custa **5 po por mês**; se atrasar, precisa quitar para voltar às boas graças.\n\n**Variante Mercador de Guilda (Guild Merchant):** pode trocar a proficiência em ferramentas de artesão por ferramentas de navegador ou 1 idioma, e as ferramentas do equipamento por uma mula e uma carroça.",
+  "pdf": [
+   "133",
+   "134"
+  ],
+  "chaves": [
+   "artesão de guilda",
+   "guild artisan",
+   "mercador de guilda",
+   "guild merchant",
+   "guild membership",
+   "guilda"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Eremita (Hermit)",
+  "tipo": "Antecedente",
+  "texto": "Eremita dá proficiência nas perícias **Medicina e Religião**.\n\n- **Ferramentas:** kit de herbalismo\n- **Idiomas:** 1 à escolha\n- **Equipamento:** estojo de pergaminhos com anotações, cobertor de inverno, roupas comuns, kit de herbalismo e 5 po\n- **Característica:** **Descoberta (Discovery).** O isolamento lhe revelou algo único e importante: uma verdade sobre o cosmos, um lugar nunca visto, um fato esquecido ou uma informação perigosa. Você define os detalhes com o Mestre.",
+  "pdf": [
+   "135"
+  ],
+  "chaves": [
+   "eremita",
+   "hermit",
+   "discovery",
+   "descoberta"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Nobre (Noble)",
+  "tipo": "Antecedente",
+  "texto": "Nobre dá proficiência nas perícias **História e Persuasão**.\n\n- **Ferramentas:** 1 tipo de jogo\n- **Idiomas:** 1 à escolha\n- **Equipamento:** roupas finas, anel de sinete, pergaminho de linhagem e bolsa com 25 po\n- **Característica:** **Posição de privilégio (Position of Privilege).** As pessoas tendem a pensar o melhor de você. É bem-vindo na alta sociedade, o povo comum evita desagradá-lo e você consegue audiência com um nobre local, se precisar.\n\n**Característica alternativa, Servidores (Retainers):** no lugar da anterior, 3 plebeus leais fazem tarefas comuns. Não lutam, não entram em lugares claramente perigosos e vão embora se forem maltratados ou postos em risco com frequência.\n**Variante Cavaleiro (Knight):** usa Servidores, e um dos três é um nobre que serve de escudeiro.",
+  "pdf": [
+   "136",
+   "137"
+  ],
+  "chaves": [
+   "nobre",
+   "noble",
+   "cavaleiro",
+   "knight",
+   "position of privilege",
+   "retainers",
+   "servidores",
+   "antecedente cavaleiro"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Forasteiro (Outlander)",
+  "tipo": "Antecedente",
+  "texto": "Forasteiro dá proficiência nas perícias **Atletismo e Sobrevivência**.\n\n- **Ferramentas:** 1 tipo de instrumento musical\n- **Idiomas:** 1 à escolha\n- **Equipamento:** cajado, armadilha de caça, troféu de um animal que você matou, roupas de viajante e bolsa com 10 po\n- **Característica:** **Andarilho (Wanderer).** Você sempre se lembra do traçado geral de terrenos, povoados e outros pontos ao redor. Também acha comida e água fresca por dia para você e **até 5 pessoas**, desde que a terra ofereça.",
+  "pdf": [
+   "137"
+  ],
+  "chaves": [
+   "forasteiro",
+   "outlander",
+   "wanderer",
+   "andarilho",
+   "achar comida"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Sábio (Sage)",
+  "tipo": "Antecedente",
+  "texto": "Sábio dá proficiência nas perícias **Arcanismo e História**.\n\n- **Ferramentas:** nenhuma\n- **Idiomas:** 2 à escolha\n- **Equipamento:** vidro de tinta preta, pena, faca pequena, carta de um colega morto com uma pergunta ainda sem resposta, roupas comuns e bolsa com 10 po\n- **Característica:** **Pesquisador (Researcher).** Quando você não sabe uma informação, costuma saber onde e com quem consegui-la, como numa biblioteca ou com um estudioso. O Mestre pode decidir que ela está num lugar quase inacessível ou que não pode ser encontrada.",
+  "pdf": [
+   "138",
+   "139"
+  ],
+  "chaves": [
+   "sábio",
+   "sage",
+   "researcher",
+   "pesquisador",
+   "estudioso"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Marinheiro (Sailor)",
+  "tipo": "Antecedente",
+  "texto": "Marinheiro dá proficiência nas perícias **Atletismo e Percepção**.\n\n- **Ferramentas:** ferramentas de navegador e veículos aquáticos\n- **Idiomas:** nenhum\n- **Equipamento:** malagueta de navio (vale como porrete), 50 pés (15 m) de corda de seda, amuleto da sorte (ou uma bugiganga sorteada), roupas comuns e bolsa com 10 po\n- **Característica:** **Passagem de navio (Ship's Passage).** Consegue viagem grátis em navio à vela para você e o grupo. É um favor: rota e horário podem não ser os ideais, o Mestre define a duração, e vocês ajudam a tripulação.\n\n**Variante Pirata (Pirate):** pode trocar a característica por **Má reputação (Bad Reputation)**: em lugar civilizado, você escapa de pequenos delitos, como não pagar a taverna, porque a maioria tem medo de denunciá-lo.",
+  "pdf": [
+   "140"
+  ],
+  "chaves": [
+   "marinheiro",
+   "sailor",
+   "pirata",
+   "pirate",
+   "ship's passage",
+   "bad reputation",
+   "má reputação"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Soldado (Soldier)",
+  "tipo": "Antecedente",
+  "texto": "Soldado dá proficiência nas perícias **Atletismo e Intimidação**.\n\n- **Ferramentas:** 1 tipo de jogo e veículos terrestres\n- **Idiomas:** nenhum\n- **Equipamento:** insígnia de patente, troféu de um inimigo caído, dados de osso ou baralho, roupas comuns e bolsa com 10 po\n- **Característica:** **Patente militar (Military Rank).** Soldados da sua antiga organização reconhecem sua autoridade, e os de patente menor lhe obedecem. Pode requisitar equipamento simples ou cavalos por um tempo e em geral entra em acampamentos e fortalezas aliadas.",
+  "pdf": [
+   "141"
+  ],
+  "chaves": [
+   "soldado",
+   "soldier",
+   "military rank",
+   "patente militar",
+   "militar"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Órfão (Urchin)",
+  "tipo": "Antecedente",
+  "texto": "Órfão dá proficiência nas perícias **Furtividade e Prestidigitação**.\n\n- **Ferramentas:** kit de disfarce e ferramentas de ladrão\n- **Idiomas:** nenhum\n- **Equipamento:** faca pequena, mapa da cidade onde cresceu, camundongo de estimação, lembrança dos pais, roupas comuns e bolsa com 10 po\n- **Característica:** **Segredos da cidade (City Secrets).** Fora de combate, você e quem você guia viajam entre dois pontos da cidade no **dobro** da velocidade normal.",
+  "pdf": [
+   "142"
+  ],
+  "chaves": [
+   "órfão",
+   "urchin",
+   "menino de rua",
+   "city secrets",
+   "segredos da cidade"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Personalizar antecedente (Customizing a Background)",
+  "tipo": "Antecedente",
+  "texto": "Você pode montar o seu próprio antecedente trocando partes dos que existem no livro.\n\n- **Característica:** troque por qualquer outra dos antecedentes.\n- **Perícias:** escolha 2 quaisquer.\n- **Ferramentas e idiomas:** escolha **2 no total**, somando os dois tipos, entre os dos antecedentes do livro.\n- **Equipamento:** use o pacote do antecedente ou gaste dinheiro inicial. Quem compra com dinheiro também não recebe o pacote da classe.\n- **Personalidade:** 2 traços, 1 ideal, 1 vínculo e 1 defeito.\n- Se nenhuma característica servir, crie uma com o Mestre.\n\n__Exemplo__\nDuas perícias + kit de herbalismo + 1 idioma + a característica Pesquisador (Researcher).\n\n__Erros comuns__\n- Pegar 2 ferramentas **e** 2 idiomas: são 2 ao todo.",
+  "pdf": [
+   "126",
+   "128"
+  ],
+  "chaves": [
+   "personalizar antecedente",
+   "antecedente personalizado",
+   "customizing a background",
+   "custom background",
+   "criar antecedente"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Antecedentes: o que dão e proficiência repetida (Backgrounds)",
+  "tipo": "Antecedente",
+  "texto": "O antecedente dá 2 perícias, em geral ferramentas ou idiomas, equipamento inicial e uma característica de interpretação.\n\n- **Proficiência repetida:** se duas fontes derem a mesma perícia ou ferramenta, escolha outra **do mesmo tipo** (perícia por perícia, ferramenta por ferramenta).\n- **Equipamento:** se usar a regra opcional de comprar tudo com o dinheiro inicial, você não recebe o equipamento do antecedente.\n- **Traços, ideal, vínculo e defeito** das tabelas são sugestões: dá para escolher, sortear ou inventar.\n\n__Exemplo__\nMeio-orc já tem Intimidação e pega o antecedente Soldado, que também dá Intimidação: escolhe outra perícia no lugar da repetida.",
+  "pdf": [
+   "126"
+  ],
+  "chaves": [
+   "antecedente",
+   "background",
+   "perícia repetida",
+   "proficiência repetida",
+   "duplicate proficiency",
+   "traço ideal vínculo defeito"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Inspiração (Inspiration)",
+  "tipo": "Regra",
+  "texto": "O Mestre pode dar inspiração quando você interpreta bem o personagem. Você a gasta para ter **vantagem** em 1 jogada de ataque, teste de resistência ou teste de habilidade.\n\n- **Como ganhar:** o Mestre decide; é comum por agir segundo os traços, o ideal, o vínculo ou o defeito.\n- **Não acumula:** ou você tem, ou não tem.\n- **Pode dar a outro jogador** que interpretou bem, pensou de forma esperta ou fez algo empolgante: você gasta a sua e ele a recebe.\n\n__Erros comuns__\n- Guardar duas inspirações.\n- Usar no dano: vale só para os três tipos de rolagem acima.\n- Confundir com a Inspiração Bárdica (Bardic Inspiration), que é um dado extra dado pelo Bardo.",
+  "pdf": [
+   "126"
+  ],
+  "chaves": [
+   "inspiração",
+   "inspiration",
+   "ponto de inspiração",
+   "ganhar inspiração",
+   "vantagem por interpretação"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Talentos: como funcionam (Feats)",
+  "tipo": "Regra",
+  "texto": "Talento é regra **opcional**. Quando a classe dá Aumento no Valor de Habilidade (Ability Score Improvement), você pode abrir mão dele e pegar 1 talento.\n\n- Cada talento só pode ser escolhido **uma vez**, salvo se a descrição disser outra coisa.\n- É preciso cumprir o pré-requisito. Se deixar de cumprir, o talento para de funcionar até você voltar a cumprir.\n- Talentos que aumentam uma habilidade têm limite de 20.\n\n__Exemplo__\nAgarrador pede Força 13. Se a sua Força cair para 12, o talento fica suspenso até ela voltar a 13.",
+  "pdf": [
+   "166"
+  ],
+  "chaves": [
+   "talento",
+   "feat",
+   "feats",
+   "pegar talento",
+   "aumento no valor de habilidade",
+   "ability score improvement",
+   "pré-requisito de talento"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Alerta (Alert)",
+  "tipo": "Talento",
+  "texto": "Você ganha **+5 na iniciativa** e não é pego de surpresa.\n\n- Não pode ser surpreendido enquanto estiver consciente.\n- Criaturas que você **não vê** não ganham vantagem nos ataques contra você por causa disso.\n\nCorreção oficial: a impressão antiga dizia só que quem está **escondido** de você não ganha vantagem.",
+  "pdf": [
+   "166"
+  ],
+  "chaves": [
+   "alerta",
+   "alert",
+   "+5 iniciativa",
+   "não pode ser surpreendido",
+   "talento iniciativa"
+  ],
+  "fonte": "PHB 2014 + errata"
+ },
+ {
+  "nome": "Atleta (Athlete)",
+  "tipo": "Talento",
+  "texto": "- **+1 em Força ou Destreza** (máximo 20).\n- Levantar-se quando está caído gasta só 5 pés (1,5 m) de movimento.\n- Escalar não gasta deslocamento extra.\n- Salto em distância ou em altura com corrida precisa só de 5 pés (1,5 m) de corrida, em vez de 10 pés (3 m).\n\nCorreção oficial: a impressão antiga dizia que escalar não reduz a sua velocidade à metade.",
+  "pdf": [
+   "166"
+  ],
+  "chaves": [
+   "atleta",
+   "athlete",
+   "talento escalar",
+   "levantar rápido",
+   "talento salto"
+  ],
+  "fonte": "PHB 2014 + errata"
+ },
+ {
+  "nome": "Ator (Actor)",
+  "tipo": "Talento",
+  "texto": "- **+1 em Carisma** (máximo 20).\n- Vantagem em Carisma (Enganação) e Carisma (Atuação) ao tentar se passar por outra pessoa.\n- Imita a fala de uma pessoa ou os sons de uma criatura que ouviu por pelo menos 1 minuto. Quem escuta percebe a farsa se vencer com Sabedoria (Intuição) a sua Carisma (Enganação).",
+  "pdf": [
+   "166"
+  ],
+  "chaves": [
+   "ator",
+   "actor",
+   "imitar voz",
+   "mimic",
+   "talento disfarce"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Investida (Charger)",
+  "tipo": "Talento",
+  "texto": "Quando usa a ação para Disparada (Dash), você pode, com a **ação bônus**, fazer 1 ataque corpo a corpo com arma ou empurrar uma criatura.\n\nSe andou pelo menos 10 pés (3 m) em linha reta logo antes, escolha conforme o que fez:\n- **Ataque:** +5 no dano, se acertar.\n- **Empurrão:** o alvo vai até 10 pés (3 m) para longe, se você vencer.",
+  "pdf": [
+   "166"
+  ],
+  "chaves": [
+   "investida",
+   "charger",
+   "atacar depois de correr",
+   "talento disparada",
+   "charge"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Especialista em Besta (Crossbow Expert)",
+  "tipo": "Talento",
+  "texto": "- Ignora a propriedade **recarga** (loading) das bestas com que é proficiente.\n- Estar a até 5 pés (1,5 m) de um inimigo não dá desvantagem nos seus ataques à distância.\n- Quando usa a ação Atacar e ataca com uma **arma de uma mão**, pode usar a ação bônus para atacar com uma **besta de mão** que esteja segurando.\n\n__Erros comuns__\n- Fazer o ataque bônus com besta leve ou pesada: só besta de mão (hand crossbow).\n- Achar que o segundo benefício vale só para bestas: o texto fala em ataques à distância.\n\nCorreção oficial: a impressão antiga dizia que a besta de mão do ataque bônus precisava estar **carregada**.",
+  "pdf": [
+   "166"
+  ],
+  "chaves": [
+   "especialista em besta",
+   "crossbow expert",
+   "besta de mão",
+   "ignorar recarga",
+   "atirar corpo a corpo",
+   "mestre em bestas"
+  ],
+  "fonte": "PHB 2014 + errata"
+ },
+ {
+  "nome": "Duelista Defensivo (Defensive Duelist)",
+  "tipo": "Talento",
+  "texto": "**Pré-requisito:** Destreza 13.\n\nSe está empunhando uma arma de **acuidade** com que é proficiente e outra criatura o acerta com ataque corpo a corpo, pode usar a **reação** para somar o bônus de proficiência à CA contra aquele ataque, que pode passar a errar.",
+  "pdf": [
+   "166"
+  ],
+  "chaves": [
+   "duelista defensivo",
+   "defensive duelist",
+   "reação para somar ca",
+   "talento acuidade"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Ambidestro (Dual Wielder)",
+  "tipo": "Talento",
+  "texto": "- **+1 na CA** enquanto empunha uma arma corpo a corpo em cada mão.\n- Pode usar o combate com duas armas mesmo que as armas corpo a corpo de uma mão **não sejam leves**.\n- Saca ou guarda **duas** armas de uma mão quando normalmente só poderia uma.",
+  "pdf": [
+   "166"
+  ],
+  "chaves": [
+   "ambidestro",
+   "dual wielder",
+   "duas armas",
+   "lutar com duas armas talento",
+   "duas armas não leves"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Explorador de Masmorras (Dungeon Delver)",
+  "tipo": "Talento",
+  "texto": "- Vantagem em Sabedoria (Percepção) e Inteligência (Investigação) para notar **portas secretas**.\n- Vantagem nos testes de resistência para evitar ou resistir a armadilhas.\n- Resistência ao dano de armadilhas.\n- Viajar em **ritmo rápido** não dá a penalidade de −5 na sua Sabedoria (Percepção) passiva.\n\nCorreção oficial: a impressão antiga dizia, no lugar do último benefício, que você podia procurar armadilhas em ritmo normal, e não só em ritmo lento.",
+  "pdf": [
+   "167"
+  ],
+  "chaves": [
+   "explorador de masmorras",
+   "dungeon delver",
+   "resistência a armadilhas",
+   "portas secretas"
+  ],
+  "fonte": "PHB 2014 + errata"
+ },
+ {
+  "nome": "Durável (Durable)",
+  "tipo": "Talento",
+  "texto": "- **+1 em Constituição** (máximo 20).\n- Ao rolar um Dado de Vida para recuperar PV, o mínimo recuperado é **2 × o modificador de Constituição** (no mínimo 2).\n\n__Exemplo__\nConstituição +3: cada Dado de Vida cura pelo menos 6 PV.",
+  "pdf": [
+   "167"
+  ],
+  "chaves": [
+   "durável",
+   "durable",
+   "mínimo no dado de vida",
+   "talento dado de vida"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Adepto Elemental (Elemental Adept)",
+  "tipo": "Talento",
+  "texto": "**Pré-requisito:** conseguir conjurar pelo menos 1 magia.\n\nEscolha ácido, frio, fogo, elétrico ou trovejante.\n- Suas magias ignoram a **resistência** a esse tipo de dano.\n- No dano desse tipo causado por suas magias, cada 1 no dado conta como 2.\n\nPode ser escolhido mais de uma vez, com um tipo diferente a cada vez.\n\n__Erros comuns__\n- Ignorar **imunidade**: o talento só passa por resistência.",
+  "pdf": [
+   "167"
+  ],
+  "chaves": [
+   "adepto elemental",
+   "elemental adept",
+   "ignorar resistência",
+   "resistência a fogo talento"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Agarrador (Grappler)",
+  "tipo": "Talento",
+  "texto": "**Pré-requisito:** Força 13.\n\n- Vantagem nas jogadas de ataque contra a criatura que você está agarrando.\n- Com uma **ação**, tenta imobilizar quem já está agarrado: faça outro teste de agarrar. Se vencer, você **e** a criatura ficam contidos (restrained) até o agarrão acabar.\n\nCorreção oficial: a impressão antiga dizia também um terceiro benefício, sobre criaturas um tamanho maior; ele foi removido.",
+  "pdf": [
+   "168"
+  ],
+  "chaves": [
+   "agarrador",
+   "grappler",
+   "imobilizar",
+   "pin",
+   "talento agarrar"
+  ],
+  "fonte": "PHB 2014 + errata"
+ },
+ {
+  "nome": "Mestre em Armas Grandes (Great Weapon Master)",
+  "tipo": "Talento",
+  "texto": "- No seu turno, se fizer um **acerto crítico** ou reduzir uma criatura a **0 PV** com arma corpo a corpo, pode fazer 1 ataque corpo a corpo com arma como **ação bônus**.\n- Antes de um ataque corpo a corpo com **arma pesada** com que é proficiente, pode escolher **−5 no ataque**; se acertar, **+10 no dano**.\n\n__Erros comuns__\n- Decidir o −5/+10 depois de ver o dado: a escolha vem antes da rolagem.\n- Usar o −5/+10 com espada longa em duas mãos: ela não tem a propriedade pesada.",
+  "pdf": [
+   "168"
+  ],
+  "chaves": [
+   "mestre em armas grandes",
+   "great weapon master",
+   "gwm",
+   "-5 +10",
+   "menos 5 mais 10",
+   "arma pesada talento"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Curandeiro (Healer)",
+  "tipo": "Talento",
+  "texto": "- Ao estabilizar alguém com o kit de curandeiro, a criatura também recupera **1 PV**.\n- Com uma **ação** e 1 uso do kit, cura **1d6 + 4 PV + o número máximo de Dados de Vida** da criatura. Cada criatura só recebe essa cura de novo depois de um descanso curto ou longo.\n\n__Exemplo__\nCurar um personagem de nível 3: 1d6 + 4 + 3 PV.",
+  "pdf": [
+   "168"
+  ],
+  "chaves": [
+   "curandeiro",
+   "healer",
+   "talento kit de curandeiro",
+   "curar sem magia",
+   "healer feat"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Proficiência em Armadura Pesada (Heavily Armored)",
+  "tipo": "Talento",
+  "texto": "**Pré-requisito:** proficiência com armadura média.\n\n- **+1 em Força** (máximo 20).\n- Proficiência com armaduras pesadas.",
+  "pdf": [
+   "168"
+  ],
+  "chaves": [
+   "heavily armored",
+   "talento armadura pesada",
+   "proficiência armadura pesada",
+   "usar armadura pesada"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Mestre em Armadura Pesada (Heavy Armor Master)",
+  "tipo": "Talento",
+  "texto": "**Pré-requisito:** proficiência com armadura pesada.\n\n- **+1 em Força** (máximo 20).\n- Usando armadura pesada, o dano de concussão, corte e perfuração de **ataques não mágicos** cai em **3**. Isso inclui mordida, garra e soco, não só armas.\n\n__Erros comuns__\n- Reduzir dano de magia ou de arma mágica: não vale.\n\nCorreção oficial: a impressão antiga dizia **armas** não mágicas.",
+  "pdf": [
+   "168"
+  ],
+  "chaves": [
+   "mestre em armadura pesada",
+   "heavy armor master",
+   "reduzir 3 de dano",
+   "redução de dano"
+  ],
+  "fonte": "PHB 2014 + errata"
+ },
+ {
+  "nome": "Líder Inspirador (Inspiring Leader)",
+  "tipo": "Talento",
+  "texto": "**Pré-requisito:** Carisma 13.\n\nCom 10 minutos de discurso, até **6 criaturas amigas** (pode incluir você) a até 30 pés (9 m) ganham **PV temporários = seu nível + modificador de Carisma**.\n\n- Elas precisam ver ou ouvir você e entendê-lo.\n- Cada criatura só ganha de novo depois de um descanso curto ou longo.",
+  "pdf": [
+   "168"
+  ],
+  "chaves": [
+   "líder inspirador",
+   "inspiring leader",
+   "discurso",
+   "pv temporários talento"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Mente Aguçada (Keen Mind)",
+  "tipo": "Talento",
+  "texto": "- **+1 em Inteligência** (máximo 20).\n- Sempre sabe onde fica o norte.\n- Sempre sabe quantas horas faltam para o próximo nascer ou pôr do sol.\n- Lembra com precisão tudo o que viu ou ouviu no último mês.",
+  "pdf": [
+   "168"
+  ],
+  "chaves": [
+   "mente aguçada",
+   "keen mind",
+   "memória perfeita",
+   "saber o norte"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Proficiência em Armadura Leve (Lightly Armored)",
+  "tipo": "Talento",
+  "texto": "- **+1 em Força ou Destreza** (máximo 20).\n- Proficiência com armaduras leves.",
+  "pdf": [
+   "168"
+  ],
+  "chaves": [
+   "lightly armored",
+   "talento armadura leve",
+   "proficiência armadura leve"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Linguista (Linguist)",
+  "tipo": "Talento",
+  "texto": "- **+1 em Inteligência** (máximo 20).\n- Aprende **3 idiomas**.\n- Cria códigos escritos. Só decifra quem você ensinar, quem usar magia ou quem passar num teste de Inteligência com CD = seu **valor** de Inteligência + bônus de proficiência.\n\n__Exemplo__\nInteligência 14 e proficiência +2: CD 16.",
+  "pdf": [
+   "168"
+  ],
+  "chaves": [
+   "linguista",
+   "linguist",
+   "aprender idiomas",
+   "criar código",
+   "cifra"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Sortudo, o talento (Lucky)",
+  "tipo": "Talento",
+  "texto": "Você tem **3 pontos de sorte**, que voltam no descanso longo.\n\n- **Nas suas rolagens:** em jogada de ataque, teste de habilidade ou teste de resistência, gaste 1 ponto para rolar mais um d20 e escolha qual usar. Pode decidir depois de ver o dado, mas antes de saber o resultado.\n- **Contra ataques em você:** gaste 1 ponto, role um d20 e escolha se o ataque usa o dado do atacante ou o seu.\n- Se mais de uma criatura gastar ponto de sorte na mesma rolagem, os pontos se anulam e ninguém rola dado extra.\n\n__Erros comuns__\n- Confundir com o Sortudo do pequenino (halfling), que só rola de novo o 1 natural.",
+  "pdf": [
+   "168"
+  ],
+  "chaves": [
+   "sortudo talento",
+   "lucky",
+   "lucky feat",
+   "pontos de sorte",
+   "luck points"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Matador de Conjuradores (Mage Slayer)",
+  "tipo": "Talento",
+  "texto": "- Quando uma criatura a até 5 pés (1,5 m) conjura uma magia, você pode usar a **reação** para 1 ataque corpo a corpo com arma contra ela.\n- Se você causa dano a quem está concentrado, ele faz o teste de concentração com **desvantagem**.\n- Vantagem nos testes de resistência contra magias conjuradas por criaturas a até 5 pés (1,5 m).",
+  "pdf": [
+   "169"
+  ],
+  "chaves": [
+   "matador de conjuradores",
+   "mage slayer",
+   "atacar quem conjura",
+   "quebrar concentração talento",
+   "matador de magos"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Iniciado em Magia (Magic Initiate)",
+  "tipo": "Talento",
+  "texto": "Escolha uma classe: bardo, bruxo, clérigo, druida, feiticeiro ou mago.\n\n- Aprende **2 truques** da lista dela.\n- Aprende **1 magia de 1º nível** da mesma lista e pode conjurá-la pelo talento, no nível mais baixo dela, **1 vez por descanso longo**.\n- **Habilidade de conjuração:** Carisma (bardo, bruxo, feiticeiro), Sabedoria (clérigo, druida) ou Inteligência (mago).\n\nCorreção oficial: a impressão antiga dizia que, depois de conjurar a magia, você só podia conjurá-la de novo após um descanso longo; agora o limite vale só para conjurá-la por este talento.",
+  "pdf": [
+   "169"
+  ],
+  "chaves": [
+   "iniciado em magia",
+   "magic initiate",
+   "talento de truques",
+   "magia de outra classe",
+   "adepto da magia"
+  ],
+  "fonte": "PHB 2014 + errata"
+ },
+ {
+  "nome": "Adepto Marcial (Martial Adept)",
+  "tipo": "Talento",
+  "texto": "- Aprende **2 manobras** do Mestre de Batalha (Battle Master), do Guerreiro.\n- Ganha **1 dado de superioridade d6**. Se você já tem dados de superioridade, este d6 se soma a eles.\n- O dado gasto volta em descanso curto ou longo.\n- CD das manobras = 8 + bônus de proficiência + modificador de Força ou Destreza (à escolha).\n\nCorreção oficial: a impressão antiga não deixava claro que o dado extra é um d6 mesmo para quem já tem dados maiores.",
+  "pdf": [
+   "169"
+  ],
+  "chaves": [
+   "adepto marcial",
+   "martial adept",
+   "manobras talento",
+   "dado de superioridade",
+   "superiority die"
+  ],
+  "fonte": "PHB 2014 + errata"
+ },
+ {
+  "nome": "Mestre em Armadura Média (Medium Armor Master)",
+  "tipo": "Talento",
+  "texto": "**Pré-requisito:** proficiência com armadura média.\n\n- Armadura média não dá desvantagem em Destreza (Furtividade).\n- Com Destreza 16 ou mais, soma até **+3** de Destreza à CA, em vez de +2.",
+  "pdf": [
+   "169"
+  ],
+  "chaves": [
+   "mestre em armadura média",
+   "medium armor master",
+   "armadura média furtividade",
+   "+3 destreza ca"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Móvel (Mobile)",
+  "tipo": "Talento",
+  "texto": "- Deslocamento **+10 pés (3 m)**.\n- Ao usar Disparada (Dash), terreno difícil não custa movimento extra naquele turno.\n- Ao fazer um ataque corpo a corpo contra uma criatura, **acertando ou não**, você não provoca ataque de oportunidade **dela** até o fim do turno.\n\n__Erros comuns__\n- Sair livre de todos os inimigos: só vale para quem você atacou.",
+  "pdf": [
+   "169"
+  ],
+  "chaves": [
+   "móvel",
+   "mobile",
+   "mobilidade",
+   "atacar e sair",
+   "sem ataque de oportunidade",
+   "+10 pés"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Proficiência em Armadura Média (Moderately Armored)",
+  "tipo": "Talento",
+  "texto": "**Pré-requisito:** proficiência com armadura leve.\n\n- **+1 em Força ou Destreza** (máximo 20).\n- Proficiência com armaduras médias e **escudos**.",
+  "pdf": [
+   "169"
+  ],
+  "chaves": [
+   "moderately armored",
+   "talento armadura média",
+   "talento escudo proficiência",
+   "proficiência com escudo"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Combatente Montado (Mounted Combatant)",
+  "tipo": "Talento",
+  "texto": "Vale enquanto você está montado e não está incapacitado.\n\n- Vantagem nos ataques corpo a corpo contra criatura **sem montaria** e menor que a sua montaria.\n- Pode fazer um ataque dirigido à montaria mirar em você.\n- Quando a montaria faz teste de resistência de Destreza para levar metade do dano, ela não leva nada se passar e leva só metade se falhar.",
+  "pdf": [
+   "169"
+  ],
+  "chaves": [
+   "combatente montado",
+   "mounted combatant",
+   "talento montaria",
+   "lutar a cavalo"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Observador (Observant)",
+  "tipo": "Talento",
+  "texto": "- **+1 em Inteligência ou Sabedoria** (máximo 20).\n- Lê lábios, se vê a boca da criatura e entende o idioma falado.\n- **+5 na Percepção passiva e na Investigação passiva.**\n\n__Erros comuns__\n- Somar o +5 quando rola o dado: é só no valor passivo.",
+  "pdf": [
+   "169"
+  ],
+  "chaves": [
+   "observador",
+   "observant",
+   "+5 percepção passiva",
+   "ler lábios",
+   "investigação passiva"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Mestre em Armas de Haste (Polearm Master)",
+  "tipo": "Talento",
+  "texto": "- **Ação bônus:** quando usa a ação Atacar e ataca só com **glaive, alabarda, bordão ou lança** (spear), pode fazer 1 ataque corpo a corpo com a outra ponta da arma: **1d4 de concussão**, com o mesmo modificador de habilidade do ataque principal.\n- **Ataque de oportunidade:** enquanto empunha glaive, alabarda, **pique**, bordão ou lança, outras criaturas provocam seu ataque de oportunidade ao **entrar** no seu alcance.\n\n__Erros comuns__\n- Fazer o ataque bônus com o pique: ele só entra no segundo benefício.\n- Confundir a lança (spear) com a lança de montaria (lance), que não está na lista.\n\nCorreção oficial: a impressão antiga dizia as mesmas armas sem a lança e não dizia qual atributo usar no ataque bônus.",
+  "pdf": [
+   "169"
+  ],
+  "chaves": [
+   "mestre em armas de haste",
+   "polearm master",
+   "pam",
+   "ataque com a outra ponta",
+   "glaive alabarda bordão lança",
+   "armas de haste"
+  ],
+  "fonte": "PHB 2014 + errata"
+ },
+ {
+  "nome": "Resiliente (Resilient)",
+  "tipo": "Talento",
+  "texto": "Escolha uma habilidade.\n\n- **+1 nela** (máximo 20).\n- Proficiência nos testes de resistência dessa habilidade.",
+  "pdf": [
+   "169"
+  ],
+  "chaves": [
+   "resiliente",
+   "resilient",
+   "proficiência em teste de resistência",
+   "saving throw proficiency"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Conjurador de Rituais (Ritual Caster)",
+  "tipo": "Talento",
+  "texto": "**Pré-requisito:** Inteligência ou Sabedoria 13.\n\nVocê ganha um **livro de rituais** com 2 magias de 1º nível que tenham a marca de ritual, da lista de uma classe à escolha (bardo, bruxo, clérigo, druida, feiticeiro ou mago). Só pode conjurá-las **como ritual** e com o livro na mão.\n\n- **Habilidade:** Carisma (bardo, bruxo, feiticeiro), Sabedoria (clérigo, druida) ou Inteligência (mago).\n- **Acrescentar magias:** se achar uma por escrito, ela precisa ser da classe escolhida, ter a marca de ritual e ser de nível até **metade do seu nível**, arredondado para cima.\n- **Copiar** custa 2 horas e 50 po por nível da magia.",
+  "pdf": [
+   "170"
+  ],
+  "chaves": [
+   "conjurador de rituais",
+   "ritual caster",
+   "livro de rituais",
+   "ritual book",
+   "talento ritual"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Atacante Selvagem (Savage Attacker)",
+  "tipo": "Talento",
+  "texto": "Uma vez por turno, ao rolar o dano de um ataque **corpo a corpo com arma**, você pode rolar de novo os dados de dano da arma e usar o total que preferir.",
+  "pdf": [
+   "170"
+  ],
+  "chaves": [
+   "atacante selvagem",
+   "savage attacker",
+   "rolar dano de novo",
+   "reroll dano"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Sentinela (Sentinel)",
+  "tipo": "Talento",
+  "texto": "- Quando você acerta um **ataque de oportunidade**, a velocidade da criatura vira **0** até o fim do turno.\n- Criaturas provocam seu ataque de oportunidade ao sair do seu alcance **mesmo que usem Desengajar** (Disengage).\n- Se uma criatura a até 5 pés (1,5 m) de você ataca **outro alvo** que não tenha este talento, você pode usar a **reação** para 1 ataque corpo a corpo com arma contra ela.\n\nCorreção oficial: a impressão antiga dizia que o segundo benefício valia para criaturas \"a até 5 pés\"; agora vale para quem sai do seu alcance.",
+  "pdf": [
+   "170",
+   "171"
+  ],
+  "chaves": [
+   "sentinela",
+   "sentinel",
+   "velocidade 0",
+   "desengajar não funciona",
+   "parar inimigo"
+  ],
+  "fonte": "PHB 2014 + errata"
+ },
+ {
+  "nome": "Atirador de Elite (Sharpshooter)",
+  "tipo": "Talento",
+  "texto": "- Atacar no alcance longo não dá desvantagem nos ataques à distância com arma.\n- Seus ataques à distância com arma ignoram **meia cobertura** e **três quartos de cobertura**.\n- Antes de atacar com **arma à distância** com que é proficiente, pode escolher **−5 no ataque**; se acertar, **+10 no dano**.\n\n__Erros comuns__\n- Ignorar cobertura total: o talento não faz isso.\n- Usar o −5/+10 com adaga ou azagaia arremessada: elas são armas corpo a corpo.",
+  "pdf": [
+   "171"
+  ],
+  "chaves": [
+   "atirador de elite",
+   "sharpshooter",
+   "ignorar cobertura",
+   "-5 +10 arco",
+   "franco-atirador"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Mestre em Escudo (Shield Master)",
+  "tipo": "Talento",
+  "texto": "Vale enquanto você empunha um escudo.\n\n- Se usar a ação Atacar no seu turno, pode usar a **ação bônus** para tentar empurrar com o escudo uma criatura a até 5 pés (1,5 m).\n- Se não estiver incapacitado, soma o bônus de CA do escudo aos testes de resistência de Destreza contra efeitos que tenham **só você** como alvo.\n- Num efeito que permita teste de Destreza para levar metade do dano, pode usar a **reação** para não levar nada, se passar.\n\n__Erros comuns__\n- Somar o escudo contra *bola de fogo* (fireball): ela atinge uma área, não só você. A reação do terceiro benefício continua valendo.",
+  "pdf": [
+   "171"
+  ],
+  "chaves": [
+   "mestre em escudo",
+   "shield master",
+   "empurrar com escudo",
+   "escudo na resistência de destreza"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Habilidoso (Skilled)",
+  "tipo": "Talento",
+  "texto": "Você ganha proficiência em **3 perícias ou ferramentas** à escolha, em qualquer combinação.",
+  "pdf": [
+   "171"
+  ],
+  "chaves": [
+   "habilidoso",
+   "skilled",
+   "talento de perícias",
+   "três perícias",
+   "3 perícias"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Espreitador (Skulker)",
+  "tipo": "Talento",
+  "texto": "**Pré-requisito:** Destreza 13.\n\n- Pode tentar se esconder quando está apenas **levemente obscurecido** em relação à criatura de quem se esconde.\n- Escondido, errar um ataque à distância com arma **não revela** sua posição.\n- Penumbra não dá desvantagem na sua Percepção pela visão.",
+  "pdf": [
+   "171"
+  ],
+  "chaves": [
+   "espreitador",
+   "skulker",
+   "esconder na penumbra",
+   "errar não revela posição"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Atirador de Magias (Spell Sniper)",
+  "tipo": "Talento",
+  "texto": "**Pré-requisito:** conseguir conjurar pelo menos 1 magia.\n\n- Magias que pedem **jogada de ataque** têm o **alcance dobrado**.\n- Seus ataques mágicos à distância ignoram meia cobertura e três quartos de cobertura.\n- Aprende **1 truque** que peça jogada de ataque, da lista de bardo, bruxo, clérigo, druida, feiticeiro ou mago. A habilidade é a da lista: Carisma (bardo, bruxo, feiticeiro), Sabedoria (clérigo, druida) ou Inteligência (mago).",
+  "pdf": [
+   "171"
+  ],
+  "chaves": [
+   "atirador de magias",
+   "spell sniper",
+   "dobrar alcance da magia",
+   "magia ignora cobertura"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Brigão de Taverna (Tavern Brawler)",
+  "tipo": "Talento",
+  "texto": "- **+1 em Força ou Constituição** (máximo 20).\n- Proficiência com **armas improvisadas**.\n- Seu ataque desarmado usa **1d4** de dano.\n- Ao acertar com ataque desarmado ou arma improvisada no seu turno, pode usar a **ação bônus** para tentar agarrar o alvo.\n\nCorreção oficial: a impressão antiga dizia que o talento também dava proficiência com ataque desarmado; todos já são proficientes nele.",
+  "pdf": [
+   "171"
+  ],
+  "chaves": [
+   "brigão de taverna",
+   "tavern brawler",
+   "soco d4",
+   "arma improvisada proficiência",
+   "agarrar ação bônus"
+  ],
+  "fonte": "PHB 2014 + errata"
+ },
+ {
+  "nome": "Robusto, o talento (Tough)",
+  "tipo": "Talento",
+  "texto": "Seu PV máximo aumenta em **2 × o seu nível** quando você pega o talento, e em mais **2** a cada nível seguinte.\n\n__Exemplo__\nPego no nível 4: +8 PV na hora; no nível 5, +2, além dos PV normais do nível.",
+  "pdf": [
+   "171"
+  ],
+  "chaves": [
+   "robusto talento",
+   "tough",
+   "mais pv",
+   "+2 pv por nível",
+   "talento de vida"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Conjurador de Guerra (War Caster)",
+  "tipo": "Talento",
+  "texto": "**Pré-requisito:** conseguir conjurar pelo menos 1 magia.\n\n- **Vantagem** nos testes de Constituição para manter a **concentração** quando leva dano.\n- Faz os componentes **somáticos** mesmo com armas ou escudo em uma ou nas duas mãos.\n- Quando uma criatura hostil provoca seu ataque de oportunidade ao se mover, pode usar a **reação** para conjurar uma magia nele em vez de atacar. A magia precisa ter tempo de conjuração de **1 ação** e ter **só aquela criatura** como alvo.",
+  "pdf": [
+   "171"
+  ],
+  "chaves": [
+   "conjurador de guerra",
+   "war caster",
+   "vantagem concentração",
+   "somático com escudo",
+   "magia no ataque de oportunidade"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Mestre em Armas (Weapon Master)",
+  "tipo": "Talento",
+  "texto": "- **+1 em Força ou Destreza** (máximo 20).\n- Proficiência com **4 armas** à escolha, cada uma simples ou marcial.\n\nCorreção oficial: a impressão antiga não dizia que as armas precisam ser simples ou marciais.",
+  "pdf": [
+   "171"
+  ],
+  "chaves": [
+   "mestre em armas",
+   "weapon master",
+   "proficiência com armas talento",
+   "quatro armas"
+  ],
+  "fonte": "PHB 2014 + errata"
+ },
+ {
+  "nome": "Armas simples: lista completa (Simple Weapons)",
+  "tipo": "Equipamento",
+  "texto": "Dano, propriedades, preço e peso das 14 armas simples. Alcance corpo a corpo: 5 pés (1,5 m).\n\n__Corpo a corpo__\n- **Porrete** (Club): 1d4 concussão; leve; 1 pp, 2 lb\n- **Adaga** (Dagger): 1d4 perfuração; arremesso 20/60 pés (6/18 m), acuidade, leve; 2 po, 1 lb\n- **Clava grande** (Greatclub): 1d8 concussão; duas mãos; 2 pp, 10 lb\n- **Machadinha** (Handaxe): 1d6 corte; arremesso 20/60 pés (6/18 m), leve; 5 po, 2 lb\n- **Azagaia** (Javelin): 1d6 perfuração; arremesso 30/120 pés (9/36 m); 5 pp, 2 lb\n- **Martelo leve** (Light hammer): 1d4 concussão; arremesso 20/60 pés (6/18 m), leve; 2 po, 2 lb\n- **Maça** (Mace): 1d6 concussão; sem propriedades; 5 po, 4 lb\n- **Bordão** (Quarterstaff): 1d6 concussão; versátil (1d8); 2 pp, 4 lb\n- **Foice curta** (Sickle): 1d4 corte; leve; 1 po, 2 lb\n- **Lança** (Spear): 1d6 perfuração; arremesso 20/60 pés (6/18 m), versátil (1d8); 1 po, 3 lb\n\n__À distância__\n- **Besta leve** (Crossbow, light): 1d8 perfuração; munição 80/320 pés (24/96 m), recarga, duas mãos; 25 po, 5 lb\n- **Dardo** (Dart): 1d4 perfuração; arremesso 20/60 pés (6/18 m), acuidade; 5 pc, 1/4 lb\n- **Arco curto** (Shortbow): 1d6 perfuração; munição 80/320 pés (24/96 m), duas mãos; 25 po, 2 lb\n- **Funda** (Sling): 1d4 concussão; munição 30/120 pés (9/36 m); 1 pp, peso —\n\npo = ouro, pp = prata, pc = cobre.",
+  "pdf": [
+   "150"
+  ],
+  "chaves": [
+   "armas simples",
+   "simple weapons",
+   "adaga",
+   "dagger",
+   "bordão",
+   "quarterstaff",
+   "besta leve",
+   "machadinha",
+   "azagaia",
+   "arco curto"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Armas marciais de uma mão e versáteis (Martial Melee Weapons, One-Handed)",
+  "tipo": "Equipamento",
+  "texto": "Armas marciais corpo a corpo que não exigem as duas mãos. Alcance de 5 pés (1,5 m); com a propriedade alcance, 10 pés (3 m).\n\n- **Machado de batalha** (Battleaxe): 1d8 corte; versátil (1d10); 10 po, 4 lb\n- **Mangual** (Flail): 1d8 concussão; sem propriedades; 10 po, 2 lb\n- **Espada longa** (Longsword): 1d8 corte; versátil (1d10); 15 po, 3 lb\n- **Maça estrela** (Morningstar): 1d8 perfuração; sem propriedades; 15 po, 4 lb\n- **Rapieira** (Rapier): 1d8 perfuração; acuidade; 25 po, 2 lb\n- **Cimitarra** (Scimitar): 1d6 corte; acuidade, leve; 25 po, 3 lb\n- **Espada curta** (Shortsword): 1d6 perfuração; acuidade, leve; 10 po, 2 lb\n- **Tridente** (Trident): 1d6 perfuração; arremesso 20/60 pés (6/18 m), versátil (1d8); 5 po, 4 lb\n- **Picareta de guerra** (War pick): 1d8 perfuração; sem propriedades; 5 po, 2 lb\n- **Martelo de guerra** (Warhammer): 1d8 concussão; versátil (1d10); 15 po, 2 lb\n- **Chicote** (Whip): 1d4 corte; acuidade, alcance; 2 po, 3 lb\n\nVersátil: o dano entre parênteses vale ao atacar com as duas mãos.",
+  "pdf": [
+   "150"
+  ],
+  "chaves": [
+   "armas marciais",
+   "martial weapons",
+   "espada longa",
+   "longsword",
+   "rapieira",
+   "rapier",
+   "espada curta",
+   "martelo de guerra",
+   "machado de batalha",
+   "chicote"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Armas marciais de duas mãos e lança de montaria (Two-Handed Martial Melee Weapons)",
+  "tipo": "Equipamento",
+  "texto": "Armas marciais corpo a corpo grandes. Com a propriedade alcance, atingem a 10 pés (3 m).\n\n- **Glaive** (Glaive): 1d10 corte; pesada, alcance, duas mãos; 20 po, 6 lb\n- **Machado grande** (Greataxe): 1d12 corte; pesada, duas mãos; 30 po, 7 lb\n- **Espada grande** (Greatsword): 2d6 corte; pesada, duas mãos; 50 po, 6 lb\n- **Alabarda** (Halberd): 1d10 corte; pesada, alcance, duas mãos; 20 po, 6 lb\n- **Lança de montaria** (Lance): 1d12 perfuração; alcance, especial; 10 po, 6 lb\n- **Malho** (Maul): 2d6 concussão; pesada, duas mãos; 10 po, 10 lb\n- **Pique** (Pike): 1d10 perfuração; pesada, alcance, duas mãos; 5 po, 18 lb\n\n**Especial da lança de montaria:** desvantagem contra alvo a até 5 pés (1,5 m); exige duas mãos quando você não está montado.",
+  "pdf": [
+   "149",
+   "150"
+  ],
+  "chaves": [
+   "espada grande",
+   "greatsword",
+   "machado grande",
+   "greataxe",
+   "glaive",
+   "alabarda",
+   "malho",
+   "pique",
+   "lança de montaria",
+   "lance"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Armas marciais à distância (Martial Ranged Weapons)",
+  "tipo": "Equipamento",
+  "texto": "Alcance normal/longo. Além do normal, o ataque tem desvantagem; além do longo, é impossível.\n\n- **Zarabatana** (Blowgun): 1 perfuração; munição 25/100 pés (7,5/30 m), recarga; 10 po, 1 lb\n- **Besta de mão** (Crossbow, hand): 1d6 perfuração; munição 30/120 pés (9/36 m), leve, recarga; 75 po, 3 lb\n- **Besta pesada** (Crossbow, heavy): 1d10 perfuração; munição 100/400 pés (30/120 m), pesada, recarga, duas mãos; 50 po, 18 lb\n- **Arco longo** (Longbow): 1d8 perfuração; munição 150/600 pés (45/180 m), pesada, duas mãos; 50 po, 2 lb\n- **Rede** (Net): sem dano; arremesso 5/15 pés (1,5/4,5 m), especial; 1 po, 3 lb\n\n__Munição__\n- Flechas (20): 1 po, 1 lb\n- Virotes (20): 1 po, 1 ½ lb\n- Agulhas de zarabatana (50): 1 po, 1 lb\n- Balas de funda (20): 4 pc, 1 ½ lb",
+  "pdf": [
+   "150",
+   "151"
+  ],
+  "chaves": [
+   "arco longo",
+   "longbow",
+   "besta de mão",
+   "hand crossbow",
+   "besta pesada",
+   "heavy crossbow",
+   "zarabatana",
+   "preço de flechas",
+   "virotes"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Rede (Net)",
+  "tipo": "Equipamento",
+  "texto": "Um acerto com a rede deixa **contida** (restrained) uma criatura Grande ou menor. A rede não causa dano.\n\n- **Alcance de arremesso:** 5/15 pés (1,5/4,5 m).\n- **Não afeta** criaturas sem forma definida nem Enormes ou maiores.\n- **Escapar:** com uma ação, teste de Força CD 10, para se soltar ou soltar outra criatura ao alcance.\n- **Cortar:** 5 de dano de corte na rede (CA 10) liberta a criatura sem feri-la e destrói a rede.\n- **Um ataque só:** ao atacar com a rede usando ação, ação bônus ou reação, você faz apenas 1 ataque, mesmo tendo Ataque Extra.\n- Arma marcial à distância; 1 po, 3 lb.",
+  "pdf": [
+   "149",
+   "150"
+  ],
+  "chaves": [
+   "rede",
+   "net",
+   "jogar rede",
+   "prender com rede",
+   "escapar da rede"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Proficiência com armas (Weapon Proficiency)",
+  "tipo": "Equipamento",
+  "texto": "Com proficiência, você soma o bônus de proficiência à **jogada de ataque** com aquela arma. Sem ela, pode usar a arma, mas não soma esse bônus.\n\n- Vem de raça, classe ou talento, por arma ou por categoria: **simples** (simple) ou **marcial** (martial).\n- O bônus de proficiência não entra no dano.\n- Arma corpo a corpo ataca alvo a até 5 pés (1,5 m); arma à distância ataca de longe.\n\n__Exemplo__\nForça +3 e proficiência +2 com espada longa: +5 para acertar. Sem proficiência: +3. O dano é 1d8 + 3 nos dois casos.",
+  "pdf": [
+   "147"
+  ],
+  "chaves": [
+   "proficiência com armas",
+   "weapon proficiency",
+   "arma sem proficiência",
+   "arma simples ou marcial",
+   "somar proficiência no ataque"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Propriedade Munição (Ammunition)",
+  "tipo": "Equipamento",
+  "texto": "Você só ataca à distância com essa arma se tiver munição, e cada ataque gasta **1**.\n\n- Sacar a munição faz parte do ataque.\n- Para carregar uma arma de **uma mão**, é preciso ter a outra **mão livre**.\n- Depois da luta, 1 minuto de busca recupera **metade** da munição gasta.\n- Usada para bater corpo a corpo, a arma conta como improvisada. A funda precisa estar carregada para causar dano assim.\n\n__Exemplo__\nBesta de mão com escudo na outra mão: não dá para recarregar.\n\nCorreção oficial: a impressão antiga dizia só que sacar a munição faz parte do ataque, sem falar da mão livre.",
+  "pdf": [
+   "147",
+   "148"
+  ],
+  "chaves": [
+   "munição",
+   "ammunition",
+   "recuperar flechas",
+   "mão livre para recarregar",
+   "flechas gastas"
+  ],
+  "fonte": "PHB 2014 + errata"
+ },
+ {
+  "nome": "Propriedade Acuidade (Finesse)",
+  "tipo": "Equipamento",
+  "texto": "Você escolhe usar **Força ou Destreza** no ataque e no dano. Tem de ser a mesma habilidade nas duas rolagens.\n\n- **Armas:** adaga, dardo, rapieira, cimitarra, espada curta e chicote.\n\n__Erros comuns__\n- Atacar com Destreza e somar Força no dano.",
+  "pdf": [
+   "148",
+   "150"
+  ],
+  "chaves": [
+   "acuidade",
+   "finesse",
+   "usar destreza no ataque",
+   "arma de destreza",
+   "força ou destreza"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Propriedade Pesada (Heavy)",
+  "tipo": "Equipamento",
+  "texto": "Criaturas **Pequenas ou Miúdas** têm **desvantagem** nas jogadas de ataque com arma pesada.\n\n- **Armas:** glaive, machado grande, espada grande, alabarda, malho, pique, besta pesada e arco longo.\n- Vale, por exemplo, para pequeninos e gnomos, que são Pequenos.\n\nCorreção oficial: a impressão antiga dizia desvantagem só para criatura Pequena.",
+  "pdf": [
+   "148",
+   "150"
+  ],
+  "chaves": [
+   "pesada",
+   "heavy",
+   "pequeno com arma pesada",
+   "small heavy weapon",
+   "arma pesada desvantagem"
+  ],
+  "fonte": "PHB 2014 + errata"
+ },
+ {
+  "nome": "Propriedade Leve (Light)",
+  "tipo": "Equipamento",
+  "texto": "Arma pequena e fácil de manejar, própria para o **combate com duas armas**.\n\n- Ao usar a ação Atacar com uma arma leve corpo a corpo numa mão, você pode usar a ação bônus para atacar com **outra** arma leve corpo a corpo na outra mão.\n- Nesse ataque bônus, você não soma o modificador de habilidade ao dano, a menos que ele seja negativo.\n- **Armas:** porrete, adaga, machadinha, martelo leve, foice curta, cimitarra, espada curta e besta de mão (esta não é corpo a corpo).",
+  "pdf": [
+   "148",
+   "150",
+   "196"
+  ],
+  "chaves": [
+   "arma leve",
+   "light weapon",
+   "duas armas leves",
+   "propriedade leve"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Propriedade Recarga (Loading)",
+  "tipo": "Equipamento",
+  "texto": "Você só dispara **1 munição** com essa arma por ação, ação bônus ou reação usada para atirar, não importa quantos ataques tenha.\n\n- **Armas:** besta leve, besta de mão, besta pesada e zarabatana.\n\n__Exemplo__\nGuerreiro com Ataque Extra e besta pesada: 1 tiro na ação Atacar. Com arco longo, seriam 2.",
+  "pdf": [
+   "148",
+   "150"
+  ],
+  "chaves": [
+   "recarga",
+   "loading",
+   "recarregar besta",
+   "ataque extra com besta",
+   "quantos tiros de besta"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Propriedade Distância: alcance normal e longo (Range)",
+  "tipo": "Equipamento",
+  "texto": "Os dois números são o alcance **normal** e o **longo**, em pés.\n\n- Até o normal: ataque comum.\n- Entre o normal e o longo: **desvantagem** no ataque.\n- Além do longo: não dá para atacar.\n\n__Exemplo__\nArco longo 150/600 pés (45/180 m): alvo a 200 pés (60 m), ataque com desvantagem.",
+  "pdf": [
+   "148"
+  ],
+  "chaves": [
+   "alcance normal e longo",
+   "range",
+   "alcance longo",
+   "long range",
+   "desvantagem de distância"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Propriedade Alcance (Reach)",
+  "tipo": "Equipamento",
+  "texto": "A arma soma **5 pés (1,5 m)** ao seu alcance quando você ataca com ela: em geral, 10 pés (3 m) ao todo. O aumento também define o seu alcance para **ataques de oportunidade** com ela.\n\n- **Armas:** glaive, alabarda, lança de montaria, pique e chicote.\n\n__Exemplo__\nCom alabarda, o ataque de oportunidade surge quando o inimigo sai dos 10 pés, não dos 5.\n\nCorreção oficial: a impressão antiga dizia só que valia ao atacar, sem citar o ataque de oportunidade.",
+  "pdf": [
+   "148",
+   "150"
+  ],
+  "chaves": [
+   "propriedade alcance",
+   "reach",
+   "arma de alcance",
+   "10 pés de alcance",
+   "ataque de oportunidade com alabarda"
+  ],
+  "fonte": "PHB 2014 + errata"
+ },
+ {
+  "nome": "Propriedade Especial (Special)",
+  "tipo": "Equipamento",
+  "texto": "A arma tem regra própria, escrita na descrição dela. No Livro do Jogador são duas.\n\n- **Lança de montaria (Lance):** desvantagem para atacar alvo a até 5 pés (1,5 m); exige duas mãos se você não está montado.\n- **Rede (Net):** prende em vez de causar dano e permite só 1 ataque por ação, ação bônus ou reação.",
+  "pdf": [
+   "148",
+   "149"
+  ],
+  "chaves": [
+   "propriedade especial",
+   "special weapon",
+   "arma especial",
+   "lança de montaria regra"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Propriedade Arremesso (Thrown)",
+  "tipo": "Equipamento",
+  "texto": "Você pode jogar a arma para fazer um ataque **à distância**. Se é arma corpo a corpo, usa a mesma habilidade que usaria no corpo a corpo.\n\n- Machadinha arremessada: **Força**.\n- Adaga arremessada: Força ou Destreza, porque tem acuidade.\n- **Armas:** adaga, machadinha, azagaia, martelo leve, lança, tridente, dardo e rede.\n\n__Erros comuns__\n- Usar Destreza com azagaia ou machadinha por ser ataque à distância: elas não têm acuidade.\n- Arremessar arma sem esta propriedade como se tivesse: vira arma improvisada, 1d4.",
+  "pdf": [
+   "148",
+   "149",
+   "150"
+  ],
+  "chaves": [
+   "arremesso",
+   "thrown",
+   "arremessar arma",
+   "jogar machadinha",
+   "jogar adaga",
+   "força no arremesso"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Propriedade Duas Mãos (Two-Handed)",
+  "tipo": "Equipamento",
+  "texto": "A arma exige as duas mãos **no momento do ataque**. Fora dele, você pode segurá-la com uma mão só.\n\n- **Armas:** clava grande, besta leve, arco curto, glaive, machado grande, espada grande, alabarda, malho, pique, besta pesada e arco longo.\n\n__Exemplo__\nVocê pode segurar a espada grande com uma mão e usar a outra para os gestos de uma magia.\n\n__Erros comuns__\n- Usar escudo junto: a mão do escudo não fica livre para o ataque.\n\nCorreção oficial: a impressão antiga dizia que eram precisas duas mãos para **usar** a arma.",
+  "pdf": [
+   "148",
+   "150"
+  ],
+  "chaves": [
+   "duas mãos",
+   "two-handed",
+   "arma de duas mãos",
+   "soltar uma mão",
+   "espada grande com escudo"
+  ],
+  "fonte": "PHB 2014 + errata"
+ },
+ {
+  "nome": "Propriedade Versátil (Versatile)",
+  "tipo": "Equipamento",
+  "texto": "A arma pode ser usada com uma ou duas mãos. O dano entre parênteses vale quando você faz um ataque **corpo a corpo com as duas mãos**.\n\n- **1d6, ou 1d8 com duas mãos:** bordão, lança e tridente.\n- **1d8, ou 1d10 com duas mãos:** machado de batalha, espada longa e martelo de guerra.\n\n__Erros comuns__\n- Usar o dano maior com escudo na outra mão ou ao arremessar a lança.",
+  "pdf": [
+   "148",
+   "150"
+  ],
+  "chaves": [
+   "versátil",
+   "versatile",
+   "espada longa com duas mãos",
+   "1d10 duas mãos"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Armas improvisadas (Improvised Weapons)",
+  "tipo": "Equipamento",
+  "texto": "Qualquer objeto que dê para empunhar serve de arma: caco de vidro, perna de mesa, frigideira.\n\n- **Parecido com uma arma real:** o Mestre pode tratá-lo como ela, com o mesmo dano, e deixar você somar a proficiência. Perna de mesa vale como porrete.\n- **Sem semelhança:** **1d4** de dano, do tipo que o Mestre escolher.\n- **Arremessado:** alcance 20/60 pés (6/18 m).\n- Também causa 1d4: bater corpo a corpo com arma à distância, ou arremessar arma corpo a corpo sem a propriedade arremesso.\n\n__Erros comuns__\n- Somar proficiência sempre: normalmente não soma, a não ser que o objeto conte como uma arma sua ou você tenha o talento Brigão de Taverna (Tavern Brawler).",
+  "pdf": [
+   "148",
+   "149",
+   "171"
+  ],
+  "chaves": [
+   "arma improvisada",
+   "armas improvisadas",
+   "improvised weapon",
+   "bater com cadeira",
+   "jogar objeto",
+   "cadeirada",
+   "garrafa"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Armas prateadas (Silvered Weapons)",
+  "tipo": "Equipamento",
+  "texto": "Pratear **1 arma** ou **10 munições** custa **100 po**, além do preço da arma. Serve contra certos monstros cuja imunidade ou resistência a armas não mágicas não vale para armas de prata.\n\n- O preço inclui a prata, o tempo e a perícia de quem faz.\n- A arma prateada não fica mágica, e o dano não muda.",
+  "pdf": [
+   "149"
+  ],
+  "chaves": [
+   "arma prateada",
+   "prata",
+   "silvered weapon",
+   "silver",
+   "pratear arma",
+   "flechas de prata"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Armaduras: tabela de CA, peso e preço (Armor Table)",
+  "tipo": "Equipamento",
+  "texto": "A armadura dá a CA base. A leve soma toda a Destreza, a média soma no máximo +2 e a pesada não soma nada.\n\n__Leves (Light)__\n- **Acolchoada** (Padded): CA 11 + Des; desvantagem em Furtividade; 5 po, 8 lb\n- **Couro** (Leather): CA 11 + Des; 10 po, 10 lb\n- **Couro batido** (Studded Leather): CA 12 + Des; 45 po, 13 lb\n\n__Médias (Medium)__\n- **Gibão de peles** (Hide): CA 12 + Des (máx. +2); 10 po, 12 lb\n- **Camisão de malha** (Chain Shirt): CA 13 + Des (máx. +2); 50 po, 20 lb\n- **Brunea** (Scale Mail): CA 14 + Des (máx. +2); desvantagem em Furtividade; 50 po, 45 lb\n- **Peitoral** (Breastplate): CA 14 + Des (máx. +2); 400 po, 20 lb\n- **Meia armadura** (Half Plate): CA 15 + Des (máx. +2); desvantagem em Furtividade; 750 po, 40 lb\n\n__Pesadas (Heavy)__\n- **Cota de anéis** (Ring Mail): CA 14; desvantagem em Furtividade; 30 po, 40 lb\n- **Cota de malha** (Chain Mail): CA 16; Força 13; desvantagem em Furtividade; 75 po, 55 lb\n- **Cota de talas** (Splint): CA 17; Força 15; desvantagem em Furtividade; 200 po, 60 lb\n- **Placas** (Plate): CA 18; Força 15; desvantagem em Furtividade; 1.500 po, 65 lb\n\n**Escudo (Shield):** +2 na CA; 10 po, 6 lb.\n\nNa armadura pesada, Destreza negativa também não reduz a CA.",
+  "pdf": [
+   "145",
+   "146"
+  ],
+  "chaves": [
+   "armadura",
+   "armaduras",
+   "armor",
+   "ca da armadura",
+   "cota de malha",
+   "placas",
+   "plate",
+   "couro batido",
+   "peitoral",
+   "brunea"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Usar armadura: proficiência, Força mínima e furtividade (Armor Proficiency)",
+  "tipo": "Equipamento",
+  "texto": "Qualquer um pode vestir uma armadura, mas sem proficiência há penalidades pesadas.\n\n- **Sem proficiência** (armadura ou escudo): desvantagem em ataques, testes de habilidade e testes de resistência de **Força ou Destreza**, e **não consegue conjurar magias**.\n- **Força mínima:** se a sua Força é menor que a exigida (13 na cota de malha; 15 na cota de talas e nas placas), o deslocamento cai **10 pés (3 m)**.\n- **Furtividade:** armaduras marcadas dão desvantagem em Destreza (Furtividade).\n\n__Erros comuns__\n- Achar que sem a Força mínima não dá para vestir: dá, só fica mais lento.\n- Achar que armadura impede magia: só impede se você não for proficiente nela.",
+  "pdf": [
+   "145",
+   "146"
+  ],
+  "chaves": [
+   "proficiência com armadura",
+   "armor proficiency",
+   "armadura sem proficiência",
+   "força mínima",
+   "conjurar de armadura",
+   "mago de armadura",
+   "armadura furtividade"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Escudo (Shield)",
+  "tipo": "Equipamento",
+  "texto": "O escudo dá **+2 na CA** e ocupa uma mão. Só um conta por vez.\n\n- **Colocar ou tirar:** 1 ação cada.\n- Sem proficiência, valem as mesmas penalidades da armadura: desvantagem nas rolagens de Força e Destreza e sem conjurar magias.\n- Clérigo e paladino podem ter o símbolo sagrado gravado no escudo e usá-lo como foco.\n- 10 po, 6 lb.",
+  "pdf": [
+   "145",
+   "146",
+   "147",
+   "152"
+  ],
+  "chaves": [
+   "escudo",
+   "shield",
+   "+2 ca",
+   "dois escudos",
+   "tirar escudo"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Vestir e tirar armadura (Donning and Doffing Armor)",
+  "tipo": "Equipamento",
+  "texto": "Vestir leva de 1 a 10 minutos, então não dá para fazer no meio da luta. O escudo é a exceção: 1 ação.\n\n- **Leve:** vestir 1 minuto, tirar 1 minuto\n- **Média:** vestir 5 minutos, tirar 1 minuto\n- **Pesada:** vestir 10 minutos, tirar 5 minutos\n- **Escudo:** 1 ação para pôr, 1 ação para tirar\n\nA CA só vale depois do tempo **completo** de vestir. Com ajuda, o tempo de **tirar** cai pela metade.\n\n__Exemplo__\nUm combate de 5 rodadas dura 30 segundos: menos que o tempo de vestir uma armadura leve.",
+  "pdf": [
+   "147"
+  ],
+  "chaves": [
+   "vestir armadura",
+   "tirar armadura",
+   "don armor",
+   "doff armor",
+   "tempo para vestir armadura",
+   "colocar armadura"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Moedas e câmbio (Coinage)",
+  "tipo": "Equipamento",
+  "texto": "A moeda padrão é a peça de ouro (po, em inglês gp). **1 po = 10 pp = 100 pc.**\n\n- **Cobre (pc, cp):** 100 pc = 1 po\n- **Prata (pp, sp):** 10 pp = 1 po; 1 pp = 10 pc\n- **Electro (pe, ep):** 2 pe = 1 po; 1 pe = 5 pp\n- **Ouro (po, gp)**\n- **Platina (pl, pp em inglês):** 1 pl = 10 po\n\n**Peso:** 50 moedas de qualquer tipo pesam 1 lb (cerca de 0,5 kg).\n\n__Referência de valor__\n1 pc compra uma vela ou uma tocha; 1 pp paga um dia de trabalho de um operário; 1 po é o ganho diário de um artesão qualificado.\n\n__Erros comuns__\n- \"pp\" nas fichas em inglês é platina (platinum); neste texto, é prata.",
+  "pdf": [
+   "144"
+  ],
+  "chaves": [
+   "moedas",
+   "câmbio",
+   "coins",
+   "peça de ouro",
+   "gp",
+   "dinheiro",
+   "platina",
+   "quantas pratas vale um ouro",
+   "peso das moedas"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Dinheiro inicial por classe (Starting Wealth by Class)",
+  "tipo": "Equipamento",
+  "texto": "No lugar do equipamento da classe e do antecedente, você pode começar com ouro e comprar tudo.\n\n- **5d4 × 10 po:** bardo, clérigo, guerreiro, paladino, patrulheiro\n- **4d4 × 10 po:** bruxo, ladino, mago\n- **3d4 × 10 po:** feiticeiro\n- **2d4 × 10 po:** bárbaro, druida\n- **5d4 po** (sem multiplicar): monge\n\nQuem escolhe o dinheiro **não recebe** o equipamento inicial da classe nem o do antecedente.",
+  "pdf": [
+   "126",
+   "144"
+  ],
+  "chaves": [
+   "dinheiro inicial",
+   "ouro inicial",
+   "starting wealth",
+   "starting gold",
+   "quanto ouro começo",
+   "comprar equipamento inicial"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Vender equipamento e tesouro (Selling Treasure)",
+  "tipo": "Equipamento",
+  "texto": "Equipamento em bom estado vende por **metade do preço**, se houver comprador.\n\n- **Armas, armaduras e outros equipamentos:** 50% do valor. Os usados por monstros raramente estão bons para vender.\n- **Gemas, joias e obras de arte:** valor **integral**; servem até como moeda.\n- **Mercadorias** (barras de ferro, sal, gado): valor integral.\n- **Itens mágicos:** difíceis de vender. Poção ou pergaminho não costuma ser problema; o resto só interessa a gente muito rica, e o preço fica com o Mestre.\n\n__Exemplo__\nUma cota de malha de 75 po, sem danos, sai por 37 po e 5 pp.",
+  "pdf": [
+   "145"
+  ],
+  "chaves": [
+   "vender itens",
+   "vender equipamento",
+   "selling treasure",
+   "metade do preço",
+   "vender gemas",
+   "vender item mágico"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Foco arcano (Arcane Focus)",
+  "tipo": "Equipamento",
+  "texto": "Item que **feiticeiro, bruxo e mago** usam como foco de conjuração, no lugar dos componentes materiais sem custo.\n\n- **Cristal (Crystal):** 10 po, 1 lb\n- **Orbe (Orb):** 20 po, 3 lb\n- **Bastão (Rod):** 10 po, 2 lb\n- **Cajado (Staff):** 5 po, 4 lb\n- **Varinha (Wand):** 10 po, 1 lb\n\nO foco não substitui componente com preço indicado na magia nem componente que ela consome.",
+  "pdf": [
+   "151",
+   "152",
+   "204"
+  ],
+  "chaves": [
+   "foco arcano",
+   "arcane focus",
+   "varinha",
+   "orbe",
+   "cajado de mago",
+   "foco de conjuração",
+   "spellcasting focus"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Foco druídico (Druidic Focus)",
+  "tipo": "Equipamento",
+  "texto": "Item que o **druida** usa como foco de conjuração, no lugar dos componentes materiais sem custo.\n\n- **Ramo de visco (Sprig of mistletoe):** 1 po\n- **Totem (Totem):** 1 po\n- **Cajado de madeira (Wooden staff):** 5 po, 4 lb\n- **Varinha de teixo (Yew wand):** 10 po, 1 lb\n\nO foco não substitui componente com preço indicado na magia nem componente que ela consome.",
+  "pdf": [
+   "151",
+   "152",
+   "204"
+  ],
+  "chaves": [
+   "foco druídico",
+   "druidic focus",
+   "visco",
+   "mistletoe",
+   "totem",
+   "varinha de teixo"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Símbolo sagrado (Holy Symbol)",
+  "tipo": "Equipamento",
+  "texto": "Representação de um deus ou panteão que **clérigo e paladino** usam como foco de conjuração.\n\n- **Amuleto (Amulet):** 5 po, 1 lb\n- **Emblema (Emblem),** gravado num escudo, por exemplo: 5 po\n- **Relicário (Reliquary):** 5 po, 2 lb\n\nPara funcionar, precisa estar **na mão, à vista no corpo ou no escudo**. Não substitui componente com preço indicado na magia nem componente que ela consome.",
+  "pdf": [
+   "151",
+   "152",
+   "204"
+  ],
+  "chaves": [
+   "símbolo sagrado",
+   "holy symbol",
+   "amuleto",
+   "emblema no escudo",
+   "relicário",
+   "foco de clérigo",
+   "foco de paladino"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Bolsa de componentes (Component Pouch)",
+  "tipo": "Equipamento",
+  "texto": "Bolsa de couro à prova d'água com todos os componentes materiais das suas magias, **exceto** os que têm preço indicado.\n\n- Custa 25 po e pesa 2 lb.\n- Você ainda precisa de uma mão livre para pegar o componente; pode ser a mesma mão que faz os gestos da magia.",
+  "pdf": [
+   "151",
+   "152",
+   "204"
+  ],
+  "chaves": [
+   "bolsa de componentes",
+   "component pouch",
+   "componentes materiais",
+   "saquinho de componentes"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Pacotes de equipamento (Equipment Packs)",
+  "tipo": "Equipamento",
+  "texto": "Conjuntos prontos do equipamento inicial, que também podem ser comprados.\n\n- **Assaltante (Burglar's), 16 po:** mochila, 1.000 esferas de metal, 10 pés (3 m) de barbante, sino, 5 velas, pé de cabra, martelo, 10 pítons, lanterna coberta, 2 frascos de óleo, 5 dias de rações, caixa de fogo, cantil, 50 pés (15 m) de corda de cânhamo.\n- **Diplomata (Diplomat's), 39 po:** baú, 2 estojos para mapas, roupas finas, tinta, caneta, lamparina, 2 frascos de óleo, 5 folhas de papel, perfume, cera de lacre, sabão.\n- **Masmorra (Dungeoneer's), 12 po:** mochila, pé de cabra, martelo, 10 pítons, 10 tochas, caixa de fogo, 10 dias de rações, cantil, 50 pés de corda de cânhamo.\n- **Artista (Entertainer's), 40 po:** mochila, saco de dormir, 2 fantasias, 5 velas, 5 dias de rações, cantil, kit de disfarce.\n- **Aventureiro (Explorer's), 10 po:** mochila, saco de dormir, kit de refeição, caixa de fogo, 10 tochas, 10 dias de rações, cantil, 50 pés de corda de cânhamo.\n- **Sacerdote (Priest's), 19 po:** mochila, cobertor, 10 velas, caixa de fogo, caixa de esmolas, 2 blocos de incenso, incensário, vestimentas, 2 dias de rações, cantil.\n- **Estudioso (Scholar's), 40 po:** mochila, livro de estudo, tinta, caneta, 10 folhas de pergaminho, saquinho de areia, faca pequena.",
+  "pdf": [
+   "152"
+  ],
+  "chaves": [
+   "pacote de equipamento",
+   "equipment pack",
+   "explorer's pack",
+   "pacote de aventureiro",
+   "dungeoneer's pack",
+   "burglar's pack",
+   "priest's pack",
+   "o que vem no pacote"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Poção de cura (Potion of Healing)",
+  "tipo": "Equipamento",
+  "texto": "Beber, ou dar a outra pessoa, gasta uma **ação** e recupera **2d4 + 2 PV**.\n\n- Custa 50 po e pesa 1/2 lb.\n- É um item mágico: um líquido vermelho.\n- Proficiência com o kit de herbalismo é necessária para fabricá-la.\n\n__Erros comuns__\n- Beber como ação bônus: pela regra, é uma ação.",
+  "pdf": [
+   "151",
+   "154",
+   "155"
+  ],
+  "chaves": [
+   "poção de cura",
+   "potion of healing",
+   "healing potion",
+   "beber poção",
+   "2d4+2",
+   "poção"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Kit de curandeiro (Healer's Kit)",
+  "tipo": "Equipamento",
+  "texto": "Com uma **ação** e 1 uso do kit, você **estabiliza** uma criatura com 0 PV sem fazer teste de Sabedoria (Medicina).\n\n- **10 usos.** Custa 5 po e pesa 3 lb.\n- Não exige proficiência.\n- Não recupera PV por si só: a criatura fica estável, mas inconsciente. O talento Curandeiro (Healer) acrescenta cura.",
+  "pdf": [
+   "151",
+   "152"
+  ],
+  "chaves": [
+   "kit de curandeiro",
+   "healer's kit",
+   "kit médico",
+   "kit de primeiros socorros",
+   "estabilizar com kit"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Água benta (Holy Water)",
+  "tipo": "Equipamento",
+  "texto": "Só fere **corruptores (fiends) e mortos-vivos**: **2d6 de dano radiante** se acertar.\n\n- Com uma **ação**, borrife numa criatura a até 5 pés (1,5 m) ou arremesse a até 20 pés (6 m). Nos dois casos é um ataque **à distância**, com o frasco como arma improvisada.\n- Custa 25 po e pesa 1 lb.\n- **Fabricar:** clérigo ou paladino, ritual de 1 hora, 25 po em prata em pó e um espaço de magia de 1º nível.",
+  "pdf": [
+   "151",
+   "152",
+   "153"
+  ],
+  "chaves": [
+   "água benta",
+   "agua benta",
+   "holy water",
+   "dano radiante frasco",
+   "fazer água benta"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Fogo alquímico (Alchemist's Fire)",
+  "tipo": "Equipamento",
+  "texto": "Se acertar, o alvo leva **1d4 de dano de fogo no começo de cada turno dele**, até apagar as chamas.\n\n- Com uma **ação**, arremesse a até 20 pés (6 m): ataque à distância contra criatura ou objeto, com o frasco como arma improvisada.\n- **Apagar:** a criatura usa a ação e passa num teste de Destreza CD 10.\n- Custa 50 po e pesa 1 lb.\n\n__Erros comuns__\n- Causar dano na hora do acerto: o dano vem no começo do turno do alvo.",
+  "pdf": [
+   "149",
+   "151",
+   "152"
+  ],
+  "chaves": [
+   "fogo alquímico",
+   "fogo de alquimista",
+   "alchemist's fire",
+   "alchemist fire",
+   "frasco de fogo"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Ácido em frasco (Acid Vial)",
+  "tipo": "Equipamento",
+  "texto": "Se acertar, causa **2d6 de dano de ácido**, uma vez.\n\n- Com uma **ação**, borrife numa criatura a até 5 pés (1,5 m) ou arremesse o frasco a até 20 pés (6 m). Nos dois casos é um ataque à distância, com o ácido como arma improvisada.\n- Vale contra criatura ou objeto.\n- Custa 25 po e pesa 1 lb.",
+  "pdf": [
+   "149",
+   "151"
+  ],
+  "chaves": [
+   "ácido",
+   "frasco de ácido",
+   "acid vial",
+   "acid",
+   "jogar ácido"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Antídoto (Antitoxin)",
+  "tipo": "Equipamento",
+  "texto": "Quem bebe tem **vantagem nos testes de resistência contra veneno por 1 hora**.\n\n- Não funciona em mortos-vivos nem constructos.\n- Custa 50 po.\n- Fabricar exige proficiência com o kit de herbalismo.\n\n__Erros comuns__\n- Achar que cura a condição envenenado ou reduz o dano: só dá vantagem nos testes.",
+  "pdf": [
+   "151",
+   "152",
+   "155"
+  ],
+  "chaves": [
+   "antídoto",
+   "antitoxina",
+   "antitoxin",
+   "contra veneno",
+   "vantagem contra veneno"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Óleo (Oil)",
+  "tipo": "Equipamento",
+  "texto": "Um frasco (1 pp, 1 lb) alimenta lanternas por 6 horas ou serve para queimar alguém.\n\n- **Jogar em alguém:** com uma **ação**, a até 5 pés (1,5 m) ou arremessado a até 20 pés (6 m); ataque à distância, como arma improvisada. O alvo fica coberto de óleo. Se levar dano de fogo antes de o óleo secar (1 minuto), leva **+5 de dano de fogo**.\n- **Derramar no chão:** cobre um quadrado plano de 5 pés (1,5 m). Aceso, queima por **2 rodadas** e causa **5 de dano de fogo** a quem entrar na área ou terminar o turno nela, no máximo 1 vez por turno.\n\n__Erros comuns__\n- Causar dano só com o óleo: sem fogo, não há dano.",
+  "pdf": [
+   "151",
+   "153"
+  ],
+  "chaves": [
+   "óleo",
+   "oil",
+   "frasco de óleo",
+   "óleo no chão",
+   "queimar óleo",
+   "flask of oil"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Luz: tocha, vela, lamparina e lanternas (Light Sources)",
+  "tipo": "Equipamento",
+  "texto": "Luz plena, mais penumbra além dela, e quanto tempo dura.\n\n- **Vela (Candle):** 5 pés (1,5 m) + 5 pés de penumbra; 1 hora; 1 pc\n- **Tocha (Torch):** 20 pés (6 m) + 20 pés; 1 hora; 1 pc, 1 lb\n- **Lamparina, lampião (Lamp):** 15 pés (4,5 m) + 30 pés (9 m); 6 horas por frasco de óleo; 5 pp, 1 lb\n- **Lanterna coberta (Hooded lantern):** 30 pés (9 m) + 30 pés; 6 horas por frasco; 5 po, 2 lb. Com uma ação, baixe a cobertura: só penumbra, em 5 pés\n- **Lanterna furta-fogo (Bullseye lantern):** **cone** de 60 pés (18 m) + 60 pés; 6 horas por frasco; 10 po, 2 lb\n\n**Acender:** com a caixa de fogo (Tinderbox; 5 pp, 1 lb), tocha ou outra coisa com bastante combustível exposto leva 1 ação; outros fogos, 1 minuto.\n**Tocha como arma:** ataque corpo a corpo com tocha acesa causa 1 de dano de fogo.",
+  "pdf": [
+   "151",
+   "152",
+   "153",
+   "154"
+  ],
+  "chaves": [
+   "tocha",
+   "torch",
+   "lanterna",
+   "lantern",
+   "lampião",
+   "lamparina",
+   "vela",
+   "quanto ilumina",
+   "duração da tocha",
+   "tinderbox"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Corda (Rope)",
+  "tipo": "Equipamento",
+  "texto": "Corda de cânhamo ou de seda tem **2 PV** e arrebenta com teste de **Força CD 17**.\n\n- **Cânhamo (Hempen), 50 pés (15 m):** 1 po, 10 lb\n- **Seda (Silk), 50 pés (15 m):** 10 po, 5 lb\n\nA diferença entre as duas é só preço e peso.\n\nPara comparar, a **corrente (Chain)** de 10 pés (3 m) tem 10 PV, arrebenta com Força CD 20 e custa 5 po (10 lb).",
+  "pdf": [
+   "151",
+   "152",
+   "154"
+  ],
+  "chaves": [
+   "corda",
+   "rope",
+   "corda de seda",
+   "silk rope",
+   "arrebentar corda",
+   "corrente",
+   "cânhamo"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Ferramentas: como usar a proficiência (Tools)",
+  "tipo": "Equipamento",
+  "texto": "Com proficiência na ferramenta, você soma o bônus de proficiência aos testes de habilidade feitos com ela.\n\n- A ferramenta não tem habilidade fixa: o Mestre escolhe conforme a tarefa. Entalhar um detalhe pode ser Destreza; trabalhar madeira muito dura, Força.\n- Cada tipo de ferramenta de artesão, jogo e instrumento musical é uma proficiência **separada**.\n- **Veículos** (terrestres ou aquáticos): soma a proficiência nos testes para controlá-los em situação difícil.\n\n__Exemplo__\nDestreza +3, proficiência +2 e ferramentas de ladrão: +5 para abrir uma fechadura.",
+  "pdf": [
+   "155",
+   "156"
+  ],
+  "chaves": [
+   "ferramentas",
+   "tools",
+   "proficiência com ferramenta",
+   "tool proficiency",
+   "teste com ferramenta"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Ferramentas de ladrão (Thieves' Tools)",
+  "tipo": "Equipamento",
+  "texto": "Servem para **abrir fechaduras e desarmar armadilhas**. Com proficiência, você soma o bônus nesses testes.\n\n- Contêm lima, gazuas, espelhinho com cabo, tesoura estreita e alicate.\n- Custam 25 po e pesam 1 lb.\n- **Fechadura comum (Lock):** sem a chave, quem é proficiente abre com Destreza CD 15. O Mestre pode ter fechaduras melhores.\n- **Algemas (Manacles):** a mesma CD 15 para abrir a tranca.",
+  "pdf": [
+   "153",
+   "155"
+  ],
+  "chaves": [
+   "ferramentas de ladrão",
+   "thieves tools",
+   "thieves' tools",
+   "gazua",
+   "abrir fechadura",
+   "desarmar armadilha",
+   "lockpick"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Kits de disfarce, falsificação, herbalismo e venenos (Kits)",
+  "tipo": "Equipamento",
+  "texto": "Com proficiência, você soma o bônus aos testes ligados a cada kit.\n\n- **Disfarce (Disguise kit), 25 po, 3 lb:** criar disfarces visuais.\n- **Falsificação (Forgery kit), 15 po, 5 lb:** falsificar documentos.\n- **Herbalismo (Herbalism kit), 5 po, 3 lb:** identificar ou aplicar ervas. A proficiência é exigida para fazer antídoto e poção de cura.\n- **Envenenador (Poisoner's kit), 50 po, 2 lb:** fabricar ou usar venenos.\n- **Ferramentas de navegador (Navigator's tools), 25 po, 2 lb:** traçar rotas, seguir cartas náuticas e não se perder no mar.",
+  "pdf": [
+   "155"
+  ],
+  "chaves": [
+   "kit de disfarce",
+   "disguise kit",
+   "kit de falsificação",
+   "forgery kit",
+   "kit de herbalismo",
+   "herbalism kit",
+   "kit de venenos",
+   "poisoner's kit",
+   "ferramentas de navegador"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Ferramentas de artesão: lista e preços (Artisan's Tools)",
+  "tipo": "Equipamento",
+  "texto": "Cada ofício é uma proficiência separada. Com ela, você soma o bônus de proficiência nos testes daquele ofício.\n\n- Alquimista (Alchemist's Supplies): 50 po, 8 lb\n- Cervejeiro (Brewer's Supplies): 20 po, 9 lb\n- Calígrafo (Calligrapher's Supplies): 10 po, 5 lb\n- Carpinteiro (Carpenter's Tools): 8 po, 6 lb\n- Cartógrafo (Cartographer's Tools): 15 po, 6 lb\n- Sapateiro (Cobbler's Tools): 5 po, 5 lb\n- Cozinheiro (Cook's utensils): 1 po, 8 lb\n- Vidreiro (Glassblower's Tools): 30 po, 5 lb\n- Joalheiro (Jeweler's Tools): 25 po, 2 lb\n- Coureiro (Leatherworker's Tools): 5 po, 5 lb\n- Pedreiro (Mason's Tools): 10 po, 8 lb\n- Pintor (Painter's Supplies): 10 po, 5 lb\n- Oleiro (Potter's Tools): 10 po, 3 lb\n- Ferreiro (Smith's Tools): 20 po, 8 lb\n- Funileiro (Tinker's Tools): 50 po, 10 lb\n- Tecelão (Weaver's Tools): 1 po, 5 lb\n- Entalhador (Woodcarver's Tools): 1 po, 5 lb",
+  "pdf": [
+   "155"
+  ],
+  "chaves": [
+   "ferramentas de artesão",
+   "artisan's tools",
+   "ferramentas de ferreiro",
+   "smith's tools",
+   "suprimentos de alquimista",
+   "utensílios de cozinheiro",
+   "tinker's tools",
+   "preço de ferramentas"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Instrumentos musicais e jogos (Musical Instruments, Gaming Sets)",
+  "tipo": "Equipamento",
+  "texto": "Cada instrumento e cada jogo é uma proficiência separada. O **bardo** pode usar um instrumento musical como foco de conjuração.\n\n__Instrumentos__\n- Gaita de foles (Bagpipes): 30 po, 6 lb\n- Tambor (Drum): 6 po, 3 lb\n- Dulcimer (Dulcimer): 25 po, 10 lb\n- Flauta (Flute): 2 po, 1 lb\n- Alaúde (Lute): 35 po, 2 lb\n- Lira (Lyre): 30 po, 2 lb\n- Trompa (Horn): 3 po, 2 lb\n- Flauta de Pã (Pan flute): 12 po, 2 lb\n- Charamela (Shawm): 2 po, 1 lb\n- Viola (Viol): 30 po, 1 lb\n\n__Jogos__\n- Dados (Dice set): 1 pp\n- Baralho (Playing card set): 5 pp\n- Xadrez do dragão (Dragonchess set): 1 po, 1/2 lb\n- Ante dos três dragões (Three-Dragon Ante set): 1 po",
+  "pdf": [
+   "155"
+  ],
+  "chaves": [
+   "instrumento musical",
+   "musical instrument",
+   "alaúde",
+   "lute",
+   "flauta",
+   "jogo de dados",
+   "gaming set",
+   "baralho",
+   "foco de bardo"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Estilo de vida (Lifestyle Expenses)",
+  "tipo": "Equipamento",
+  "texto": "Entre aventuras, você paga um valor por dia que cobre moradia, comida, manutenção do equipamento e outras necessidades.\n\n- **Miserável (Wretched):** nada\n- **Esquálido (Squalid):** 1 pp\n- **Pobre (Poor):** 2 pp\n- **Modesto (Modest):** 1 po\n- **Confortável (Comfortable):** 2 po\n- **Rico (Wealthy):** 4 po\n- **Aristocrático (Aristocratic):** 10 po ou mais\n\nVocê escolhe no começo de cada semana ou mês. Para 30 dias, multiplique por 30: modesto = 30 po.\n\n**Consequências:** viver com luxo aproxima de gente poderosa, mas atrai ladrões; viver na miséria traz violência e doença.\n\n**Sem gastar:** praticar uma profissão entre aventuras sustenta uma vida pobre segundo o capítulo de equipamento, mas modesta segundo o de aventuras: o livro se contradiz, e o Mestre decide. Proficiência em Sobrevivência permite viver no mato em nível equivalente ao confortável.",
+  "pdf": [
+   "158",
+   "159",
+   "160",
+   "188"
+  ],
+  "chaves": [
+   "estilo de vida",
+   "lifestyle",
+   "despesas",
+   "custo de vida",
+   "lifestyle expenses",
+   "modesto confortável rico",
+   "quanto gasto por dia"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Comida, bebida e hospedagem (Food, Drink, and Lodging)",
+  "tipo": "Equipamento",
+  "texto": "Preços avulsos. Se você já paga um estilo de vida, eles estão incluídos.\n\n__Estalagem por dia / refeições por dia__\n- Esquálido: 7 pc / 3 pc\n- Pobre: 1 pp / 6 pc\n- Modesto: 5 pp / 3 pp\n- Confortável: 8 pp / 5 pp\n- Rico: 2 po / 8 pp\n- Aristocrático: 4 po / 2 po\n\n__Avulsos__\n- Cerveja (Ale): caneca 4 pc, galão 2 pp\n- Vinho: jarro comum 2 pp, garrafa fina 10 po\n- Pão 2 pc; queijo 1 pp; pedaço de carne 3 pp\n- Banquete: 10 po por pessoa\n- Rações de viagem (Rations): 5 pp por dia, 2 lb",
+  "pdf": [
+   "151",
+   "159"
+  ],
+  "chaves": [
+   "estalagem",
+   "inn",
+   "preço da taverna",
+   "cerveja",
+   "ale",
+   "refeição",
+   "hospedagem",
+   "food and lodging",
+   "rações"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Contratar serviços e magias (Services, Spellcasting Services)",
+  "tipo": "Equipamento",
+  "texto": "Preços para contratar gente comum e uma referência para pagar por magias.\n\n- **Contratado qualificado (Skilled):** a partir de 2 po por dia (mercenário, artesão, escriba)\n- **Contratado comum (Untrained):** 2 pp por dia (carregador, criado)\n- **Mensageiro:** 2 pc por milha\n- **Carruagem:** 3 pc por milha entre cidades; 1 pc dentro da cidade\n- **Passagem de navio:** 1 pp por milha\n- **Pedágio:** 1 pc\n\n**Pagar por magia:** não há tabela fixa. Uma magia comum de 1º ou 2º nível, como *curar ferimentos* (cure wounds), pode custar de 10 a 50 po numa cidade, mais os componentes caros. Para níveis maiores, é mais difícil achar quem faça, e a pessoa pode pedir um serviço em vez de ouro.",
+  "pdf": [
+   "160"
+  ],
+  "chaves": [
+   "contratar",
+   "hireling",
+   "serviços",
+   "mercenário preço",
+   "pagar por magia",
+   "spellcasting services",
+   "passagem de navio"
+  ],
+  "fonte": "PHB 2014"
+ }
+]

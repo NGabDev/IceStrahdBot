@@ -1,0 +1,972 @@
+[
+ {
+  "nome": "Ritmo de viagem (Travel Pace)",
+  "tipo": "Regra",
+  "texto": "O grupo viaja em ritmo rápido, normal ou lento. O rápido deixa menos atento; o lento permite ir furtivo.\n\n- **Rápido:** 400 pés (120 m) por minuto, 4 milhas (cerca de 6,4 km) por hora, 30 milhas (cerca de 48 km) por dia. −5 na Sabedoria (Percepção) passiva.\n- **Normal:** 300 pés (90 m) por minuto, 3 milhas (cerca de 4,8 km) por hora, 24 milhas (cerca de 39 km) por dia. Sem efeito.\n- **Lento:** 200 pés (60 m) por minuto, 2 milhas (cerca de 3,2 km) por hora, 18 milhas (cerca de 29 km) por dia. Pode usar furtividade.\n- O valor por dia conta 8 horas de viagem. Passar disso é marcha forçada.\n- **Terreno difícil:** metade da distância, por minuto, hora ou dia.\n- **Montado a galope:** por cerca de 1 hora, o dobro da distância do ritmo rápido.\n- **Carroça ou carruagem:** o grupo escolhe o ritmo normalmente.\n- **Barco ou navio:** vale a velocidade da embarcação, sem a penalidade do rápido nem o benefício do lento. Alguns navios podem viajar até 24 horas por dia.\n\n__Exemplo__\n6 horas em ritmo normal por estrada: 18 milhas. Por pântano (terreno difícil): 9 milhas.",
+  "pdf": [
+   "182",
+   "183"
+  ],
+  "chaves": [
+   "ritmo de viagem",
+   "travel pace",
+   "velocidade de viagem",
+   "quanto anda por dia",
+   "milhas por dia",
+   "ritmo lento",
+   "ritmo rápido",
+   "viajar a cavalo"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Marcha forçada (Forced March)",
+  "tipo": "Regra",
+  "texto": "Viajar mais de 8 horas no dia arrisca exaustão: no fim de cada hora extra, cada personagem faz um teste de resistência de Constituição.\n\n- **CD:** 10 + 1 por hora além das 8.\n- **Falha:** 1 nível de exaustão.\n- **Distância:** cada hora extra rende a distância por hora do ritmo escolhido.\n\n__Exemplo__\nViajando 10 horas: teste com CD 11 no fim da 9ª hora e outro com CD 12 no fim da 10ª.",
+  "pdf": [
+   "182"
+  ],
+  "chaves": [
+   "marcha forçada",
+   "forced march",
+   "viajar mais de 8 horas",
+   "exaustão por viagem",
+   "andar a noite toda"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Ordem de marcha (Marching Order)",
+  "tipo": "Regra",
+  "texto": "O grupo define quem vai na frente, no meio e atrás. Isso ajuda a decidir quem cai em armadilhas, quem percebe inimigos e quem está mais perto quando a luta começa.\n\n- Pode haver uma fileira da frente, uma ou mais do meio e uma de trás.\n- Com duas fileiras, elas são a da frente e a de trás. Com uma só, ela conta como frente.\n- Quem está na frente ou atrás precisa de espaço para andar lado a lado com a própria fileira. Em lugar apertado, a ordem muda, em geral passando alguém para o meio.\n- O Mestre pode decidir que só uma certa fileira tem chance de notar uma ameaça.\n- O grupo pode se dividir em grupos menores, cada um com sua velocidade e suas fileiras.",
+  "pdf": [
+   "183",
+   "184"
+  ],
+  "chaves": [
+   "ordem de marcha",
+   "marching order",
+   "quem vai na frente",
+   "fileira da frente",
+   "retaguarda",
+   "dividir o grupo"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Atividades durante a viagem (Activity While Traveling)",
+  "tipo": "Regra",
+  "texto": "Quem está atento usa a Sabedoria (Percepção) passiva para notar ameaças escondidas. Quem faz outra tarefa não ajuda o grupo a perceber perigo.\n\n- **Vigiar:** Percepção passiva, com −5 no ritmo rápido.\n- **Ir furtivo:** só em ritmo lento e fora de lugar aberto.\n- **Navegar (Navigate):** Sabedoria (Sobrevivência) quando o Mestre pedir, para o grupo não se perder.\n- **Desenhar mapa (Draw a Map):** sem teste; ajuda a retomar o caminho.\n- **Rastrear (Track):** Sabedoria (Sobrevivência) quando o Mestre pedir.\n- **Procurar comida e água (Forage):** Sabedoria (Sobrevivência) quando o Mestre pedir.\n- Outras tarefas dependem da permissão do Mestre.\n\n__Erros comuns__\n- Navegar ou rastrear e ainda somar a Percepção passiva à vigilância do grupo.",
+  "pdf": [
+   "183",
+   "184"
+  ],
+  "chaves": [
+   "atividades na viagem",
+   "navegar",
+   "rastrear",
+   "track",
+   "forage",
+   "procurar comida",
+   "desenhar mapa",
+   "vigiar na viagem",
+   "não se perder"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Escalar, nadar e rastejar (Climbing, Swimming, and Crawling)",
+  "tipo": "Regra",
+  "texto": "Cada pé (foot) escalado, nadado ou rastejado custa 1 pé extra de deslocamento, ou seja, o dobro.\n\n- **Em terreno difícil:** custa 2 pés extras, o triplo.\n- **Com deslocamento de escalada ou natação:** não paga o custo extra ao escalar ou nadar, respectivamente.\n- **Superfície escorregadia ou com poucos apoios:** o Mestre pode pedir Força (Atletismo).\n- **Água agitada:** avançar pode exigir Força (Atletismo).\n\n__Exemplo__\nCom 30 pés (9 m) de deslocamento, você escala 15 pés (4,5 m) no turno. Em terreno difícil, 10 pés (3 m).\n\n__Erros comuns__\n- Pedir teste em toda escalada: o livro só fala em teste nos casos difíceis, a critério do Mestre.",
+  "pdf": [
+   "183",
+   "192"
+  ],
+  "chaves": [
+   "escalar",
+   "nadar",
+   "rastejar",
+   "climbing",
+   "swimming",
+   "crawling",
+   "subir parede",
+   "custo de escalar",
+   "deslocamento de escalada"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Salto em distância (Long Jump)",
+  "tipo": "Regra",
+  "texto": "Com corrida, você salta até o seu **valor** de Força em pés. Parado, só metade.\n\n- **Corrida:** andar pelo menos 10 pés (3 m) logo antes do salto.\n- **Custo:** cada pé saltado gasta 1 pé de deslocamento.\n- **Obstáculo baixo** (altura de até 1/4 da distância do salto): o Mestre pode pedir Força (Atletismo) CD 10; na falha, você bate nele.\n- **Cair em terreno difícil:** Destreza (Acrobacia) CD 10; na falha, você fica caído.\n\n__Exemplo__\nForça 16: 16 pés (4,8 m) com corrida, 8 pés (2,4 m) parado. Com 30 pés (9 m) de deslocamento, os 10 da corrida mais os 16 do salto somam 26.\n\n__Erros comuns__\n- Usar o modificador de Força (+3) no lugar do valor (16).",
+  "pdf": [
+   "183"
+  ],
+  "chaves": [
+   "salto em distância",
+   "long jump",
+   "pular buraco",
+   "saltar",
+   "pulo",
+   "distância do pulo",
+   "pular com corrida"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Salto em altura (High Jump)",
+  "tipo": "Regra",
+  "texto": "Com corrida, você sobe 3 + modificador de Força, em pés (mínimo 0). Parado, só metade.\n\n- **Corrida:** andar pelo menos 10 pés (3 m) logo antes do salto.\n- **Custo:** cada pé saltado gasta 1 pé de deslocamento.\n- **Alcance dos braços:** você alcança a altura do salto + 1 vez e meia a sua altura.\n- O Mestre pode permitir Força (Atletismo) para subir mais que o normal.\n\nCorreção oficial: a impressão antiga não dizia o mínimo de 0.\n\n__Exemplo__\nForça 16 (+3): 6 pés (1,8 m) com corrida, 3 pés (0,9 m) parado. Um personagem de 6 pés (1,8 m) de altura que salta 6 pés alcança algo a 15 pés (4,5 m) do chão.",
+  "pdf": [
+   "183"
+  ],
+  "chaves": [
+   "salto em altura",
+   "high jump",
+   "pular alto",
+   "altura do pulo",
+   "alcançar no alto",
+   "agarrar a borda"
+  ],
+  "fonte": "PHB 2014 + errata"
+ },
+ {
+  "nome": "Queda (Falling)",
+  "tipo": "Regra",
+  "texto": "No fim da queda, a criatura sofre 1d6 de dano de concussão para cada 10 pés (3 m) caídos, até o máximo de 20d6.\n\n- Ela fica **caída** (prone), a não ser que evite o dano da queda.\n- O máximo de 20d6 corresponde a 200 pés (60 m).\n\n__Exemplo__\nCair 30 pés (9 m): 3d6 de concussão e caído.",
+  "pdf": [
+   "184"
+  ],
+  "chaves": [
+   "queda",
+   "falling",
+   "dano de queda",
+   "cair de altura",
+   "fall damage",
+   "caí do telhado",
+   "20d6"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Prender a respiração e sufocar (Suffocating)",
+  "tipo": "Regra",
+  "texto": "Você prende a respiração por 1 + modificador de Constituição, em **minutos** (mínimo de 30 segundos). Sem ar, ou engasgado, você ainda aguenta um número de **rodadas** igual ao modificador de Constituição (mínimo de 1).\n\n- Acabadas essas rodadas, no começo do seu próximo turno você cai a 0 PV e está morrendo.\n- Enquanto não voltar a respirar, não recupera PV nem pode ser estabilizado.\n\nCorreção oficial: a impressão antiga não citava quem está engasgado, nem dizia que a criatura sem ar não recupera PV nem é estabilizada.\n\n__Exemplo__\nConstituição 14 (+2): 3 minutos com a respiração presa e, depois, 2 rodadas para chegar ao ar.",
+  "pdf": [
+   "184"
+  ],
+  "chaves": [
+   "sufocar",
+   "suffocating",
+   "prender a respiração",
+   "afogar",
+   "drowning",
+   "ficar sem ar",
+   "debaixo d'água",
+   "hold breath"
+  ],
+  "fonte": "PHB 2014 + errata"
+ },
+ {
+  "nome": "Luz plena, penumbra e escuridão (Bright Light, Dim Light, and Darkness)",
+  "tipo": "Regra",
+  "texto": "A iluminação tem três níveis, e cada um muda o quanto se enxerga.\n\n- **Luz plena (bright light):** a maioria das criaturas vê normalmente. Vale até para dia nublado e para o raio indicado de tochas, lanternas e fogueiras.\n- **Penumbra (dim light):** cria área **levemente obscurecida**: desvantagem em Sabedoria (Percepção) que dependa da visão. É a borda da luz de uma tocha, o amanhecer, o anoitecer e talvez uma lua cheia muito brilhante.\n- **Escuridão (darkness):** cria área **muito obscurecida**: a visão fica bloqueada. É a noite ao ar livre (até na maioria das noites de luar), a masmorra sem luz e a escuridão mágica.\n\n__Erros comuns__\n- Dar desvantagem no ataque por causa da penumbra: a regra dela só cita testes de Percepção que dependam da visão.",
+  "pdf": [
+   "184"
+  ],
+  "chaves": [
+   "luz plena",
+   "penumbra",
+   "escuridão",
+   "bright light",
+   "dim light",
+   "darkness",
+   "iluminação",
+   "luz fraca",
+   "tocha",
+   "está escuro"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Área levemente e muito obscurecida (Lightly and Heavily Obscured)",
+  "tipo": "Regra",
+  "texto": "Área levemente obscurecida atrapalha a Percepção visual. Área muito obscurecida bloqueia a visão.\n\n- **Levemente obscurecida:** desvantagem em Sabedoria (Percepção) que dependa da visão. Exemplos: penumbra, neblina esparsa, folhagem moderada.\n- **Muito obscurecida:** quem tenta ver algo **naquela área** fica como se estivesse cego (blinded). Exemplos: escuridão, neblina densa, folhagem fechada.\n\nCorreção oficial: a impressão antiga dizia que cego era quem estava **dentro** da área muito obscurecida. Vale para quem tenta ver algo nela.\n\n__Exemplo__\nVocê está no escuro e olha para alguém ao lado de uma fogueira: enxerga normalmente. Essa pessoa, sem visão no escuro, é que não vê você.",
+  "pdf": [
+   "184"
+  ],
+  "chaves": [
+   "área obscurecida",
+   "lightly obscured",
+   "heavily obscured",
+   "neblina",
+   "névoa",
+   "fog",
+   "folhagem",
+   "não enxergo",
+   "cego no escuro"
+  ],
+  "fonte": "PHB 2014 + errata"
+ },
+ {
+  "nome": "Visão no escuro (Darkvision)",
+  "tipo": "Regra",
+  "texto": "Dentro do alcance indicado, você enxerga na **penumbra como se fosse luz plena** e na **escuridão como se fosse penumbra**.\n\n- A escuridão passa a ser só **levemente obscurecida** para você: ainda há desvantagem em Sabedoria (Percepção) que dependa da visão.\n- Na escuridão você não distingue cores, só tons de cinza.\n- O alcance vem da raça, da magia ou da criatura que dá o sentido.\n\n__Erros comuns__\n- Tratar a escuridão como luz plena: ela vira penumbra, com a desvantagem na Percepção visual.\n- Usar além do alcance: dali em diante vale a escuridão normal.",
+  "pdf": [
+   "184",
+   "186"
+  ],
+  "chaves": [
+   "visão no escuro",
+   "darkvision",
+   "enxergar no escuro",
+   "ver no escuro",
+   "infravisão",
+   "tons de cinza"
+  ],
+  "fonte": "PHB 2014 + errata"
+ },
+ {
+  "nome": "Percepção às cegas (Blindsight)",
+  "tipo": "Regra",
+  "texto": "A criatura percebe o que está ao redor sem depender da visão, dentro de um raio específico.\n\n- Costuma aparecer em criaturas sem olhos, como as gosmas, e nas que têm ecolocalização ou sentidos aguçados, como morcegos e dragões verdadeiros.\n- O raio está na descrição da criatura ou da característica. Fora dele, o sentido não funciona.",
+  "pdf": [
+   "184"
+  ],
+  "chaves": [
+   "percepção às cegas",
+   "blindsight",
+   "visão às cegas",
+   "ecolocalização",
+   "perceber sem ver",
+   "sentido cego"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Visão verdadeira (Truesight)",
+  "tipo": "Regra",
+  "texto": "Até o alcance indicado, a criatura enxerga o que é real, apesar de escuridão, invisibilidade e ilusão.\n\n- Vê na escuridão normal e na mágica.\n- Vê criaturas e objetos invisíveis.\n- Detecta ilusões visuais automaticamente e passa nos testes de resistência contra elas.\n- Percebe a forma original de um metamorfo ou de uma criatura transformada por magia.\n- Enxerga o Plano Etéreo (Ethereal Plane).",
+  "pdf": [
+   "186"
+  ],
+  "chaves": [
+   "visão verdadeira",
+   "truesight",
+   "visão da verdade",
+   "ver invisível",
+   "ver ilusão",
+   "plano etéreo",
+   "escuridão mágica"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Comida e fome (Food)",
+  "tipo": "Regra",
+  "texto": "Cada personagem precisa de 1 libra (cerca de 0,5 kg) de comida por dia. Sem comer além do limite, sofre exaustão.\n\n- **Limite sem comida:** 3 + modificador de Constituição, em dias (mínimo de 1).\n- **Depois do limite:** 1 nível de exaustão automático no fim de cada dia.\n- **Meia ração** (meia libra): conta como meio dia sem comida.\n- **Um dia normal de comida** zera a contagem.\n- A exaustão por fome ou sede só pode ser removida depois que o personagem comer e beber a quantidade completa.\n\n__Exemplo__\nConstituição 14 (+2): 5 dias sem comer. No fim do 6º dia, 1 nível de exaustão.",
+  "pdf": [
+   "186"
+  ],
+  "chaves": [
+   "comida",
+   "fome",
+   "food",
+   "ração",
+   "ficar sem comer",
+   "rations",
+   "starvation",
+   "exaustão por fome"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Água e sede (Water)",
+  "tipo": "Regra",
+  "texto": "Cada personagem precisa de 1 galão (cerca de 4 litros) de água por dia, ou 2 galões (cerca de 8 litros) no calor.\n\n- **Bebeu só metade:** teste de resistência de Constituição CD 15; na falha, 1 nível de exaustão no fim do dia.\n- **Bebeu menos que a metade:** 1 nível de exaustão automático no fim do dia.\n- **Já tinha exaustão:** nos dois casos, são 2 níveis em vez de 1.\n- A exaustão por fome ou sede só pode ser removida depois que o personagem comer e beber a quantidade completa.",
+  "pdf": [
+   "186"
+  ],
+  "chaves": [
+   "água",
+   "sede",
+   "water",
+   "ficar sem beber",
+   "desidratação",
+   "galão",
+   "exaustão por sede",
+   "calor"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Quebrar e manipular objetos do ambiente (Interacting with Objects)",
+  "tipo": "Regra",
+  "texto": "Você diz o que faz com o objeto e o Mestre descreve o resultado. Se algo dificulta, ele pode pedir um teste de Força, com a CD que definir.\n\n**Objetos que sofrem dano**\n- O Mestre define a CA e os PV do objeto, e pode dar resistência ou imunidade a certos ataques.\n- Objetos são imunes a dano de veneno e psíquico.\n- Sempre falham em testes de resistência de Força e Destreza, e são imunes a efeitos que peçam outros testes de resistência.\n- Com 0 PV, o objeto quebra.\n- Também dá para tentar quebrar com um teste de Força; a CD é do Mestre.\n\n__Exemplo__\nA alavanca está enferrujada: o Mestre pede um teste de Força para movê-la. Cortar uma corda com uma clava pode não funcionar bem, se o Mestre der resistência a ela.",
+  "pdf": [
+   "186"
+  ],
+  "chaves": [
+   "quebrar objeto",
+   "atacar objeto",
+   "break object",
+   "CA de objeto",
+   "PV de objeto",
+   "alavanca",
+   "destruir porta",
+   "dano em objeto"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Descanso curto (Short Rest)",
+  "tipo": "Regra",
+  "texto": "Pausa de pelo menos **1 hora**, sem nada mais cansativo que comer, beber, ler e cuidar de ferimentos. No fim, você pode gastar Dados de Vida (Hit Dice) para recuperar PV.\n\n- **Cada Dado de Vida:** role o dado + modificador de Constituição (mínimo de 0) e recupere esse total de PV.\n- Você decide se gasta outro depois de ver cada rolagem.\n- **Máximo de dados:** um por nível do personagem. O descanso longo devolve só parte dos gastos: até metade do seu total (mínimo de 1).\n- Características que dizem \"descanso curto ou longo\" também voltam aqui.\n\nCorreção oficial: a impressão antiga não dizia que o total de cada dado tem mínimo de 0.\n\n__Exemplo__\nGuerreiro (d10) com Constituição +2 gasta 1 Dado de Vida e tira 6: recupera 8 PV.\n\n__Erros comuns__\n- Achar que o descanso curto cura sozinho: a cura descrita aqui vem dos Dados de Vida gastos.",
+  "pdf": [
+   "187"
+  ],
+  "chaves": [
+   "descanso curto",
+   "short rest",
+   "dado de vida",
+   "hit dice",
+   "recuperar vida",
+   "descansar 1 hora",
+   "gastar dado de vida"
+  ],
+  "fonte": "PHB 2014 + errata"
+ },
+ {
+  "nome": "Descanso longo (Long Rest)",
+  "tipo": "Regra",
+  "texto": "Pausa de pelo menos **8 horas**: no mínimo 6 de sono e no máximo 2 de atividade leve (ler, conversar, comer, ficar de guarda). No fim, você recupera todos os PV.\n\n- **PV:** todos os perdidos.\n- **Dados de Vida:** recupera gastos até metade do seu total (mínimo de 1).\n- **Espaços de magia:** todos os gastos.\n- **Limite:** só um descanso longo a cada 24 horas.\n- **Requisito:** ter pelo menos 1 PV no começo.\n- **Interrupção:** pelo menos 1 hora de atividade intensa (andar, lutar, conjurar magias ou parecido) obriga a recomeçar o descanso.\n\nCorreção oficial: a impressão antiga não exigia as 6 horas de sono nem dizia o mínimo de 1 Dado de Vida.\n\n__Exemplo__\nNo nível 8, você recupera até 4 Dados de Vida gastos.\n\n__Erros comuns__\n- Recuperar todos os Dados de Vida: é só até metade do total.",
+  "pdf": [
+   "187",
+   "202"
+  ],
+  "chaves": [
+   "descanso longo",
+   "long rest",
+   "dormir",
+   "acampar",
+   "recuperar magias",
+   "turno de guarda",
+   "descanso interrompido",
+   "8 horas",
+   "dormir a noite"
+  ],
+  "fonte": "PHB 2014 + errata"
+ },
+ {
+  "nome": "Atividades entre aventuras (Downtime Activities)",
+  "tipo": "Regra",
+  "texto": "Entre aventuras, o personagem pode criar itens, trabalhar, se recuperar, pesquisar ou treinar.\n\n- Um dia só conta com pelo menos **8 horas** dedicadas à atividade.\n- Os dias não precisam ser seguidos.\n- Você pode continuar a mesma atividade por mais tempo ou trocar por outra.\n- Outras atividades são possíveis: combine com o Mestre.\n- Você também paga o seu estilo de vida (lifestyle) no período. Ele pode mudar a forma como as pessoas reagem a você.\n\n**Opções do livro:** fabricar (crafting), praticar uma profissão (practicing a profession), recuperar-se (recuperating), pesquisar (researching) e treinar (training).",
+  "pdf": [
+   "187",
+   "188"
+  ],
+  "chaves": [
+   "atividades entre aventuras",
+   "downtime",
+   "tempo livre",
+   "between adventures",
+   "estilo de vida",
+   "lifestyle",
+   "dias livres"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Fabricar itens (Crafting)",
+  "tipo": "Regra",
+  "texto": "Você fabrica objetos **não mágicos**, com progresso de 5 po por dia, gastando em material metade do preço de mercado.\n\n- **Precisa de:** proficiência com as ferramentas ligadas ao objeto; talvez também materiais especiais ou um local, como uma forja.\n- **Itens baratos:** num dia, um ou mais itens que somem até 5 po.\n- **Itens caros:** 5 po de progresso por dia até chegar ao preço.\n- **Em grupo:** cada ajudante proficiente, no mesmo lugar, soma 5 po por dia.\n- **Estilo de vida enquanto fabrica:** modesto sem pagar 1 po por dia, ou confortável pela metade do custo.\n\n__Exemplo__\nArmadura de placas (1.500 po): 300 dias sozinho, ou 100 dias com três pessoas proficientes. O material custa 750 po.",
+  "pdf": [
+   "188"
+  ],
+  "chaves": [
+   "fabricar",
+   "crafting",
+   "criar item",
+   "fazer armadura",
+   "forjar",
+   "craft",
+   "ferramentas de artesão",
+   "construir arma"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Praticar uma profissão (Practicing a Profession)",
+  "tipo": "Regra",
+  "texto": "Trabalhar entre aventuras paga o seu estilo de vida enquanto você continuar na profissão.\n\n- **Trabalho comum:** estilo de vida modesto, sem pagar 1 po por dia.\n- **Membro de organização que dá emprego** (como templo ou guilda de ladrões): estilo confortável.\n- **Proficiente em Atuação (Performance), usando a perícia no período:** estilo rico (wealthy).",
+  "pdf": [
+   "188"
+  ],
+  "chaves": [
+   "profissão",
+   "trabalhar",
+   "practicing a profession",
+   "emprego",
+   "ganhar dinheiro",
+   "tocar na taverna",
+   "trabalho entre aventuras"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Recuperar-se de ferimento, doença ou veneno (Recuperating)",
+  "tipo": "Regra",
+  "texto": "Depois de **3 dias** de recuperação entre aventuras, faça um teste de resistência de Constituição **CD 15**.\n\nNo sucesso, escolha um resultado:\n- acaba um efeito que impede você de recuperar PV; ou\n- por 24 horas, vantagem nos testes de resistência contra **uma** doença ou **um** veneno que afeta você agora.",
+  "pdf": [
+   "188"
+  ],
+  "chaves": [
+   "recuperar-se",
+   "recuperating",
+   "curar doença",
+   "convalescença",
+   "veneno entre aventuras",
+   "doença",
+   "tratar ferimento"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Pesquisar (Researching)",
+  "tipo": "Regra",
+  "texto": "Você usa o tempo entre aventuras para buscar uma informação em livros ou com pessoas. Custa **1 po por dia**, além do estilo de vida.\n\n- O Mestre decide se a informação existe, quantos dias leva e se há restrições (uma pessoa, livro ou lugar específico).\n- Ele pode pedir testes, como Inteligência (Investigação) para achar pistas ou Carisma (Persuasão) para conseguir ajuda.\n- Cumpridas as condições, você descobre a informação, se ela estiver disponível.",
+  "pdf": [
+   "188"
+  ],
+  "chaves": [
+   "pesquisar",
+   "researching",
+   "pesquisa",
+   "biblioteca",
+   "buscar informação",
+   "rumores",
+   "investigar entre aventuras"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Treinar idioma ou ferramenta (Training)",
+  "tipo": "Regra",
+  "texto": "Com um instrutor, você aprende um idioma novo ou ganha proficiência com um conjunto de ferramentas em **250 dias**, a **1 po por dia** (250 po no total).\n\n- Primeiro é preciso achar um instrutor disposto. O Mestre define quanto tempo isso leva e se há testes.\n- O Mestre pode permitir outros tipos de treino.\n- Cada dia precisa de pelo menos 8 horas, e os dias não precisam ser seguidos.",
+  "pdf": [
+   "188"
+  ],
+  "chaves": [
+   "treinar",
+   "training",
+   "aprender idioma",
+   "aprender língua",
+   "proficiência em ferramenta",
+   "instrutor",
+   "250 dias"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Nível da magia (Spell Level)",
+  "tipo": "Regra",
+  "texto": "Toda magia tem nível de 0 a 9. O nível 0 é o truque; o 9 é o mais poderoso.\n\n- Nível da magia e nível do personagem são coisas diferentes.\n- Em geral, só um personagem de nível 17 ou mais conjura magias de 9º nível.\n\n__Erros comuns__\n- Achar que um personagem de nível 3 conjura magias de 3º nível: veja a tabela de espaços da sua classe. O mago de nível 3, por exemplo, tem espaços de 1º e 2º nível.",
+  "pdf": [
+   "202"
+  ],
+  "chaves": [
+   "nível da magia",
+   "spell level",
+   "nível de magia",
+   "círculo de magia",
+   "magia de 9º nível",
+   "que magia posso usar"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Espaços de magia (Spell Slots)",
+  "tipo": "Regra",
+  "texto": "O espaço de magia é o que você gasta para conjurar uma magia de 1º nível ou mais. A tabela da sua classe diz quantos você tem.\n\n- Gaste um espaço do nível da magia **ou maior**.\n- Um espaço menor que o nível da magia não serve.\n- **Recarga:** o descanso longo devolve todos.\n- **Bruxo:** usa a Magia de Pacto (Pact Magic), com tabela própria; os espaços voltam no descanso curto ou longo.\n- **Sem gastar espaço:** truques, rituais e certas características que dizem isso.\n\n__Exemplo__\nMago de nível 3: quatro espaços de 1º nível e dois de 2º. Ao conjurar *mísseis mágicos* com um espaço de 1º, sobram três de 1º.\n\n__Erros comuns__\n- Achar que cada magia preparada só pode ser usada uma vez: você pode repeti-la enquanto tiver espaços.",
+  "pdf": [
+   "202",
+   "108"
+  ],
+  "chaves": [
+   "espaço de magia",
+   "spell slot",
+   "slots",
+   "espaços",
+   "quantas magias por dia",
+   "recuperar espaços",
+   "slot de magia",
+   "pact magic"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Magias conhecidas e preparadas (Known and Prepared Spells)",
+  "tipo": "Regra",
+  "texto": "Para conjurar, a magia precisa estar entre as que você **conhece** ou as que **preparou**, conforme a classe. A outra opção é ter acesso a ela por um item mágico.\n\n- **Conhecidas** (lista limitada, sempre disponível): bardo, patrulheiro, feiticeiro, bruxo.\n- **Preparadas** (você monta a lista): clérigo, druida, paladino, mago.\n- A quantidade depende do nível do personagem. A descrição da classe diz como calcular e quando trocar.\n- Preparar ou conhecer uma magia não gasta espaço: o espaço é gasto ao conjurar.\n- Truques não precisam ser preparados.",
+  "pdf": [
+   "202",
+   "54",
+   "59",
+   "67",
+   "85",
+   "92",
+   "102",
+   "108",
+   "115"
+  ],
+  "chaves": [
+   "magias conhecidas",
+   "magias preparadas",
+   "preparar magia",
+   "known spells",
+   "prepared spells",
+   "trocar magias",
+   "lista de magias"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Conjurar em nível superior (Casting a Spell at a Higher Level)",
+  "tipo": "Regra",
+  "texto": "Ao gastar um espaço maior que o nível da magia, ela conta como sendo do nível do espaço nessa conjuração.\n\n- Algumas magias ficam mais fortes; a descrição diz como.\n- Se a descrição não disser nada, o efeito é o mesmo, mas a magia ainda conta como do nível maior.\n- Versão ritual não gasta espaço, então não pode ser conjurada em nível superior.\n\n__Exemplo__\n*Mísseis mágicos* (1º nível) com um espaço de 2º nível conta como magia de 2º nível.",
+  "pdf": [
+   "202",
+   "203"
+  ],
+  "chaves": [
+   "nível superior",
+   "higher level",
+   "upcast",
+   "conjurar com espaço maior",
+   "at higher levels",
+   "aumentar magia",
+   "magia mais forte"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Truques (Cantrips)",
+  "tipo": "Regra",
+  "texto": "Truque é uma magia de nível 0: pode ser conjurado à vontade, sem gastar espaço de magia e sem preparar antes.\n\n- Continua sendo magia: segue tempo de conjuração, alcance, componentes, duração e concentração da descrição.\n- Um truque com tempo de 1 ação é a única magia que pode acompanhar uma magia de ação bônus no mesmo turno.\n- Se o truque fica mais forte em níveis altos, conta o **nível total do personagem**, não o de uma classe.\n\n__Erros comuns__\n- Limitar truques por dia: não há limite.\n- Ignorar os componentes por ser truque.",
+  "pdf": [
+   "202",
+   "203"
+  ],
+  "chaves": [
+   "truque",
+   "cantrip",
+   "magia de nível 0",
+   "truques por dia",
+   "à vontade",
+   "at will",
+   "cantrips"
+  ],
+  "fonte": "PHB 2014 + errata"
+ },
+ {
+  "nome": "Rituais (Rituals)",
+  "tipo": "Regra",
+  "texto": "Uma magia com a marca **ritual** pode ser conjurada sem gastar espaço, levando **10 minutos a mais** que o normal.\n\n- Você precisa de uma característica que permita conjurar rituais. Entre as classes com ela: bardo, clérigo, druida e mago.\n- A magia precisa estar preparada ou entre as conhecidas, salvo se a característica disser outra coisa.\n- **Mago:** basta a magia estar no grimório; não precisa preparar.\n- Não pode ser conjurada em nível superior.\n- Como a conjuração é longa, você usa a ação a cada turno e mantém concentração até terminar.\n- A mesma magia também pode ser conjurada do jeito normal, gastando espaço.\n\n__Exemplo__\nUma magia ritual de 1 ação leva 10 minutos e 1 ação na versão ritual.\n\n__Erros comuns__\n- Achar que todo conjurador faz rituais.",
+  "pdf": [
+   "202",
+   "203",
+   "54",
+   "59",
+   "67",
+   "115"
+  ],
+  "chaves": [
+   "ritual",
+   "rituais",
+   "ritual casting",
+   "10 minutos",
+   "sem gastar espaço",
+   "conjurar como ritual",
+   "magia ritual"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Conjurar usando armadura (Casting in Armor)",
+  "tipo": "Regra",
+  "texto": "Você só conjura magias se tiver **proficiência** com a armadura que está usando.\n\n- Sem a proficiência, não conjura nenhuma magia, nem truque.\n- Além disso, sem proficiência você tem desvantagem em testes de atributo, testes de resistência e jogadas de ataque que usem Força ou Destreza.\n- Com a proficiência, a armadura não impede a conjuração.\n\n__Exemplo__\nUm mago sem proficiência com armaduras que veste uma cota de malha não conjura até tirá-la.",
+  "pdf": [
+   "202",
+   "145"
+  ],
+  "chaves": [
+   "conjurar de armadura",
+   "casting in armor",
+   "magia com armadura",
+   "mago de armadura",
+   "proficiência em armadura",
+   "armadura e magia"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Tempo de conjuração (Casting Time)",
+  "tipo": "Regra",
+  "texto": "A maioria das magias leva 1 ação. Outras usam ação bônus, reação, minutos ou horas; a descrição da magia diz.\n\n- **Ação bônus:** tem uma regra própria que limita as outras magias do turno.\n- **Reação:** só em resposta ao evento que a magia descreve.\n- **Mais longa que 1 ação ou reação** (inclui rituais): em cada turno você gasta a ação conjurando e mantém concentração.\n- **Se a concentração quebrar no meio:** a magia falha, mas o espaço não é gasto. Para tentar de novo, recomece do zero.\n\n__Exemplo__\nUma magia de 1 minuto ocupa a sua ação por 10 rodadas seguidas (cada rodada dura 6 segundos).",
+  "pdf": [
+   "203",
+   "182"
+  ],
+  "chaves": [
+   "tempo de conjuração",
+   "casting time",
+   "quanto demora a magia",
+   "magia de 1 minuto",
+   "magia de reação",
+   "conjuração longa",
+   "reaction spell"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Magia de ação bônus e outra magia no turno (Bonus Action Spells)",
+  "tipo": "Regra",
+  "texto": "Se você conjura uma magia com ação bônus, a única outra magia que pode conjurar nesse turno é um **truque com tempo de 1 ação**.\n\n- Você precisa ainda ter a ação bônus do turno.\n- A ordem não importa: o limite vale para o turno inteiro.\n- Vale também quando a magia de ação bônus é um truque.\n- O limite fala de **magias**: atacar com arma e outras ações continuam permitidos.\n\n__Exemplo__\n*Palavra curativa* (ação bônus) + *chama sagrada* (truque de 1 ação): pode. *Palavra curativa* + *curar ferimentos* (1 ação, 1º nível): não pode no mesmo turno.\n\n__Erros comuns__\n- Conjurar uma magia de reação no mesmo turno em que usou magia de ação bônus: também é outra magia, então não pode.\n- Achar que a regra proíbe duas magias em qualquer turno: ela só existe quando há magia de ação bônus.",
+  "pdf": [
+   "203"
+  ],
+  "chaves": [
+   "magia de ação bônus",
+   "bonus action spell",
+   "duas magias no turno",
+   "magia e truque",
+   "healing word",
+   "palavra curativa",
+   "duas magias no mesmo turno"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Alcance da magia (Range)",
+  "tipo": "Regra",
+  "texto": "O alvo precisa estar dentro do alcance no momento de conjurar. O alvo pode ser uma criatura ou o ponto onde o efeito começa.\n\n- **Em pés:** distância máxima até o alvo ou ponto.\n- **Toque (touch):** o alvo é o que você toca. Em geral é uma criatura, que pode ser você; algumas magias pedem um objeto.\n- **Pessoal (self):** afeta só você, ou o efeito sai de você, como em certos cones e linhas.\n- Depois de conjurada, o efeito não fica limitado ao alcance, salvo se a descrição disser.\n\n__Exemplo__\n*Bola de fogo*: o alcance é medido até o ponto da explosão. As chamas podem ir além dele.\n\n__Erros comuns__\n- Encerrar uma magia só porque o alvo saiu do alcance depois da conjuração.",
+  "pdf": [
+   "203",
+   "204",
+   "256"
+  ],
+  "chaves": [
+   "alcance da magia",
+   "spell range",
+   "toque",
+   "touch",
+   "pessoal",
+   "self",
+   "distância da magia",
+   "fora do alcance"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Componentes verbais, somáticos e materiais (Components: V, S, M)",
+  "tipo": "Regra",
+  "texto": "Se você não pode fornecer **todos** os componentes da magia, não consegue conjurá-la.\n\n- **Verbal (V):** palavras em voz, com som e tom certos. Amordaçado ou em área de silêncio, não dá.\n- **Somático (S):** gestos com pelo menos uma mão livre.\n- **Material (M):** os objetos entre parênteses na descrição. Você precisa de uma mão livre para pegá-los ou para segurar o foco; pode ser a mesma dos gestos.\n- **Bolsa de componentes ou foco:** substitui os materiais **sem** preço.\n- **Material com preço:** você precisa ter exatamente aquele item.\n- **Material consumido:** é preciso um novo a cada conjuração.\n\nCorreção oficial: a impressão antiga só citava a mão livre para pegar os componentes; segurar o foco foi acrescentado.\n\n__Erros comuns__\n- Usar o foco no lugar de um item com preço indicado.\n- Achar que todo material é gasto: só quando a magia diz que o consome.",
+  "pdf": [
+   "204"
+  ],
+  "chaves": [
+   "componentes",
+   "components",
+   "verbal",
+   "somático",
+   "material",
+   "mão livre",
+   "V S M",
+   "silêncio",
+   "amordaçado",
+   "componente com custo"
+  ],
+  "fonte": "PHB 2014 + errata"
+ },
+ {
+  "nome": "Foco de conjuração e bolsa de componentes (Spellcasting Focus and Component Pouch)",
+  "tipo": "Regra",
+  "texto": "O foco ou a bolsa de componentes substitui os materiais da magia que **não têm preço** indicado.\n\n- **Bolsa de componentes:** guarda os materiais comuns das suas magias.\n- **Foco:** depende da classe, como foco arcano, foco druídico ou símbolo sagrado. A descrição da classe diz qual você pode usar.\n- **Símbolo sagrado:** serve na mão, usado à vista no corpo ou no escudo.\n- **Material com preço:** nem foco nem bolsa servem; é preciso ter o item.\n- **Mão:** você precisa de uma mão livre para pegar o material ou para segurar o foco. Pode ser a mesma mão dos gestos (S).\n\nCorreção oficial: a impressão antiga não citava segurar o foco.\n\n__Exemplo__\nUma magia que pede um diamante de 300 po exige o diamante, mesmo com foco na mão.",
+  "pdf": [
+   "204",
+   "152"
+  ],
+  "chaves": [
+   "foco",
+   "foco arcano",
+   "spellcasting focus",
+   "component pouch",
+   "bolsa de componentes",
+   "símbolo sagrado",
+   "foco druídico",
+   "holy symbol"
+  ],
+  "fonte": "PHB 2014 + errata"
+ },
+ {
+  "nome": "Duração da magia (Duration)",
+  "tipo": "Regra",
+  "texto": "A duração diz quanto tempo a magia continua: rodadas, minutos, horas ou até anos. Algumas duram até serem dissipadas ou destruídas.\n\n- **Instantânea (instantaneous):** a mágica existe só por um instante. O resultado fica e não pode ser dissipado.\n- **Concentração:** se a duração cita concentração, a magia acaba quando você a perde. O tempo indicado é o máximo.\n\n__Exemplo__\nUma cura instantânea não pode ser desfeita dissipando a magia: os PV já voltaram.",
+  "pdf": [
+   "204"
+  ],
+  "chaves": [
+   "duração",
+   "duration",
+   "instantânea",
+   "instantaneous",
+   "até ser dissipada",
+   "quanto dura a magia",
+   "dissipar"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Concentração (Concentration)",
+  "tipo": "Regra",
+  "texto": "Algumas magias só continuam enquanto você se concentra. Só dá para se concentrar em **uma** magia por vez.\n\n**O que quebra**\n- Conjurar outra magia que exige concentração.\n- **Sofrer dano:** teste de resistência de Constituição, CD 10 ou metade do dano, o que for **maior**. Um teste para cada fonte de dano.\n- Ficar incapacitado ou morrer.\n- O Mestre pode pedir teste de Constituição CD 10 por algo do ambiente, como uma onda batendo em você.\n\n**O que não quebra**\n- Mover-se, atacar e outras atividades normais.\n- Conjurar magias que não exigem concentração.\n\nVocê pode encerrar a concentração quando quiser, sem gastar ação.\n\n__Exemplo__\nSofreu 14 de dano: metade é 7, então CD 10. Sofreu 30: CD 15. Uma flecha e um sopro de dragão: dois testes.\n\n__Erros comuns__\n- Somar o dano de fontes diferentes em um só teste.\n- Achar que a primeira magia continua ao conjurar outra de concentração.",
+  "pdf": [
+   "204",
+   "205"
+  ],
+  "chaves": [
+   "concentração",
+   "concentration",
+   "perder concentração",
+   "teste de concentração",
+   "CD de concentração",
+   "duas magias de concentração",
+   "quebrar concentração",
+   "tomei dano concentrando"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Alvos da magia (Targets)",
+  "tipo": "Regra",
+  "texto": "A descrição diz se a magia escolhe criaturas, objetos ou um ponto de origem para uma área.\n\n- **Você como alvo:** se a magia pede \"uma criatura à sua escolha\", pode ser você, a não ser que ela precise ser hostil ou outra criatura.\n- **Você na própria área:** se estiver na área da sua magia, pode ser alvo dela.\n- **O alvo percebe?** Efeito visível, como um raio, é óbvio. Efeito sutil, como tentar ler pensamentos, em geral passa despercebido, salvo se a magia disser outra coisa.",
+  "pdf": [
+   "205"
+  ],
+  "chaves": [
+   "alvo da magia",
+   "targets",
+   "targeting yourself",
+   "mirar em mim",
+   "escolher alvo",
+   "o alvo percebe a magia",
+   "criatura à sua escolha"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Caminho livre até o alvo e linha de efeito (Clear Path to the Target)",
+  "tipo": "Regra",
+  "texto": "Para escolher um alvo, você precisa de um caminho livre até ele: ele não pode estar atrás de **cobertura total**.\n\n- **Área num ponto que você não vê, com obstáculo no meio:** o ponto de origem surge do seu lado do obstáculo.\n- **Dentro da área:** o efeito sai em linha reta do ponto de origem. Um lugar sem nenhuma linha reta livre até a origem fica fora da área.\n- Só cobertura total bloqueia essas linhas.\n\n__Exemplo__\nVocê mira uma área atrás de uma parede que não deixa ver o outro lado: ela começa do seu lado da parede.\n\n__Erros comuns__\n- Achar que qualquer cobertura protege da área: para ficar fora dela, a cobertura precisa ser total.",
+  "pdf": [
+   "205"
+  ],
+  "chaves": [
+   "linha de efeito",
+   "clear path",
+   "line of effect",
+   "atrás da parede",
+   "cobertura total",
+   "magia através da parede",
+   "caminho livre"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Áreas de efeito (Areas of Effect)",
+  "tipo": "Regra",
+  "texto": "Há cinco formas. Todas partem de um **ponto de origem**, e o efeito se espalha em linha reta a partir dele.\n\n- **Cone (cone):** sai na direção que você escolhe. Em cada ponto, a largura é igual à distância até a origem. A medida é o comprimento máximo.\n- **Cubo (cube):** a origem fica em qualquer ponto de uma das faces. A medida é o lado.\n- **Cilindro (cylinder):** a origem é o centro de um círculo, no chão ou na altura do efeito. Tem raio e altura.\n- **Linha (line):** reta, com comprimento e largura.\n- **Esfera (sphere):** cresce da origem para todos os lados. A medida é o raio.\n\n**A origem faz parte da área?**\n- Esfera e cilindro: sim.\n- Cone, cubo e linha: não, a não ser que você queira.\n\n__Exemplo__\nNum cone de 15 pés (4,5 m), a largura é de 5 pés (1,5 m) a 5 pés de você e de 15 pés no final.\n\n__Erros comuns__\n- Confundir raio com diâmetro: uma esfera de 20 pés (6 m) de raio tem 40 pés (12 m) de ponta a ponta.",
+  "pdf": [
+   "205",
+   "206"
+  ],
+  "chaves": [
+   "área de efeito",
+   "area of effect",
+   "cone",
+   "cubo",
+   "cilindro",
+   "linha",
+   "esfera",
+   "raio da magia",
+   "AoE",
+   "ponto de origem"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "CD das suas magias (Spell Save DC)",
+  "tipo": "Regra",
+  "texto": "CD = **8 + modificador do atributo de conjuração + bônus de proficiência** + modificadores especiais.\n\n- A magia diz qual atributo o alvo usa no teste de resistência e o que acontece no sucesso e na falha.\n- Quem rola é o alvo, não o conjurador.\n- O atributo de conjuração depende da classe.\n\n__Exemplo__\nSabedoria 16 (+3) e proficiência +2: CD 13.",
+  "pdf": [
+   "206"
+  ],
+  "chaves": [
+   "CD de magia",
+   "spell save DC",
+   "teste de resistência contra magia",
+   "CD do conjurador",
+   "calcular CD",
+   "saving throw",
+   "8 + proficiência"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Ataque mágico (Spell Attack)",
+  "tipo": "Regra",
+  "texto": "Bônus de ataque mágico = **modificador do atributo de conjuração + bônus de proficiência**.\n\n- Só role ataque se a magia pedir.\n- A maioria é ataque à distância: há desvantagem se uma criatura hostil a até 5 pés (1,5 m) puder ver você e não estiver incapacitada.\n\n__Exemplo__\nCarisma 16 (+3) e proficiência +2: +5 no d20.\n\n__Erros comuns__\n- Somar 8: o 8 entra só na CD, não no ataque.",
+  "pdf": [
+   "206"
+  ],
+  "chaves": [
+   "ataque mágico",
+   "spell attack",
+   "bônus de ataque de magia",
+   "acertar com magia",
+   "rolar ataque de magia",
+   "spell attack modifier"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Combinar efeitos mágicos (Combining Magical Effects)",
+  "tipo": "Regra",
+  "texto": "Magias **diferentes** somam seus efeitos enquanto durarem juntas. A **mesma** magia conjurada mais de uma vez não soma.\n\n- Mesma magia repetida: vale só o efeito mais potente enquanto as durações coincidirem.\n- Se forem iguais em potência, vale o **mais recente**.\n\nCorreção oficial: a impressão antiga só falava do mais potente, sem dizer o que fazer no empate.\n\n__Exemplo__\nDois clérigos conjuram *bênção* no mesmo aliado: ele rola um dado de bônus só, não dois.",
+  "pdf": [
+   "206"
+  ],
+  "chaves": [
+   "combinar magias",
+   "combining magical effects",
+   "acumular magia",
+   "stack",
+   "mesma magia duas vezes",
+   "somar efeitos",
+   "duas bênçãos"
+  ],
+  "fonte": "PHB 2014 + errata"
+ },
+ {
+  "nome": "Escolas de magia (Schools of Magic)",
+  "tipo": "Regra",
+  "texto": "Cada magia pertence a uma de oito escolas. A escola sozinha não tem regra própria, mas outras regras podem citá-la.\n\n- **Abjuração (abjuration):** proteção, barreiras, anular efeitos, banir.\n- **Conjuração (conjuration):** transportar, invocar, teleportar, criar do nada.\n- **Adivinhação (divination):** revelar informações.\n- **Encantamento (enchantment):** influenciar ou controlar mentes.\n- **Evocação (evocation):** energia, como fogo e raio, e também cura.\n- **Ilusão (illusion):** enganar sentidos ou mente.\n- **Necromancia (necromancy):** energias da vida e da morte.\n- **Transmutação (transmutation):** mudar propriedades de criatura, objeto ou ambiente.",
+  "pdf": [
+   "204"
+  ],
+  "chaves": [
+   "escolas de magia",
+   "schools of magic",
+   "abjuração",
+   "evocação",
+   "necromancia",
+   "ilusão",
+   "transmutação",
+   "adivinhação",
+   "encantamento",
+   "conjuração"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Subir de nível (Gaining a Level)",
+  "tipo": "Regra",
+  "texto": "Ao chegar ao XP necessário, você sobe de nível: ganha 1 Dado de Vida, mais PV máximos e o que a tabela da sua classe indicar.\n\n- **PV máximos:** role o Dado de Vida + modificador de Constituição, **ou** use o valor fixo da classe + modificador de Constituição. O ganho é de no mínimo 1 PV.\n- **Constituição subiu e o modificador aumentou 1:** +1 PV máximo por nível que você já tem.\n- **Aumento de atributo**, quando a classe der: +2 em um atributo ou +1 em dois, até o máximo de 20.\n- **Bônus de proficiência:** aumenta em certos níveis.\n\nCorreção oficial: a impressão antiga não dizia o mínimo de 1 PV.\n\n__Exemplo__\nNo nível 8, um guerreiro aumenta a Constituição de 17 para 18 (+3 para +4): os PV máximos sobem mais 8.\n\n__Erros comuns__\n- Esquecer os PV dos níveis anteriores quando o modificador de Constituição aumenta.",
+  "pdf": [
+   "16"
+  ],
+  "chaves": [
+   "subir de nível",
+   "level up",
+   "passar de nível",
+   "PV ao subir",
+   "gaining a level",
+   "aumento de atributo",
+   "hit points level up",
+   "evoluir"
+  ],
+  "fonte": "PHB 2014 + errata"
+ },
+ {
+  "nome": "Tabela de XP e bônus de proficiência (Character Advancement)",
+  "tipo": "Regra",
+  "texto": "XP **total** para cada nível e o bônus de proficiência:\n\n- **Nível 1:** 0 XP, +2\n- **Nível 2:** 300 XP, +2\n- **Nível 3:** 900 XP, +2\n- **Nível 4:** 2.700 XP, +2\n- **Nível 5:** 6.500 XP, +3\n- **Nível 6:** 14.000 XP, +3\n- **Nível 7:** 23.000 XP, +3\n- **Nível 8:** 34.000 XP, +3\n- **Nível 9:** 48.000 XP, +4\n- **Nível 10:** 64.000 XP, +4\n- **Nível 11:** 85.000 XP, +4\n- **Nível 12:** 100.000 XP, +4\n- **Nível 13:** 120.000 XP, +5\n- **Nível 14:** 140.000 XP, +5\n- **Nível 15:** 165.000 XP, +5\n- **Nível 16:** 195.000 XP, +5\n- **Nível 17:** 225.000 XP, +6\n- **Nível 18:** 265.000 XP, +6\n- **Nível 19:** 305.000 XP, +6\n- **Nível 20:** 355.000 XP, +6\n\n__Exemplo__\nCom 1.000 XP você está no nível 3 e faltam 1.700 para o nível 4 (2.700).\n\n__Erros comuns__\n- Zerar o XP ao subir de nível: os valores são o total acumulado.",
+  "pdf": [
+   "16"
+  ],
+  "chaves": [
+   "XP",
+   "experiência",
+   "tabela de XP",
+   "experience points",
+   "quanto XP falta",
+   "bônus de proficiência",
+   "proficiency bonus",
+   "character advancement"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Multiclasse: regras gerais (Multiclassing)",
+  "tipo": "Regra",
+  "texto": "**Regra opcional: depende do Mestre.** Ao subir de nível, você pode pegar um nível em outra classe. O nível do personagem é a soma de todas.\n\n**Atributos mínimos, na classe atual E na nova**\n- Bárbaro: Força 13\n- Bardo, Feiticeiro, Bruxo: Carisma 13\n- Clérigo, Druida: Sabedoria 13\n- Guerreiro: Força 13 ou Destreza 13\n- Ladino: Destreza 13\n- Mago: Inteligência 13\n- Monge, Patrulheiro: Destreza 13 e Sabedoria 13\n- Paladino: Força 13 e Carisma 13\n\n**Como funciona**\n- **XP e bônus de proficiência:** pelo nível total.\n- **PV:** o valor de 1º nível da classe só vale para personagem de nível 1; na classe nova, use a regra dos níveis seguintes.\n- **Dados de Vida:** somam-se; tipos diferentes são contados à parte.\n- **Ataque Extra (Extra Attack)** de duas classes não soma.\n- **Defesa sem Armadura (Unarmored Defense):** quem já tem não ganha de novo.\n- **Canalizar Divindade (Channel Divinity)** de duas classes soma as opções de efeito, não os usos.\n\n__Exemplo__\nGuerreiro 3/Ladino 2 é personagem de nível 5: proficiência +3.",
+  "pdf": [
+   "164",
+   "165"
+  ],
+  "chaves": [
+   "multiclasse",
+   "multiclassing",
+   "multiclass",
+   "duas classes",
+   "pré-requisito de multiclasse",
+   "pegar outra classe",
+   "atributo mínimo"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Multiclasse: proficiências ganhas (Multiclassing Proficiencies)",
+  "tipo": "Regra",
+  "texto": "**Regra opcional: depende do Mestre.** Ao entrar numa classe nova, você ganha só parte das proficiências iniciais dela.\n\n- **Bárbaro:** escudos, armas simples e marciais\n- **Bardo:** armadura leve, uma perícia e um instrumento musical à escolha\n- **Clérigo:** armaduras leves e médias, escudos\n- **Druida:** armaduras leves e médias, escudos (druidas não usam armadura nem escudo de metal)\n- **Guerreiro:** armaduras leves e médias, escudos, armas simples e marciais\n- **Monge:** armas simples, espadas curtas\n- **Paladino:** armaduras leves e médias, escudos, armas simples e marciais\n- **Patrulheiro:** armaduras leves e médias, escudos, armas simples e marciais, uma perícia da lista da classe\n- **Ladino:** armadura leve, uma perícia da lista da classe, ferramentas de ladrão\n- **Bruxo:** armadura leve, armas simples\n- **Feiticeiro e Mago:** nenhuma\n\n__Erros comuns__\n- Ganhar armadura pesada ou testes de resistência da classe nova: não estão na lista.",
+  "pdf": [
+   "165"
+  ],
+  "chaves": [
+   "proficiências de multiclasse",
+   "multiclassing proficiencies",
+   "armadura na multiclasse",
+   "ganhar proficiência",
+   "perícia multiclasse"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Multiclasse: magias e espaços (Multiclass Spellcasting)",
+  "tipo": "Regra",
+  "texto": "**Regra opcional: depende do Mestre.** Com a característica Conjuração (Spellcasting) em mais de uma classe, some os níveis para achar os espaços. As magias conhecidas e preparadas são vistas em cada classe em separado.\n\n**Some**\n- todos os níveis de bardo, clérigo, druida, feiticeiro e mago;\n- metade dos níveis de paladino e patrulheiro (arredonde para baixo);\n- um terço dos níveis de guerreiro Cavaleiro Místico (Eldritch Knight) ou ladino Trapaceiro Arcano (Arcane Trickster), para baixo.\n\n**Espaços por nível somado** (1º/2º/3º... nível de magia)\n- **1:** 2\n- **2:** 3\n- **3:** 4/2\n- **4:** 4/3\n- **5:** 4/3/2\n- **6:** 4/3/3\n- **7:** 4/3/3/1\n- **8:** 4/3/3/2\n- **9:** 4/3/3/3/1\n- **10:** 4/3/3/3/2\n- **11 e 12:** 4/3/3/3/2/1\n- **13 e 14:** 4/3/3/3/2/1/1\n- **15 e 16:** 4/3/3/3/2/1/1/1\n- **17:** 4/3/3/3/2/1/1/1/1\n- **18:** 4/3/3/3/3/1/1/1/1\n- **19:** 4/3/3/3/3/2/1/1/1\n- **20:** 4/3/3/3/3/2/2/1/1\n\n**Detalhes**\n- Cada magia usa o atributo da classe dela, e o foco só serve para as magias da classe dele.\n- Espaço de nível maior que o das suas magias serve para conjurar as menores.\n- Truque que fica mais forte em níveis altos usa o nível total do personagem.\n- **Bruxo:** não entra na soma. Os espaços da Magia de Pacto servem para as magias das outras classes, e vice-versa.\n- Conjuração em uma classe só: use a tabela dela.\n\n__Exemplo__\nPatrulheiro 4/Mago 3: 2 + 3 = 5, então 4/3/2.",
+  "pdf": [
+   "165",
+   "166"
+  ],
+  "chaves": [
+   "espaços na multiclasse",
+   "multiclass spellcaster",
+   "magias multiclasse",
+   "spell slots multiclass",
+   "bruxo multiclasse",
+   "somar níveis de conjurador"
+  ],
+  "fonte": "PHB 2014 + errata"
+ }
+]

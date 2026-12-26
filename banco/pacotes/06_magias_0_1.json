@@ -1,0 +1,1541 @@
+[
+ {
+  "nome": "Respingo Ácido (Acid Splash)",
+  "tipo": "Magia",
+  "texto": "Conjuração, truque · 1 ação · 60 pés (18 m) · V, S · Instantânea · Feiticeiro, Mago\n\nAtinge 1 criatura que você possa ver, ou 2 que você possa ver e que estejam a até 5 pés (1,5 m) uma da outra.\n- **Teste de resistência:** Destreza. Falha: **1d6** ácido. Sucesso: nenhum dano.\n- **Aumento do truque:** 2d6 no 5º nível, 3d6 no 11º e 4d6 no 17º (nível total do personagem).\n- Correção oficial: a impressão antiga dizia apenas criaturas dentro do alcance, sem exigir que você as visse.",
+  "pdf": [
+   "212"
+  ],
+  "chaves": [
+   "respingo ácido",
+   "acid splash",
+   "bolha ácida",
+   "borrifo ácido",
+   "truque de ácido"
+  ],
+  "fonte": "PHB 2014 + errata"
+ },
+ {
+  "nome": "Alarme (Alarm)",
+  "tipo": "Magia",
+  "texto": "Abjuração, 1º nível (ritual) · 1 minuto · 30 pés (9 m) · V, S, M (um sininho e um fio fino de prata) · 8 horas · Patrulheiro, Mago\n\nVigia uma porta, uma janela ou uma área de até um cubo de 20 pés (6 m) de lado. O alarme dispara quando uma criatura Miúda ou maior toca a área ou entra nela.\n- Ao conjurar, você escolhe quais criaturas não disparam o alarme.\n- **Mental:** um aviso na sua mente, se você estiver a até 1 milha (1,6 km); acorda você.\n- **Audível:** som de sineta por 10 segundos, ouvido a até 60 pés (18 m).",
+  "pdf": [
+   "212"
+  ],
+  "chaves": [
+   "alarme",
+   "alarm",
+   "magia de vigia",
+   "alarme mental",
+   "proteger acampamento"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Amizade Animal (Animal Friendship)",
+  "tipo": "Magia",
+  "texto": "Encantamento, 1º nível · 1 ação · 30 pés (9 m) · V, S, M (um bocado de comida) · 24 horas · Bardo, Druida, Patrulheiro\n\nConvence uma besta de que você não quer fazer mal a ela. Você precisa vê-la, e ela precisa ver e ouvir você.\n- Se a Inteligência da besta for 4 ou mais, a magia falha.\n- **Teste de resistência:** Sabedoria. Falha: fica **enfeitiçada** por você durante a magia. Sucesso: sem efeito.\n- Acaba se você ou um companheiro ferir o alvo.\n- **Em níveis superiores:** +1 besta por nível de espaço acima do 1º.",
+  "pdf": [
+   "213"
+  ],
+  "chaves": [
+   "amizade animal",
+   "animal friendship",
+   "encantar animal",
+   "enfeitiçar besta"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Armadura de Agathys (Armor of Agathys)",
+  "tipo": "Magia",
+  "texto": "Abjuração, 1º nível · 1 ação · Pessoal · V, S, M (um copo de água) · 1 hora · Bruxo\n\nUm gelo espectral cobre você: ganha **5 PV temporários** durante a magia.\n- Enquanto tiver esses PV, a criatura que acertar você com um ataque **corpo a corpo** sofre **5** de dano de frio. Não há jogada nem teste.\n- **Em níveis superiores:** os PV temporários e o dano de frio aumentam em 5, cada um, por nível de espaço acima do 1º.",
+  "pdf": [
+   "216"
+  ],
+  "chaves": [
+   "armadura de agathys",
+   "armor of agathys",
+   "armadura de gelo",
+   "agathys",
+   "pv temporários de bruxo"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Braços de Hadar (Arms of Hadar)",
+  "tipo": "Magia",
+  "texto": "Conjuração, 1º nível · 1 ação · Pessoal (raio de 10 pés (3 m)) · V, S · Instantânea · Bruxo\n\nTentáculos de energia sombria golpeiam **todas** as criaturas a até 10 pés (3 m) de você, aliadas ou não.\n- **Teste de resistência:** Força. Falha: **2d6** necrótico e não pode usar reações até o próximo turno dela. Sucesso: metade do dano e nenhum outro efeito.\n- **Em níveis superiores:** +1d6 de dano por nível de espaço acima do 1º.",
+  "pdf": [
+   "216"
+  ],
+  "chaves": [
+   "braços de hadar",
+   "arms of hadar",
+   "tentáculos de hadar",
+   "hadar",
+   "impedir reações"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Perdição (Bane)",
+  "tipo": "Magia",
+  "texto": "Encantamento, 1º nível · 1 ação · 30 pés (9 m) · V, S, M (uma gota de sangue) · Concentração, até 1 minuto · Bardo, Clérigo\n\nAté 3 criaturas que você possa ver fazem o teste.\n- **Teste de resistência:** Carisma. Falha: enquanto a magia durar, o alvo rola **1d4** e **subtrai** de toda jogada de ataque e de todo teste de resistência. Sucesso: sem efeito.\n- **Em níveis superiores:** +1 alvo por nível de espaço acima do 1º.",
+  "pdf": [
+   "217"
+  ],
+  "chaves": [
+   "perdição",
+   "bane",
+   "ruína",
+   "maldizer",
+   "-1d4"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Proteção contra Lâminas (Blade Ward)",
+  "tipo": "Magia",
+  "texto": "Abjuração, truque · 1 ação · Pessoal · V, S · 1 rodada · Bardo, Bruxo, Feiticeiro, Mago\n\nAté o fim do seu próximo turno, você tem **resistência** (metade do dano) a dano de concussão, perfurante e cortante causado por **ataques com arma**.",
+  "pdf": [
+   "219",
+   "220"
+  ],
+  "chaves": [
+   "proteção contra lâminas",
+   "blade ward",
+   "proteção contra armas",
+   "resistência a dano de arma",
+   "guarda contra lâminas"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Bênção (Bless)",
+  "tipo": "Magia",
+  "texto": "Encantamento, 1º nível · 1 ação · 30 pés (9 m) · V, S, M (um borrifo de água benta) · Concentração, até 1 minuto · Clérigo, Paladino\n\nAbençoa até 3 criaturas à sua escolha dentro do alcance.\n- Em cada jogada de ataque e em cada teste de resistência, o alvo pode rolar **1d4** e **somar** ao resultado. Não vale para testes de atributo nem para dano.\n- **Em níveis superiores:** +1 alvo por nível de espaço acima do 1º.",
+  "pdf": [
+   "220"
+  ],
+  "chaves": [
+   "bênção",
+   "bless",
+   "abençoar",
+   "+1d4 no ataque"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Mãos Flamejantes (Burning Hands)",
+  "tipo": "Magia",
+  "texto": "Evocação, 1º nível · 1 ação · Pessoal (cone de 15 pés (4,5 m)) · V, S · Instantânea · Feiticeiro, Mago\n\nChamas saem das suas mãos e atingem todas as criaturas num cone de 15 pés (4,5 m).\n- **Teste de resistência:** Destreza. Falha: **3d6** de fogo. Sucesso: metade.\n- Incendeia objetos inflamáveis na área que ninguém esteja vestindo ou carregando.\n- **Em níveis superiores:** +1d6 de dano por nível de espaço acima do 1º.",
+  "pdf": [
+   "221"
+  ],
+  "chaves": [
+   "mãos flamejantes",
+   "burning hands",
+   "mãos ardentes",
+   "cone de fogo"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Enfeitiçar Pessoa (Charm Person)",
+  "tipo": "Magia",
+  "texto": "Encantamento, 1º nível · 1 ação · 30 pés (9 m) · V, S · 1 hora · Bardo, Druida, Feiticeiro, Bruxo, Mago\n\nTenta enfeitiçar um **humanoide** que você possa ver.\n- **Teste de resistência:** Sabedoria, com vantagem se você ou seus companheiros estiverem lutando contra ele. Falha: fica **enfeitiçado** por você e o vê como um conhecido amigável. Sucesso: sem efeito.\n- Acaba antes se você ou seus companheiros fizerem algo nocivo ao alvo.\n- Quando a magia termina, ele **sabe** que foi enfeitiçado por você.\n- **Em níveis superiores:** +1 alvo por nível de espaço acima do 1º; os alvos precisam estar a até 30 pés (9 m) uns dos outros.",
+  "pdf": [
+   "222"
+  ],
+  "chaves": [
+   "enfeitiçar pessoa",
+   "charm person",
+   "encantar pessoa",
+   "enfeitiçar humanoide"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Toque Arrepiante (Chill Touch)",
+  "tipo": "Magia",
+  "texto": "Necromancia, truque · 1 ação · 120 pés (36 m) · V, S · 1 rodada · Feiticeiro, Bruxo, Mago\n\nUma mão esquelética fantasmagórica ataca uma criatura.\n- **Ataque de magia à distância.** Acerto: **1d8** necrótico, e o alvo não pode recuperar PV até o começo do seu próximo turno.\n- Se o alvo for morto-vivo, ele também tem desvantagem nas jogadas de ataque contra você até o fim do seu próximo turno.\n- **Aumento do truque:** 2d8 no 5º nível, 3d8 no 11º e 4d8 no 17º (nível total do personagem).\n\n__Erros comuns__\n- Apesar do nome, não é de toque nem causa dano de frio.",
+  "pdf": [
+   "222"
+  ],
+  "chaves": [
+   "toque arrepiante",
+   "chill touch",
+   "toque necrótico",
+   "toque gélido",
+   "impedir cura"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Orbe Cromática (Chromatic Orb)",
+  "tipo": "Magia",
+  "texto": "Evocação, 1º nível · 1 ação · 90 pés (27 m) · V, S, M (um diamante de pelo menos 50 po) · Instantânea · Feiticeiro, Mago\n\nArremessa uma esfera de energia numa criatura que você possa ver. Escolha o tipo do dano: ácido, frio, fogo, elétrico, venenoso ou trovejante.\n- **Ataque de magia à distância.** Acerto: **3d8** do tipo escolhido. Erro: nada.\n- O diamante não é gasto.\n- **Em níveis superiores:** +1d8 de dano por nível de espaço acima do 1º.",
+  "pdf": [
+   "222"
+  ],
+  "chaves": [
+   "orbe cromática",
+   "chromatic orb",
+   "orbe cromático",
+   "esfera cromática",
+   "diamante de 50 po"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Leque Cromático (Color Spray)",
+  "tipo": "Magia",
+  "texto": "Ilusão, 1º nível · 1 ação · Pessoal (cone de 15 pés (4,5 m)) · V, S, M (pó ou areia nas cores vermelha, amarela e azul) · 1 rodada · Feiticeiro, Mago\n\nRole **6d10**: o total é quantos PV de criaturas a magia afeta num cone de 15 pés (4,5 m). Não há teste de resistência.\n- Comece pela criatura com **menos PV atuais** e vá subindo. Ignore as inconscientes e as que não enxergam.\n- Cada criatura afetada fica **cega** até o fim do próximo turno de quem conjurou (você). Desconte os PV dela do total antes de passar à próxima.\n- Uma criatura só é afetada se os PV dela couberem no que resta do total.\n- **Em níveis superiores:** +2d10 no total por nível de espaço acima do 1º.\n- Correção oficial: a impressão antiga dizia que a cegueira durava até a magia acabar.",
+  "pdf": [
+   "223",
+   "224"
+  ],
+  "chaves": [
+   "leque cromático",
+   "color spray",
+   "spray colorido",
+   "rajada de cores",
+   "cegar inimigos"
+  ],
+  "fonte": "PHB 2014 + errata"
+ },
+ {
+  "nome": "Comando (Command)",
+  "tipo": "Magia",
+  "texto": "Encantamento, 1º nível · 1 ação · 60 pés (18 m) · V · 1 rodada · Clérigo, Paladino\n\nDiz uma ordem de **uma palavra** a uma criatura que você possa ver.\n- **Teste de resistência:** Sabedoria. Falha: ela obedece no próximo turno dela. Sucesso: sem efeito.\n- Não funciona em mortos-vivos, em quem não entende o seu idioma, nem se a ordem for diretamente nociva ao alvo. Se o alvo não puder cumprir a ordem, a magia acaba.\n- **Aproxime-se (approach):** vem até você pelo caminho mais curto e direto; o turno acaba se ficar a até 5 pés (1,5 m).\n- **Largue (drop):** solta o que segura e encerra o turno.\n- **Fuja (flee):** passa o turno se afastando pelo meio mais rápido disponível.\n- **Prostre-se (grovel):** fica caído e encerra o turno.\n- **Pare (halt):** não se move nem usa ações. Quem voa continua no ar; se precisar se mover para isso, voa o mínimo necessário.\n- Outras ordens são possíveis: o Mestre decide como o alvo age.\n- **Em níveis superiores:** +1 alvo por nível de espaço acima do 1º; os alvos precisam estar a até 30 pés (9 m) uns dos outros.",
+  "pdf": [
+   "224"
+  ],
+  "chaves": [
+   "comando",
+   "command",
+   "ordem",
+   "ordenar",
+   "prostre-se",
+   "palavra de comando"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Duelo Compelido (Compelled Duel)",
+  "tipo": "Magia",
+  "texto": "Encantamento, 1º nível · 1 ação bônus · 30 pés (9 m) · V · Concentração, até 1 minuto · Paladino\n\nForça uma criatura que você possa ver a duelar com você.\n- **Teste de resistência:** Sabedoria. Sucesso: sem efeito. Falha: durante a magia, o alvo tem **desvantagem** nos ataques contra qualquer criatura que não seja você.\n- Cada vez que ele tentar ir para um espaço a mais de 30 pés (9 m) de você, faz outro teste de Sabedoria. Se passar, a magia não limita o movimento dele naquele turno.\n\n**A magia acaba se:**\n- você atacar outra criatura;\n- você conjurar uma magia que tenha como alvo outra criatura hostil;\n- uma criatura amigável a você causar dano ao alvo ou conjurar magia nociva nele;\n- você terminar o seu turno a mais de 30 pés (9 m) do alvo.",
+  "pdf": [
+   "225"
+  ],
+  "chaves": [
+   "duelo compelido",
+   "compelled duel",
+   "duelo forçado",
+   "desafio do paladino",
+   "provocar inimigo"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Compreender Idiomas (Comprehend Languages)",
+  "tipo": "Magia",
+  "texto": "Adivinhação, 1º nível (ritual) · 1 ação · Pessoal · V, S, M (uma pitada de fuligem e sal) · 1 hora · Bardo, Feiticeiro, Bruxo, Mago\n\nVocê entende o sentido **literal** de qualquer idioma que ouvir ou ler.\n- Para ler, precisa tocar a superfície onde está o texto. Leva cerca de 1 minuto por página.\n- Não decifra mensagens secretas nem símbolos que não sejam de um idioma escrito, como um selo arcano.\n- A magia dá compreensão; ela não diz que você passa a falar ou escrever o idioma.",
+  "pdf": [
+   "225"
+  ],
+  "chaves": [
+   "compreender idiomas",
+   "comprehend languages",
+   "entender línguas",
+   "compreender línguas",
+   "ler idioma",
+   "traduzir"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Criar ou Destruir Água (Create or Destroy Water)",
+  "tipo": "Magia",
+  "texto": "Transmutação, 1º nível · 1 ação · 30 pés (9 m) · V, S, M (uma gota de água para criar, ou grãos de areia para destruir) · Instantânea · Clérigo, Druida\n\nEscolha um dos usos:\n- **Criar:** até 10 galões (cerca de 38 litros) de água limpa num recipiente aberto, **ou** chuva num cubo de 30 pés (9 m) de lado, que apaga chamas expostas na área.\n- **Destruir:** até 10 galões de água num recipiente aberto, **ou** a névoa num cubo de 30 pés (9 m) de lado.\n- **Em níveis superiores:** +10 galões de água, **ou** +5 pés (1,5 m) no lado do cubo, por nível de espaço acima do 1º.",
+  "pdf": [
+   "230"
+  ],
+  "chaves": [
+   "criar ou destruir água",
+   "create or destroy water",
+   "criar água",
+   "destruir água",
+   "apagar fogo",
+   "dissipar névoa"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Curar Ferimentos (Cure Wounds)",
+  "tipo": "Magia",
+  "texto": "Evocação, 1º nível · 1 ação · Toque · V, S · Instantânea · Bardo, Clérigo, Druida, Paladino, Patrulheiro\n\nA criatura que você tocar recupera **1d8 + seu modificador de habilidade de conjuração** em PV.\n- Não tem efeito em mortos-vivos nem em constructos.\n- **Em níveis superiores:** +1d8 de cura por nível de espaço acima do 1º.",
+  "pdf": [
+   "231"
+  ],
+  "chaves": [
+   "curar ferimentos",
+   "cure wounds",
+   "cura",
+   "curar",
+   "recuperar pv",
+   "curar feridas"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Luzes Dançantes (Dancing Lights)",
+  "tipo": "Magia",
+  "texto": "Evocação, truque · 1 ação · 120 pés (36 m) · V, S, M (fósforo, olmo-escocês ou um vaga-lume) · Concentração, até 1 minuto · Bardo, Feiticeiro, Mago\n\nCria até 4 luzes flutuantes com aparência de tochas, lanternas ou esferas, ou junta as 4 numa forma vagamente humanoide de tamanho Médio.\n- Cada luz dá **penumbra** num raio de 10 pés (3 m).\n- **Ação bônus:** mova as luzes até 60 pés (18 m), para outro ponto dentro do alcance.\n- Cada luz precisa ficar a até 20 pés (6 m) de outra. A que sair do alcance da magia se apaga.",
+  "pdf": [
+   "231"
+  ],
+  "chaves": [
+   "luzes dançantes",
+   "dancing lights",
+   "globos de luz",
+   "luzes flutuantes"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Detectar o Bem e o Mal (Detect Evil and Good)",
+  "tipo": "Magia",
+  "texto": "Adivinhação, 1º nível · 1 ação · Pessoal · V, S · Concentração, até 10 minutos · Clérigo, Paladino\n\nVocê sabe se há **aberração, celestial, corruptor, elemental, fada ou morto-vivo** a até 30 pés (9 m) e onde está.\n- Também percebe se há, a até 30 pés (9 m), lugar ou objeto consagrado ou profanado por magia.\n- **Bloqueiam:** 1 pé (30 cm) de pedra, 1 polegada (2,5 cm) de metal comum, uma folha fina de chumbo ou 3 pés (90 cm) de madeira ou terra.\n- Não revela alinhamento: detecta tipos de criatura.",
+  "pdf": [
+   "232"
+  ],
+  "chaves": [
+   "detectar o bem e o mal",
+   "detect evil and good",
+   "detectar mal",
+   "detectar morto-vivo",
+   "detectar corruptor"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Detectar Magia (Detect Magic)",
+  "tipo": "Magia",
+  "texto": "Adivinhação, 1º nível (ritual) · 1 ação · Pessoal · V, S · Concentração, até 10 minutos · Bardo, Clérigo, Druida, Paladino, Patrulheiro, Feiticeiro, Mago\n\nVocê sente a presença de magia a até 30 pés (9 m).\n- Se sentir, pode usar uma **ação** para ver uma aura tênue em volta de criatura ou objeto **visível** que tenha magia na área, e descobre a escola dela, se houver.\n- **Bloqueiam:** 1 pé (30 cm) de pedra, 1 polegada (2,5 cm) de metal comum, uma folha fina de chumbo ou 3 pés (90 cm) de madeira ou terra.",
+  "pdf": [
+   "232"
+  ],
+  "chaves": [
+   "detectar magia",
+   "detect magic",
+   "sentir magia",
+   "aura mágica",
+   "escola de magia"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Detectar Veneno e Doença (Detect Poison and Disease)",
+  "tipo": "Magia",
+  "texto": "Adivinhação, 1º nível (ritual) · 1 ação · Pessoal · V, S, M (uma folha de teixo) · Concentração, até 10 minutos · Clérigo, Druida, Paladino, Patrulheiro\n\nVocê sente a presença e o local de **venenos, criaturas venenosas e doenças** a até 30 pés (9 m), e identifica o tipo de cada um.\n- **Bloqueiam:** 1 pé (30 cm) de pedra, 1 polegada (2,5 cm) de metal comum, uma folha fina de chumbo ou 3 pés (90 cm) de madeira ou terra.\n- A magia só detecta: não cura nem neutraliza.",
+  "pdf": [
+   "232"
+  ],
+  "chaves": [
+   "detectar veneno e doença",
+   "detect poison and disease",
+   "detectar veneno",
+   "detectar doença",
+   "comida envenenada"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Disfarçar-se (Disguise Self)",
+  "tipo": "Magia",
+  "texto": "Ilusão, 1º nível · 1 ação · Pessoal · V, S · 1 hora · Bardo, Feiticeiro, Mago\n\nIlusão que muda a sua aparência, incluindo roupas, armadura, armas e pertences. Dura até o fim ou até você encerrá-la com uma ação.\n- Pode parecer até 1 pé (30 cm) mais alto ou mais baixo, mais magro ou mais gordo. A disposição básica dos membros continua a mesma.\n- É só visual: o toque atravessa o que é ilusório, como um chapéu falso.\n- **Para perceber:** a criatura usa uma ação para inspecionar você e precisa passar num teste de Inteligência (Investigação) contra a CD das suas magias.",
+  "pdf": [
+   "234"
+  ],
+  "chaves": [
+   "disfarçar-se",
+   "disguise self",
+   "disfarce",
+   "disfarçar",
+   "mudar aparência"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Sussurros Dissonantes (Dissonant Whispers)",
+  "tipo": "Magia",
+  "texto": "Encantamento, 1º nível · 1 ação · 60 pés (18 m) · V · Instantânea · Bardo\n\nUma melodia perturbadora que só uma criatura à sua escolha ouve.\n- **Teste de resistência:** Sabedoria. Falha: **3d6** psíquico, e o alvo precisa usar a **reação** dele na hora, se a tiver, para se afastar de você o máximo que a velocidade permitir. Não entra em terreno claramente perigoso, como fogo ou um fosso.\n- Sucesso: metade do dano, sem se afastar.\n- Uma criatura **surda** passa automaticamente.\n- **Em níveis superiores:** +1d6 de dano por nível de espaço acima do 1º.",
+  "pdf": [
+   "235"
+  ],
+  "chaves": [
+   "sussurros dissonantes",
+   "dissonant whispers",
+   "sussurros",
+   "fazer inimigo fugir",
+   "dano psíquico do bardo"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Favor Divino (Divine Favor)",
+  "tipo": "Magia",
+  "texto": "Evocação, 1º nível · 1 ação bônus · Pessoal · V, S · Concentração, até 1 minuto · Paladino\n\nEnquanto a magia durar, os seus **ataques com arma** causam **+1d4 radiante** em cada acerto.",
+  "pdf": [
+   "235"
+  ],
+  "chaves": [
+   "favor divino",
+   "divine favor",
+   "auxílio divino",
+   "+1d4 radiante",
+   "dano extra do paladino"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Arte Druídica (Druidcraft)",
+  "tipo": "Magia",
+  "texto": "Transmutação, truque · 1 ação · 30 pés (9 m) · V, S · Instantânea · Druida\n\nCria um destes pequenos efeitos da natureza:\n- **Previsão do tempo:** um sinal inofensivo mostra o clima no local nas próximas 24 horas; o sinal dura 1 rodada.\n- **Desabrochar:** uma flor, uma vagem ou um broto se abre na hora.\n- **Efeito sensorial** instantâneo e inofensivo (folhas caindo, brisa, som de animal, cheiro leve), dentro de um cubo de 5 pés (1,5 m) de lado.\n- **Fogo:** acende ou apaga uma vela, uma tocha ou uma fogueira pequena.",
+  "pdf": [
+   "237"
+  ],
+  "chaves": [
+   "arte druídica",
+   "druidcraft",
+   "druidismo",
+   "prever o tempo",
+   "truque da natureza"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Raio Místico (Eldritch Blast)",
+  "tipo": "Magia",
+  "texto": "Evocação, truque · 1 ação · 120 pés (36 m) · V, S · Instantânea · Bruxo\n\nUm feixe de energia atinge uma criatura.\n- **Ataque de magia à distância.** Acerto: **1d10** de energia (force).\n- **Mais feixes:** 2 no 5º nível, 3 no 11º e 4 no 17º (nível total do personagem). Divida entre alvos ou concentre em um só, com uma **jogada de ataque separada** para cada feixe.",
+  "pdf": [
+   "238"
+  ],
+  "chaves": [
+   "raio místico",
+   "eldritch blast",
+   "rajada mística",
+   "explosão mística",
+   "feixes do bruxo"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Golpe Constritor (Ensnaring Strike)",
+  "tipo": "Magia",
+  "texto": "Conjuração, 1º nível · 1 ação bônus · Pessoal · V · Concentração, até 1 minuto · Patrulheiro\n\nNa próxima vez que você acertar uma criatura com um **ataque com arma** antes de a magia acabar, vinhas espinhosas prendem o alvo.\n- **Teste de resistência:** Força (vantagem se o alvo for Grande ou maior). Falha: fica **contido** até a magia acabar. Sucesso: as vinhas murcham.\n- Contido pela magia, sofre **1d6** perfurante no começo de cada turno dele.\n- **Soltar:** o alvo, ou alguém que possa tocá-lo, usa uma ação e passa num teste de Força contra a CD das suas magias.\n- **Em níveis superiores:** +1d6 de dano por nível de espaço acima do 1º.",
+  "pdf": [
+   "238"
+  ],
+  "chaves": [
+   "golpe constritor",
+   "ensnaring strike",
+   "golpe enredante",
+   "ataque constritor",
+   "vinhas espinhosas"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Emaranhar (Entangle)",
+  "tipo": "Magia",
+  "texto": "Conjuração, 1º nível · 1 ação · 90 pés (27 m) · V, S · Concentração, até 1 minuto · Druida\n\nPlantas brotam num quadrado de 20 pés (6 m) de lado no chão, que vira **terreno difícil** durante a magia.\n- **Teste de resistência:** Força, para quem está na área **quando você conjura**. Falha: **contido** até a magia acabar. Sucesso: sem ficar contido.\n- **Soltar-se:** ação e teste de Força contra a CD das suas magias.\n- Quem entra depois só enfrenta o terreno difícil.",
+  "pdf": [
+   "239"
+  ],
+  "chaves": [
+   "emaranhar",
+   "entangle",
+   "constrição",
+   "enredar",
+   "plantas que prendem",
+   "enraizar"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Retirada Acelerada (Expeditious Retreat)",
+  "tipo": "Magia",
+  "texto": "Transmutação, 1º nível · 1 ação bônus · Pessoal · V, S · Concentração, até 10 minutos · Feiticeiro, Bruxo, Mago\n\nVocê pode usar a ação **Disparada** ao conjurar a magia e, depois, como **ação bônus** em cada um dos seus turnos até ela acabar.",
+  "pdf": [
+   "239"
+  ],
+  "chaves": [
+   "retirada acelerada",
+   "expeditious retreat",
+   "recuo acelerado",
+   "disparada como ação bônus",
+   "correr mais"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Fogo das Fadas (Faerie Fire)",
+  "tipo": "Magia",
+  "texto": "Evocação, 1º nível · 1 ação · 60 pés (18 m) · V · Concentração, até 1 minuto · Bardo, Druida\n\nUma luz azul, verde ou violeta contorna os objetos num cubo de 20 pés (6 m) de lado.\n- **Teste de resistência:** Destreza, para as criaturas na área ao conjurar. Falha: ficam contornadas pela luz. Sucesso: não são afetadas.\n- Ataques contra criatura ou objeto afetado têm **vantagem**, se o atacante puder vê-lo.\n- O afetado não se beneficia de estar **invisível** e emite penumbra num raio de 10 pés (3 m).",
+  "pdf": [
+   "240"
+  ],
+  "chaves": [
+   "fogo das fadas",
+   "faerie fire",
+   "fogo feérico",
+   "revelar invisível",
+   "vantagem contra alvo"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Vitalidade Vazia (False Life)",
+  "tipo": "Magia",
+  "texto": "Necromancia, 1º nível · 1 ação · Pessoal · V, S, M (um pouco de álcool ou bebida destilada) · 1 hora · Feiticeiro, Mago\n\nVocê ganha **1d4 + 4 PV temporários** durante a magia.\n- **Em níveis superiores:** +5 PV temporários por nível de espaço acima do 1º.",
+  "pdf": [
+   "240"
+  ],
+  "chaves": [
+   "vitalidade vazia",
+   "false life",
+   "vida falsa",
+   "vitalidade falsa",
+   "pv temporários"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Queda Suave (Feather Fall)",
+  "tipo": "Magia",
+  "texto": "Transmutação, 1º nível · 1 reação, quando você ou uma criatura a até 60 pés (18 m) de você cai · 60 pés (18 m) · V, M (uma pluma ou pena pequena) · 1 minuto · Bardo, Feiticeiro, Mago\n\nAté **5 criaturas em queda** dentro do alcance passam a descer a 60 pés (18 m) por rodada até a magia acabar.\n- Quem pousa antes do fim não sofre dano de queda e pode cair de pé; a magia acaba para essa criatura.",
+  "pdf": [
+   "240"
+  ],
+  "chaves": [
+   "queda suave",
+   "feather fall",
+   "queda de pena",
+   "cair devagar",
+   "evitar dano de queda"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Convocar Familiar (Find Familiar)",
+  "tipo": "Magia",
+  "texto": "Conjuração, 1º nível (ritual) · 1 hora · 10 pés (3 m) · V, S, M (10 po em carvão, incenso e ervas, consumidos pelo fogo num braseiro de latão) · Instantânea · Mago\n\nUm espírito vira seu familiar na forma de um animal: aranha, caranguejo, cavalo-marinho, cobra venenosa, coruja, corvo, doninha, falcão, gato, lagarto, morcego, peixe (quipper), polvo, rato ou sapo.\n- Usa as estatísticas do animal, mas é celestial, corruptor ou fada (você escolhe), não besta.\n- Obedece sempre a você, age por conta própria e tem iniciativa própria. **Não pode atacar**; pode usar outras ações.\n- **Telepatia** a até 100 pés (30 m). Com uma **ação**, você vê e ouve pelos sentidos dele (inclusive os especiais, como visão no escuro) até o começo do seu próximo turno, e fica cego e surdo aos seus.\n- **Magia de alcance toque:** o familiar pode entregá-la, a até 100 pés (30 m) de você, gastando a **reação** dele. Se houver ataque, use o seu modificador.\n- **Ação:** dispense-o para uma dimensão de bolso, ou para sempre. Outra ação o traz de volta a até 30 pés (9 m) de você.\n- Com 0 PV ele some; volta quando você conjura a magia de novo.\n- Só um familiar por vez. Conjurar de novo muda a forma do que você já tem.\n- Correção oficial: ao sumir ou cair a 0 PV, ele larga o que carrega. A impressão antiga não dizia nada sobre isso.",
+  "pdf": [
+   "241"
+  ],
+  "chaves": [
+   "convocar familiar",
+   "find familiar",
+   "encontrar familiar",
+   "familiar",
+   "coruja familiar",
+   "sentidos do familiar",
+   "animal do mago"
+  ],
+  "fonte": "PHB 2014 + errata"
+ },
+ {
+  "nome": "Raio de Fogo (Fire Bolt)",
+  "tipo": "Magia",
+  "texto": "Evocação, truque · 1 ação · 120 pés (36 m) · V, S · Instantânea · Feiticeiro, Mago\n\nArremessa uma centelha de fogo numa criatura **ou objeto**.\n- **Ataque de magia à distância.** Acerto: **1d10** de fogo.\n- Um objeto inflamável atingido pega fogo, se ninguém o estiver vestindo ou carregando.\n- **Aumento do truque:** 2d10 no 5º nível, 3d10 no 11º e 4d10 no 17º (nível total do personagem).",
+  "pdf": [
+   "243"
+  ],
+  "chaves": [
+   "raio de fogo",
+   "fire bolt",
+   "dardo de fogo",
+   "seta de fogo",
+   "truque de fogo"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Névoa Obscurecente (Fog Cloud)",
+  "tipo": "Magia",
+  "texto": "Conjuração, 1º nível · 1 ação · 120 pés (36 m) · V, S · Concentração, até 1 hora · Druida, Patrulheiro, Feiticeiro, Mago\n\nCria uma esfera de névoa com raio de 20 pés (6 m) centrada num ponto. A área fica **muito obscurecida**, e a névoa contorna cantos.\n- Um vento moderado ou mais forte (10 milhas/h, cerca de 16 km/h) dispersa a névoa.\n- **Em níveis superiores:** +20 pés (6 m) no raio por nível de espaço acima do 1º.",
+  "pdf": [
+   "244"
+  ],
+  "chaves": [
+   "névoa obscurecente",
+   "fog cloud",
+   "nuvem de névoa",
+   "neblina",
+   "fumaça",
+   "bloquear visão"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Amigos (Friends)",
+  "tipo": "Magia",
+  "texto": "Encantamento, truque · 1 ação · Pessoal · S, M (um pouco de maquiagem aplicada no rosto) · Concentração, até 1 minuto · Bardo, Feiticeiro, Bruxo, Mago\n\nVocê tem **vantagem** em todos os testes de Carisma dirigidos a **uma criatura** à sua escolha que não seja hostil a você. Não há teste de resistência.\n- Quando a magia acaba, a criatura **percebe** que você usou magia para influenciá-la e se torna **hostil** a você. O Mestre decide a reação dela, de acordo com a situação.",
+  "pdf": [
+   "245"
+  ],
+  "chaves": [
+   "amigos",
+   "friends",
+   "amizade",
+   "amizade truque",
+   "vantagem em carisma"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Bom Fruto (Goodberry)",
+  "tipo": "Magia",
+  "texto": "Transmutação, 1º nível · 1 ação · Toque · V, S, M (um ramo de visco) · Instantânea · Druida, Patrulheiro\n\nSurgem até **10 frutinhas** mágicas na sua mão.\n- Comer uma gasta uma **ação**, recupera **1 PV** e alimenta a criatura por um dia.\n- As frutas perdem o poder se não forem comidas em até **24 horas** depois da conjuração.",
+  "pdf": [
+   "247"
+  ],
+  "chaves": [
+   "bom fruto",
+   "goodberry",
+   "bons frutos",
+   "frutinhas",
+   "boa baga",
+   "fruta que cura"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Graxa (Grease)",
+  "tipo": "Magia",
+  "texto": "Conjuração, 1º nível · 1 ação · 60 pés (18 m) · V, S, M (um pouco de couro de porco ou manteiga) · 1 minuto · Mago\n\nCobre de gordura um quadrado de 10 pés (3 m) de lado no chão, que vira **terreno difícil**.\n- **Teste de resistência:** Destreza. Falha: **caído**. Sucesso: continua de pé.\n- Fazem o teste: quem está de pé na área quando a graxa aparece, quem **entra** nela e quem **termina o turno** nela.\n- Não exige concentração.",
+  "pdf": [
+   "247"
+  ],
+  "chaves": [
+   "graxa",
+   "grease",
+   "área escorregadia",
+   "escorregar",
+   "gordura"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Orientação (Guidance)",
+  "tipo": "Magia",
+  "texto": "Adivinhação, truque · 1 ação · Toque · V, S · Concentração, até 1 minuto · Clérigo, Druida\n\nUma criatura voluntária que você tocar pode, **uma vez**, rolar **1d4** e somar a um **teste de atributo** à escolha dela.\n- O dado pode ser rolado antes ou depois do teste. Usado o dado, a magia acaba.\n- Não vale para jogadas de ataque nem para testes de resistência.",
+  "pdf": [
+   "249"
+  ],
+  "chaves": [
+   "orientação",
+   "guidance",
+   "guia",
+   "+1d4 em teste",
+   "ajuda em perícia"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Raio Guia (Guiding Bolt)",
+  "tipo": "Magia",
+  "texto": "Evocação, 1º nível · 1 ação · 120 pés (36 m) · V, S · 1 rodada · Clérigo\n\nUm clarão atinge uma criatura à sua escolha.\n- **Ataque de magia à distância.** Acerto: **4d6** radiante, e a **próxima jogada de ataque** contra o alvo, de qualquer um, tem **vantagem**, se for feita antes do fim do seu próximo turno.\n- **Em níveis superiores:** +1d6 de dano por nível de espaço acima do 1º.",
+  "pdf": [
+   "249"
+  ],
+  "chaves": [
+   "raio guia",
+   "guiding bolt",
+   "raio guiador",
+   "dardo guia",
+   "seta guia"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Saraiva de Espinhos (Hail of Thorns)",
+  "tipo": "Magia",
+  "texto": "Conjuração, 1º nível · 1 ação bônus · Pessoal · V · Concentração, até 1 minuto · Patrulheiro\n\nNa próxima vez que você acertar uma criatura com um **ataque à distância com arma** antes de a magia acabar, espinhos explodem do projétil, além do efeito normal do ataque.\n- **Teste de resistência:** Destreza, para o alvo e cada criatura a até 5 pés (1,5 m) dele. Falha: **1d10** perfurante. Sucesso: metade.\n- **Em níveis superiores:** +1d10 de dano por nível de espaço acima do 1º, até o máximo de 6d10.",
+  "pdf": [
+   "250"
+  ],
+  "chaves": [
+   "saraiva de espinhos",
+   "hail of thorns",
+   "chuva de espinhos",
+   "granizo de espinhos",
+   "flecha espinhosa"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Palavra Curativa (Healing Word)",
+  "tipo": "Magia",
+  "texto": "Evocação, 1º nível · 1 ação bônus · 60 pés (18 m) · V · Instantânea · Bardo, Clérigo, Druida\n\nUma criatura que você possa ver recupera **1d4 + seu modificador de habilidade de conjuração** em PV.\n- Não tem efeito em mortos-vivos nem em constructos.\n- **Em níveis superiores:** +1d4 de cura por nível de espaço acima do 1º.",
+  "pdf": [
+   "251"
+  ],
+  "chaves": [
+   "palavra curativa",
+   "healing word",
+   "palavra de cura",
+   "cura à distância",
+   "cura com ação bônus"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Repreensão Diabólica (Hellish Rebuke)",
+  "tipo": "Magia",
+  "texto": "Evocação, 1º nível · 1 reação, ao sofrer dano de uma criatura a até 60 pés (18 m) que você possa ver · 60 pés (18 m) · V, S · Instantânea · Bruxo\n\nChamas envolvem a criatura que acabou de ferir você.\n- **Teste de resistência:** Destreza. Falha: **2d10** de fogo. Sucesso: metade.\n- **Em níveis superiores:** +1d10 de dano por nível de espaço acima do 1º.",
+  "pdf": [
+   "251"
+  ],
+  "chaves": [
+   "repreensão diabólica",
+   "hellish rebuke",
+   "repreensão infernal",
+   "reação do bruxo",
+   "revidar com fogo"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Heroísmo (Heroism)",
+  "tipo": "Magia",
+  "texto": "Encantamento, 1º nível · 1 ação · Toque · V, S · Concentração, até 1 minuto · Bardo, Paladino\n\nUma criatura voluntária que você tocar fica **imune a ser amedrontada**.\n- No começo de cada turno dela, ganha PV temporários iguais ao **seu** modificador de habilidade de conjuração.\n- Quando a magia acaba, ela perde os PV temporários que restarem desta magia.\n- **Em níveis superiores:** +1 alvo por nível de espaço acima do 1º.",
+  "pdf": [
+   "251",
+   "252"
+  ],
+  "chaves": [
+   "heroísmo",
+   "heroism",
+   "imune a medo",
+   "coragem",
+   "pv temporários por turno"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Danação (Hex)",
+  "tipo": "Magia",
+  "texto": "Encantamento, 1º nível · 1 ação bônus · 90 pés (27 m) · V, S, M (o olho petrificado de um tritão) · Concentração, até 1 hora · Bruxo\n\nAmaldiçoa uma criatura que você possa ver.\n- Cada vez que você a acertar com um **ataque**, causa **+1d6** necrótico.\n- Escolha um atributo ao conjurar: o alvo tem **desvantagem nos testes desse atributo**. Não afeta testes de resistência nem ataques dele.\n- Se o alvo cair a 0 PV antes do fim, você pode passar a maldição a outra criatura com uma **ação bônus** num turno seguinte seu.\n- *Remover maldição* no alvo encerra a magia.\n- **Em níveis superiores:** concentração de até 8 horas com espaço de 3º ou 4º nível, e de até 24 horas com 5º ou maior. O dano não aumenta.",
+  "pdf": [
+   "252"
+  ],
+  "chaves": [
+   "danação",
+   "hex",
+   "bruxaria",
+   "maldição do bruxo",
+   "azaração"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Marca do Predador (Hunter's Mark)",
+  "tipo": "Magia",
+  "texto": "Adivinhação, 1º nível · 1 ação bônus · 90 pés (27 m) · V · Concentração, até 1 hora · Patrulheiro\n\nMarca como presa uma criatura que você possa ver.\n- Cada vez que você a acertar com um **ataque com arma**, causa **+1d6** de dano.\n- Você tem **vantagem** em testes de Sabedoria (Percepção) e Sabedoria (Sobrevivência) para encontrá-la.\n- Se o alvo cair a 0 PV antes do fim, você pode marcar outra criatura com uma **ação bônus** num turno seguinte seu.\n- **Em níveis superiores:** concentração de até 8 horas com espaço de 3º ou 4º nível, e de até 24 horas com 5º ou maior. O dano não aumenta.",
+  "pdf": [
+   "252"
+  ],
+  "chaves": [
+   "marca do predador",
+   "hunter's mark",
+   "marca do caçador",
+   "hunters mark",
+   "marcar presa"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Identificar (Identify)",
+  "tipo": "Magia",
+  "texto": "Adivinhação, 1º nível (ritual) · 1 minuto · Toque · V, S, M (uma pérola de pelo menos 100 po e uma pena de coruja) · Instantânea · Bardo, Mago\n\nToque um objeto durante toda a conjuração. Se for mágico, você descobre:\n- as propriedades e como usá-lo, se exige sintonização e quantas cargas tem;\n- se há magias agindo sobre ele e quais são;\n- qual magia o criou, se foi criado por uma.\n\nSe tocar uma **criatura** em vez de um objeto, descobre quais magias a afetam no momento. A pérola não é gasta.",
+  "pdf": [
+   "253"
+  ],
+  "chaves": [
+   "identificar",
+   "identify",
+   "identificar item mágico",
+   "descobrir item",
+   "pérola de 100 po"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Escrita Ilusória (Illusory Script)",
+  "tipo": "Magia",
+  "texto": "Ilusão, 1º nível (ritual) · 1 minuto · Toque · S, M (tinta à base de chumbo de pelo menos 10 po, que a magia consome) · 10 dias · Bardo, Bruxo, Mago\n\nVocê escreve num papel, pergaminho ou material parecido e esconde o conteúdo com uma ilusão.\n- Você e as criaturas que escolher ao conjurar leem o texto **verdadeiro**.\n- Os outros veem uma escrita desconhecida ou mágica, ininteligível. Se preferir, veem uma mensagem **diferente**, com outra letra e em outro idioma que você conheça.\n- Se a magia for dissipada, somem a ilusão **e** o texto original.\n- Quem tem visão verdadeira lê a mensagem escondida.",
+  "pdf": [
+   "253"
+  ],
+  "chaves": [
+   "escrita ilusória",
+   "illusory script",
+   "mensagem secreta",
+   "texto ilusório",
+   "esconder mensagem"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Infligir Ferimentos (Inflict Wounds)",
+  "tipo": "Magia",
+  "texto": "Necromancia, 1º nível · 1 ação · Toque · V, S · Instantânea · Clérigo\n\n**Ataque de magia corpo a corpo** contra uma criatura ao seu alcance. Acerto: **3d10** necrótico. Erro: nada.\n- **Em níveis superiores:** +1d10 de dano por nível de espaço acima do 1º.",
+  "pdf": [
+   "254"
+  ],
+  "chaves": [
+   "infligir ferimentos",
+   "inflict wounds",
+   "causar ferimentos",
+   "dano necrótico do clérigo"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Salto (Jump)",
+  "tipo": "Magia",
+  "texto": "Transmutação, 1º nível · 1 ação · Toque · V, S, M (a pata traseira de um gafanhoto) · 1 minuto · Druida, Patrulheiro, Feiticeiro, Mago\n\nA distância de salto da criatura que você tocar é **triplicada** até a magia acabar. Não exige concentração.",
+  "pdf": [
+   "255"
+  ],
+  "chaves": [
+   "salto",
+   "jump",
+   "pular",
+   "pulo",
+   "triplicar salto"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Luz (Light)",
+  "tipo": "Magia",
+  "texto": "Evocação, truque · 1 ação · Toque · V, M (um vaga-lume ou musgo fosforescente) · 1 hora · Bardo, Clérigo, Feiticeiro, Mago\n\nUm objeto de até 10 pés (3 m) em qualquer dimensão emite **luz plena** num raio de 20 pés (6 m) e **penumbra** por mais 20 pés (6 m), na cor que você quiser.\n- Cobrir o objeto com algo opaco bloqueia a luz.\n- Se o objeto estiver com uma criatura **hostil**, ela evita a magia passando num teste de resistência de **Destreza**.\n- Acaba se você conjurar a magia de novo ou encerrá-la com uma ação.",
+  "pdf": [
+   "256"
+  ],
+  "chaves": [
+   "luz",
+   "light",
+   "iluminar",
+   "truque de luz",
+   "objeto brilhante"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Passos Largos (Longstrider)",
+  "tipo": "Magia",
+  "texto": "Transmutação, 1º nível · 1 ação · Toque · V, S, M (uma pitada de terra) · 1 hora · Bardo, Druida, Patrulheiro, Mago\n\nA velocidade da criatura que você tocar aumenta em **10 pés (3 m)** até a magia acabar. Não exige concentração.\n- **Em níveis superiores:** +1 alvo por nível de espaço acima do 1º.",
+  "pdf": [
+   "257"
+  ],
+  "chaves": [
+   "passos largos",
+   "longstrider",
+   "passo longo",
+   "aumentar velocidade",
+   "+10 pés"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Armadura Arcana (Mage Armor)",
+  "tipo": "Magia",
+  "texto": "Abjuração, 1º nível · 1 ação · Toque · V, S, M (um pedaço de couro curtido) · 8 horas · Feiticeiro, Mago\n\nProtege uma criatura **voluntária que não use armadura**: a CA base dela passa a ser **13 + modificador de Destreza**.\n- Acaba se o alvo vestir armadura ou se você encerrá-la com uma ação.\n- Não exige concentração.",
+  "pdf": [
+   "257"
+  ],
+  "chaves": [
+   "armadura arcana",
+   "mage armor",
+   "armadura de mago",
+   "armadura mágica",
+   "ca 13 + destreza"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Mãos Mágicas (Mage Hand)",
+  "tipo": "Magia",
+  "texto": "Conjuração, truque · 1 ação · 30 pés (9 m) · V, S · 1 minuto · Bardo, Feiticeiro, Bruxo, Mago\n\nUma mão espectral aparece num ponto dentro do alcance. Use a sua **ação** para controlá-la.\n- **Pode:** manipular um objeto, abrir porta ou recipiente destrancado, guardar ou pegar um item num recipiente aberto, despejar um frasco.\n- Move-se até 30 pés (9 m) cada vez que você a usa.\n- **Não pode:** atacar, ativar itens mágicos nem carregar mais de 10 libras (4,5 kg).\n- Some se ficar a mais de 30 pés (9 m) de você, se você conjurar o truque de novo ou se dispensá-la com uma ação.",
+  "pdf": [
+   "257"
+  ],
+  "chaves": [
+   "mãos mágicas",
+   "mage hand",
+   "mão mágica",
+   "mão arcana truque",
+   "mão espectral"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Mísseis Mágicos (Magic Missile)",
+  "tipo": "Magia",
+  "texto": "Evocação, 1º nível · 1 ação · 120 pés (36 m) · V, S · Instantânea · Feiticeiro, Mago\n\nCria **3 dardos** que **acertam automaticamente** criaturas que você possa ver: sem jogada de ataque e sem teste de resistência.\n- Cada dardo causa **1d4 + 1** de energia (force).\n- Divida os dardos entre alvos ou mande todos no mesmo. Todos atingem ao mesmo tempo.\n- A magia *égide* (shield) anula esse dano.\n- **Em níveis superiores:** +1 dardo por nível de espaço acima do 1º.",
+  "pdf": [
+   "258"
+  ],
+  "chaves": [
+   "mísseis mágicos",
+   "magic missile",
+   "míssil mágico",
+   "dardos mágicos",
+   "acerto automático"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Reparar (Mending)",
+  "tipo": "Magia",
+  "texto": "Transmutação, truque · 1 minuto · Toque · V, S, M (duas magnetitas) · Instantânea · Bardo, Clérigo, Druida, Feiticeiro, Mago\n\nConserta **uma** quebra ou rasgo num objeto que você tocar, como um elo de corrente, uma chave partida ou um odre furado, sem deixar marca.\n- A quebra ou o rasgo pode ter no máximo 1 pé (30 cm) em qualquer dimensão.\n- Repara fisicamente um item mágico ou constructo, mas não devolve a magia a ele.",
+  "pdf": [
+   "260"
+  ],
+  "chaves": [
+   "reparar",
+   "mending",
+   "consertar",
+   "remendar",
+   "conserto"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Mensagem (Message)",
+  "tipo": "Magia",
+  "texto": "Transmutação, truque · 1 ação · 120 pés (36 m) · V, S, M (um pedaço curto de fio de cobre) · 1 rodada · Bardo, Feiticeiro, Mago\n\nAponte para uma criatura e sussurre: só ela ouve, e pode responder num sussurro que só você ouve.\n- Atravessa objetos sólidos se você conhece o alvo e sabe que ele está do outro lado.\n- Não precisa de linha reta: contorna cantos e passa por aberturas.\n- **Bloqueiam:** silêncio mágico, 1 pé (30 cm) de pedra, 1 polegada (2,5 cm) de metal comum, uma folha fina de chumbo ou 3 pés (90 cm) de madeira.",
+  "pdf": [
+   "260"
+  ],
+  "chaves": [
+   "mensagem",
+   "message",
+   "sussurrar",
+   "falar à distância",
+   "recado mágico"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Ilusão Menor (Minor Illusion)",
+  "tipo": "Magia",
+  "texto": "Ilusão, truque · 1 ação · 30 pés (9 m) · S, M (um pouco de lã) · 1 minuto · Bardo, Feiticeiro, Bruxo, Mago\n\nCria **um som ou a imagem de um objeto** dentro do alcance.\n- **Som:** de um sussurro a um grito; contínuo ou em momentos diferentes durante a magia.\n- **Imagem:** no máximo um cubo de 5 pés (1,5 m) de lado, sem som, luz, cheiro ou outro efeito sensorial. O toque a revela, porque as coisas a atravessam.\n- **Para perceber:** a criatura usa uma ação e passa num teste de Inteligência (Investigação) contra a CD das suas magias. Para quem descobre, a ilusão fica tênue.\n- Acaba se você encerrá-la com uma ação ou conjurar o truque de novo.",
+  "pdf": [
+   "261"
+  ],
+  "chaves": [
+   "ilusão menor",
+   "minor illusion",
+   "ilusão pequena",
+   "criar som",
+   "imagem de objeto"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Rajada de Veneno (Poison Spray)",
+  "tipo": "Magia",
+  "texto": "Conjuração, truque · 1 ação · 10 pés (3 m) · V, S · Instantânea · Druida, Feiticeiro, Bruxo, Mago\n\nUm jato de gás tóxico sai da sua mão contra uma criatura que você possa ver.\n- **Teste de resistência:** Constituição. Falha: **1d12** venenoso. Sucesso: nenhum dano.\n- O truque não deixa o alvo envenenado, só causa dano.\n- **Aumento do truque:** 2d12 no 5º nível, 3d12 no 11º e 4d12 no 17º (nível total do personagem).",
+  "pdf": [
+   "267"
+  ],
+  "chaves": [
+   "rajada de veneno",
+   "poison spray",
+   "spray venenoso",
+   "borrifo venenoso",
+   "jato de veneno"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Prestidigitação Arcana (Prestidigitation)",
+  "tipo": "Magia",
+  "texto": "Transmutação, truque · 1 ação · 10 pés (3 m) · V, S · Até 1 hora · Bardo, Feiticeiro, Bruxo, Mago\n\nUm pequeno truque de mágica. Escolha um efeito:\n- efeito sensorial instantâneo e inofensivo (faíscas, brisa, notas fracas, cheiro);\n- acender ou apagar uma vela, tocha ou fogueira pequena;\n- limpar ou sujar um objeto de até 1 pé cúbico (cubo de 30 cm de lado);\n- esfriar, aquecer ou dar sabor a até 1 pé cúbico de material sem vida, por 1 hora;\n- pôr uma cor, marca pequena ou símbolo num objeto ou superfície, por 1 hora;\n- criar uma bugiganga não mágica ou uma imagem ilusória que caiba na mão, até o fim do seu próximo turno.\n\nAté **3** efeitos não instantâneos ao mesmo tempo; você encerra um deles com uma ação.",
+  "pdf": [
+   "268"
+  ],
+  "chaves": [
+   "prestidigitação arcana",
+   "prestidigitation",
+   "truque de mágica",
+   "limpar roupa",
+   "dar sabor",
+   "prestidigitação truque"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Criar Chamas (Produce Flame)",
+  "tipo": "Magia",
+  "texto": "Conjuração, truque · 1 ação · Pessoal · V, S · 10 minutos · Druida\n\nUma chama surge na sua mão, sem ferir você nem o seu equipamento. Emite **luz plena** num raio de 10 pés (3 m) e **penumbra** por mais 10 pés (3 m).\n- **Atacar:** ao conjurar, ou com uma ação num turno seguinte, arremesse a chama numa criatura a até 30 pés (9 m). **Ataque de magia à distância**; acerto: **1d8** de fogo. Arremessar encerra a magia.\n- Também acaba se você encerrá-la com uma ação ou conjurar de novo.\n- **Aumento do truque:** 2d8 no 5º nível, 3d8 no 11º e 4d8 no 17º (nível total do personagem).",
+  "pdf": [
+   "270"
+  ],
+  "chaves": [
+   "criar chamas",
+   "produce flame",
+   "produzir chama",
+   "chama na mão",
+   "arremessar chama"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Proteção contra o Bem e o Mal (Protection from Evil and Good)",
+  "tipo": "Magia",
+  "texto": "Abjuração, 1º nível · 1 ação · Toque · V, S, M (água benta ou pó de prata e ferro, que a magia consome) · Concentração, até 10 minutos · Clérigo, Paladino, Bruxo, Mago\n\nProtege uma criatura voluntária contra **aberrações, celestiais, corruptores, elementais, fadas e mortos-vivos**.\n- Essas criaturas têm **desvantagem** nas jogadas de ataque contra o alvo.\n- O alvo não pode ser enfeitiçado, amedrontado nem possuído por elas.\n- Se já estiver sob um desses efeitos, tem **vantagem** em novos testes de resistência contra ele.",
+  "pdf": [
+   "271"
+  ],
+  "chaves": [
+   "proteção contra o bem e o mal",
+   "protection from evil and good",
+   "proteção contra o mal",
+   "proteção contra morto-vivo",
+   "evitar possessão"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Purificar Alimentos (Purify Food and Drink)",
+  "tipo": "Magia",
+  "texto": "Transmutação, 1º nível (ritual) · 1 ação · 10 pés (3 m) · V, S · Instantânea · Clérigo, Druida, Paladino\n\nToda comida e bebida **não mágica** numa esfera com raio de 5 pés (1,5 m), centrada num ponto dentro do alcance, fica livre de veneno e doença.",
+  "pdf": [
+   "271"
+  ],
+  "chaves": [
+   "purificar alimentos",
+   "purify food and drink",
+   "purificar alimentos e bebidas",
+   "purificar comida",
+   "purificar água",
+   "comida estragada"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Raio de Gelo (Ray of Frost)",
+  "tipo": "Magia",
+  "texto": "Evocação, truque · 1 ação · 60 pés (18 m) · V, S · Instantânea · Feiticeiro, Mago\n\nUm feixe gelado atinge uma criatura.\n- **Ataque de magia à distância.** Acerto: **1d8** de frio, e a velocidade do alvo cai **10 pés (3 m)** até o começo do seu próximo turno.\n- **Aumento do truque:** 2d8 no 5º nível, 3d8 no 11º e 4d8 no 17º (nível total do personagem).",
+  "pdf": [
+   "272"
+  ],
+  "chaves": [
+   "raio de gelo",
+   "ray of frost",
+   "raio congelante",
+   "reduzir velocidade",
+   "truque de frio"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Raio Adoecente (Ray of Sickness)",
+  "tipo": "Magia",
+  "texto": "Necromancia, 1º nível · 1 ação · 60 pés (18 m) · V, S · Instantânea · Feiticeiro, Mago\n\nUm raio esverdeado atinge uma criatura.\n- **Ataque de magia à distância.** Acerto: **2d8** venenoso, e o alvo faz um **teste de resistência de Constituição**. Falha: também fica **envenenado** até o fim do seu próximo turno. Sucesso: só o dano.\n- **Em níveis superiores:** +1d8 de dano por nível de espaço acima do 1º.",
+  "pdf": [
+   "272"
+  ],
+  "chaves": [
+   "raio adoecente",
+   "ray of sickness",
+   "raio nauseante",
+   "raio do enjoo",
+   "raio da doença"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Resistência (Resistance)",
+  "tipo": "Magia",
+  "texto": "Abjuração, truque · 1 ação · Toque · V, S, M (um manto em miniatura) · Concentração, até 1 minuto · Clérigo, Druida\n\nUma criatura voluntária que você tocar pode, **uma vez**, rolar **1d4** e somar a um **teste de resistência** à escolha dela.\n- O dado pode ser rolado antes ou depois do teste. Usado o dado, a magia acaba.\n- Não é a resistência a dano, que corta o dano pela metade.",
+  "pdf": [
+   "273"
+  ],
+  "chaves": [
+   "resistência",
+   "resistance",
+   "truque resistência",
+   "+1d4 em teste de resistência",
+   "ajuda em salvaguarda"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Chama Sagrada (Sacred Flame)",
+  "tipo": "Magia",
+  "texto": "Evocação, truque · 1 ação · 60 pés (18 m) · V, S · Instantânea · Clérigo\n\nUm brilho parecido com fogo desce sobre uma criatura que você possa ver.\n- **Teste de resistência:** Destreza. O alvo **não recebe o benefício de cobertura** nesse teste. Falha: **1d8** radiante. Sucesso: nenhum dano.\n- **Aumento do truque:** 2d8 no 5º nível, 3d8 no 11º e 4d8 no 17º (nível total do personagem).",
+  "pdf": [
+   "273"
+  ],
+  "chaves": [
+   "chama sagrada",
+   "sacred flame",
+   "fogo sagrado",
+   "chama divina",
+   "truque do clérigo"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Santuário (Sanctuary)",
+  "tipo": "Magia",
+  "texto": "Abjuração, 1º nível · 1 ação bônus · 30 pés (9 m) · V, S, M (um espelhinho de prata) · 1 minuto · Clérigo\n\nProtege uma criatura dentro do alcance. Quem quiser atacá-la, ou escolhê-la como alvo de magia nociva, faz antes um **teste de resistência de Sabedoria**.\n- Falha: precisa escolher outro alvo, ou perde o ataque ou a magia. Sucesso: age normalmente.\n- Não protege contra efeitos de **área**, como *bola de fogo*.\n- Acaba se a criatura protegida atacar, conjurar magia que afete um inimigo ou **causar dano a outra criatura**.\n- Correção oficial: a impressão antiga não incluía causar dano entre o que encerra a magia.",
+  "pdf": [
+   "273",
+   "274"
+  ],
+  "chaves": [
+   "santuário",
+   "sanctuary",
+   "proteger aliado",
+   "impedir ataque",
+   "santuario"
+  ],
+  "fonte": "PHB 2014 + errata"
+ },
+ {
+  "nome": "Destruição Cauterizante (Searing Smite)",
+  "tipo": "Magia",
+  "texto": "Evocação, 1º nível · 1 ação bônus · Pessoal · V · Concentração, até 1 minuto · Paladino\n\nNa próxima vez que você acertar uma criatura com um **ataque corpo a corpo com arma** durante a magia, causa **+1d6** de fogo e o alvo pega fogo.\n- No começo de cada turno do alvo, ele faz um **teste de resistência de Constituição**. Falha: **1d6** de fogo. Sucesso: a magia acaba.\n- Também acaba se o alvo, ou uma criatura a até 5 pés (1,5 m) dele, usar uma ação para apagar as chamas, ou se algo as apagar (água, por exemplo).\n- **Em níveis superiores:** o dano extra **inicial** aumenta em 1d6 por nível de espaço acima do 1º; o dano por turno não muda.",
+  "pdf": [
+   "275"
+  ],
+  "chaves": [
+   "destruição cauterizante",
+   "searing smite",
+   "destruição ardente",
+   "punição ardente",
+   "smite de fogo"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Égide (Shield)",
+  "tipo": "Magia",
+  "texto": "Abjuração, 1º nível · 1 reação, ao ser atingido por um ataque ou ser alvo de *mísseis mágicos* · Pessoal · V, S · 1 rodada · Feiticeiro, Mago\n\nAté o começo do seu próximo turno, você tem **+5 na CA**, que já vale contra o ataque que ativou a magia, e não sofre dano de *mísseis mágicos*.",
+  "pdf": [
+   "276"
+  ],
+  "chaves": [
+   "égide",
+   "shield",
+   "escudo arcano",
+   "escudo mágico",
+   "escudo",
+   "+5 de ca"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Escudo da Fé (Shield of Faith)",
+  "tipo": "Magia",
+  "texto": "Abjuração, 1º nível · 1 ação bônus · 60 pés (18 m) · V, S, M (um pergaminho pequeno com um trecho de texto sagrado) · Concentração, até 10 minutos · Clérigo, Paladino\n\nUma criatura à sua escolha dentro do alcance recebe **+2 na CA** durante a magia.",
+  "pdf": [
+   "276"
+  ],
+  "chaves": [
+   "escudo da fé",
+   "shield of faith",
+   "escudo de fé",
+   "+2 de ca",
+   "proteção do clérigo"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Bordão Místico (Shillelagh)",
+  "tipo": "Magia",
+  "texto": "Transmutação, truque · 1 ação bônus · Toque · V, S, M (visco, uma folha de trevo e uma clava ou um bordão) · 1 minuto · Druida\n\nFortalece uma **clava ou bordão** que você esteja segurando.\n- Nos ataques corpo a corpo com essa arma, você pode usar a sua habilidade de conjuração no lugar de Força, no ataque e no dano.\n- O dado de dano vira **d8**, e a arma passa a contar como mágica.\n- Acaba se você conjurar de novo ou soltar a arma.",
+  "pdf": [
+   "276"
+  ],
+  "chaves": [
+   "bordão místico",
+   "shillelagh",
+   "cajado místico",
+   "porrete mágico",
+   "clava mágica",
+   "atacar com sabedoria"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Toque Chocante (Shocking Grasp)",
+  "tipo": "Magia",
+  "texto": "Evocação, truque · 1 ação · Toque · V, S · Instantânea · Feiticeiro, Mago\n\nUm raio salta da sua mão para a criatura que você tenta tocar.\n- **Ataque de magia corpo a corpo**, com **vantagem** se o alvo usar armadura de metal. Acerto: **1d8** elétrico, e o alvo **não pode usar reações** até o começo do próximo turno dele.\n- **Aumento do truque:** 2d8 no 5º nível, 3d8 no 11º e 4d8 no 17º (nível total do personagem).",
+  "pdf": [
+   "276"
+  ],
+  "chaves": [
+   "toque chocante",
+   "shocking grasp",
+   "aperto chocante",
+   "toque elétrico",
+   "choque"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Imagem Silenciosa (Silent Image)",
+  "tipo": "Magia",
+  "texto": "Ilusão, 1º nível · 1 ação · 60 pés (18 m) · V, S, M (um pouco de lã) · Concentração, até 10 minutos · Bardo, Feiticeiro, Mago\n\nCria a imagem de um objeto, criatura ou outro fenômeno visível, com no máximo um cubo de 15 pés (4,5 m) de lado. É **só visual**: sem som, cheiro ou outros efeitos.\n- **Ação:** mova a imagem para qualquer ponto dentro do alcance; ela pode se mexer de modo natural, como uma criatura andando.\n- O toque a revela, porque as coisas a atravessam.\n- **Para perceber:** a criatura usa uma ação e passa num teste de Inteligência (Investigação) contra a CD das suas magias. Quem descobre enxerga através da imagem.",
+  "pdf": [
+   "277"
+  ],
+  "chaves": [
+   "imagem silenciosa",
+   "silent image",
+   "ilusão visual",
+   "criar imagem",
+   "ilusão silenciosa"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Sono (Sleep)",
+  "tipo": "Magia",
+  "texto": "Encantamento, 1º nível · 1 ação · 90 pés (27 m) · V, S, M (areia fina, pétalas de rosa ou um grilo) · 1 minuto · Bardo, Feiticeiro, Mago\n\nRole **5d8**: o total é quantos PV de criaturas a magia afeta, a até 20 pés (6 m) de um ponto escolhido. Não há teste de resistência.\n- Comece pela criatura com **menos PV atuais** e vá subindo; ignore as inconscientes. Aliados na área também contam.\n- Cada criatura afetada cai **inconsciente**. Desconte os PV dela do total antes de passar à próxima; os PV precisam caber no que resta.\n- Acorda se a magia acabar, se sofrer dano ou se alguém usar uma ação para sacudi-la.\n- Não afeta mortos-vivos nem quem é imune a ser enfeitiçado.\n- **Em níveis superiores:** +2d8 no total por nível de espaço acima do 1º.\n\n__Exemplo__\nTotal 24, criaturas com 5, 9 e 14 PV: a de 5 dorme (restam 19), a de 9 dorme (restam 10), a de 14 não é afetada.",
+  "pdf": [
+   "277"
+  ],
+  "chaves": [
+   "sono",
+   "sleep",
+   "dormir",
+   "adormecer",
+   "fazer dormir",
+   "5d8"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Acudir os Moribundos (Spare the Dying)",
+  "tipo": "Magia",
+  "texto": "Necromancia, truque · 1 ação · Toque · V, S · Instantânea · Clérigo\n\nUma criatura viva com **0 PV** que você tocar fica **estável**.\n- Não recupera PV. Não tem efeito em mortos-vivos nem em constructos.",
+  "pdf": [
+   "278"
+  ],
+  "chaves": [
+   "acudir os moribundos",
+   "spare the dying",
+   "estabilizar",
+   "poupar os moribundos",
+   "truque de estabilizar",
+   "salvar moribundo"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Falar com Animais (Speak with Animals)",
+  "tipo": "Magia",
+  "texto": "Adivinhação, 1º nível (ritual) · 1 ação · Pessoal · V, S · 10 minutos · Bardo, Druida, Patrulheiro\n\nVocê entende as **bestas** e fala com elas.\n- O que elas sabem é limitado pela inteligência, mas no mínimo informam sobre lugares e monstros próximos, incluindo o que percebem ou perceberam no último dia.\n- A critério do Mestre, você pode convencer uma besta a fazer um pequeno favor.",
+  "pdf": [
+   "278"
+  ],
+  "chaves": [
+   "falar com animais",
+   "speak with animals",
+   "conversar com animais",
+   "falar com bestas",
+   "perguntar a animal"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Gargalhada Nefasta (Tasha's Hideous Laughter)",
+  "tipo": "Magia",
+  "texto": "Encantamento, 1º nível · 1 ação · 30 pés (9 m) · V, S, M (tortinhas e uma pena agitada no ar) · Concentração, até 1 minuto · Bardo, Mago\n\nUma criatura que você possa ver tem um ataque de riso.\n- **Teste de resistência:** Sabedoria. Falha: fica **caída** e **incapacitada**, sem poder se levantar durante a magia. Sucesso: sem efeito.\n- Repete o teste no fim de cada turno dela e **cada vez que sofrer dano** (nesse caso, com vantagem). Se passar, a magia acaba.\n- Não afeta criaturas com Inteligência 4 ou menos.",
+  "pdf": [
+   "281"
+  ],
+  "chaves": [
+   "gargalhada nefasta",
+   "tasha's hideous laughter",
+   "riso histérico",
+   "gargalhada de tasha",
+   "hideous laughter",
+   "riso de tasha"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Disco Flutuante (Tenser's Floating Disk)",
+  "tipo": "Magia",
+  "texto": "Conjuração, 1º nível (ritual) · 1 ação · 30 pés (9 m) · V, S, M (uma gota de mercúrio) · 1 hora · Mago\n\nCria um disco horizontal de energia com 3 pés (90 cm) de diâmetro, flutuando a 3 pés do chão num espaço desocupado que você possa ver. Aguenta até **500 libras (cerca de 225 kg)**; com mais peso, a magia acaba e tudo cai.\n- Fica parado enquanto você está a até 20 pés (6 m) dele. Além disso, segue você para se manter a essa distância.\n- Passa por terreno irregular, escadas e rampas, mas não por um desnível de 10 pés (3 m) ou mais.\n- A magia acaba se você ficar a mais de 100 pés (30 m) do disco.",
+  "pdf": [
+   "283"
+  ],
+  "chaves": [
+   "disco flutuante",
+   "tenser's floating disk",
+   "disco de tenser",
+   "floating disk",
+   "carregar peso",
+   "disco flutuante de tenser"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Taumaturgia (Thaumaturgy)",
+  "tipo": "Magia",
+  "texto": "Transmutação, truque · 1 ação · 30 pés (9 m) · V · Até 1 minuto · Clérigo\n\nMostra um pequeno sinal de poder sobrenatural. Escolha um efeito:\n- sua voz soa até 3 vezes mais alta por 1 minuto;\n- chamas tremulam, aumentam, diminuem ou mudam de cor por 1 minuto;\n- tremores inofensivos no chão por 1 minuto;\n- um som instantâneo num ponto à sua escolha;\n- uma porta ou janela **destrancada** se abre ou se fecha com força;\n- seus olhos mudam de aparência por 1 minuto.\n\nAté **3** efeitos de 1 minuto ao mesmo tempo; você encerra um deles com uma ação.",
+  "pdf": [
+   "283"
+  ],
+  "chaves": [
+   "taumaturgia",
+   "thaumaturgy",
+   "voz alta",
+   "sinal divino",
+   "truque de clérigo"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Chicote de Espinhos (Thorn Whip)",
+  "tipo": "Magia",
+  "texto": "Transmutação, truque · 1 ação · 30 pés (9 m) · V, S, M (o caule de uma planta com espinhos) · Instantânea · Druida\n\nUm chicote de vinha atinge uma criatura dentro do alcance.\n- **Ataque de magia corpo a corpo**, mesmo com alcance de 30 pés (9 m). Acerto: **1d6** perfurante, e, se o alvo for **Grande ou menor**, você o puxa até 10 pés (3 m) para mais perto.\n- **Aumento do truque:** 2d6 no 5º nível, 3d6 no 11º e 4d6 no 17º (nível total do personagem).",
+  "pdf": [
+   "283"
+  ],
+  "chaves": [
+   "chicote de espinhos",
+   "thorn whip",
+   "chicote espinhoso",
+   "açoite de espinhos",
+   "puxar inimigo"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Destruição Trovejante (Thunderous Smite)",
+  "tipo": "Magia",
+  "texto": "Evocação, 1º nível · 1 ação bônus · Pessoal · V · Concentração, até 1 minuto · Paladino\n\nNa primeira vez que você acertar com um **ataque corpo a corpo com arma** durante a magia, causa **+2d6** trovejante. O estrondo é ouvido a até 300 pés (90 m).\n- Se o alvo for uma criatura, faz um **teste de resistência de Força**. Falha: é empurrado 10 pés (3 m) para longe de você e fica **caído**. Sucesso: só o dano.\n- O livro não prevê aumento com espaços de nível superior.",
+  "pdf": [
+   "283"
+  ],
+  "chaves": [
+   "destruição trovejante",
+   "thunderous smite",
+   "destruição estrondosa",
+   "punição trovejante",
+   "smite trovejante"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Onda Trovejante (Thunderwave)",
+  "tipo": "Magia",
+  "texto": "Evocação, 1º nível · 1 ação · Pessoal (cubo de 15 pés (4,5 m) de lado) · V, S · Instantânea · Bardo, Druida, Feiticeiro, Mago\n\nUma onda de força atinge todas as criaturas num cubo de 15 pés (4,5 m) de lado que parte de você.\n- **Teste de resistência:** Constituição. Falha: **2d8** trovejante e é empurrada 10 pés (3 m) para longe de você. Sucesso: metade do dano, sem ser empurrada.\n- Objetos soltos totalmente dentro da área também são empurrados 10 pés (3 m).\n- O estrondo é ouvido a até 300 pés (90 m).\n- **Em níveis superiores:** +1d8 de dano por nível de espaço acima do 1º.",
+  "pdf": [
+   "283",
+   "284"
+  ],
+  "chaves": [
+   "onda trovejante",
+   "thunderwave",
+   "onda de trovão",
+   "onda trovão",
+   "empurrar em área"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Golpe Certeiro (True Strike)",
+  "tipo": "Magia",
+  "texto": "Adivinhação, truque · 1 ação · 30 pés (9 m) · S · Concentração, até 1 rodada · Bardo, Feiticeiro, Bruxo, Mago\n\nAponte para um alvo dentro do alcance. **No seu próximo turno**, você tem **vantagem na primeira jogada de ataque** contra ele, desde que a magia não tenha acabado.\n- O truque gasta a ação deste turno; a vantagem só vem no turno seguinte.",
+  "pdf": [
+   "285"
+  ],
+  "chaves": [
+   "golpe certeiro",
+   "true strike",
+   "ataque certeiro",
+   "golpe verdadeiro",
+   "vantagem no ataque"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Servo Invisível (Unseen Servant)",
+  "tipo": "Magia",
+  "texto": "Conjuração, 1º nível (ritual) · 1 ação · 60 pés (18 m) · V, S, M (um pedaço de barbante e um pouco de madeira) · 1 hora · Bardo, Bruxo, Mago\n\nUma força invisível de tamanho **Médio**, sem mente e sem forma, faz tarefas simples para você. Surge no chão, num espaço desocupado dentro do alcance.\n- **CA 10, 1 PV, Força 2.** Não pode atacar. Com 0 PV, a magia acaba.\n- **Ação bônus, uma vez por turno seu:** ordene mentalmente que ele se mova até 15 pés (4,5 m) e interaja com um objeto.\n- Faz o que um criado humano faria (buscar, limpar, consertar, dobrar roupa, acender fogo, servir) e depois espera a próxima ordem.\n- Se a ordem o levar a mais de 60 pés (18 m) de você, a magia acaba.\n- Correção oficial: a impressão antiga não dizia o tamanho do servo.",
+  "pdf": [
+   "285"
+  ],
+  "chaves": [
+   "servo invisível",
+   "unseen servant",
+   "servente invisível",
+   "criado invisível",
+   "ajudante mágico"
+  ],
+  "fonte": "PHB 2014 + errata"
+ },
+ {
+  "nome": "Zombaria Perversa (Vicious Mockery)",
+  "tipo": "Magia",
+  "texto": "Encantamento, truque · 1 ação · 60 pés (18 m) · V · Instantânea · Bardo\n\nInsultos mágicos contra uma criatura que você possa ver e que **possa ouvir** você; ela não precisa entender o que você diz.\n- **Teste de resistência:** Sabedoria. Falha: **1d4** psíquico e **desvantagem na próxima jogada de ataque** que fizer antes do fim do próximo turno dela. Sucesso: sem efeito.\n- **Aumento do truque:** 2d4 no 5º nível, 3d4 no 11º e 4d4 no 17º (nível total do personagem).",
+  "pdf": [
+   "286"
+  ],
+  "chaves": [
+   "zombaria perversa",
+   "vicious mockery",
+   "zombaria viciosa",
+   "zombaria cruel",
+   "insulto do bardo"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Raio de Bruxa (Witch Bolt)",
+  "tipo": "Magia",
+  "texto": "Evocação, 1º nível · 1 ação · 30 pés (9 m) · V, S, M (um galho de árvore atingida por raio) · Concentração, até 1 minuto · Feiticeiro, Bruxo, Mago\n\nUm arco elétrico liga você a uma criatura.\n- **Ataque de magia à distância.** Acerto: **1d12** elétrico.\n- Em cada turno seu durante a magia, você pode usar a **ação** para causar **1d12** elétrico ao alvo automaticamente.\n- **Acaba se** você usar a ação para outra coisa, se o alvo sair do alcance (30 pés (9 m)) ou se tiver cobertura total contra você.\n- **Em níveis superiores:** o dano **inicial** aumenta em 1d12 por nível de espaço acima do 1º; o dano dos turnos seguintes não muda.",
+  "pdf": [
+   "290"
+  ],
+  "chaves": [
+   "raio de bruxa",
+   "witch bolt",
+   "raio da bruxa",
+   "relâmpago de bruxa",
+   "raio contínuo"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Destruição Colérica (Wrathful Smite)",
+  "tipo": "Magia",
+  "texto": "Evocação, 1º nível · 1 ação bônus · Pessoal · V · Concentração, até 1 minuto · Paladino\n\nNa próxima vez que você acertar com um **ataque corpo a corpo com arma** durante a magia, causa **+1d6** psíquico.\n- Se o alvo for uma criatura, faz um **teste de resistência de Sabedoria**. Falha: fica **amedrontado** por você até a magia acabar. Sucesso: só o dano.\n- **Livrar-se:** a criatura usa uma **ação** e faz um **teste de Sabedoria** (teste de atributo) contra a CD das suas magias; se passar, a magia acaba.\n- O livro não prevê aumento com espaços de nível superior.",
+  "pdf": [
+   "290"
+  ],
+  "chaves": [
+   "destruição colérica",
+   "wrathful smite",
+   "destruição furiosa",
+   "punição colérica",
+   "smite de medo"
+  ],
+  "fonte": "PHB 2014"
+ },
+ {
+  "nome": "Absorver Elementos (Absorb Elements)",
+  "tipo": "Magia",
+  "texto": "Abjuração, 1º nível · 1 reação, ao sofrer dano ácido, elétrico, de fogo, de frio ou trovejante · Pessoal · S · 1 rodada · Artífice, Druida, Patrulheiro, Feiticeiro, Mago\n\nVocê ganha **resistência** ao tipo de dano que ativou a magia até o começo do seu próximo turno, inclusive contra esse dano.\n- Na primeira vez que acertar um **ataque corpo a corpo** no seu próximo turno, o alvo sofre **+1d6** do mesmo tipo, e a magia acaba.\n- **Em níveis superiores:** +1d6 no dano extra por nível de espaço acima do 1º.",
+  "pdf": [],
+  "chaves": [
+   "absorver elementos",
+   "absorb elements",
+   "resistir a elementos",
+   "absorver energia",
+   "reação contra fogo"
+  ],
+  "fonte": "XGE; consultado em https://www.aidedd.org/dnd/sorts.php?vo=absorb-elements e https://www.dndbeyond.com/spells/absorb-elements"
+ },
+ {
+  "nome": "Lâmina Trovejante (Booming Blade)",
+  "tipo": "Magia",
+  "texto": "Evocação, truque · 1 ação · Pessoal (raio de 5 pés (1,5 m)) · S, M (uma arma corpo a corpo de pelo menos 1 pp) · 1 rodada · Artífice, Feiticeiro, Bruxo, Mago\n\nFaça um **ataque corpo a corpo** com a arma usada na conjuração contra uma criatura a até 5 pés (1,5 m) de você.\n- Acerto: efeitos normais da arma, e o alvo fica envolto em energia até o começo do seu próximo turno.\n- Se ele se mover **por vontade própria** 5 pés (1,5 m) ou mais antes disso, sofre **1d8** trovejante e a magia acaba.\n- **Aumento do truque:** no 5º nível, o acerto causa +1d8 trovejante e o dano por se mover vira 2d8; no 11º, 2d8 e 3d8; no 17º, 3d8 e 4d8.\n- Correção oficial: os componentes são S, M. Versões antigas do texto diziam V, M.",
+  "pdf": [],
+  "chaves": [
+   "lâmina trovejante",
+   "booming blade",
+   "lâmina estrondosa",
+   "booming",
+   "espada trovejante"
+  ],
+  "fonte": "TCE; consultado em https://media.wizards.com/2020/dnd/downloads/SCAG-Errata.pdf (errata 2.2, 2021) e https://www.fandomspot.com/green-flame-booming-blade-5e/ e https://www.aidedd.org/dnd/sorts.php?vo=booming-blade"
+ },
+ {
+  "nome": "Lâmina da Chama Verde (Green-Flame Blade)",
+  "tipo": "Magia",
+  "texto": "Evocação, truque · 1 ação · Pessoal (raio de 5 pés (1,5 m)) · S, M (uma arma corpo a corpo de pelo menos 1 pp) · Instantânea · Artífice, Feiticeiro, Bruxo, Mago\n\nFaça um **ataque corpo a corpo** com a arma usada na conjuração contra uma criatura a até 5 pés (1,5 m) de você.\n- Acerto: efeitos normais da arma, e o fogo verde pode saltar para **outra** criatura que você possa ver a até 5 pés (1,5 m) do alvo. Ela sofre dano de fogo igual ao seu **modificador de habilidade de conjuração**.\n- **Aumento do truque:** no 5º nível, o acerto causa +1d8 de fogo e a segunda criatura sofre 1d8 + modificador; no 11º, 2d8 em cada um; no 17º, 3d8 em cada um (a segunda sempre soma o modificador).\n- Correção oficial: os componentes são S, M. Versões antigas do texto diziam V, M.",
+  "pdf": [],
+  "chaves": [
+   "lâmina da chama verde",
+   "green-flame blade",
+   "lâmina de fogo verde",
+   "gfb",
+   "chama verde"
+  ],
+  "fonte": "TCE; consultado em https://media.wizards.com/2020/dnd/downloads/SCAG-Errata.pdf (errata 2.2, 2021) e https://www.fandomspot.com/green-flame-booming-blade-5e/ e https://www.aidedd.org/dnd/sorts.php?vo=green-flame-blade"
+ },
+ {
+  "nome": "Atração Relampejante (Lightning Lure)",
+  "tipo": "Magia",
+  "texto": "Evocação, truque · 1 ação · Pessoal (raio de 15 pés (4,5 m)) · V · Instantânea · Artífice, Feiticeiro, Bruxo, Mago\n\nUm chicote de raios atinge uma criatura que você possa ver a até 15 pés (4,5 m).\n- **Teste de resistência:** Força. Falha: é puxada até 10 pés (3 m) em linha reta na sua direção e, se terminar a até 5 pés (1,5 m) de você, sofre **1d8** elétrico. Sucesso: sem efeito.\n- **Aumento do truque:** 2d8 no 5º nível, 3d8 no 11º e 4d8 no 17º (nível total do personagem).",
+  "pdf": [],
+  "chaves": [
+   "atração relampejante",
+   "lightning lure",
+   "isca elétrica",
+   "chicote elétrico",
+   "puxar com raio"
+  ],
+  "fonte": "TCE; consultado em https://media.wizards.com/2017/dnd/downloads/SCAG-Errata.pdf, https://www.aidedd.org/dnd/sorts.php?vo=lightning-lure e https://www.nerdsandscoundrels.com/lightning-lure-5e/"
+ },
+ {
+  "nome": "Lasca Mental (Mind Sliver)",
+  "tipo": "Magia",
+  "texto": "Encantamento, truque · 1 ação · 60 pés (18 m) · V · 1 rodada · Feiticeiro, Bruxo, Mago\n\nUm espinho de energia psíquica atinge a mente de uma criatura que você possa ver.\n- **Teste de resistência:** Inteligência. Falha: **1d6** psíquico, e o alvo **subtrai 1d4** do próximo teste de resistência que fizer antes do fim do próximo turno de quem conjurou (você). Sucesso: sem efeito.\n- **Aumento do truque:** 2d6 no 5º nível, 3d6 no 11º e 4d6 no 17º (nível total do personagem).",
+  "pdf": [],
+  "chaves": [
+   "lasca mental",
+   "mind sliver",
+   "estilhaço mental",
+   "fragmento mental",
+   "-1d4 em resistência"
+  ],
+  "fonte": "TCE; consultado em https://www.aidedd.org/dnd/sorts.php?vo=mind-sliver e https://arcaneeye.com/dnd-spells/mind-sliver-5e/"
+ },
+ {
+  "nome": "Explosão de Espadas (Sword Burst)",
+  "tipo": "Magia",
+  "texto": "Conjuração, truque · 1 ação · Pessoal (raio de 5 pés (1,5 m)) · V · Instantânea · Artífice, Feiticeiro, Bruxo, Mago\n\nUm círculo de lâminas espectrais gira em volta de você e atinge **todas as outras** criaturas a até 5 pés (1,5 m).\n- **Teste de resistência:** Destreza. Falha: **1d6** de energia (force). Sucesso: nenhum dano.\n- **Aumento do truque:** 2d6 no 5º nível, 3d6 no 11º e 4d6 no 17º (nível total do personagem).",
+  "pdf": [],
+  "chaves": [
+   "explosão de espadas",
+   "sword burst",
+   "rajada de espadas",
+   "lâminas espectrais",
+   "círculo de lâminas"
+  ],
+  "fonte": "TCE; consultado em https://media.wizards.com/2017/dnd/downloads/SCAG-Errata.pdf, https://www.aidedd.org/dnd/sorts.php?vo=sword-burst e https://blackcitadelrpg.com/spells/sword-burst-5e/"
+ },
+ {
+  "nome": "Mistura Cáustica (Caustic Brew)",
+  "tipo": "Magia",
+  "texto": "Evocação, 1º nível · 1 ação · Pessoal (linha de 30 pés (9 m)) · V, S, M (um pouco de comida podre) · Concentração, até 1 minuto · Artífice, Feiticeiro, Mago\n\nUm jato de ácido sai de você numa linha de 30 pés (9 m) de comprimento e 5 pés (1,5 m) de largura, na direção que escolher.\n- **Teste de resistência:** Destreza, para cada criatura na linha. Falha: fica coberta de ácido durante a magia. Sucesso: sem efeito.\n- Quem está coberto sofre **2d4** ácido no começo de cada turno dele.\n- **Tirar o ácido:** uma criatura usa a ação para raspar ou lavar o ácido de si mesma ou de outra.\n- **Em níveis superiores:** +2d4 de dano por nível de espaço acima do 1º.",
+  "pdf": [],
+  "chaves": [
+   "mistura cáustica",
+   "caustic brew",
+   "poção cáustica",
+   "linha de ácido",
+   "ácido de tasha",
+   "tasha caustic brew"
+  ],
+  "fonte": "TCE; consultado em https://www.aidedd.org/dnd/sorts.php?vo=tasha-s-caustic-brew e https://www.nerdsandscoundrels.com/tashas-caustic-brew-5e/"
+ }
+]
