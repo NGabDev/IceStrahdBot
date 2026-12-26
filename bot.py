@@ -1,6 +1,7 @@
 """IceStrahdBot: fichas, dados, regras e inventário para os jogadores. Ligue com: python bot.py"""
 import logging
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -18,7 +19,8 @@ ROXO = 0x8A12FF
 log = logging.getLogger("icestrahdbot")
 
 arquivo = Arquivo(RAIZ / "fichas", RAIZ / "dados" / "vinculos.json")
-regras = Regras(RAIZ / "dados" / "regras.json", RAIZ / "dados" / "regras_notion.json")
+regras = Regras(RAIZ / "dados" / "regras.json", RAIZ / "dados" / "regras_notion.json",
+                RAIZ / "dados" / "regras_banco.json")
 
 VANTAGEM = [app_commands.Choice(name="Vantagem", value=1), app_commands.Choice(name="Desvantagem", value=-1)]
 TESTES = {f"p:{k}": nome for k, (nome, _) in PERICIAS.items()} | {f"a:{k}": f"{v} (atributo)" for k, v in ATRIBUTOS.items()}
@@ -273,7 +275,7 @@ async def cmd_inventario(it: discord.Interaction, filtro: str = ""):
 @app_commands.describe(busca="Em português ou inglês, ex.: agarrar, prone, fireball", publico="Mostrar para todos")
 @app_commands.autocomplete(busca=completar_regra)
 async def cmd_regra(it: discord.Interaction, busca: str, publico: bool = False):
-    if busca.startswith("#") and busca[1:].isdecimal() and int(busca[1:]) < len(regras.entradas):
+    if re.fullmatch(r"#\d{1,5}", busca, re.ASCII) and int(busca[1:]) < len(regras.entradas):
         achados = [int(busca[1:])]
     else:
         achados = regras.buscar(busca, 6)
@@ -287,7 +289,8 @@ async def cmd_regra(it: discord.Interaction, busca: str, publico: bool = False):
     if len(achados) > 1:
         p.add_field(name="Veja também", value="\n".join(regras.rotulo(regras.entradas[i]) for i in achados[1:]))
     livro = f"Livro do Jogador: PDF {', '.join(map(str, e['pdf']))} · " if e["pdf"] else ""
-    origem = "Resumo do Mestre" if e.get("origem") == "notion" else "SRD 5.1 (2014), Wizards of the Coast, CC-BY-4.0"
+    origem = {"notion": "Resumo do Mestre", "banco": "Resumo em português" + ("" if e["pdf"] else f" · {e.get('fonte', '')}")
+              }.get(e.get("origem"), "SRD 5.1 (2014), Wizards of the Coast, CC-BY-4.0")
     p.set_footer(text=livro + origem)
     await it.response.send_message(embed=p, ephemeral=not publico)
 

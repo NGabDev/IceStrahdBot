@@ -1,9 +1,13 @@
-"""Busca nas regras de 2014: páginas do Notion em português e o SRD 5.1 em inglês."""
+"""Busca nas regras de 2014: páginas em português (Notion e banco conferido) e o SRD 5.1 em inglês."""
+import difflib
 import json
+import math
 import re
+from collections import Counter
 from pathlib import Path
 
 from .fichas import normalizar
+from .sinonimos import CAMPANHA, FRASES_CAMPANHA, JEITOS, MAGIAS_PT, VAZIAS
 
 # nome em inglês -> nomes em português
 PT = {
@@ -34,7 +38,7 @@ PT = {
     "Rage": "fúria", "Sneak Attack": "ataque furtivo", "Cunning Action": "ação ardilosa",
     "Divine Smite": "golpe divino, destruição divina", "Lay on Hands": "cura pelas mãos",
     "Expertise": "especialização", "Unarmored Defense": "defesa sem armadura", "Reckless Attack": "ataque descuidado",
-    "Danger Sense": "sentido de perigo", "Fighting Style": "estilo de luta", "Favored Enemy": "inimigo favorito",
+    "Danger Sense": "sentido de perigo", "Favored Enemy": "inimigo favorito",
     "Natural Explorer": "explorador natural", "Arcane Recovery": "recuperação arcana", "Wild Shape": "forma selvagem",
     "Eldritch Invocations": "invocações místicas", "Pact Magic": "magia de pacto", "Extra Attack": "ataque extra",
     "Darkvision": "visão no escuro", "Fey Ancestry": "ancestralidade feérica", "Lucky": "sortudo",
@@ -58,31 +62,89 @@ PT = {
 }
 
 
-class Regras:
-    """Junta as páginas do Notion (português) com o SRD (inglês)."""
+def raiz(p: str) -> str:
+    """Forma simples para igualar plural e gênero: poções/poção, envenenados/envenenado."""
+    if len(p) < 4:
+        return p
+    for fim, troca in (("oes", "ao"), ("aes", "ao"), ("ais", "al"), ("eis", "el"), ("res", "r"), ("ns", "m"), ("s", "")):
+        if p.endswith(fim) and not p.endswith("ss"):
+            p = p[:-len(fim)] + troca
+            break
+    return p[:-1] if len(p) > 3 and p[-1] in "aoe" and not p.endswith("ao") else p
 
-    def __init__(self, arquivo_srd: Path, arquivo_notion: Path | None = None):
+
+# acertos de exibição nas páginas do Notion; o original fica como está
+ACERTOS = [
+    (re.compile(r"\(\*\*VERIFICAR\*\* [^)]*\)"), "(confirme com o Mestre)"),
+    (re.compile(r",? \*\*liberad[oa]s\*\* pelo Mestre em [\d/]+\.| \*\*Liberados\*\* pelo Mestre em [\d/]+\."), " Liberado na mesa."),
+    (re.compile(r"Decisão da mesa, [\d/]+\."), "Decisão da mesa."),
+    (re.compile(r"cap\. 8PDF 187"), "PDF 187"),
+    (re.compile(r", como mostra a tabela de armas do cap\. 5\."), "."),
+    (re.compile(r"Se cinco criaturas Grandes cercam"), "Se quatro criaturas Grandes cercam"),
+    (re.compile(r"\bVRGR\b"), "suplemento"),
+    (re.compile(r"^- \*\*([^*\n]+)\* \(", re.M), r"- **\1 ("),
+]
+
+
+class Regras:
+    """Junta as páginas em português (Notion e banco) com o SRD (inglês)."""
+
+    def __init__(self, arquivo_srd: Path, arquivo_notion: Path | None = None,
+                 arquivo_banco: Path | None = None):
         notion = {"entradas": [], "apelidos": {}}
         if arquivo_notion and Path(arquivo_notion).exists():
             notion = json.loads(Path(arquivo_notion).read_text("utf-8"))
-        self.entradas = notion["entradas"] + json.loads(Path(arquivo_srd).read_text("utf-8"))
+        banco = []
+        if arquivo_banco and Path(arquivo_banco).exists():
+            banco = json.loads(Path(arquivo_banco).read_text("utf-8"))
+        self.entradas = notion["entradas"] + banco + json.loads(Path(arquivo_srd).read_text("utf-8"))
         pt = {normalizar(k): v for k, v in notion["apelidos"].items()}
         for k, v in PT.items():
             antes = pt.get(normalizar(k))
             pt[normalizar(k)] = f"{v}, {antes}" if antes else v
+        for k, v in MAGIAS_PT.items():
+            pt[normalizar(k)] = ", ".join(filter(None, (v, pt.get(normalizar(k)))))
+        jeitos = {normalizar(k): [normalizar(x) for x in v.split(",")] for k, v in JEITOS.items()}
+        errata = {}
+        for e in notion["entradas"]:
+            if e["tipo"] == "Errata":
+                for nomes, nova in re.findall(r"\(([A-Z][^)]*)\):\*\*.*?Correção oficial: (.+)", e["texto"]):
+                    errata |= {normalizar(n): nova for n in nomes.split(",")}
         for e in self.entradas:
+            for velho, novo in ACERTOS if e.get("origem") == "notion" else ():
+                e["texto"], e["nome"] = velho.sub(novo, e["texto"]), velho.sub(novo, e["nome"])
             base = e["nome"].split(" (")[0]  # sem "(1/2)", "(1 type)" etc.
             titulos = [e["nome"], base]
-            if e.get("origem") == "notion":
+            if e.get("origem"):
                 e["pt"] = ""
-                titulos += [t for g in re.findall(r"\(([^)]*)\)", e["nome"]) for t in g.split(",")]
-                apelidos = e["chaves"]
+                ingles = [t for g in re.findall(r"\(([^)]*)\)", e["nome"]) for t in g.split(",")]
+                titulos += ingles + [base.removeprefix("Propriedade ").removeprefix("Escola de ")]
+                apelidos = list(e["chaves"])
+                if e["origem"] == "banco":  # herda os nomes em português já usados na mesa
+                    apelidos += [a for t in ingles for a in pt.get(normalizar(t), "").split(",")]
             else:
                 e["pt"] = pt.get(normalizar(e["nome"])) or pt.get(normalizar(base), "")
                 apelidos = e["pt"].split(",")
             e["_titulos"] = [n for n in map(normalizar, titulos) if n]
             e["_apelidos"] = [n for n in map(normalizar, apelidos) if n]
+            if not e.get("origem") and e["tipo"] == "Magia" and normalizar(base) in errata:
+                e["texto"] = f"⚠️ **Correção oficial (errata):** {errata[normalizar(base)]}\n\n{e['texto']}"
             e["_texto"] = normalizar(e["texto"])
+            e["_jeitos"] = [j for t in e["_titulos"] for j in jeitos.get(t, [])]
+        # o original em inglês sai da busca quando já existe página em português com o mesmo título
+        cobertos = {t for e in self.entradas if e.get("origem") for t in e["_titulos"]}
+        self.entradas = [e for e in self.entradas if e.get("origem") or not cobertos & set(e["_titulos"])]
+        frase = lambda t: " ".join(map(raiz, t.split()))  # noqa: E731
+        vistas = Counter()
+        for e in self.entradas:
+            grupos = (e["_titulos"], e["_jeitos"], e["_apelidos"])
+            e["_exato"] = grupos
+            e["_raiz"] = tuple([frase(t) for t in g] for g in grupos)
+            titulo, jeito, apelido = ({p for t in g for p in t.split()} for g in e["_raiz"])
+            e["_palavras"] = (titulo | jeito, apelido, {raiz(p) for p in e["_texto"].split()})
+            vistas.update(titulo | jeito | apelido)
+        self._peso = {p: 1 + math.log(len(self.entradas) / n) for p, n in vistas.items()}
+        self._vocabulario = [p for p in vistas if len(p) > 3]
 
     @staticmethod
     def rotulo(e: dict) -> str:
@@ -91,32 +153,63 @@ class Regras:
         return e["nome"][:100 - len(sufixo)] + sufixo
 
     @staticmethod
-    def _nota(e: dict, q: str, palavras: list[str]) -> int:
-        do_notion = e.get("origem") == "notion"
+    def _nota(e: dict, q: str, campo: str) -> int:
+        em_portugues = bool(e.get("origem"))
         # em nota igual: condição primeiro, depois a página em português
-        extra = 10 if e["tipo"] == "Condição" else 5 if do_notion else 0
-        nomes = e["_titulos"] + e["_apelidos"]
-        if q in e["_titulos"]:
-            return (100 if do_notion else 104) + extra
-        if q in e["_apelidos"]:
-            if e["tipo"] == "Suplemento":  # cita muitos termos de passagem
-                return 90 + extra
-            return (95 if do_notion else 98) + extra
+        extra = 10 if e["tipo"] == "Condição" else 5 if em_portugues and e["tipo"] != "Errata" else 0
+        titulos, jeitos, apelidos = e[campo]
+        if q in titulos:
+            return (110 if em_portugues else 104) + extra
+        if q in jeitos:
+            return 114
+        if q in apelidos:
+            if e["tipo"] in ("Suplemento", "Errata"):  # cita muitos termos de passagem
+                return 70 + extra
+            if any(f" {q} " in f" {t} " for t in titulos):
+                extra += 3
+            return (95 if em_portugues else 94) + extra + (e.get("origem") == "banco")
+        nomes = titulos + jeitos + apelidos
+        if any(t.startswith(q + " ") for t in titulos):
+            return 85 + extra
         if any(n.startswith(q) for n in nomes):
             return 75 + extra
         if any(f" {q}" in n for n in nomes):
             return 55 + extra
-        if all(any(p in n for n in nomes) for p in palavras):
-            return 35 + extra
-        if len(q) > 3 and f" {q} " in f" {e['_texto']} ":
-            return 10 + extra
         return 0
 
+    def _parcial(self, e: dict, palavras: list[str]) -> float:
+        """Quanto do assunto da pergunta aparece na página, dando mais peso às palavras raras."""
+        titulo, nomes, texto = e["_palavras"]
+        soma = total = 0.0
+        for p in palavras:
+            peso = self._peso.get(p, 1.0)
+            total += peso
+            soma += peso * (1 if p in titulo else 0.8 if p in nomes else 0.2 if p in texto else 0)
+        return soma / total if total else 0
+
+    def _corrigir(self, p: str) -> str:
+        """Troca uma palavra desconhecida pela mais parecida do vocabulário (erro de digitação)."""
+        if p in self._peso or len(p) < 4 or p.isdecimal():
+            return p
+        return next(iter(difflib.get_close_matches(p, self._vocabulario, 1, 0.78)), p)
+
     def buscar(self, consulta: str, limite: int = 25) -> list[int]:
-        """Índices das entradas, da mais para a menos parecida."""
-        q = normalizar(consulta)
-        if not q:
+        """Índices das entradas, da mais para a menos parecida. Aceita frase, plural e erro leve de digitação."""
+        q = normalizar(consulta[:200])
+        if not q or CAMPANHA & set(q.split()) or any(f in q for f in FRASES_CAMPANHA):
             return []
-        palavras = [p for p in q.split() if len(p) > 2] or q.split()
-        notas = ((self._nota(e, q, palavras), i) for i, e in enumerate(self.entradas))
-        return [i for nota, i in sorted(notas, key=lambda x: (-x[0], x[1])) if nota][:limite]
+        cheias = [p for p in q.split() if p not in VAZIAS]
+        assunto = [self._corrigir(raiz(p)) for p in cheias]
+        tentativas = [(q, "_exato", 0), (" ".join(map(raiz, q.split())), "_raiz", 2)]
+        if cheias:
+            tentativas += [(" ".join(cheias), "_exato", 3), (" ".join(assunto), "_raiz", 5)]
+        notas = []
+        for i, e in enumerate(self.entradas):
+            nota = max(self._nota(e, t, campo) - perda if t and self._nota(e, t, campo) else 0 for t, campo, perda in tentativas)
+            if nota < 75 and assunto and (parte := self._parcial(e, assunto)) >= 0.3:
+                nota = max(nota, 20 + 50 * parte + (3 if e.get("origem") else 0) - (15 if e["tipo"] == "Errata" else 0))
+            if not nota and len(q) > 3 and f" {q} " in f" {e['_texto']} ":
+                nota = 10
+            if nota:
+                notas.append((nota, i))
+        return [i for _, i in sorted(notas, key=lambda x: (-x[0], x[1]))][:limite]
