@@ -203,7 +203,7 @@
  {
   "nome": "Sentido Divino (Divine Sense)",
   "tipo": "Paladino 1",
-  "texto": "Com uma **ação**, você percebe celestiais, corruptores (fiends) e mortos-vivos a até **60 pés (18 m)**, até o fim do seu próximo turno.\n\n- Você sabe o **lugar** e o **tipo** (celestial, corruptor ou morto-vivo), mas não a identidade.\n- **Cobertura total** bloqueia a percepção.\n- No mesmo raio, também percebe lugares e objetos consagrados ou profanados, como pela magia *consagrar* (hallow).\n- **Usos:** 1 + mod. de Carisma. Voltam no **descanso longo**.\n\n__Exemplo__\nCarisma 16 (+3): 4 usos por descanso longo.\n\n__Erros comuns__\n- Usar para descobrir se uma pessoa é má: a característica detecta tipo de criatura, não alinhamento.\n- Esperar achar algo atrás de uma parede que dê cobertura total.",
+  "texto": "Com uma **ação**, você percebe celestiais, corruptores (fiends) e mortos-vivos a até **60 pés (18 m)**, até o fim do seu próximo turno.\n\n- Você sabe o **lugar** e o **tipo** (celestial, corruptor ou morto-vivo), mas não a identidade.\n- **Cobertura total** bloqueia a percepção.\n- No mesmo raio, também percebe lugares e objetos consagrados ou profanados, como pela magia *consagrar* (hallow).\n- **Usos:** 1 + mod. de Carisma. Voltam no **descanso longo**.\n\n__Exemplo__\nCarisma 16 (+3): 4 usos por descanso longo.\n\n__Erros comuns__\n- Usar para descobrir se uma pessoa é má: a característica detecta tipo de criatura, não tendência.\n- Esperar achar algo atrás de uma parede que dê cobertura total.",
   "pdf": [
    "85"
   ],

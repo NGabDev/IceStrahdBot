@@ -307,7 +307,7 @@
  {
   "nome": "Detectar o Bem e o Mal (Detect Evil and Good)",
   "tipo": "Magia",
-  "texto": "Adivinhação, 1º nível · 1 ação · Pessoal · V, S · Concentração, até 10 minutos · Clérigo, Paladino\n\nVocê sabe se há **aberração, celestial, corruptor, elemental, fada ou morto-vivo** a até 30 pés (9 m) e onde está.\n- Também percebe se há, a até 30 pés (9 m), lugar ou objeto consagrado ou profanado por magia.\n- **Bloqueiam:** 1 pé (30 cm) de pedra, 1 polegada (2,5 cm) de metal comum, uma folha fina de chumbo ou 3 pés (90 cm) de madeira ou terra.\n- Não revela alinhamento: detecta tipos de criatura.",
+  "texto": "Adivinhação, 1º nível · 1 ação · Pessoal · V, S · Concentração, até 10 minutos · Clérigo, Paladino\n\nVocê sabe se há **aberração, celestial, corruptor, elemental, fada ou morto-vivo** a até 30 pés (9 m) e onde está.\n- Também percebe se há, a até 30 pés (9 m), lugar ou objeto consagrado ou profanado por magia.\n- **Bloqueiam:** 1 pé (30 cm) de pedra, 1 polegada (2,5 cm) de metal comum, uma folha fina de chumbo ou 3 pés (90 cm) de madeira ou terra.\n- Não revela tendência: detecta tipos de criatura.",
   "pdf": [
    "232"
   ],
