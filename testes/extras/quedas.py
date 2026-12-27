@@ -4,6 +4,7 @@ from pathlib import Path
 S=Path(__file__).parent; seed=int(sys.argv[1]); random.seed(seed); t=Path(tempfile.mkdtemp())
 sys.path.insert(0,'.')
 import bot
+import isolar  # noqa: F401 (links de verdade ficam de fora)
 (t/'fichas').mkdir()
 for p in Path('fichas').glob('*.json'): shutil.copy(p,t/'fichas')
 from icebot.fichas import Arquivo

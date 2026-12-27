@@ -1,6 +1,10 @@
 """/ficha link, /mestre link e /ficha atualizar pelo link. Tudo com ficha inventada, sem internet."""
 import asyncio
 import copy
+import re
+import subprocess
+import sys
+from pathlib import Path
 
 import pytest
 
@@ -160,3 +164,15 @@ def test_jogadores_ao_mesmo_tempo(mesa, site):
         await asyncio.gather(*(bot.ficha_atualizar.callback(interacao(usuario=u)) for u in (1, 2, 1, 2)))
     asyncio.run(todos())
     assert (mesa.fichas["ana"].moedas["po"], mesa.fichas["bia"].moedas["po"]) == (1, 2)
+
+
+def test_testes_longos_nunca_usam_os_links_de_verdade():
+    """Eles usam as fichas reais: com um link cadastrado, consultariam o Ice5e e gravariam na ficha de alguém."""
+    extras = Path(__file__).parent / "extras"
+    soltos = [p.name for p in extras.glob("*.py") if p.name != "isolar.py" and re.search(r"^\s*import .*\bbot\b", p.read_text("utf-8"), re.M)
+              and "import isolar" not in p.read_text("utf-8")]
+    assert soltos == []
+    fora = subprocess.run([sys.executable, "-c", "import sys; sys.path[:0]=['.','testes/extras']; import isolar, bot, asyncio\n"
+                           "assert not bot.links._links\ntry: asyncio.run(bot.link.baixar('x'))\nexcept AssertionError: print('ok')"],
+                          cwd=bot.RAIZ, capture_output=True, text=True)
+    assert fora.stdout.strip() == "ok", fora.stderr[-500:]

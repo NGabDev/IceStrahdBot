@@ -4,6 +4,7 @@ from pathlib import Path
 from collections import Counter
 sys.path[:0]=['.','testes']
 import bot
+import isolar  # noqa: F401 (links de verdade ficam de fora)
 from icebot.dados import ErroDeDado
 from icebot.fichas import *
 from icebot.historico import Historico

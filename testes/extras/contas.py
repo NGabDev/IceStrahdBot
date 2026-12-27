@@ -2,6 +2,7 @@
 import sys,re,random,json,math; from pathlib import Path; sys.path.insert(0,'.')
 from icebot.dados import rolar,ErroDeDado
 import bot; from icebot.fichas import Ficha,PERICIAS,ATRIBUTOS
+import isolar  # noqa: F401 (links de verdade ficam de fora)
 random.seed(int(sys.argv[1])); ruim=0
 def conta(expr,det):  # soma refeita só a partir do que o jogador lê no detalhe
     t=0

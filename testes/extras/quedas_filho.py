@@ -3,6 +3,7 @@ import asyncio,random,sys
 from pathlib import Path
 sys.path[:0]=['.','testes']
 import bot
+import isolar  # noqa: F401 (links de verdade ficam de fora)
 from icebot.fichas import Arquivo,ATRIBUTOS
 from icebot.historico import Historico
 from icebot.ice5e import Pedidos

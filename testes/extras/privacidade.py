@@ -1,6 +1,7 @@
 """Um jogador tenta ver ou usar o que é de outro."""
 import sys,asyncio,tempfile; from pathlib import Path; sys.path[:0]=['.','testes']
 import bot; from icebot.fichas import ErroDeFicha,normalizar; from icebot.historico import Historico; from icebot.ice5e import Pedidos; from test_bot import interacao
+import isolar  # noqa: F401 (links de verdade ficam de fora)
 t=Path(tempfile.mkdtemp()); bot.historico=Historico(t/'h'); bot.pedidos=Pedidos(t/'p')
 fs=list(bot.arquivo.fichas.values()); bot.arquivo.vinculos={str(i+1):k for i,k in enumerate(bot.arquivo.fichas)}
 for i,f in enumerate(fs): bot.historico.registrar('rolagem','SEGREDO '+f.nome,'x',usuario=i+1,ficha=normalizar(f.nome),secreto=True)
