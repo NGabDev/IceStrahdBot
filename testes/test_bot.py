@@ -563,3 +563,19 @@ def test_raio_mistico_lembra_dos_outros_feixes(tmp_path, monkeypatch, nivel, fei
     texto = rolar("Eldritch Blast")
     assert (f"{feixes} feixes" in texto) if feixes else ("feixes" not in texto)
     assert "feixes" not in rolar("Chill Touch")
+
+
+def test_ataque_lembra_do_ataque_extra(tmp_path, monkeypatch):
+    f = _com_classes(("Paladin", 5, "d10"), conjura="charisma", magias=("Chill Touch",))
+    monkeypatch.setattr(bot, "minha_ficha", lambda it: f)
+    monkeypatch.setattr(bot, "historico", bot.Historico(tmp_path / "h.jsonl"))
+
+    def rolar(nome, **opcoes):
+        it = interacao()
+        asyncio.run(bot.cmd_ataque.callback(it, nome, **opcoes))
+        return it.response.send_message.call_args.kwargs["embed"].description
+    assert "Ataque Extra" not in rolar("Rapier")
+    f.c["traits"]["class"] = [{"name": "Extra Attack"}]
+    assert "Ataque Extra" in rolar("Rapier")
+    assert "Ataque Extra" not in rolar("Rapier", outra_mao=True)  # ação bônus não ganha outro ataque
+    assert "Ataque Extra" not in rolar("Chill Touch")  # truque é Conjurar Magia, não a ação Atacar

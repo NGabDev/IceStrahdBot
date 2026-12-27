@@ -332,6 +332,8 @@ async def cmd_ataque(it: discord.Interaction, arma: str, vantagem: int = 0, duas
     feixes = 1 + sum(ficha.nivel >= n for n in (5, 11, 17)) if magia == "Eldritch Blast" else 1
     if feixes > 1:
         linhas.append(f"-# São {feixes} feixes no seu nível, e este é um deles. Use `/ataque` de novo para cada um dos outros.")
+    if not magia and dano and not outra_mao and ficha.tem_traco("Extra Attack", "class"):
+        linhas.append("-# Você tem Ataque Extra: na ação Atacar, use `/ataque` de novo para o próximo golpe.")
     linhas += [f"-# ⚠️ {a[0].upper()}{a[1:]}." for a in avisos]
     await responder(it, "rolagem", painel(f"⚔️ {ficha.nome}: {arma}", "\n".join(linhas)), secreto)
 

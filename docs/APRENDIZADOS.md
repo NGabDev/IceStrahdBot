@@ -20,7 +20,7 @@ Cada item diz o que aconteceu, por quê, e o que impede de voltar. Acrescente os
 - **O formato do Ice5e pode mudar sem aviso.** Fichas estragadas quebravam comandos. *Hoje:* a ficha nova é ensaiada em tudo antes de valer; se falhar, a anterior continua. *Guarda:* `testes/extras/estrago.py`.
 - **Ficha antiga pode chegar depois da nova.** Por Downloads, a nova continua valendo. Por `/mestre enviar`, a troca acontece, mas com aviso. *Guarda:* `test_mestre_e_avisado_ao_enviar_ficha_antiga`.
 
-- **O bot rola um ataque por vez, e o jogador pode não saber que tem outros.** A partir do nível 5, o Raio Místico tem mais de um feixe. *Hoje:* a resposta lembra. *Guarda:* `test_raio_mistico_lembra_dos_outros_feixes`.
+- **O bot rola um ataque por vez, e o jogador pode não saber que tem outros.** A partir do nível 5, o Raio Místico tem mais de um feixe. O Ataque Extra tem o mesmo problema. *Hoje:* a resposta lembra dos dois. *Guarda:* `test_raio_mistico_lembra_dos_outros_feixes` e `test_ataque_lembra_do_ataque_extra`.
 
 ## Quedas e arquivos
 

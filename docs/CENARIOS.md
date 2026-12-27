@@ -31,7 +31,7 @@
 | Várias fichas chegando juntas, com cópias e lixo | ✅ | `test_historico_ice5e.py` |
 | Ficha estragada em qualquer campo | ✅ | `extras/estrago.py` |
 | Subir de nível: PV, proficiência, subclasse e feixes | ✅ | `test_bot.py` |
-| Ataque Extra: o bot não lembra do segundo ataque | ⬜ | |
+| Ataque Extra: lembrar do próximo golpe | 🟡 | `test_bot.py`; falta ver numa ficha real de nível 5 |
 | Duas classes: nível e PV | ✅ | `test_bot.py` |
 
 ## Bot e PC
