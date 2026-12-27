@@ -198,6 +198,10 @@ class Regras:
             nota = max(self._nota(e, t, campo) - perda if t and self._nota(e, t, campo) else 0 for t, campo, perda in tentativas)
             if nota < 75 and assunto and (parte := self._parcial(e, assunto)) >= 0.3:
                 nota = max(nota, 20 + 50 * parte + (3 if e["origem"] != "srd" else 0) - (15 if e["tipo"] == "Errata" else 0))
+            if nota < 75:  # a pergunta cita a página pelo nome: "detectar magia atravessa parede"
+                citados = [t for g in e["_raiz"][:2] for t in g if len(t) > 3 and f" {t} " in f" {tentativas[1][0]} "]
+                if citados:
+                    nota += 15 if any(" " in t for t in citados) else 5
             if not nota and len(q) > 3 and f" {q} " in f" {e['_texto']} ":
                 nota = 10
             # característica de classe fora da mesa cede lugar às páginas conferidas e à visão geral da classe
