@@ -636,6 +636,8 @@ def main() -> None:
         sys.exit("Preencha DISCORD_TOKEN e GUILD_ID (só números) no arquivo .env, salve e rode de novo.")
     for problema in arquivo.problemas:
         print("Ficha ignorada:", problema)
+    for assunto in ASSUNTOS_COMUNS:
+        regras.buscar(assunto)  # deixa pronta a lista que o /regra mostra ao abrir
     try:
         Bot(int(guild)).run(token, root_logger=True)
     except discord.LoginFailure:

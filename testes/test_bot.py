@@ -339,3 +339,26 @@ def test_dano_extra_so_com_espacos_e_ignorado(mesa):
     it = interacao()
     asyncio.run(bot.cmd_ataque.callback(it, "Rapier", 0, False, "   "))
     assert "Acerto" in texto_de(it)
+
+
+def test_toda_pagina_cabe_no_discord():
+    async def abrir(i):
+        it = interacao()
+        await bot.cmd_regra.callback(it, f"#{i}")
+        return it.response.send_message.call_args.kwargs["embed"]
+
+    async def todas():
+        return [await abrir(i) for i in range(len(bot.regras.entradas))]
+
+    for e in asyncio.run(todas()):
+        assert 0 < len(e.title) <= 256 and 0 < len(e.description) <= 4096 and len(e) <= 6000, e.title
+
+
+def test_toda_pagina_e_achada_pelo_proprio_nome():
+    perdidas = []
+    for i, e in enumerate(bot.regras.entradas):
+        nome = e["nome"].split(" (")[0]
+        achados = [bot.regras.entradas[j]["nome"].split(" (")[0] for j in bot.regras.buscar(nome, 5)]
+        if nome not in achados:
+            perdidas.append(e["nome"])
+    assert perdidas == []
