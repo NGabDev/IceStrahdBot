@@ -5,7 +5,7 @@ Bot de Discord para mesas de D&D 5e (2014) que usam fichas do Ice5e. Ele rola da
 ## Ligar
 
 1. No arquivo `.env`, preencha `DISCORD_TOKEN` e `GUILD_ID` e salve.
-2. No VS Code, aperte **F5**. Sem o VS Code: `.venv\Scripts\python bot.py`.
+2. No VS Code, aperte **F5**. Sem o VS Code: `.venv\Scripts\python bot.py`. Se aparecer "O bot já está ligado neste computador", há outra cópia aberta: desligue a outra antes.
 
 O bot fica online enquanto o programa estiver rodando. Para desligar, use Ctrl+C.
 
@@ -24,7 +24,7 @@ Use `/mestre vincular` para ligar cada jogador ao personagem. Os comandos `/mest
 | `/inventario` | Itens, moedas e peso | só o jogador |
 | `/regra` (ou `/regras`) | Regras, condições, magias, equipamento | só quem pediu (há a opção `publico`) |
 | `/historico` | O que o próprio jogador rolou, consultou e conferiu | só o jogador |
-| `/mestre vincular` `ver` `analisar` `fichas` `enviar` | Administra as fichas; `ver` não muda quem joga | só o Mestre |
+| `/mestre vincular` `ver` `analisar` `fichas` `enviar` | Administra as fichas; `ver` não muda quem joga; vale um pedaço do nome, como `ana` | só o Mestre |
 | `/mestre pedidos` `historico` | Fichas para baixar no Ice5e; histórico da mesa | só o Mestre |
 
 ## Limites
