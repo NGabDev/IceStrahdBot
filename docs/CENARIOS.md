@@ -13,7 +13,8 @@
 | Usar comando sem ter ficha ligada | ✅ | `test_bot.py`, `extras/privacidade.py` |
 | Digitar e apertar Enter sem esperar a lista | ✅ | `test_bot.py`, `perguntas.txt` |
 | Buscar informação da campanha | ✅ | `test_bot.py` |
-| `/morte` rolado de verdade no Discord | ⬜ | só testado no código |
+| `/teste`, `/regra` e `/mestre monstro` no Discord | ✅ | à mão, 27/12: lista fixa, erro de digitação e Enter sem esperar |
+| `/morte` rolado de verdade no Discord | 🟡 | sem ficha ligada, recusa certo; falta rolar com uma ficha |
 | `/ficha atualizar` do pedido até a troca, a partir do Discord | 🟡 | o pedido foi colocado à mão na lista |
 
 ## Mestre
