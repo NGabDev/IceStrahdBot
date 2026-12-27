@@ -178,3 +178,8 @@ def test_nenhuma_ficha_tem_trecho_em_ingles():
 def test_nome_sem_a_forma_abre_o_proprio_monstro(digitado, esperado):
     """'vampiro' + Enter abria a Cria de Vampiro (ND 5) no lugar do Vampiro (ND 13)."""
     assert bot.monstros.buscar(digitado)[0]["nome"] == esperado
+
+
+def test_ca_por_magia_ou_condicao_em_portugues():
+    ingles = re.compile(r"\b(Mage|Armor|Barkskin|Shield|Prone|with|while)\b", re.I)
+    assert [m["nome"] for m in bot.monstros.todos if ingles.search(m["texto"].split("**PV")[0])] == []

@@ -133,7 +133,7 @@ def item(nome) -> str:
     """"Hempen Rope (50 feet)" vira "Corda de Cânhamo (50 pés, 15 m)"."""
     nome = str(nome)
     base, abre, resto = nome.partition(" (")
-    pt = _ITENS.get(normalizar(base))
+    pt = _ITENS.get(normalizar(base)) or _ITENS.get(normalizar(base).removesuffix(" armor"))  # "Hide Armor" = "Hide"
     if not pt:
         return nome
     dentro = resto.removesuffix(")")

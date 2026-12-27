@@ -298,7 +298,8 @@ def ficha(m: dict) -> dict:
     cas = []
     for c in m["armor_class"]:
         porque = {"natural": "armadura natural", "armor": ", ".join(traducao.item(x["name"]) for x in c.get("armor") or []),
-                  "spell": f"com {(c.get('spell') or {}).get('name', 'magia')}", "condition": (c.get("condition") or {}).get("name", "")}.get(c["type"], "")
+                  "spell": f"com {MAGIAS.get((c.get('spell') or {}).get('name', '').lower(), 'magia')}",
+                  "condition": CONDICOES.get((c.get("condition") or {}).get("name", ""), "")}.get(c["type"], "")
         cas.append(str(c["value"]) + (f" ({porque})" if porque else ""))
     desloc = [f"{MOVER[k]}{pes(re.match(r'[0-9]+', v)[0])}" for k, v in m["speed"].items() if k in MOVER]
     atrs = [("FOR", "strength"), ("DES", "dexterity"), ("CON", "constitution"), ("INT", "intelligence"), ("SAB", "wisdom"), ("CAR", "charisma")]
