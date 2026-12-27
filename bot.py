@@ -345,18 +345,42 @@ async def iniciativa_da_mesa(it: discord.Interaction, vantagem: int, inimigos: s
         await it.followup.send("Usei: " + "; ".join(f"**{n}** {com_sinal(b)} ({de})" for n, b, de in lista) + ".", ephemeral=True)
 
 
-@app_commands.command(name="iniciativa", description="Rola a sua iniciativa. Para o Mestre, rola a de todos e mostra a ordem")
-@app_commands.describe(inimigos="Só o Mestre. Ex.: 3 lobos, Capanga +2, Vulto = vampiro. Todos veem o nome antes do =",
+async def iniciativa_de_um(it: discord.Interaction, ficha: Ficha, vantagem: int) -> None:
+    r, nota = iniciativa_de(ficha, vantagem)
+    await responder(it, "rolagem", painel(f"🎲 {ficha.nome}: Iniciativa", f"# {r.total}\n{r.detalhe}" + (f"\n-# {nota}" if nota else "")), False, ficha)
+
+
+def fichas_da_mesa() -> dict[str, Ficha]:
+    ligadas = set(arquivo.vinculos.values())
+    return {k: f for k, f in arquivo.fichas.items() if k in ligadas}
+
+
+async def completar_quem(it: discord.Interaction, atual: str):
+    if not it.permissions.manage_guild:
+        return []
+    opcoes = [("Todos os jogadores", "todos")]
+    opcoes += [(f.nome, f.nome) for f in fichas_da_mesa().values()]
+    return [app_commands.Choice(name=n[:100], value=v[:100]) for n, v in opcoes if normalizar(atual) in normalizar(n)][:25]
+
+
+@app_commands.command(name="iniciativa", description="Rola a sua iniciativa. O Mestre escolhe: todos ou um personagem")
+@app_commands.describe(quem="Só o Mestre: Todos ou um personagem. Vazio = todos",
+                       inimigos="Só o Mestre. Ex.: 3 lobos, Capanga +2, Vulto = vampiro. Todos veem o nome antes do =",
                        ausentes="Só o Mestre. Quem faltou, separado por vírgula")
 @app_commands.choices(vantagem=VANTAGEM)
-async def cmd_iniciativa(it: discord.Interaction, vantagem: int = 0, inimigos: str = "", ausentes: str = ""):
-    if it.permissions.manage_guild:
-        return await iniciativa_da_mesa(it, vantagem, inimigos, ausentes)
+@app_commands.autocomplete(quem=completar_quem)
+async def cmd_iniciativa(it: discord.Interaction, vantagem: int = 0, quem: str = "", inimigos: str = "", ausentes: str = ""):
+    if not it.permissions.manage_guild:
+        if quem or inimigos or ausentes:
+            raise ErroDeFicha("Os campos quem, inimigos e ausentes são só para o Mestre.")
+        return await iniciativa_de_um(it, minha_ficha(it), vantagem)
+    alvo = normalizar(quem)
+    if alvo in ("", "todos", "todos os jogadores"):
+        await iniciativa_da_mesa(it, vantagem, inimigos, ausentes)
+        return
     if inimigos or ausentes:
-        raise ErroDeFicha("Os campos inimigos e ausentes são só para o Mestre.")
-    ficha = minha_ficha(it)
-    r, nota = iniciativa_de(ficha, vantagem)
-    await responder(it, "rolagem", painel(f"🎲 {ficha.nome}: Iniciativa", f"# {r.total}\n{r.detalhe}" + (f"\n-# {nota}" if nota else "")), False)
+        raise ErroDeFicha("Os campos inimigos e ausentes só valem com `quem`: **Todos**.")
+    await iniciativa_de_um(it, achar(quem), vantagem)
 
 
 @app_commands.command(name="ataque", description="Ataca com uma arma ou magia da sua ficha: acerto e dano")

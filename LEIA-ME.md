@@ -21,7 +21,7 @@ Use `/mestre vincular` para ligar cada jogador ao personagem. Os comandos `/mest
 |---|---|---|
 | `/rolar` `/teste` `/salvaguarda` `/ataque` `/iniciativa` `/morte` | Rola dados; todos menos `/rolar` usam a ficha | todos (há a opção `secreto`, menos na iniciativa) |
 | `/ficha ver` `/ficha analisar` `/ficha atualizar` `/ficha link` | Só a própria ficha | só o jogador |
-| `/iniciativa` usada pelo Mestre | Rola a de todos os jogadores e mostra a ordem. `inimigos`: `3 lobos, Capanga +2, Vulto = vampiro` (todos veem só o nome antes do `=`); `ausentes`: quem faltou | todos |
+| `/iniciativa` usada pelo Mestre | O campo `quem` escolhe: Todos ou um personagem. Vazio = todos | todos |
 | `/inventario` | Itens, moedas e peso | só o jogador |
 | `/regra` (ou `/regras`) | Regras, condições, magias, equipamento | só quem pediu (há a opção `publico`) |
 | `/historico` | O que o próprio jogador rolou, consultou e conferiu | só o jogador |
