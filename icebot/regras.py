@@ -179,7 +179,10 @@ class Regras:
         """Troca uma palavra desconhecida pela mais parecida do vocabulário (erro de digitação)."""
         if p in self._peso or len(p) < 4 or p.isdecimal():
             return p
-        return next(iter(difflib.get_close_matches(p, self._vocabulario, 1, 0.78)), p)
+        # palavra curta com letras trocadas ("simte", "qeuda"): mesmas letras em outra ordem
+        if trocada := next((v for v in self._vocabulario if len(v) == len(p) and v[0] == p[0] and sorted(v) == sorted(p)), None):
+            return trocada
+        return next(iter(difflib.get_close_matches(p, self._vocabulario, 1, 0.78 if len(p) > 5 else 0.74)), p)
 
     def buscar(self, consulta: str, limite: int = 25) -> list[int]:
         """Índices das entradas, da mais para a menos parecida. Aceita frase, plural e erro leve de digitação."""

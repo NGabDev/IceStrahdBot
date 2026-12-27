@@ -407,6 +407,11 @@ def test_jogador_comum_nao_usa_comando_do_mestre():
         assert comando.parent is bot.grupo_mestre
 
 
+@pytest.mark.parametrize("certa, errada", [("smite", "simte"), ("dano de queda", "dano de qeuda"), ("corda", "corad"), ("magia de pacto", "magia de pcato")])
+def test_palavra_curta_com_letras_trocadas(certa, errada):
+    assert bot.regras.buscar(certa, 1)[0] in bot.regras.buscar(errada, 3)
+
+
 def test_nenhum_sinonimo_apaga_outro():
     import ast
     for nome in ("sinonimos", "regras", "traducao", "fichas"):
