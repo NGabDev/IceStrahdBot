@@ -67,10 +67,14 @@ def analisar(f: Ficha) -> tuple[list[str], list[str]]:
     if f.c.get("ruleset") not in (None, "2014"):
         corrigir.append("A ficha não está nas regras de 2014.")
 
-    maximo = inteiro((f.combate.get("hitPoints") or {}).get("maximum"))
+    maximo = f.pv_maximo
     esperado = pv_esperado(f)
     if esperado is not None and maximo != esperado:
         corrigir.append(f"PV máximo está em {maximo}; pela média fixa da mesa seria **{esperado}**.")
+
+    outros = sorted(set(f.ajustes) - {"hp.max"})
+    if outros:
+        confirmar.append(f"Há ajuste manual no Ice5e que eu não leio ({', '.join(outros)}): confira esse valor no app.")
 
     ca, possiveis = inteiro(f.combate.get("armorClass")), cas_possiveis(f)
     if ca not in possiveis:

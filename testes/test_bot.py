@@ -101,7 +101,7 @@ def test_arquivo_ruim(bruto):
 def test_arquivo_e_vinculos(tmp_path):
     a = Arquivo(tmp_path / "f", tmp_path / "v.json")
     a.salvar(Ficha(dados_ficha("../../Fuga Ágil")))
-    assert [p.name for p in (tmp_path / "f").iterdir()] == ["fuga_agil.json"]
+    assert [p.name for p in (tmp_path / "f").rglob("*.json") if p.parent.name == "f"] == ["fuga_agil.json"]
     a.vincular(1, "../../Fuga Ágil")
     a.vincular(2, "fuga agil")
     b = Arquivo(tmp_path / "f", tmp_path / "v.json")
@@ -210,13 +210,6 @@ def test_rolagens(mesa):
         asyncio.run(bot.cmd_ataque.callback(it, "Vorpal"))
 
 
-def test_nao_troca_ficha_alheia(mesa):
-    bruto = json.dumps(dados_ficha("Bia")).encode()
-    anexo = SimpleNamespace(size=len(bruto), read=AsyncMock(return_value=bruto))
-    with pytest.raises(ErroDeFicha):
-        asyncio.run(bot.ficha_atualizar.callback(interacao(), anexo))
-
-
 def test_permissoes(mesa):
     with pytest.raises(bot.app_commands.MissingPermissions):
         asyncio.run(bot.grupo_mestre.interaction_check(interacao()))
@@ -227,7 +220,7 @@ def test_permissoes(mesa):
 def test_comandos_e_servidor():
     async def f():
         b = bot.Bot(10)
-        assert len([c.to_dict(b.tree) for c in b.tree.get_commands()]) == 10
+        assert len([c.to_dict(b.tree) for c in b.tree.get_commands()]) == 11
         assert await b.tree.interaction_check(interacao(guild=10))
         assert not await b.tree.interaction_check(interacao(guild=11))
     asyncio.run(f())

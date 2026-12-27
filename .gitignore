@@ -3,7 +3,10 @@
 __pycache__/
 .pytest_cache/
 # dados pessoais dos jogadores
-fichas/*.json
+fichas/
 dados/vinculos.json
+dados/historico.jsonl
+dados/pedidos.json
+dados/ice5e.json
 testes/test_mesa_local.py
 banco/traducao/errata_oficial.txt

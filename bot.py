@@ -1,18 +1,23 @@
 """IceStrahdBot: fichas, dados, regras e inventário para os jogadores. Ligue com: python bot.py"""
+import json
 import logging
 import os
 import re
 import sys
+from datetime import datetime
 from pathlib import Path
 
 import discord
 from discord import app_commands
+from discord.ext import tasks
 from dotenv import load_dotenv
 
 from icebot import traducao
 from icebot.analise import NAO_CONFERIDO, analisar
 from icebot.dados import ErroDeDado, rolar, rolar_d20
 from icebot.fichas import ATRIBUTOS, MAX_BYTES, PERICIAS, Arquivo, ErroDeFicha, Ficha, com_sinal, normalizar
+from icebot.historico import TIPOS, Historico
+from icebot.ice5e import Pedidos, Vigia
 from icebot.regras import Regras
 
 RAIZ = Path(__file__).resolve().parent
@@ -20,6 +25,10 @@ ROXO = 0x8A12FF
 log = logging.getLogger("icestrahdbot")
 
 arquivo = Arquivo(RAIZ / "fichas", RAIZ / "dados" / "vinculos.json")
+historico = Historico(RAIZ / "dados" / "historico.jsonl")
+pedidos = Pedidos(RAIZ / "dados" / "pedidos.json")
+_links = RAIZ / "dados" / "ice5e.json"  # {chave da ficha: endereço no Ice5e}, só neste PC
+LINKS: dict[str, str] = json.loads(_links.read_text("utf-8")) if _links.exists() else {}
 regras = Regras(*(RAIZ / "dados" / f"regras_{n}.json" for n in ("notion", "banco", "srd")))
 
 VANTAGEM = [app_commands.Choice(name="Vantagem", value=1), app_commands.Choice(name="Desvantagem", value=-1)]
@@ -57,9 +66,59 @@ class Bot(discord.Client):
         servidor = discord.Object(self.guild_id_da_mesa)
         self.tree.copy_global_to(guild=servidor)
         await self.tree.sync(guild=servidor)
+        self.vigiar.start()
 
     async def on_ready(self) -> None:
         log.info("Ligado como %s, com %d fichas.", self.user, len(arquivo.fichas))
+
+    @tasks.loop(seconds=5)
+    async def vigiar(self) -> None:
+        try:
+            receber_fichas()
+        except Exception:  # um arquivo estranho não pode parar a vigia
+            log.exception("Erro ao procurar fichas em Downloads")
+
+
+vigia = Vigia(Path.home() / "Downloads", arquivo)
+
+
+def receber_fichas() -> None:
+    novas, recusas = vigia.procurar()
+    for f in novas:
+        pedidos.fechar(normalizar(f.nome))
+        anotar_troca(f, "Baixada do Ice5e pelo Mestre")
+        log.info("Ficha atualizada pelo Ice5e: %s", f.nome)
+    for r in recusas:
+        historico.registrar("ficha", "Arquivo recusado", r, origem="ice5e")
+        log.warning("Ficha recusada: %s", r)
+
+
+def anotar_troca(f: Ficha, como: str, it: discord.Interaction | None = None) -> None:
+    """Troca de ficha e a análise dela entram no histórico."""
+    anotar(it, "ficha", f"Ficha atualizada: {f.nome}", f"{como}. Versão do Ice5e: {hora(f.exportada)}.", f)
+    anotar(it, "analise", f"Conferência automática: {f.nome}", painel_analise(f).description, f)
+
+
+def anotar(it, tipo: str, titulo: str, texto: str, ficha: Ficha | None = None, secreto: bool = False) -> None:
+    usuario = it.user.id if it else None
+    ficha = ficha or (arquivo.do_jogador(usuario) if usuario else None)
+    historico.registrar(tipo, titulo, texto, usuario=usuario, nome=getattr(it.user, "display_name", "") if it else "",
+                        ficha=normalizar(ficha.nome) if ficha else "", secreto=secreto,
+                        origem="bot" if it else "ice5e")
+
+
+async def responder(it: discord.Interaction, tipo: str, e: discord.Embed, privado: bool, ficha: Ficha | None = None):
+    """Manda o quadro e deixa registrado no histórico."""
+    await it.response.send_message(embed=e, ephemeral=privado)
+    anotar(it, tipo, e.title, e.description or "", ficha, secreto=privado and tipo == "rolagem")
+
+
+def hora(iso: str) -> str:
+    """Hora UTC do Ice5e no horário deste PC."""
+    try:
+        return datetime.fromisoformat(iso.replace("Z", "+00:00")).astimezone().strftime("%d/%m/%Y às %H:%M")
+    except ValueError:
+        return "sem data"
 
 
 def minha_ficha(it: discord.Interaction) -> Ficha:
@@ -85,7 +144,7 @@ async def rolar_teste(it, ficha: Ficha, titulo: str, bonus: int, vantagem: int, 
     texto = f"# {r.total}\n{r.detalhe}"
     if nota:
         texto += f"\n-# {nota}"
-    await it.response.send_message(embed=painel(f"🎲 {ficha.nome}: {titulo}", texto), ephemeral=secreto)
+    await responder(it, "rolagem", painel(f"🎲 {ficha.nome}: {titulo}", texto), secreto)
 
 
 async def completar_arma(it: discord.Interaction, atual: str):
@@ -114,14 +173,14 @@ async def completar_personagem(it: discord.Interaction, atual: str):
 
 # --- dados ---------------------------------------------------------------
 @app_commands.command(name="rolar", description="Rola dados, como 2d6+3 ou 4d6k3")
-@app_commands.describe(dados="Ex.: 1d20+5, 8d6, 4d6k3 (fica com os 3 maiores)", secreto="Só você vê")
+@app_commands.describe(dados="Ex.: 1d20+5, 8d6, 4d6k3 (fica com os 3 maiores)", secreto="Só você e o Mestre veem")
 async def cmd_rolar(it: discord.Interaction, dados: str, secreto: bool = False):
     r = rolar(dados)
-    await it.response.send_message(embed=painel(f"🎲 {dados[:100]}", f"# {r.total}\n{r.detalhe}"), ephemeral=secreto)
+    await responder(it, "rolagem", painel(f"🎲 {dados[:100]}", f"# {r.total}\n{r.detalhe}"), secreto)
 
 
 @app_commands.command(name="teste", description="Teste de perícia ou atributo com o bônus da sua ficha")
-@app_commands.describe(qual="Perícia ou atributo", secreto="Só você vê")
+@app_commands.describe(qual="Perícia ou atributo", secreto="Só você e o Mestre veem")
 @app_commands.choices(vantagem=VANTAGEM)
 @app_commands.autocomplete(qual=completar_teste)
 async def cmd_teste(it: discord.Interaction, qual: str, vantagem: int = 0, secreto: bool = False):
@@ -139,7 +198,7 @@ async def cmd_teste(it: discord.Interaction, qual: str, vantagem: int = 0, secre
 
 
 @app_commands.command(name="salvaguarda", description="Teste de resistência com o bônus da sua ficha")
-@app_commands.describe(secreto="Só você vê")
+@app_commands.describe(secreto="Só você e o Mestre veem")
 @app_commands.choices(atributo=[app_commands.Choice(name=v, value=k) for k, v in ATRIBUTOS.items()], vantagem=VANTAGEM)
 async def cmd_salvaguarda(it: discord.Interaction, atributo: str, vantagem: int = 0, secreto: bool = False):
     ficha = minha_ficha(it)
@@ -159,7 +218,7 @@ async def cmd_iniciativa(it: discord.Interaction, vantagem: int = 0):
 
 @app_commands.command(name="ataque", description="Ataca com uma arma da sua ficha: acerto e dano")
 @app_commands.describe(arma="Arma da ficha", duas_maos="Usar arma versátil com as duas mãos",
-                       dano_extra="Dados a somar no dano, ex.: 1d6", secreto="Só você vê")
+                       dano_extra="Dados a somar no dano, ex.: 1d6", secreto="Só você e o Mestre veem")
 @app_commands.choices(vantagem=VANTAGEM)
 @app_commands.autocomplete(arma=completar_arma)
 async def cmd_ataque(it: discord.Interaction, arma: str, vantagem: int = 0, duas_maos: bool = False,
@@ -185,7 +244,7 @@ async def cmd_ataque(it: discord.Interaction, arma: str, vantagem: int = 0, duas
     if dano and not r.falha_critica:
         d = rolar(dano, critico=r.critico)
         linhas += [f"**Dano: {max(0, d.total)}**{f' de {tipo}' if tipo else ''}", f"-# {d.detalhe}"]
-    await it.response.send_message(embed=painel(f"⚔️ {ficha.nome}: {arma}", "\n".join(linhas)), ephemeral=secreto)
+    await responder(it, "rolagem", painel(f"⚔️ {ficha.nome}: {arma}", "\n".join(linhas)), secreto)
 
 
 # --- ficha ----------------------------------------------------------------
@@ -196,9 +255,9 @@ def resumo(f: Ficha) -> str:
 
 def painel_ficha(f: Ficha) -> discord.Embed:
     e = painel(f"📜 {f.nome}", resumo(f))
-    pv = f.combate.get("hitPoints") or {}
+    pv = (f.combate.get("hitPoints") or {}).get("current")
     e.add_field(name="Combate", inline=False, value=(
-        f"PV {pv.get('current')}/{pv.get('maximum')} · CA {f.combate.get('armorClass')} · "
+        f"PV {pv}/{f.pv_maximo} · CA {f.combate.get('armorClass')} · "
         f"Iniciativa {com_sinal(f.iniciativa)} · Proficiência {com_sinal(f.proficiencia)}"
         + (f"\nMagia: ataque {com_sinal(f.conjuracao[0])}, CD {f.conjuracao[1]}" if f.conjuracao else "")))
     e.add_field(name="Atributos (salvaguarda)", value="\n".join(
@@ -212,6 +271,7 @@ def painel_ficha(f: Ficha) -> discord.Embed:
         acerto, dano = f.ataque(a)
         armas.append(f"{traducao.item(a['name'])}: {com_sinal(acerto)}, {dano} {traducao.dano(a.get('damageType'))}".rstrip())
     e.add_field(name="Armas", value=("\n".join(armas) or "Nenhuma")[:1024], inline=False)
+    e.set_footer(text=f"Baixada do Ice5e em {hora(f.exportada)}")
     return e
 
 
@@ -233,12 +293,12 @@ grupo_ficha = app_commands.Group(name="ficha", description="A sua ficha (só voc
 
 @grupo_ficha.command(name="ver", description="Mostra a sua ficha com os bônus calculados")
 async def ficha_ver(it: discord.Interaction):
-    await it.response.send_message(embed=painel_ficha(minha_ficha(it)), ephemeral=True)
+    await responder(it, "consulta", painel_ficha(minha_ficha(it)), True)
 
 
 @grupo_ficha.command(name="analisar", description="Confere a sua ficha e aponta o que corrigir")
 async def ficha_analisar(it: discord.Interaction):
-    await it.response.send_message(embed=painel_analise(minha_ficha(it)), ephemeral=True)
+    await responder(it, "analise", painel_analise(minha_ficha(it)), True)
 
 
 async def ler_anexo(anexo: discord.Attachment) -> Ficha:
@@ -247,16 +307,14 @@ async def ler_anexo(anexo: discord.Attachment) -> Ficha:
     return Ficha.de_bytes(await anexo.read())
 
 
-@grupo_ficha.command(name="atualizar", description="Troca a sua ficha por uma versão nova (JSON do Ice5e)")
-@app_commands.describe(arquivo_json="Ice5e > Exportar > Exportar JSON do ICE")
-async def ficha_atualizar(it: discord.Interaction, arquivo_json: discord.Attachment):
-    atual = minha_ficha(it)
-    await it.response.defer(ephemeral=True)
-    nova = await ler_anexo(arquivo_json)
-    if normalizar(nova.nome) != normalizar(atual.nome):
-        raise ErroDeFicha(f"Essa ficha é de {nova.nome}, e a sua é {atual.nome}. Se mudou o nome, fale com o Mestre.")
-    arquivo.salvar(nova)
-    await it.followup.send("Ficha atualizada.", embed=painel_analise(nova), ephemeral=True)
+@grupo_ficha.command(name="atualizar", description="Mudou a ficha no Ice5e? Peça para o Mestre baixar a versão nova")
+async def ficha_atualizar(it: discord.Interaction):
+    f = minha_ficha(it)
+    pedidos.abrir(normalizar(f.nome), datetime.now().isoformat(timespec="seconds"))
+    # público de propósito: é assim que o Mestre fica sabendo
+    await it.response.send_message(f"📥 **{f.nome}** mudou no Ice5e. Quando o Mestre baixar a ficha, eu troco e confiro "
+                                   f"sozinho.\n-# A que tenho é de {hora(f.exportada)}. Veja com `/ficha ver`.")
+    anotar(it, "ficha", f"Pedido de atualização: {f.nome}", f"Versão guardada: {hora(f.exportada)}.", f)
 
 
 def peso(lb: float) -> str:
@@ -278,7 +336,7 @@ async def cmd_inventario(it: discord.Interaction, filtro: str = ""):
             linhas.append(f"> {traducao.descricao(i['description'])[:500]}")
     moedas = ", ".join(f"{v} {k}" for k, v in f.moedas.items()) or "nenhuma"
     topo = f"**Moedas:** {moedas}\n**Peso dos itens:** {peso(f.peso)}\n\n"
-    await it.response.send_message(embed=painel(f"💰 {f.nome}", topo + ("\n".join(linhas) or "Nenhum item.")), ephemeral=True)
+    await responder(it, "consulta", painel(f"💰 {f.nome}", topo + ("\n".join(linhas) or "Nenhum item.")), True)
 
 
 # --- regras ---------------------------------------------------------------
@@ -294,6 +352,7 @@ async def cmd_regra(it: discord.Interaction, busca: str, publico: bool = False):
         await it.response.send_message(
             "Não encontrei. Tente com outras palavras. A minha base não tem o livro inteiro, "
             "então isso não quer dizer que a regra não existe: na dúvida, pergunte ao Mestre.", ephemeral=True)
+        anotar(it, "consulta", "📖 Não encontrei", busca[:200])
         return
     e = regras.entradas[achados[0]]
     p = painel(f"📖 {regras.rotulo(e)}", e["texto"])
@@ -304,6 +363,7 @@ async def cmd_regra(it: discord.Interaction, busca: str, publico: bool = False):
               }.get(e["origem"], "Traduzido do SRD 5.1 (2014), Wizards of the Coast, CC-BY-4.0")
     p.set_footer(text=livro + origem)
     await it.response.send_message(embed=p, ephemeral=not publico)
+    anotar(it, "consulta", p.title, "")
 
 
 # --- mestre ---------------------------------------------------------------
@@ -323,6 +383,7 @@ grupo_mestre = GrupoMestre(name="mestre", description="Só para o Mestre",
 async def mestre_vincular(it: discord.Interaction, jogador: discord.Member, personagem: str):
     f = arquivo.vincular(jogador.id, personagem)
     await it.response.send_message(f"{jogador.mention} agora joga com **{f.nome}**.", ephemeral=True)
+    anotar(it, "mestre", f"Vínculo: {f.nome}", f"{getattr(jogador, 'display_name', jogador.id)} joga com {f.nome}.", f)
 
 
 @grupo_mestre.command(name="enviar", description="Guarda ou atualiza a ficha de qualquer personagem")
@@ -332,6 +393,8 @@ async def mestre_enviar(it: discord.Interaction, arquivo_json: discord.Attachmen
     existia = arquivo.salvar(f)
     await it.followup.send(f"Ficha de **{f.nome}** {'atualizada' if existia else 'guardada'}.",
                            embed=painel_analise(f), ephemeral=True)
+    pedidos.fechar(normalizar(f.nome))
+    anotar_troca(f, "Arquivo enviado pelo Mestre", it)
 
 
 @grupo_mestre.command(name="fichas", description="Lista os personagens e quem joga com cada um")
@@ -348,7 +411,67 @@ async def mestre_analisar(it: discord.Interaction, personagem: str):
     f = arquivo.buscar(personagem)
     if not f:
         raise ErroDeFicha("Não tenho ficha com esse nome.")
-    await it.response.send_message(embed=painel_analise(f), ephemeral=True)
+    await responder(it, "analise", painel_analise(f), True, f)
+
+
+@grupo_mestre.command(name="pedidos", description="Fichas que os jogadores mudaram no Ice5e e falta você baixar")
+async def mestre_pedidos(it: discord.Interaction):
+    linhas = []
+    for chave, quando in pedidos.abertos.items():
+        f = arquivo.fichas.get(chave)
+        if f:
+            link = LINKS.get(chave)
+            linhas.append(f"• {f'[{f.nome}]({link})' if link else f.nome}, pedido em "
+                          f"{datetime.fromisoformat(quando):%d/%m às %H:%M}")
+    texto = ("\n".join(linhas) + "\n\nAbra a ficha, clique em **Exportar** e exporte o **JSON do ICE**. "
+             "Em segundos eu guardo, confiro e apago de Downloads.") if linhas else "Nenhum pedido aberto."
+    await it.response.send_message(embed=painel("📥 Fichas para baixar", texto), ephemeral=True)
+
+
+def quadro_historico(titulo: str, entradas: list[dict], com_nome: bool) -> discord.Embed:
+    linhas = []
+    for e in entradas:
+        dia = str(e["quando"])
+        cadeado = " 🔒" if e.get("secreto") else ""
+        ice = " (Ice5e)" if e.get("origem") == "ice5e" and e["tipo"] == "rolagem" else ""
+        texto = str(e["texto"]).split("\n-# Não confiro")[0]  # o aviso fixo da conferência só ocuparia espaço
+        texto = re.sub(r"(^|\n)(-# |# |> )", r"\1", texto)
+        texto = re.sub(r"\s*\n+\s*", " · ", texto).strip()
+        if e["tipo"] == "consulta":
+            texto = "" if "encontrei" not in str(e["titulo"]) else texto
+        quem = f" · {e['nome']}" if com_nome and e.get("nome") else ""
+        linhas.append(f"`{dia[8:10]}/{dia[5:7]} {dia[11:16]}`{cadeado} **{e['titulo']}**{ice}{quem}"
+                      + (f"\n{texto[:220]}" if texto else ""))
+    usadas = []
+    for l in linhas:  # corta em linha inteira, nunca no meio
+        if sum(map(len, usadas)) + len(usadas) + len(l) > 3900:
+            usadas.append("…")
+            break
+        usadas.append(l)
+    return painel(titulo, "\n".join(usadas) or "Nada registrado ainda.")
+
+
+ESCOLHA_TIPO = [app_commands.Choice(name=v, value=k) for k, v in TIPOS.items()]
+
+
+@app_commands.command(name="historico", description="Suas últimas rolagens, análises e trocas de ficha (só você vê)")
+@app_commands.describe(tipo="Mostra só um tipo", quantos="Quantos registros (até 30)")
+@app_commands.choices(tipo=[c for c in ESCOLHA_TIPO if c.value != "mestre"])
+async def cmd_historico(it: discord.Interaction, tipo: str = "", quantos: app_commands.Range[int, 1, 30] = 15):
+    entradas = historico.ler(quantos, usuario=it.user.id, tipo=tipo)
+    await it.response.send_message(embed=quadro_historico("🕯️ Seu histórico", entradas, False), ephemeral=True)
+
+
+@grupo_mestre.command(name="historico", description="O que foi rolado, analisado e trocado na mesa")
+@app_commands.describe(personagem="Mostra só um personagem", tipo="Mostra só um tipo", quantos="Quantos registros (até 30)")
+@app_commands.choices(tipo=ESCOLHA_TIPO)
+@app_commands.autocomplete(personagem=completar_personagem)
+async def mestre_historico(it: discord.Interaction, personagem: str = "", tipo: str = "",
+                           quantos: app_commands.Range[int, 1, 30] = 15):
+    if personagem and not arquivo.buscar(personagem):
+        raise ErroDeFicha("Não tenho ficha com esse nome.")
+    entradas = historico.ler(quantos, ficha=normalizar(personagem), tipo=tipo)
+    await it.response.send_message(embed=quadro_historico("🕯️ Histórico da mesa", entradas, True), ephemeral=True)
 
 
 @app_commands.command(name="ajuda", description="O que eu sei fazer")
@@ -356,13 +479,14 @@ async def cmd_ajuda(it: discord.Interaction):
     await it.response.send_message(embed=painel("🧛 IceStrahdBot", (
         "**Dados:** `/rolar`, `/teste`, `/salvaguarda`, `/ataque`, `/iniciativa`\n"
         "**Ficha:** `/ficha ver`, `/ficha analisar`, `/ficha atualizar`\n"
-        "**Itens:** `/inventario`\n**Regras:** `/regra`\n\n"
+        "**Itens:** `/inventario`\n**Regras:** `/regra`\n**O que você já rolou:** `/historico`\n\n"
+        "Mudou a ficha no Ice5e? Use `/ficha atualizar`.\n"
         "Sobre a campanha, não conto nada. O que espera nas brumas, só o Mestre sabe. 🦇")), ephemeral=True)
 
 
 def registrar(tree: app_commands.CommandTree) -> None:
     for c in (cmd_rolar, cmd_teste, cmd_salvaguarda, cmd_iniciativa, cmd_ataque, grupo_ficha, cmd_inventario,
-              cmd_regra, grupo_mestre, cmd_ajuda):
+              cmd_regra, cmd_historico, grupo_mestre, cmd_ajuda):
         tree.add_command(c)
 
 

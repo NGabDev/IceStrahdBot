@@ -66,6 +66,20 @@ class Ficha:
         if not validos or not normalizar(self.nome):
             raise ErroDeFicha("Esse arquivo não parece uma ficha exportada do Ice5e (Exportar JSON do ICE).")
         self.dados = dados
+        quando = dados.get("exportedAt")
+        # hora UTC em que o Ice5e gerou o arquivo; no formato ISO, comparar texto é comparar data
+        self.exportada = quando if isinstance(quando, str) and re.match(r"\d{4}-\d\d-\d\dT\d\d:\d\d", quando) else ""
+
+    @property
+    def ajustes(self) -> dict:
+        """Valores que o jogador fixou à mão no Ice5e (ex.: hp.max). O app mostra estes, não os calculados."""
+        lista = self.c.get("overrides")
+        return {o["target"]: inteiro(o.get("value")) for o in lista if isinstance(o, dict) and o.get("op") == "set"
+                and isinstance(o.get("target"), str)} if isinstance(lista, list) else {}
+
+    @property
+    def pv_maximo(self) -> int:
+        return self.ajustes.get("hp.max", inteiro((self.combate.get("hitPoints") or {}).get("maximum")))
 
     @classmethod
     def de_bytes(cls, bruto: bytes) -> "Ficha":
@@ -215,7 +229,9 @@ class Arquivo:
         for p in sorted(self.pasta.glob("*.json")):
             try:
                 f = Ficha.de_bytes(p.read_bytes())
-                self.fichas[normalizar(f.nome)] = f
+                chave = normalizar(f.nome)
+                if chave not in self.fichas or f.exportada >= self.fichas[chave].exportada:
+                    self.fichas[chave] = f
             except ErroDeFicha as e:
                 self.problemas.append(f"{p.name}: {e}")
         # {id do usuário no Discord: chave da ficha}
@@ -227,10 +243,17 @@ class Arquivo:
         temp.write_text(json.dumps(dados, ensure_ascii=False, indent=1), "utf-8")
         os.replace(temp, destino)
 
+    def guardar_versao(self, ficha: Ficha) -> None:
+        """Toda versão fica em fichas/versoes/<personagem>/, para dar para voltar ou comparar."""
+        pasta = self.pasta / "versoes" / normalizar(ficha.nome).replace(" ", "_")
+        pasta.mkdir(parents=True, exist_ok=True)
+        self._gravar(pasta / f"{re.sub(r'[^0-9]', '', ficha.exportada)[:14] or 'sem_data'}.json", ficha.dados)
+
     def salvar(self, ficha: Ficha) -> bool:
         """Grava a ficha; True se já existia uma com esse nome."""
         chave = normalizar(ficha.nome)
         existia = chave in self.fichas
+        self.guardar_versao(ficha)
         self._gravar(self.pasta / f"{chave.replace(' ', '_')}.json", ficha.dados)
         self.fichas[chave] = ficha
         return existia
