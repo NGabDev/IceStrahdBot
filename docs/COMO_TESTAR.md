@@ -32,6 +32,7 @@ O comando roda as partes ao mesmo tempo, termina com erro se alguma falhar e con
 | Uma pergunta que a busca errou | uma linha em `testes/perguntas.txt`: `pergunta = trecho do nome em inglês` |
 | Comando, conta, análise, permissão | `testes/test_bot.py`, com a ficha inventada de `dados_ficha()` |
 | Histórico, pedidos, ficha chegando em Downloads | `testes/test_historico_ice5e.py` |
+| Número de magia, arma ou armadura | já é comparado com o SRD em `testes/test_numeros_srd.py` |
 | Algo que só aparece com as fichas reais | `testes/test_mesa_local.py` (fica só neste PC, fora do Git) |
 | Muitos comandos aleatórios, quedas, fichas estragadas | `testes/extras/` |
 

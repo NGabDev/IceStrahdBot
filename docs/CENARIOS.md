@@ -49,5 +49,6 @@
 | Cenário | Situação | Onde |
 |---|---|---|
 | Toda página abre, cabe no Discord e é achada pelo nome | ✅ | `test_bot.py` |
-| Números das magias de nível 0 a 3, armas, armaduras e das 7 classes da mesa | 🟡 | comparados uma vez com o SRD 5.1, sem teste fixo |
+| Números das magias conferidas, armas e armaduras iguais aos do SRD 5.1 | ✅ | `test_numeros_srd.py` (precisa da referência neste PC) |
+| Tabelas de nível das 7 classes da mesa | 🟡 | comparadas uma vez, sem teste fixo |
 | Magias que não estão no SRD | ⬜ | falta conferir com o livro |

@@ -39,7 +39,7 @@ Cada item diz o que aconteceu, por quê, e o que impede de voltar. Acrescente os
 
 - **A referência também erra.** O arquivo do SRD dizia 3 Invocações para o Bruxo de nível 4; o livro diz 2, e o bot estava certo. Diferença se resolve no livro.
 - **Comparar por nome parecido engana.** Uma magia foi comparada com outra de final igual. Olhe cada diferença antes de mudar a página.
-- **Número igual não garante texto certo.** A comparação automática só cobre dano, alcance, duração, custo e afins.
+- **Número igual não garante texto certo.** A comparação automática só cobre dano, alcance, duração, custo e afins. *Guarda dos números:* `testes/test_numeros_srd.py`.
 
 ## Sobre os próprios testes
 

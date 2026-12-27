@@ -28,7 +28,7 @@ def rodar(comando: list[str]) -> tuple[int, str]:
 
 
 def main() -> int:
-    ruim = passaram = 0
+    ruim = passaram = pulados = 0
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp, ThreadPoolExecutor(JUNTOS) as fila:
         pytest = ["-m", "pytest", "-q", "-p", "no:cacheprovider"]
         comandos = [(" ".join(p), [*pytest, "--basetemp", f"{tmp}/{i}", *p]) for i, p in enumerate(PARTES)]
@@ -36,16 +36,18 @@ def main() -> int:
             comandos += [(" ".join(e), [f"testes/extras/{e[0]}", *e[1:]]) for e in EXTRAS]
         for (nome, _), (codigo, saida) in zip(comandos, fila.map(rodar, [c for _, c in comandos])):
             passaram += sum(map(int, re.findall(r"(\d+) passed", saida)))
+            pulados += sum(map(int, re.findall(r"(\d+) skipped", saida)))
             ruim += codigo != 0
             fim = saida.strip().splitlines()[-1:] or ["sem saída"]
             print(("ok   " if codigo == 0 else "FALHA"), nome, "|", fim[0][:150])
             if codigo:
                 print("\n".join(l for l in saida.splitlines() if re.match(r"E  |FAILED|ERROR|\w*Error", l))[:3000] or saida[-1500:])
         total = int(re.search(r"(\d+) tests? collected", rodar([*pytest, "--collect-only", "testes"])[1])[1])
-    if passaram != total:
+    completo = passaram + pulados == total
+    if not completo:
         print(f"FALHA: {total} testes existem, mas {passaram} passaram")
-    print("TUDO PASSOU" if not ruim and passaram == total else "HOUVE FALHA", f"({passaram} de {total})")
-    return int(bool(ruim) or passaram != total)
+    print("TUDO PASSOU" if not ruim and completo else "HOUVE FALHA", f"({passaram} de {total}" + (f", {pulados} pulados)" if pulados else ")"))
+    return int(bool(ruim) or not completo)
 
 
 if __name__ == "__main__":
