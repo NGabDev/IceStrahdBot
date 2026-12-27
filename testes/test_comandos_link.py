@@ -84,12 +84,11 @@ def test_link_que_nao_responde_nao_apaga_o_que_ja_funcionava(mesa, site):
 def test_atualizar_troca_na_hora_e_diz_o_que_mudou(mesa, site):
     site["resposta"] = nova(ouro=10)
     rodar(bot.ficha_link, interacao(), BOM)
-    bot.pedidos.abrir("ana", "2026-12-27T00:00:00")
     site["resposta"] = nova(ouro=11, quando="2099-01-02T00:00:00.000Z")
     it = interacao()
     texto, k = rodar(bot.ficha_atualizar, it)
     assert k["ephemeral"] and "10" in texto and "11 po" in texto and k["embed"]
-    assert mesa.fichas["ana"].moedas["po"] == 11 and "ana" not in bot.pedidos.abertos
+    assert mesa.fichas["ana"].moedas["po"] == 11
     assert Arquivo(mesa.pasta, mesa.arq).do_jogador(1).moedas["po"] == 11  # vale depois de reiniciar
     assert "AbCdEfGh" not in tudo_que_foi_dito(it)
 
@@ -100,12 +99,13 @@ def test_atualizar_sem_mudanca_avisa(mesa, site):
     assert "Nada mudou" in texto
 
 
-def test_link_falhou_mantem_a_ficha_e_chama_o_mestre(mesa, site):
+def test_link_falhou_mantem_a_ficha_e_o_mestre_ve_no_historico(mesa, site):
     rodar(bot.ficha_link, interacao(), BOM)
     antes = mesa.fichas["ana"]
     site["resposta"] = ErroDeLink("O Ice5e não respondeu.")
     texto, k = rodar(bot.ficha_atualizar, interacao())
-    assert "não respondeu" in texto and k["ephemeral"] and "ana" in bot.pedidos.abertos and mesa.fichas["ana"] is antes
+    assert "não respondeu" in texto and k["ephemeral"] and mesa.fichas["ana"] is antes
+    assert "Link não funcionou: Ana" in [e["titulo"] for e in bot.historico.ler()]
 
 
 def test_formato_novo_do_ice5e_e_recusado(mesa, site):
@@ -165,10 +165,18 @@ def test_toda_versao_diferente_fica_guardada(mesa, site):
     assert [p.name[:8] for p in sorted((mesa.pasta / "versoes" / "ana").glob("2099*"))] == ["20990101", "20990102"]
 
 
-def test_sem_link_continua_pedindo_ao_mestre_e_ensina_o_link(mesa, site):
+def test_sem_link_ensina_a_cadastrar_so_para_quem_pediu(mesa, site):
     it = interacao()
     asyncio.run(bot.ficha_atualizar.callback(it))
-    assert "/ficha link" in it.response.send_message.call_args.args[0] and "ana" in bot.pedidos.abertos and site["pedidos"] == []
+    c = it.response.send_message.call_args
+    assert "/ficha link" in c.args[0] and "Avançado" in c.args[0] and c.kwargs["ephemeral"] and site["pedidos"] == []
+
+
+def test_caminho_antigo_foi_embora(mesa):
+    """O link de dados substituiu a vigia de Downloads e a lista de pedidos."""
+    comandos = {c.name for c in bot.grupo_mestre.commands}
+    assert "pedidos" not in comandos and {"link", "enviar"} <= comandos
+    assert not any(hasattr(bot, n) for n in ("vigia", "pedidos", "receber_fichas", "LINKS"))
 
 
 def test_mestre_cadastra_o_link_de_um_jogador(mesa, site):

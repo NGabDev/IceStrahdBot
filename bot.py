@@ -13,15 +13,13 @@ from pathlib import Path
 
 import discord
 from discord import app_commands
-from discord.ext import tasks
 from dotenv import load_dotenv
 
 from icebot import link, traducao
 from icebot.analise import NAO_CONFERIDO, analisar, ca
 from icebot.dados import ErroDeDado, rolar, rolar_d20
-from icebot.fichas import ATRIBUTOS, MAX_BYTES, PERICIAS, Arquivo, ErroDeFicha, Ficha, com_sinal, inteiro, ler_textos, normalizar
+from icebot.fichas import ATRIBUTOS, MAX_BYTES, PERICIAS, Arquivo, ErroDeFicha, Ficha, com_sinal, inteiro, normalizar
 from icebot.historico import TIPOS, Historico
-from icebot.ice5e import Pedidos, Vigia
 from icebot.monstros import Monstros, partes
 from icebot.regras import Regras
 
@@ -31,9 +29,6 @@ log = logging.getLogger("icestrahdbot")
 
 arquivo = Arquivo(RAIZ / "fichas", RAIZ / "dados" / "vinculos.json")
 historico = Historico(RAIZ / "dados" / "historico.jsonl")
-pedidos = Pedidos(RAIZ / "dados" / "pedidos.json")
-_links = RAIZ / "dados" / "ice5e.json"  # {chave da ficha: endereço no Ice5e}, só neste PC
-LINKS: dict[str, str] = ler_textos(_links)
 links = link.Links(RAIZ / "dados" / "links.json")  # link de dados de cada ficha, só neste PC
 monstros = Monstros(RAIZ / "dados" / "monstros.json")
 regras = Regras(*(RAIZ / "dados" / f"regras_{n}.json" for n in ("notion", "banco", "srd")))
@@ -77,45 +72,22 @@ class Bot(discord.Client):
         servidor = discord.Object(self.guild_id_da_mesa)
         self.tree.copy_global_to(guild=servidor)
         await self.tree.sync(guild=servidor)
-        self.vigiar.start()
 
     async def on_ready(self) -> None:
         log.info("Ligado como %s, com %d fichas.", self.user, len(arquivo.fichas))
 
-    @tasks.loop(seconds=5)
-    async def vigiar(self) -> None:
-        try:
-            receber_fichas()
-        except Exception:  # um arquivo estranho não pode parar a vigia
-            log.exception("Erro ao procurar fichas em Downloads")
 
-
-vigia = Vigia(Path.home() / "Downloads", arquivo, lambda f: ensaiar(f))
-
-
-def receber_fichas() -> None:
-    novas, recusas = vigia.procurar()
-    for f in novas:
-        pedidos.fechar(normalizar(f.nome))
-        anotar_troca(f, "Baixada do Ice5e pelo Mestre")
-        log.info("Ficha atualizada pelo Ice5e: %s", f.nome)
-    for r in recusas:
-        historico.registrar("ficha", "Arquivo recusado", r, origem="ice5e")
-        log.warning("Ficha recusada: %s", r)
-
-
-def anotar_troca(f: Ficha, como: str, it: discord.Interaction | None = None) -> None:
+def anotar_troca(f: Ficha, como: str, it: discord.Interaction) -> None:
     """Troca de ficha e a análise dela entram no histórico."""
     anotar(it, "ficha", f"Ficha atualizada: {f.nome}", f"{como}. Versão do Ice5e: {hora(f.exportada)}.", f)
     anotar(it, "analise", f"Conferência automática: {f.nome}", painel_analise(f).description, f)
 
 
 def anotar(it, tipo: str, titulo: str, texto: str, ficha: Ficha | None = None, secreto: bool = False) -> None:
-    usuario = it.user.id if it else None
-    ficha = ficha or (arquivo.do_jogador(usuario) if usuario else None)
-    historico.registrar(tipo, titulo, texto, usuario=usuario, nome=getattr(it.user, "display_name", "") if it else "",
-                        ficha=normalizar(ficha.nome) if ficha else "", secreto=secreto,
-                        origem="bot" if it else "ice5e")
+    usuario = it.user.id
+    ficha = ficha or arquivo.do_jogador(usuario)
+    historico.registrar(tipo, titulo, texto, usuario=usuario, nome=getattr(it.user, "display_name", ""),
+                        ficha=normalizar(ficha.nome) if ficha else "", secreto=secreto)
 
 
 async def responder(it: discord.Interaction, tipo: str, e: discord.Embed, privado: bool, ficha: Ficha | None = None):
@@ -483,7 +455,6 @@ async def buscar_pelo_link(it: discord.Interaction, chave: str, url: str) -> tup
         anotar_troca(nova, "Buscada pelo link de dados", it)
     else:
         arquivo.fichas[chave] = nova  # igual, mas com a data de agora; não enche o disco de versões repetidas
-    pedidos.fechar(chave)
     return novidades(antes, nova), painel_analise(nova)
 
 
@@ -507,24 +478,23 @@ async def ficha_link(it: discord.Interaction, endereco: str):
 @grupo_ficha.command(name="atualizar", description="Mudou a ficha no Ice5e? Busco a versão nova")
 async def ficha_atualizar(it: discord.Interaction):
     f = minha_ficha(it)
-    if url := links.de(normalizar(f.nome)):
-        await it.response.defer(ephemeral=True)
-        try:
-            texto, analise = await buscar_pelo_link(it, normalizar(f.nome), url)
-        except link.ErroDeLink as e:
-            pedidos.abrir(normalizar(f.nome), datetime.now().isoformat(timespec="seconds"))
-            anotar(it, "ficha", f"Link não funcionou: {f.nome}", str(e), f)
-            await it.followup.send(f"⚠️ {e}\nContinuo com a ficha de {hora(f.exportada)}, e o pedido ficou anotado para o Mestre.",
-                                   ephemeral=True)
-            return
-        await it.followup.send(f"✅ **{f.nome}**, direto do Ice5e:\n{texto}", embed=analise, ephemeral=True)
+    chave = normalizar(f.nome)
+    url = links.de(chave)
+    if not url:
+        await it.response.send_message(
+            f"Ainda não tenho o link de dados de **{f.nome}**. É uma vez só:\n"
+            "1. No Ice5e, abra a sua ficha > **Compartilhar** > **Avançado** e ligue o **Link de dados** (Data link).\n"
+            "2. Copie o endereço e cole aqui em `/ficha link`. Não poste no canal: quem tem o link lê a sua ficha.\n"
+            f"-# A versão que tenho é de {hora(f.exportada)}.", ephemeral=True)
         return
-    pedidos.abrir(normalizar(f.nome), datetime.now().isoformat(timespec="seconds"))
-    # público de propósito: é assim que o Mestre fica sabendo
-    await it.response.send_message(f"📥 **{f.nome}** mudou no Ice5e. Assim que a versão nova for baixada, eu troco e confiro "
-                                   f"sozinho.\n-# A que tenho é de {hora(f.exportada)}. Quer que seja na hora? Cadastre o "
-                                   "seu link de dados com `/ficha link`.")
-    anotar(it, "ficha", f"Pedido de atualização: {f.nome}", f"Versão guardada: {hora(f.exportada)}.", f)
+    await it.response.defer(ephemeral=True)
+    try:
+        texto, analise = await buscar_pelo_link(it, chave, url)
+    except link.ErroDeLink as e:
+        anotar(it, "ficha", f"Link não funcionou: {f.nome}", str(e), f)
+        await it.followup.send(f"⚠️ {e}\nContinuo com a ficha de {hora(f.exportada)}.", ephemeral=True)
+        return
+    await it.followup.send(f"✅ **{f.nome}**, direto do Ice5e:\n{texto}", embed=analise, ephemeral=True)
 
 
 def peso(lb: float) -> str:
@@ -669,7 +639,7 @@ async def mestre_link(it: discord.Interaction, personagem: str, endereco: str):
     await cadastrar_link(it, achar(personagem), endereco)
 
 
-@grupo_mestre.command(name="enviar", description="Guarda ou atualiza a ficha de qualquer personagem")
+@grupo_mestre.command(name="enviar", description="Reserva para quem não tem link: guarda a ficha exportada do Ice5e (JSON)")
 async def mestre_enviar(it: discord.Interaction, arquivo_json: discord.Attachment):
     await it.response.defer(ephemeral=True)
     f = await ler_anexo(arquivo_json)
@@ -681,7 +651,6 @@ async def mestre_enviar(it: discord.Interaction, arquivo_json: discord.Attachmen
                   "Se foi sem querer, exporte de novo do Ice5e e envie.")
     await it.followup.send(texto,
                            embed=painel_analise(f), ephemeral=True)
-    pedidos.fechar(normalizar(f.nome))
     anotar_troca(f, "Arquivo enviado pelo Mestre", it)
 
 
@@ -734,26 +703,12 @@ async def mestre_monstro(it: discord.Interaction, nome: str):
         await it.followup.send(embed=painel(f"{titulo}, continuação", t), ephemeral=True)
 
 
-@grupo_mestre.command(name="pedidos", description="Fichas que os jogadores mudaram no Ice5e e falta você baixar")
-async def mestre_pedidos(it: discord.Interaction):
-    linhas = []
-    for chave, quando in pedidos.abertos.items():
-        f = arquivo.fichas.get(chave)
-        if f:
-            link = LINKS.get(chave)
-            linhas.append(f"• {f'[{f.nome}]({link})' if link else f.nome}, pedido em "
-                          f"{datetime.fromisoformat(quando):%d/%m às %H:%M}")
-    texto = ("\n".join(linhas) + "\n\nAbra a ficha, clique em **Exportar** e exporte o **JSON do ICE**. "
-             "Em segundos eu guardo, confiro e apago de Downloads.") if linhas else "Nenhum pedido aberto."
-    await it.response.send_message(embed=painel("📥 Fichas para baixar", texto), ephemeral=True)
-
-
 def quadro_historico(titulo: str, entradas: list[dict], com_nome: bool) -> discord.Embed:
     linhas = []
     for e in entradas:
         dia = str(e["quando"])
         cadeado = " 🔒" if e.get("secreto") else ""
-        ice = " (Ice5e)" if e.get("origem") == "ice5e" and e["tipo"] == "rolagem" else ""
+        ice = " (Ice5e)" if e.get("origem") == "ice5e" and e["tipo"] == "rolagem" else ""  # importar_feed.py
         texto = str(e["texto"]).split("\n-# Não confiro")[0]  # o aviso fixo da conferência só ocuparia espaço
         texto = re.sub(r"(^|\n)(-# |# |> )", r"\1", texto)
         texto = re.sub(r"\s*\n+\s*", " · ", texto).strip()

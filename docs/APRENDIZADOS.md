@@ -19,10 +19,11 @@ Cada item diz o que aconteceu, por quê, e o que impede de voltar. Acrescente os
 - **Ajuste manual vence o cálculo.** PV máximo fixado à mão não sobe com o nível; o bot tem de avisar.
 - **Cada ficha escolhe se as moedas pesam.** O bot ignorava isso. *Guarda:* `test_peso_das_moedas_segue_a_ficha`.
 - **Teste com dados reais pode mexer no que é real.** Com um link cadastrado, os testes longos consultariam o Ice5e e trocariam a ficha de alguém. *Hoje:* todos importam `testes/extras/isolar.py`. *Guarda:* `test_testes_longos_nunca_usam_os_links_de_verdade`.
+- **Antes de apagar um teste, veja o que ele protegia.** Ao trocar a vigia de Downloads pelo link, os testes passados para o caminho novo acharam dois defeitos: ficha sem data era anunciada como trocada, e resposta atrasada descrevia uma mudança que não valeu.
 - **O link de dados não traz a história do personagem.** A análise diria "história sem preencher" por engano. *Hoje:* ela não cobra a história quando a ficha veio pelo link.
 - **Ficha igual também precisa da data nova.** Sem isso, uma resposta atrasada passava por cima da mais recente. *Guarda:* `test_resposta_atrasada_nao_passa_por_cima_da_mais_nova`.
 - **O formato do Ice5e pode mudar sem aviso.** Fichas estragadas quebravam comandos. *Hoje:* a ficha nova é ensaiada em tudo antes de valer; se falhar, a anterior continua. *Guarda:* `testes/extras/estrago.py`.
-- **Ficha antiga pode chegar depois da nova.** Por Downloads, a nova continua valendo. Por `/mestre enviar`, a troca acontece, mas com aviso. *Guarda:* `test_mestre_e_avisado_ao_enviar_ficha_antiga`.
+- **Ficha antiga pode chegar depois da nova.** Pelo link, a nova continua valendo. Por `/mestre enviar`, a troca acontece, mas com aviso. *Guarda:* `test_mestre_e_avisado_ao_enviar_ficha_antiga`.
 
 - **O bot rola um ataque por vez, e o jogador pode não saber que tem outros.** A partir do nível 5, o Raio Místico tem mais de um feixe. O Ataque Extra tem o mesmo problema. *Hoje:* a resposta lembra dos dois. *Guarda:* `test_raio_mistico_lembra_dos_outros_feixes` e `test_ataque_lembra_do_ataque_extra`.
 

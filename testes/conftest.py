@@ -7,12 +7,10 @@ import pytest
 
 import bot
 from icebot.historico import Historico
-from icebot.ice5e import Pedidos
 from icebot.link import Links
 
 
 @pytest.fixture(autouse=True)
 def sem_tocar_nos_dados_reais(tmp_path, monkeypatch):
     monkeypatch.setattr(bot, "historico", Historico(tmp_path / "historico.jsonl"))
-    monkeypatch.setattr(bot, "pedidos", Pedidos(tmp_path / "pedidos.json"))
     monkeypatch.setattr(bot, "links", Links(tmp_path / "links.json"))

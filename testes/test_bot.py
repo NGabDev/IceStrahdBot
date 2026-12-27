@@ -502,7 +502,6 @@ def test_analise_atributo_de_conjuracao_e_arma_pela_classe():
 @pytest.mark.parametrize("quando, avisa", [("2026-12-01T00:00:00.000Z", True), ("2026-12-20T00:00:00.000Z", False), ("2026-12-26T00:00:00.000Z", False)])
 def test_mestre_e_avisado_ao_enviar_ficha_antiga(mesa, tmp_path, monkeypatch, quando, avisa):
     monkeypatch.setattr(bot, "historico", bot.Historico(tmp_path / "h.jsonl"))
-    monkeypatch.setattr(bot, "pedidos", bot.Pedidos(tmp_path / "p.json"))
     mesa.salvar(Ficha({**dados_ficha("Ana"), "exportedAt": "2026-12-20T00:00:00.000Z"}))
     bruto = json.dumps({**dados_ficha("Ana"), "exportedAt": quando}).encode()
     it = interacao(9, mestre=True)

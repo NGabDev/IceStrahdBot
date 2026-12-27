@@ -25,7 +25,6 @@ import bot
 import isolar  # noqa: F401 (links de verdade ficam de fora)
 from icebot.fichas import Arquivo, ErroDeFicha, Ficha, normalizar
 from icebot.historico import Historico
-from icebot.ice5e import Pedidos
 from test_bot import dados_ficha
 
 SEMENTE, SEGUNDOS = int(sys.argv[1]) if len(sys.argv) > 1 else 1, float(sys.argv[2]) if len(sys.argv) > 2 else 15
@@ -76,7 +75,7 @@ def base():
 
 def mesa(pasta, fichas):
     bot.arquivo = Arquivo(pasta / "f", pasta / "v.json")
-    bot.historico, bot.pedidos, bot.links = Historico(pasta / "h.jsonl"), Pedidos(pasta / "p.json"), bot.link.Links(pasta / "l.json")
+    bot.historico, bot.links = Historico(pasta / "h.jsonl"), bot.link.Links(pasta / "l.json")
     for n, d in enumerate(fichas, 1):
         f = Ficha(copy.deepcopy(d))
         bot.arquivo.salvar(f)

@@ -21,7 +21,7 @@ while time.time()<fim:
         w=l.split()
         if not l.endswith('\n') or not w: continue
         if w[0]=='ok': acks.add(int(w[1])); n=max(n,int(w[1]))
-        elif w[0]=='pedido': ped[' '.join(w[1:-1])]=int(w[-1]); n=max(n,int(w[-1]))
+        elif w[0]=='link': ped[' '.join(w[1:-1])]=int(w[-1]); n=max(n,int(w[-1]))
     p.wait(); mortes+=1; n+=5
     if volta[:1]!=['volta']: break
 lidas=set(); cortadas=0
@@ -29,6 +29,7 @@ for l in (t/'h.jsonl').read_text('utf-8',errors='replace').splitlines():
     try: e=json.loads(l)
     except ValueError: cortadas+=1; continue
     if e['titulo'].startswith('acao '): lidas.add(int(e['titulo'][5:]))
-fim=Arquivo(t/'fichas',t/'v.json'); pf=bot.Pedidos(t/'p.json').abertos
-print(f'semente {seed}: {mortes} quedas | {len(acks)} rolagens confirmadas, {len(acks-lidas)} perdidas, {cortadas} linhas cortadas | vínculos iguais: {fim.vinculos==certos} | pedidos perdidos: {[k for k,v in ped.items() if int(pf.get(k,-1))<v]} | problemas: {ruins[:4]}')
-perdidos=[k for k,v in ped.items() if int(pf.get(k,-1))<v]; shutil.rmtree(t); sys.exit(bool(acks-lidas or cortadas or ruins or perdidos or fim.vinculos!=certos))
+fim=Arquivo(t/'fichas',t/'v.json'); pf=bot.link.Links(t/'l.json')
+perdidos=[k for k,v in ped.items() if int((pf.de(k) or '-0000001.json')[-13:-5])<v]
+print(f'semente {seed}: {mortes} quedas | {len(acks)} rolagens confirmadas, {len(acks-lidas)} perdidas, {cortadas} linhas cortadas | vínculos iguais: {fim.vinculos==certos} | links perdidos: {perdidos} | problemas: {ruins[:4]}')
+shutil.rmtree(t); sys.exit(bool(acks-lidas or cortadas or ruins or perdidos or fim.vinculos!=certos))

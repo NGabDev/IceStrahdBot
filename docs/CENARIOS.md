@@ -15,10 +15,9 @@
 | Buscar informação da campanha | ✅ | `test_bot.py` |
 | `/teste`, `/regra` e `/mestre monstro` no Discord | ✅ | à mão, 27/12: lista fixa, erro de digitação e Enter sem esperar |
 | `/morte` rolado de verdade no Discord | 🟡 | sem ficha ligada, recusa certo; falta rolar com uma ficha |
-| `/ficha atualizar` do pedido até a troca, a partir do Discord | 🟡 | o pedido foi colocado à mão na lista |
 | Link de dados: cadastro, troca, sem mudança, link de outra pessoa, link desligado | ✅ | `test_link.py`, `test_comandos_link.py` e à mão com um link real, 27/12 |
 | Link com site malcomportado, fichas embaralhadas, 105 atualizações juntas e queda ao gravar | ✅ | `extras/link_caos.py` |
-| `/ficha link` usado por um jogador no Discord | ⬜ | falta alguém da mesa usar |
+| `/ficha link` e `/ficha atualizar` usados por um jogador no Discord | ⬜ | falta alguém da mesa usar |
 
 ## Mestre
 
@@ -33,7 +32,6 @@
 
 | Cenário | Situação | Onde |
 |---|---|---|
-| Várias fichas chegando juntas, com cópias e lixo | ✅ | `test_historico_ice5e.py` |
 | Ficha estragada em qualquer campo | ✅ | `extras/estrago.py` |
 | Subir de nível: PV, proficiência, subclasse e feixes | ✅ | `test_bot.py` |
 | Ataque Extra: lembrar do próximo golpe | 🟡 | `test_bot.py`; falta ver numa ficha real de nível 5 |

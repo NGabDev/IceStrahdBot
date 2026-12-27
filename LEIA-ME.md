@@ -20,13 +20,13 @@ Use `/mestre vincular` para ligar cada jogador ao personagem. Os comandos `/mest
 | Comando | O que faz | Quem vê |
 |---|---|---|
 | `/rolar` `/teste` `/salvaguarda` `/ataque` `/iniciativa` `/morte` | Rola dados; todos menos `/rolar` usam a ficha | todos (há a opção `secreto`, menos na iniciativa) |
-| `/ficha ver` `/ficha analisar` `/ficha atualizar` `/ficha link` | Só a própria ficha | só o jogador (sem link, o pedido de atualização é público) |
+| `/ficha ver` `/ficha analisar` `/ficha atualizar` `/ficha link` | Só a própria ficha | só o jogador |
 | `/inventario` | Itens, moedas e peso | só o jogador |
 | `/regra` (ou `/regras`) | Regras, condições, magias, equipamento | só quem pediu (há a opção `publico`) |
 | `/historico` | O que o próprio jogador rolou, consultou e conferiu | só o jogador |
 | `/mestre vincular` `ver` `analisar` `fichas` `enviar` `link` | Administra as fichas; `ver` não muda quem joga; vale um pedaço do nome, como `ana` | só o Mestre |
 | `/mestre monstro` | Ficha de um dos 334 monstros do SRD 5.1 (2014), por nome ou filtro (`nd 1/4 morto-vivo`) | só o Mestre |
-| `/mestre pedidos` `historico` | Fichas para baixar no Ice5e; histórico da mesa | só o Mestre |
+| `/mestre historico` | O que foi rolado, analisado e trocado na mesa | só o Mestre |
 
 ## Limites
 
@@ -45,17 +45,16 @@ Use `/mestre vincular` para ligar cada jogador ao personagem. Os comandos `/mest
 
 ## Atualizar uma ficha
 
-**Pelo link de dados (recomendado):** a pessoa dona da ficha abre o Ice5e em Compartilhar > Avançado > Link de dados, copia o endereço e usa `/ficha link` uma vez. O Mestre também pode cadastrar com `/mestre link`. Depois, `/ficha atualizar` busca, confere e troca na hora. Quem tem o endereço lê a ficha: não poste no canal. Para cancelar, desligue no Ice5e.
+1. **Uma vez só:** a pessoa dona da ficha abre o Ice5e em Compartilhar > Avançado, liga o **Link de dados** (Data link), copia o endereço e usa `/ficha link`. O Mestre também pode cadastrar com `/mestre link`.
+2. **Sempre que mudar algo:** `/ficha atualizar` busca, confere e troca na hora. As versões anteriores ficam em `fichas/versoes/`.
 
-**Sem link, ou se ele falhar:**
+Quem tem o endereço lê a ficha: não poste no canal. Para cancelar, desligue no Ice5e. `/mestre fichas` marca com 🔗 quem já tem link.
 
-1. O jogador muda a ficha no Ice5e e usa `/ficha atualizar`.
-2. O Mestre usa `/mestre pedidos`, abre o link e exporta o **JSON do ICE**.
-3. Em segundos o bot pega o arquivo em Downloads, confere, guarda e apaga o original. As versões antigas ficam em `fichas/versoes/`.
+**Reserva, para quem ainda não tem link:** o Mestre exporta o **JSON do ICE** e envia com `/mestre enviar`.
 
-Arquivo que não veio do Ice5e ou num formato que o bot não sabe ler é recusado, e a ficha anterior continua valendo.
+Se o link falhar ou a ficha vier num formato que o bot não sabe ler, a anterior continua valendo.
 
-Ficam só neste PC, fora do Git: `fichas/`, `dados/vinculos.json` (com cópia `.bak`), `dados/historico.jsonl`, `dados/pedidos.json`, `dados/ice5e.json` e `dados/links.json`.
+Ficam só neste PC, fora do Git: `fichas/`, `dados/vinculos.json` (com cópia `.bak`), `dados/historico.jsonl` e `dados/links.json`.
 
 ## Testes
 
