@@ -176,7 +176,7 @@ class Ficha:
 
     @property
     def armas(self) -> list[dict]:
-        return [a for a in self.combate.get("weapons") or [] if isinstance(a, dict) and a.get("name")]
+        return [a for a in self.combate.get("weapons") or [] if isinstance(a, dict) and a.get("name") and isinstance(a["name"], str)]
 
     def arma(self, nome: str) -> dict | None:
         return next((a for a in self.armas if normalizar(a["name"]) == normalizar(nome)), None)
@@ -287,6 +287,18 @@ class Ficha:
                    inteiro(self.c["equipment"].get("carryingCapacity")))
 
 
+def ler_textos(arq: Path) -> dict[str, str]:
+    """Lê um {texto: texto}. Se o arquivo estragou, usa a cópia .bak em vez de impedir o bot de ligar."""
+    for p in (arq, arq.with_suffix(".bak")):
+        try:
+            dados = json.loads(p.read_text("utf-8"))
+        except (OSError, ValueError):
+            continue
+        if isinstance(dados, dict) and all(isinstance(v, str) for v in dados.values()):
+            return dados
+    return {}
+
+
 class Arquivo:
     """Guarda as fichas em disco e quem joga com quem."""
 
@@ -304,12 +316,17 @@ class Arquivo:
             except ErroDeFicha as e:
                 self.problemas.append(f"{p.name}: {e}")
         # {id do usuário no Discord: chave da ficha}
-        self.vinculos: dict[str, str] = json.loads(self.arq.read_text("utf-8")) if self.arq.exists() else {}
+        self.vinculos: dict[str, str] = ler_textos(self.arq)
+        if self.arq.exists() and not self.vinculos and self.arq.read_bytes().strip() != b"{}":
+            self.problemas.append(f"{self.arq.name} está estragado: refaça os vínculos com /mestre vincular")
 
     @staticmethod
     def _gravar(destino: Path, dados) -> None:
         temp = destino.with_suffix(".tmp")
-        temp.write_text(json.dumps(dados, ensure_ascii=False, indent=1), "utf-8")
+        with temp.open("w", encoding="utf-8") as f:
+            f.write(json.dumps(dados, ensure_ascii=False, indent=1))
+            f.flush()
+            os.fsync(f.fileno())  # sem isto, uma queda de luz pode deixar o arquivo vazio
         os.replace(temp, destino)
 
     def guardar_versao(self, ficha: Ficha) -> None:
@@ -340,4 +357,5 @@ class Arquivo:
         self.vinculos = {u: k for u, k in self.vinculos.items() if k != chave}
         self.vinculos[str(usuario_id)] = chave
         self._gravar(self.arq, self.vinculos)
+        self._gravar(self.arq.with_suffix(".bak"), self.vinculos)
         return self.fichas[chave]

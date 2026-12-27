@@ -21,8 +21,12 @@ class Historico:
                  "origem": origem}
         try:
             self.arq.parent.mkdir(parents=True, exist_ok=True)
-            with self.arq.open("a", encoding="utf-8") as f:
-                f.write(json.dumps(linha, ensure_ascii=False) + "\n")
+            with self.arq.open("a+b") as f:
+                if f.tell():  # se a última gravação foi cortada, não emenda nela
+                    f.seek(-1, 2)
+                    if f.read(1) != b"\n":
+                        f.write(b"\n")
+                f.write((json.dumps(linha, ensure_ascii=False) + "\n").encode("utf-8"))
         except OSError:  # disco cheio ou arquivo aberto não pode estragar a rolagem
             log.exception("Não consegui gravar o histórico")
 

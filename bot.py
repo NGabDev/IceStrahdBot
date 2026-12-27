@@ -1,5 +1,4 @@
 """IceStrahdBot: fichas, dados, regras e inventário para os jogadores. Ligue com: python bot.py"""
-import json
 import logging
 import os
 import random
@@ -16,7 +15,7 @@ from dotenv import load_dotenv
 from icebot import traducao
 from icebot.analise import NAO_CONFERIDO, analisar, ca
 from icebot.dados import ErroDeDado, rolar, rolar_d20
-from icebot.fichas import ATRIBUTOS, MAX_BYTES, PERICIAS, Arquivo, ErroDeFicha, Ficha, com_sinal, normalizar
+from icebot.fichas import ATRIBUTOS, MAX_BYTES, PERICIAS, Arquivo, ErroDeFicha, Ficha, com_sinal, ler_textos, normalizar
 from icebot.historico import TIPOS, Historico
 from icebot.ice5e import Pedidos, Vigia
 from icebot.regras import Regras
@@ -29,7 +28,7 @@ arquivo = Arquivo(RAIZ / "fichas", RAIZ / "dados" / "vinculos.json")
 historico = Historico(RAIZ / "dados" / "historico.jsonl")
 pedidos = Pedidos(RAIZ / "dados" / "pedidos.json")
 _links = RAIZ / "dados" / "ice5e.json"  # {chave da ficha: endereço no Ice5e}, só neste PC
-LINKS: dict[str, str] = json.loads(_links.read_text("utf-8")) if _links.exists() else {}
+LINKS: dict[str, str] = ler_textos(_links)
 regras = Regras(*(RAIZ / "dados" / f"regras_{n}.json" for n in ("notion", "banco", "srd")))
 
 ESCOLHA_ATRIBUTO = [app_commands.Choice(name=v, value=k) for k, v in ATRIBUTOS.items()]
@@ -81,7 +80,7 @@ class Bot(discord.Client):
             log.exception("Erro ao procurar fichas em Downloads")
 
 
-vigia = Vigia(Path.home() / "Downloads", arquivo)
+vigia = Vigia(Path.home() / "Downloads", arquivo, lambda f: ensaiar(f))
 
 
 def receber_fichas() -> None:
@@ -374,7 +373,9 @@ async def ficha_analisar(it: discord.Interaction):
 async def ler_anexo(anexo: discord.Attachment) -> Ficha:
     if anexo.size > MAX_BYTES:
         raise ErroDeFicha("Arquivo grande demais para ser uma ficha.")
-    return Ficha.de_bytes(await anexo.read())
+    f = Ficha.de_bytes(await anexo.read())
+    ensaiar(f)
+    return f
 
 
 @grupo_ficha.command(name="atualizar", description="Mudou a ficha no Ice5e? Peça para o Mestre baixar a versão nova")
@@ -394,7 +395,10 @@ def peso(lb: float) -> str:
 @app_commands.command(name="inventario", description="Seus itens, moedas e peso (só você vê)")
 @app_commands.describe(filtro="Mostra só itens com esse texto no nome")
 async def cmd_inventario(it: discord.Interaction, filtro: str = ""):
-    f = minha_ficha(it)
+    await responder(it, "consulta", painel_inventario(minha_ficha(it), filtro), True)
+
+
+def painel_inventario(f: Ficha, filtro: str = "") -> discord.Embed:
     linhas = []
     for i in f.itens:
         nome = traducao.item(i["name"])
@@ -412,7 +416,23 @@ async def cmd_inventario(it: discord.Interaction, filtro: str = ""):
         linhas += ["", "**Tesouro anotado na ficha** (texto, não entra no peso)", *tesouro]
     moedas = ", ".join(f"{v} {k}" for k, v in f.moedas.items()) or "nenhuma"
     topo = f"**Moedas:** {moedas}\n**Peso dos itens:** {peso(f.peso)} de {peso(f.capacidade)}\n\n"
-    await responder(it, "consulta", painel(f"💰 {f.nome}", topo + ("\n".join(linhas) or "Nenhum item.")), True)
+    return painel(f"💰 {f.nome}", topo + ("\n".join(linhas) or "Nenhum item."))
+
+
+def ensaiar(f: Ficha) -> None:
+    """Usa a ficha em tudo antes de aceitar: se o Ice5e mudar o formato, a mesa continua com a ficha anterior."""
+    try:
+        for e in (painel_ficha(f), painel_analise(f), painel_inventario(f), painel_inventario(f, "a")):
+            if len(e) > 6000 or any(len(c.value) > 1024 for c in e.fields):
+                raise ValueError("quadro grande demais")
+        for a in f.armas:
+            f.ataque(a, True, True), f.quantidade(a), normalizar(a.get("properties")), traducao.item(a["name"])[:100]
+        for k in ATRIBUTOS:
+            f.salvaguarda(k), f.teste_atributo(k)
+        f.iniciativa, f.sortudo, f.desvantagem_furtividade, f.escudo_equipado, f.magias_de_ataque
+    except Exception as erro:
+        log.warning("Ficha recusada no ensaio: %s", f.nome, exc_info=erro)
+        raise ErroDeFicha(f"A ficha de {f.nome} veio num formato que não sei ler. Continuo com a anterior.") from None
 
 
 # --- regras ---------------------------------------------------------------

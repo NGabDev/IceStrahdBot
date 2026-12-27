@@ -5,6 +5,8 @@ __pycache__/
 # dados pessoais dos jogadores
 fichas/
 dados/vinculos.json
+dados/*.bak
+dados/*.tmp
 dados/historico.jsonl
 dados/pedidos.json
 dados/ice5e.json

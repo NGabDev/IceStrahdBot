@@ -2,12 +2,11 @@
 
 O bot não entra no Ice5e: os termos do site proíbem bot sem permissão, e a ficha exige o login do Mestre.
 """
-import json
 import logging
 import re
 from pathlib import Path
 
-from .fichas import MAX_BYTES, Arquivo, ErroDeFicha, Ficha, normalizar
+from .fichas import MAX_BYTES, Arquivo, ErroDeFicha, Ficha, ler_textos, normalizar
 
 log = logging.getLogger("icestrahdbot")
 
@@ -24,8 +23,9 @@ def veio_de_outro_site(arq: Path) -> bool:
 
 
 class Vigia:
-    def __init__(self, pasta: Path, arquivo: Arquivo):
-        self.pasta, self.arquivo = Path(pasta), arquivo
+    def __init__(self, pasta: Path, arquivo: Arquivo, ensaiar=lambda ficha: None):
+        """ensaiar(ficha) levanta ErroDeFicha se o bot não souber usar a ficha."""
+        self.pasta, self.arquivo, self.ensaiar = Path(pasta), arquivo, ensaiar
         self.vistos: set[tuple[str, int]] = set()
 
     def procurar(self) -> tuple[list[Ficha], list[str]]:
@@ -52,6 +52,11 @@ class Vigia:
             if not f.exportada or veio_de_outro_site(p):
                 recusas.append(f"{f.nome}: o arquivo não veio do Ice5e")
                 continue
+            try:
+                self.ensaiar(f)
+            except ErroDeFicha as e:
+                recusas.append(str(e))
+                continue
             atual = self.arquivo.buscar(f.nome)
             if f.exportada > atual.exportada:
                 self.arquivo.salvar(f)
@@ -70,10 +75,7 @@ class Pedidos:
 
     def __init__(self, arq: Path):
         self.arq = Path(arq)
-        try:
-            self.abertos: dict[str, str] = json.loads(self.arq.read_text("utf-8"))
-        except (OSError, ValueError):
-            self.abertos = {}
+        self.abertos: dict[str, str] = ler_textos(self.arq)
 
     def abrir(self, chave: str, quando: str) -> None:
         self.abertos[chave] = quando

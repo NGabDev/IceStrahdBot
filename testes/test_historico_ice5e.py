@@ -34,7 +34,7 @@ def downloads(tmp_path, monkeypatch):
     pasta = tmp_path / "Downloads"
     pasta.mkdir()
     monkeypatch.setattr(bot, "arquivo", a)
-    monkeypatch.setattr(bot, "vigia", Vigia(pasta, a))
+    monkeypatch.setattr(bot, "vigia", Vigia(pasta, a, bot.ensaiar))
     return pasta
 
 
@@ -163,3 +163,44 @@ def test_arquivo_ainda_aberto_pelo_navegador_e_tentado_de_novo(downloads, monkey
     monkeypatch.setattr(Path, "read_bytes", ler)
     bot.receber_fichas()
     assert bot.arquivo.fichas["ana"].combate["hitPoints"]["current"] == 3
+
+
+@pytest.mark.parametrize("campo, valor", [("combat.weapons", 5), ("traits", [None]), ("skills.stealth", "x"), ("equipment.items", True),
+                                          ("details.species", {}), ("details.classes", 3.5), ("equipment.currency", "x")])
+def test_ficha_que_quebraria_o_bot_e_recusada_e_a_antiga_fica(downloads, campo, valor):
+    d = ficha(pv=1)
+    alvo = d["character"]
+    *meio, fim = campo.split(".")
+    for k in meio:
+        alvo = alvo[k]
+    alvo[fim] = valor
+    p = por(downloads, d)
+    bot.receber_fichas()
+    assert bot.arquivo.fichas["ana"].combate["hitPoints"]["current"] == 38 and p.exists()
+    assert bot.historico.ler()[0]["titulo"] == "Arquivo recusado"
+
+
+def test_queda_no_meio_da_gravacao_nao_perde_a_proxima_rolagem(tmp_path):
+    h = bot.Historico(tmp_path / "h.jsonl")
+    h.registrar("rolagem", "antes")
+    with h.arq.open("ab") as f:
+        f.write(b'{"quando": "2026-12')
+    h.registrar("rolagem", "depois")
+    assert {e["titulo"] for e in h.ler()} == {"antes", "depois"}
+
+
+@pytest.mark.parametrize("estrago", ["", '{"1": "an', "[]", "null", '{"1": 5}', "\x00\x00"])
+def test_vinculos_estragados_voltam_da_copia(tmp_path, estrago):
+    from icebot.fichas import Arquivo, Ficha
+    from icebot.ice5e import Pedidos
+    a = Arquivo(tmp_path / "f", tmp_path / "v.json")
+    a.salvar(Ficha.de_bytes(json.dumps(ficha()).encode()))
+    a.vincular(1, "Ana")
+    a.arq.write_text(estrago, "utf-8")
+    assert Arquivo(tmp_path / "f", a.arq).vinculos == {"1": "ana"}
+    a.arq.with_suffix(".bak").unlink()
+    sem_copia = Arquivo(tmp_path / "f", a.arq)
+    assert sem_copia.vinculos == {} and "vincular" in sem_copia.problemas[0]
+    p = Pedidos(a.arq)
+    p.abrir("ana", "2026-12-27T00:00:00")
+    assert Pedidos(a.arq).abertos == {"ana": "2026-12-27T00:00:00"}
