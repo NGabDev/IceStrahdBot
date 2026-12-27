@@ -9076,5 +9076,130 @@
   ],
   "fonte": "Errata oficial do PHB, https://media.wizards.com/2021/dnd/downloads/PH-Errata.pdf",
   "origem": "banco"
+ },
+ {
+  "nome": "Forma Estelar (Starry Form)",
+  "tipo": "Druida 2",
+  "texto": "Círculo das Estrelas. Com uma **ação bônus**, você gasta 1 uso de Forma Selvagem e assume uma forma luminosa, em vez de virar um animal. Você continua com as suas estatísticas.\n\n- Dura **10 minutos**. Acaba antes se você dispensar, ficar incapacitado, morrer ou usar a característica de novo.\n- Você emite luz plena por 3 m e penumbra por mais 3 m.\n- Ao ativar, escolha **uma** constelação:\n- **Arqueiro:** ao ativar e, depois, com uma ação bônus em cada turno seguinte, faça um ataque mágico à distância contra uma criatura a até 18 m. Se acertar, causa **1d8 + Sabedoria** de dano radiante.\n- **Cálice:** quando você gasta um espaço numa magia que cura uma criatura, você ou outra criatura a até 9 m também recupera **1d8 + Sabedoria** PV.\n- **Dragão:** em testes de Inteligência ou Sabedoria e em salvaguardas de Constituição para manter a concentração, um resultado de **9 ou menos no d20 vira 10**.\n\n__No bot__\nArqueiro: `/ataque` com Ataque mágico e o seu 1d8 + Sabedoria em `dano_extra`.",
+  "pdf": [],
+  "chaves": [
+   "forma estelar",
+   "starry form",
+   "arqueiro",
+   "constelação do arqueiro",
+   "cálice",
+   "dragão estelar",
+   "forma estelar arqueiro",
+   "constelação"
+  ],
+  "fonte": "TCE",
+  "origem": "banco"
+ },
+ {
+  "nome": "Mapa Estelar (Star Map)",
+  "tipo": "Druida 2",
+  "texto": "Círculo das Estrelas. Você tem um mapa das estrelas, um objeto Miúdo que serve de foco para as suas magias de Druida.\n\nEnquanto estiver com o mapa:\n- Você conhece o truque *orientação*.\n- Você tem *raio guia* sempre preparada. Ela conta como magia de Druida e não entra no limite de preparadas.\n- Você pode conjurar *raio guia* **sem gastar espaço** um número de vezes igual ao bônus de proficiência (2 no nível 2). Recupera tudo num descanso longo.\n\nSe perder o mapa, uma cerimônia de 1 hora, que pode ser feita num descanso, cria outro.",
+  "pdf": [],
+  "chaves": [
+   "mapa estelar",
+   "star map",
+   "mapa das estrelas",
+   "raio guia de graça",
+   "círculo das estrelas mapa"
+  ],
+  "fonte": "TCE",
+  "origem": "banco"
+ },
+ {
+  "nome": "Tiefling de Zariel (Zariel Tiefling)",
+  "tipo": "Raça",
+  "texto": "Linhagem de Tiefling dos suplementos. Ela **troca** o aumento de Inteligência e o Legado Infernal do Livro do Jogador; o resto do Tiefling é igual (resistência a fogo, visão no escuro, Comum e Infernal).\n\n- **Atributos:** Carisma +2 e Força +1.\n- **Legado de Avernus:**\n- desde o 1º nível, truque *taumaturgia*;\n- no 3º nível, *destruição cauterizante* como magia de 2º nível, uma vez por descanso longo;\n- no 5º nível, *marca da punição*, uma vez por descanso longo.\n- O atributo dessas magias é Carisma.",
+  "pdf": [],
+  "chaves": [
+   "tiefling zariel",
+   "zariel",
+   "legado de avernus",
+   "avernus",
+   "linhagem zariel",
+   "tiefling de zariel"
+  ],
+  "fonte": "MTOF",
+  "origem": "banco"
+ },
+ {
+  "nome": "Ler um pergaminho de magia (Spell Scroll)",
+  "tipo": "Regra",
+  "texto": "Só consegue ler o pergaminho quem tem aquela magia **na lista da própria classe**. Para os outros, o texto não faz sentido.\n\n- Ler conjura a magia **sem gastar espaço** e sem componentes materiais, no tempo normal de conjuração dela.\n- O pergaminho **se desfaz** depois que a magia é conjurada. Se a conjuração for interrompida, ele não se perde.\n- **Magia de nível acima do que você já conjura:** teste do seu atributo de conjuração, **CD 10 + o nível da magia**. Se falhar, a magia some do pergaminho sem efeito.\n- A CD e o ataque são do pergaminho: até o 2º nível, CD 13 e +5; no 3º nível, CD 15 e +7.\n\n__Erros comuns__\n- Achar que qualquer personagem pode ler: precisa estar na lista da classe.\n- Exigir que a magia esteja preparada: não precisa.",
+  "pdf": [],
+  "chaves": [
+   "pergaminho de magia",
+   "ler pergaminho",
+   "usar pergaminho",
+   "quem pode usar pergaminho",
+   "spell scroll",
+   "pergaminho",
+   "pergaminhos",
+   "ladino pode usar pergaminho"
+  ],
+  "fonte": "Regras básicas 2014",
+  "origem": "banco"
+ },
+ {
+  "nome": "Quanto cabe na mochila (Container Capacity)",
+  "tipo": "Regra",
+  "texto": "A mochila leva até **30 lb (13,5 kg)** ou cerca de 30 litros de equipamento.\n\n- Você pode **amarrar itens por fora**, como o saco de dormir ou um rolo de corda. Eles não contam no limite da mochila, mas contam na sua carga total.\n- **Bolsa (pouch):** até 6 lb.\n- **Saco (sack):** até 30 lb.\n- **Baú:** até 300 lb.\n- **Cesto:** até 40 lb.\n- Uma aljava leva 20 flechas; um estojo de virotes, 20 virotes.\n\nO total que o personagem aguenta é outra conta: Força × 15, em lb.",
+  "pdf": [
+   "154"
+  ],
+  "chaves": [
+   "capacidade da mochila",
+   "mochila",
+   "quanto cabe na mochila",
+   "limite da mochila",
+   "mochila pesada",
+   "capacidade dos recipientes"
+  ],
+  "fonte": "PHB 2014",
+  "origem": "banco"
+ },
+ {
+  "nome": "Tabela de idiomas (Languages)",
+  "tipo": "Regra",
+  "texto": "A raça já diz os idiomas que você sabe; antecedente e classe podem dar outros.\n\n**Idiomas comuns:** Comum, Anão, Élfico, Gigante, Gnômico, Goblin, Pequenino e Orc.\n\n**Idiomas exóticos:** Abissal, Celestial, Dracônico, Dialeto Subterrâneo (Deep Speech), Infernal, Primordial, Silvestre e Subcomum.\n\n- Quando a regra deixa escolher, a escolha é entre os **comuns**. Um idioma exótico ou secreto **precisa da permissão do Mestre**.\n- **Primordial** tem quatro dialetos: Auran, Aquan, Ignan e Terran. Quem fala um entende os outros.\n- **Druídico** e **Gíria de Ladrão** são secretos, só da classe.",
+  "pdf": [
+   "124"
+  ],
+  "chaves": [
+   "idiomas",
+   "quais idiomas existem",
+   "idioma primordial",
+   "primordial",
+   "idioma exótico",
+   "idiomas exóticos",
+   "línguas",
+   "tabela de idiomas"
+  ],
+  "fonte": "PHB 2014",
+  "origem": "banco"
+ },
+ {
+  "nome": "Magias de Patrulheiro de 1º nível (Ranger Spell List)",
+  "tipo": "Patrulheiro 2",
+  "texto": "No 2º nível você **conhece 2** magias desta lista e tem 2 espaços de 1º nível. No 3º nível passa a conhecer 3.\n\n- Alarme (Alarm)\n- Amizade Animal (Animal Friendship)\n- Bom Fruto (Goodberry)\n- Curar Ferimentos (Cure Wounds)\n- Detectar Magia (Detect Magic)\n- Detectar Veneno e Doença (Detect Poison and Disease)\n- Falar com Animais (Speak with Animals)\n- Golpe Constritor (Ensnaring Strike)\n- Marca do Predador (Hunter's Mark)\n- Névoa Obscurecente (Fog Cloud)\n- Passos Largos (Longstrider)\n- Saraiva de Espinhos (Hail of Thorns)\n- Salto (Jump)\n\nPatrulheiro não prepara magias: usa as que conhece. Ao subir de nível, pode trocar uma por outra da lista.",
+  "pdf": [
+   "91",
+   "92",
+   "210"
+  ],
+  "chaves": [
+   "quais magias o patrulheiro pode aprender",
+   "lista de magias do patrulheiro",
+   "magias do patrulheiro",
+   "magias de patrulheiro",
+   "ranger spells",
+   "magias conhecidas do patrulheiro"
+  ],
+  "fonte": "PHB 2014",
+  "origem": "banco"
  }
 ]

@@ -66,6 +66,11 @@ JEITOS = {
     "Stealth": "furtivo, stealth", "Ability Score Improvement": "aumento de atributo, asi", "Armor Table": "ca, classe de armadura, quanto de ca",
     "Égide": "escudo arcano, magia escudo", "Ataque Extra do Bárbaro": "ataque extra", "Tough": "robusto", "Fireball": "fire ball",
     "Silvered Weapons": "armas de prata, arma de prata", "Temporary Hit Points": "pv temporários", "Help": "ajuda", "Flying Movement": "voar",
+    "Death Saving Throws": "salvaguarda de morte, salvaguarda contra a morte, teste de morte",
+    "Eldritch Invocations with Prerequisites": "explosão agonizante, rajada agonizante, agonizante",
+    "Halfling": "furtividade natural, sortudo do pequenino, sortudo com desvantagem, esconder atrás de aliado",
+    "Satyr": "chifrada, cabeçada", "Paladin Spellcasting": "quantas magias o paladino prepara, magias do paladino",
+    "Versatile": "bordão com as duas mãos, machado com as duas mãos, arma com as duas mãos",
 }
 
 # palavras que não dizem o assunto
