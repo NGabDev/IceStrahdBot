@@ -241,3 +241,12 @@ def test_fichas_reais():
         analisar(copy.deepcopy(f))
         for a in f.armas:
             rolar(f.ataque(a)[1])
+
+
+def test_ajuste_manual_do_ice5e():
+    d = dados_ficha()
+    d["character"]["overrides"] = [{"target": "hp.max", "op": "set", "value": 30}, {"target": "ac", "op": "set", "value": 20}]
+    f = Ficha(d)
+    corrigir, confirmar = analisar(f)
+    assert f.pv_maximo == 30 and "30" in corrigir[0] and any("ac" in t for t in confirmar)
+    assert "38/30" in bot.painel_ficha(f).fields[0].value

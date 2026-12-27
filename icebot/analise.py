@@ -12,7 +12,9 @@ SALVAGUARDAS = {
 }
 # avisos do Ice5e que não são pendência de verdade
 AVISOS_IGNORADOS = {"review-features", "learn-spells", "choose-lineage-abilities"}
-NAO_CONFERIDO = "atributos (compra de pontos), quantidade de perícias e idiomas, magias e equipamento inicial"
+NAO_CONFERIDO = ("atributos (compra de pontos), quantidade de perícias e idiomas, magias, equipamento inicial, "
+                 "limite da mochila e contadores de recursos")
+INVOCACOES = {2: 2, 5: 3, 7: 4, 9: 5, 12: 6, 15: 7, 18: 8}  # nível de Bruxo: quantas invocações
 
 
 def pv_esperado(f: Ficha) -> int | None:
@@ -47,8 +49,8 @@ def cas_possiveis(f: Ficha) -> set[int]:
     especie = str(f.c["details"].get("species"))
     if not corpo:
         bases.add(10 + des)
-        if "Barbarian" in classes:
-            bases.add(10 + des + f.mod("constitution"))
+        if "Barbarian" in classes:  # Defesa sem Armadura é sempre a melhor conta
+            bases = {10 + des + max(0, f.mod("constitution"))}
         if "Monk" in classes and not escudo:
             bases.add(10 + des + f.mod("wisdom"))
         if f.tem_traco("Draconic Resilience"):
@@ -59,6 +61,30 @@ def cas_possiveis(f: Ficha) -> set[int]:
         bases = {17}
     bonus = inteiro(f.combate.get("armorClassBonus"))
     return {b + escudo + bonus for b in bases}
+
+
+def ca(f: Ficha) -> int:
+    """CA da ficha. O Ice5e mostra o +1 do estilo Defesa na tela, mas esquece dele no arquivo exportado."""
+    anotada = inteiro(f.combate.get("armorClass"))
+    possiveis = cas_possiveis(f)
+    if f.tem_estilo("Defense") and anotada not in possiveis and anotada + 1 in possiveis:
+        return anotada + 1
+    return anotada
+
+
+def escolhas_faltando(f: Ficha) -> list[str]:
+    """Escolhas vazias mesmo quando o jogador dispensou o aviso do Ice5e."""
+    abertas = {p.get("type") for p in f.c.get("pendingActions") or [] if isinstance(p, dict) and not p.get("dismissedAt")}
+    faltam = []
+    if "choose-fighting-style" not in abertas and any(
+            isinstance(t, dict) and t.get("name") == "Fighting Style" and not t.get("choicesMade")
+            for t in (f.c.get("traits") or {}).get("class") or []):
+        faltam.append("Falta escolher o Estilo de Luta.")
+    bruxo = sum(inteiro(k.get("level")) for k in f.classes if k.get("name") == "Warlock")
+    devidas = max((n for nivel, n in INVOCACOES.items() if bruxo >= nivel), default=0)
+    if "choose-invocations" not in abertas and len(f.invocacoes) < devidas:
+        faltam.append(f"Há {len(f.invocacoes)} de {devidas} Invocações Místicas escolhidas.")
+    return faltam
 
 
 def analisar(f: Ficha) -> tuple[list[str], list[str]]:
@@ -76,10 +102,10 @@ def analisar(f: Ficha) -> tuple[list[str], list[str]]:
     if outros:
         confirmar.append(f"Há ajuste manual no Ice5e que eu não leio ({', '.join(outros)}): confira esse valor no app.")
 
-    ca, possiveis = inteiro(f.combate.get("armorClass")), cas_possiveis(f)
-    if ca not in possiveis:
+    anotada, possiveis = ca(f), cas_possiveis(f)
+    if anotada not in possiveis:
         contas = " ou ".join(map(str, sorted(possiveis)))
-        confirmar.append(f"CA está em {ca}; pela armadura equipada a conta dá **{contas}**.")
+        confirmar.append(f"CA está em {anotada}; pela armadura equipada a conta dá **{contas}**.")
     if sum(1 for a in f.armaduras if a.get("equipped") and a.get("type") == "shield") > 1:
         corrigir.append("Há dois escudos equipados; só um conta para a CA.")
 
@@ -92,8 +118,15 @@ def analisar(f: Ficha) -> tuple[list[str], list[str]]:
         if isinstance(p, dict) and not p.get("dismissedAt") and p.get("type") not in AVISOS_IGNORADOS:
             corrigir.append(f"Escolha pendente no Ice5e: {traducao.aviso(p.get('type'), p.get('title'))}.")
 
-    capacidade = inteiro(f.c["attributes"]["strength"]["score"]) * 15
-    capacidade = max(capacidade, inteiro(f.c["equipment"].get("carryingCapacity")))
+    corrigir += escolhas_faltando(f)
+    for a in f.armas:
+        if a.get("abilityOverride") in ATRIBUTOS:
+            confirmar.append(f"{traducao.item(a['name'])} está com {ATRIBUTOS[a['abilityOverride']]} fixada no Ice5e. "
+                             "Isso só vale enquanto uma magia ou característica permitir; eu uso o atributo normal da arma.")
+        if f.quantidade(a) == 0:
+            confirmar.append(f"{traducao.item(a['name'])} aparece como arma, mas com quantidade 0 no inventário.")
+
+    capacidade = f.capacidade
     if f.peso > capacidade:
         corrigir.append(f"Peso de {f.peso:g} lb passa da capacidade de {capacidade} lb.")
     if sum(1 for i in f.itens if i.get("attuned")) > 3:

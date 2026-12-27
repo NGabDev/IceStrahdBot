@@ -2,6 +2,7 @@
 import json
 import logging
 import os
+import random
 import re
 import sys
 from datetime import datetime
@@ -13,7 +14,7 @@ from discord.ext import tasks
 from dotenv import load_dotenv
 
 from icebot import traducao
-from icebot.analise import NAO_CONFERIDO, analisar
+from icebot.analise import NAO_CONFERIDO, analisar, ca
 from icebot.dados import ErroDeDado, rolar, rolar_d20
 from icebot.fichas import ATRIBUTOS, MAX_BYTES, PERICIAS, Arquivo, ErroDeFicha, Ficha, com_sinal, normalizar
 from icebot.historico import TIPOS, Historico
@@ -31,6 +32,7 @@ _links = RAIZ / "dados" / "ice5e.json"  # {chave da ficha: endereço no Ice5e}, 
 LINKS: dict[str, str] = json.loads(_links.read_text("utf-8")) if _links.exists() else {}
 regras = Regras(*(RAIZ / "dados" / f"regras_{n}.json" for n in ("notion", "banco", "srd")))
 
+ESCOLHA_ATRIBUTO = [app_commands.Choice(name=v, value=k) for k, v in ATRIBUTOS.items()]
 VANTAGEM = [app_commands.Choice(name="Vantagem", value=1), app_commands.Choice(name="Desvantagem", value=-1)]
 TESTES = {f"p:{k}": nome for k, (nome, _) in PERICIAS.items()} | {f"a:{k}": f"{v} (atributo)" for k, v in ATRIBUTOS.items()}
 
@@ -139,9 +141,24 @@ def somar_vantagem(escolhida: int, *desvantagens: bool) -> int:
     return (escolhida > 0) - (escolhida < 0 or any(desvantagens))
 
 
-async def rolar_teste(it, ficha: Ficha, titulo: str, bonus: int, vantagem: int, secreto: bool, nota: str = ""):
+def nota_de(desvantagens: list[str], escolhida: int) -> str:
+    if not desvantagens:
+        return ""
+    nota = "desvantagem por " + " e por ".join(desvantagens)
+    return nota + "; com a vantagem, as duas se anulam" if escolhida > 0 else nota
+
+
+def nome_da_magia(ingles: str) -> str:
+    """O nome em português que a base de regras usa."""
+    return next((e["nome"].split(" (")[0] for e in regras.entradas
+                 if e["tipo"] == "Magia" and f"({ingles})" in e["nome"]), ingles)
+
+
+async def rolar_teste(it, ficha: Ficha, titulo: str, bonus: int, vantagem: int, secreto: bool, nota: str = "",
+                      extra: str = ""):
+    soma = rolar(extra) if extra else None  # antes do d20: se o texto estiver errado, nada é rolado
     r = rolar_d20(bonus, vantagem, ficha.sortudo)
-    texto = f"# {r.total}\n{r.detalhe}"
+    texto = f"# {r.total + (soma.total if soma else 0)}\n{r.detalhe}" + (f" · extra: {soma.detalhe}" if soma else "")
     if nota:
         texto += f"\n-# {nota}"
     await responder(it, "rolagem", painel(f"🎲 {ficha.nome}: {titulo}", texto), secreto)
@@ -151,13 +168,20 @@ async def completar_arma(it: discord.Interaction, atual: str):
     ficha = arquivo.do_jogador(it.user.id)
     if not ficha:
         return []
-    nomes = [a["name"] for a in ficha.armas] + (["Ataque mágico"] if ficha.conjuracao else [])
-    return [app_commands.Choice(name=traducao.item(n)[:100], value=n[:100]) for n in dict.fromkeys(nomes)
-            if normalizar(atual) in normalizar(f"{traducao.item(n)} {n}")][:25]
+    nomes = {a["name"]: traducao.item(a["name"]) for a in ficha.armas}
+    nomes |= {m: f"{nome_da_magia(m)} (magia)" for m in ficha.magias_de_ataque}
+    if ficha.conjuracao:
+        nomes["Ataque mágico"] = "Ataque mágico"
+    return [app_commands.Choice(name=pt[:100], value=n[:100]) for n, pt in nomes.items()
+            if normalizar(atual) in normalizar(f"{pt} {n}")][:25]
 
 
 async def completar_teste(it: discord.Interaction, atual: str):
-    return [app_commands.Choice(name=n, value=k) for k, n in TESTES.items() if normalizar(atual) in normalizar(n)][:25]
+    ficha = arquivo.do_jogador(it.user.id)
+    opcoes = TESTES | {f"f:{t}"[:100]: f"{traducao.item(t)} (ferramenta)"[:100] for t in (ficha.ferramentas if ficha else ())}
+    # as ferramentas vêm antes: são poucas, e a lista do Discord só cabe 25
+    return [app_commands.Choice(name=n, value=k) for k, n in sorted(opcoes.items(), key=lambda o: o[0][0] != "f")
+            if normalizar(atual) in normalizar(n)][:25]
 
 
 async def completar_regra(it: discord.Interaction, atual: str):
@@ -179,32 +203,47 @@ async def cmd_rolar(it: discord.Interaction, dados: str, secreto: bool = False):
     await responder(it, "rolagem", painel(f"🎲 {dados[:100]}", f"# {r.total}\n{r.detalhe}"), secreto)
 
 
-@app_commands.command(name="teste", description="Teste de perícia ou atributo com o bônus da sua ficha")
-@app_commands.describe(qual="Perícia ou atributo", secreto="Só você e o Mestre veem")
-@app_commands.choices(vantagem=VANTAGEM)
+@app_commands.command(name="teste", description="Teste de perícia, atributo ou ferramenta com o bônus da sua ficha")
+@app_commands.describe(qual="Perícia, atributo ou ferramenta", extra="Dado ou número a somar, ex.: 1d4 ou 2",
+                       atributo="Só para ferramentas: o atributo que o Mestre pedir", secreto="Só você e o Mestre veem")
+@app_commands.choices(vantagem=VANTAGEM, atributo=ESCOLHA_ATRIBUTO)
 @app_commands.autocomplete(qual=completar_teste)
-async def cmd_teste(it: discord.Interaction, qual: str, vantagem: int = 0, secreto: bool = False):
+async def cmd_teste(it: discord.Interaction, qual: str, vantagem: int = 0, secreto: bool = False, extra: str = "",
+                    atributo: str = ""):
     ficha = minha_ficha(it)
+    ferramenta = next((t for t in ficha.ferramentas
+                       if normalizar(qual) in (normalizar(f"f:{t}"), normalizar(t), normalizar(traducao.item(t)))), None)
+    if ferramenta:
+        # abrir fechadura e desarmar armadilha pedem Destreza; nas outras, quem diz é o Mestre
+        atributo = atributo or ("dexterity" if ferramenta == "Thieves' Tools" else "")
+        if not atributo:
+            raise ErroDeFicha("Escolha também o **atributo** que o Mestre pediu para essa ferramenta.")
+        exausto = ficha.exaustao >= 1
+        await rolar_teste(it, ficha, f"{traducao.item(ferramenta)} ({ATRIBUTOS[atributo]})",
+                          ficha.mod(atributo) + ficha.ferramentas[ferramenta], somar_vantagem(vantagem, exausto),
+                          secreto, nota_de(["exaustão"] * exausto, vantagem), extra)
+        return
     if qual not in TESTES:  # digitou sem escolher da lista
         qual = next((k for k, n in TESTES.items() if normalizar(n.split(" (")[0]) == normalizar(qual)), "")
     if not qual:
         raise ErroDeFicha("Escolha a perícia ou o atributo na lista.")
     tipo, chave = qual.split(":")
     armadura = chave == "stealth" and ficha.desvantagem_furtividade
-    notas = ["desvantagem pela armadura"] * armadura + ["desvantagem por exaustão"] * (ficha.exaustao >= 1)
+    notas = ["armadura"] * armadura + ["exaustão"] * (ficha.exaustao >= 1)
     bonus = ficha.pericia(chave) if tipo == "p" else ficha.teste_atributo(chave)
     await rolar_teste(it, ficha, TESTES[qual], bonus, somar_vantagem(vantagem, armadura, ficha.exaustao >= 1),
-                      secreto, ", ".join(notas))
+                      secreto, nota_de(notas, vantagem), extra)
 
 
 @app_commands.command(name="salvaguarda", description="Teste de resistência com o bônus da sua ficha")
-@app_commands.describe(secreto="Só você e o Mestre veem")
-@app_commands.choices(atributo=[app_commands.Choice(name=v, value=k) for k, v in ATRIBUTOS.items()], vantagem=VANTAGEM)
-async def cmd_salvaguarda(it: discord.Interaction, atributo: str, vantagem: int = 0, secreto: bool = False):
+@app_commands.describe(extra="Dado ou número a somar, ex.: 1d4", secreto="Só você e o Mestre veem")
+@app_commands.choices(atributo=ESCOLHA_ATRIBUTO, vantagem=VANTAGEM)
+async def cmd_salvaguarda(it: discord.Interaction, atributo: str, vantagem: int = 0, secreto: bool = False,
+                          extra: str = ""):
     ficha = minha_ficha(it)
     exausto = ficha.exaustao >= 3
     await rolar_teste(it, ficha, f"Salvaguarda de {ATRIBUTOS[atributo]}", ficha.salvaguarda(atributo),
-                      somar_vantagem(vantagem, exausto), secreto, "desvantagem por exaustão" if exausto else "")
+                      somar_vantagem(vantagem, exausto), secreto, nota_de(["exaustão"] * exausto, vantagem), extra)
 
 
 @app_commands.command(name="iniciativa", description="Rola a sua iniciativa")
@@ -213,37 +252,54 @@ async def cmd_iniciativa(it: discord.Interaction, vantagem: int = 0):
     ficha = minha_ficha(it)
     exausto = ficha.exaustao >= 1
     await rolar_teste(it, ficha, "Iniciativa", ficha.iniciativa, somar_vantagem(vantagem, exausto), False,
-                      "desvantagem por exaustão" if exausto else "")
+                      nota_de(["exaustão"] * exausto, vantagem))
 
 
-@app_commands.command(name="ataque", description="Ataca com uma arma da sua ficha: acerto e dano")
-@app_commands.describe(arma="Arma da ficha", duas_maos="Usar arma versátil com as duas mãos",
-                       dano_extra="Dados a somar no dano, ex.: 1d6", secreto="Só você e o Mestre veem")
+@app_commands.command(name="ataque", description="Ataca com uma arma ou magia da sua ficha: acerto e dano")
+@app_commands.describe(arma="Arma ou magia de ataque da ficha", duas_maos="Usar arma versátil com as duas mãos",
+                       outra_mao="Ataque bônus com a segunda arma leve", dano_extra="A somar no dano, ex.: 1d6, 2 ou -1",
+                       acerto_extra="A somar no acerto, ex.: 1d4", secreto="Só você e o Mestre veem")
 @app_commands.choices(vantagem=VANTAGEM)
 @app_commands.autocomplete(arma=completar_arma)
 async def cmd_ataque(it: discord.Interaction, arma: str, vantagem: int = 0, duas_maos: bool = False,
-                     dano_extra: str = "", secreto: bool = False):
+                     dano_extra: str = "", secreto: bool = False, outra_mao: bool = False, acerto_extra: str = ""):
     ficha = minha_ficha(it)
     exausto = ficha.exaustao >= 3
-    vantagem = somar_vantagem(vantagem, exausto)
-    dano, tipo = None, ""
-    if normalizar(arma) == "ataque magico" and ficha.conjuracao:
+    nota, vantagem = nota_de(["exaustão"] * exausto, vantagem), somar_vantagem(vantagem, exausto)
+    dano, tipo, avisos = None, "", [nota] if nota else []
+    magia = next((m for m in ficha.magias_de_ataque
+                  if normalizar(arma) in (normalizar(m), normalizar(nome_da_magia(m)))), None)
+    if magia:
+        bonus = ficha.conjuracao[0]
+        dano, tipo = ficha.magias_de_ataque[magia]
+        arma, tipo = nome_da_magia(magia), traducao.dano(tipo)
+    elif normalizar(arma) == "ataque magico" and ficha.conjuracao:
         bonus = ficha.conjuracao[0]
     else:
         dados_arma = ficha.arma(arma) or next(
             (a for a in ficha.armas if normalizar(traducao.item(a["name"])) == normalizar(arma)), None)
         if not dados_arma:
             raise ErroDeFicha("Essa arma não está na sua ficha. Escolha uma da lista.")
-        bonus, dano = ficha.ataque(dados_arma, duas_maos)
+        bonus, dano = ficha.ataque(dados_arma, duas_maos, outra_mao)
+        propriedades = normalizar(dados_arma.get("properties"))
+        if ficha.escudo_equipado and ("two handed" in propriedades or duas_maos and "versatile" in propriedades):
+            avisos.append("o escudo está equipado, e este ataque usa as duas mãos")
+        if ficha.quantidade(dados_arma) == 0:
+            avisos.append("a quantidade desta arma na ficha é 0")
         arma, tipo = traducao.item(dados_arma["name"]), traducao.dano(dados_arma.get("damageType"))
     if dano_extra:
-        dano = f"{dano}+{dano_extra.lstrip('+ ')}" if dano else dano_extra
+        dano_extra = dano_extra.strip()
+        dano = dano + ("" if dano_extra[:1] in "+-" else "+") + dano_extra if dano else dano_extra
+        rolar(dano, rng=random.Random())  # se o texto estiver errado, avisa antes de rolar o ataque
+    mais = rolar(acerto_extra) if acerto_extra else None
     r = rolar_d20(bonus, vantagem, ficha.sortudo)
-    linhas = [f"**Acerto: {r.total}**" + (" 💥 CRÍTICO" if r.critico else " 💀 1 natural, erra" if r.falha_critica else ""),
-              f"-# {r.detalhe}" + (" (desvantagem por exaustão)" if exausto else "")]
+    linhas = [f"**Acerto: {r.total + (mais.total if mais else 0)}**" + (" 💥 CRÍTICO" if r.critico else " 💀 1 natural, erra" if r.falha_critica else ""),
+              f"-# {r.detalhe}" + (f" · extra: {mais.detalhe}" if mais else "")]
     if dano and not r.falha_critica:
         d = rolar(dano, critico=r.critico)
-        linhas += [f"**Dano: {max(0, d.total)}**{f' de {tipo}' if tipo else ''}", f"-# {d.detalhe}"]
+        de_tipo = f" de {tipo}" + (", com o extra somado" if dano_extra else "") if tipo else ""
+        linhas += [f"**Dano: {max(0, d.total)}**{de_tipo}", f"-# {d.detalhe}"]
+    linhas += [f"-# ⚠️ {a[0].upper()}{a[1:]}." for a in avisos]
     await responder(it, "rolagem", painel(f"⚔️ {ficha.nome}: {arma}", "\n".join(linhas)), secreto)
 
 
@@ -255,11 +311,18 @@ def resumo(f: Ficha) -> str:
 
 def painel_ficha(f: Ficha) -> discord.Embed:
     e = painel(f"📜 {f.nome}", resumo(f))
-    pv = (f.combate.get("hitPoints") or {}).get("current")
+    pv = f.combate.get("hitPoints") or {}
+    maximo = f.pv_maximo // 2 if f.exaustao >= 4 else f.pv_maximo
+    estado = [f"+{pv['temporary']} PV temporários"] if pv.get("temporary") else []
+    if f.exaustao:
+        estado.append(f"exaustão {f.exaustao}" + (" (PV máximo pela metade)" if f.exaustao >= 4 else ""))
+    espacos = ", ".join(f"{n}º: {restam} de {total}" for n, (restam, total) in f.espacos.items())
     e.add_field(name="Combate", inline=False, value=(
-        f"PV {pv}/{f.pv_maximo} · CA {f.combate.get('armorClass')} · "
+        f"PV {pv.get('current')}/{maximo} · CA {ca(f)} · "
         f"Iniciativa {com_sinal(f.iniciativa)} · Proficiência {com_sinal(f.proficiencia)}"
-        + (f"\nMagia: ataque {com_sinal(f.conjuracao[0])}, CD {f.conjuracao[1]}" if f.conjuracao else "")))
+        + (f"\n{' · '.join(estado)}" if estado else "")
+        + (f"\nMagia: ataque {com_sinal(f.conjuracao[0])}, CD {f.conjuracao[1]}" if f.conjuracao else "")
+        + (f"\nEspaços de magia: {espacos}" if espacos else "")))
     e.add_field(name="Atributos (salvaguarda)", value="\n".join(
         f"{n}: {f.c['attributes'][k]['score']} ({com_sinal(f.mod(k))}) · {com_sinal(f.salvaguarda(k))}"
         for k, n in ATRIBUTOS.items()))
@@ -270,7 +333,13 @@ def painel_ficha(f: Ficha) -> discord.Embed:
     for a in f.armas:
         acerto, dano = f.ataque(a)
         armas.append(f"{traducao.item(a['name'])}: {com_sinal(acerto)}, {dano} {traducao.dano(a.get('damageType'))}".rstrip())
-    e.add_field(name="Armas", value=("\n".join(armas) or "Nenhuma")[:1024], inline=False)
+    for m, (dano, tipo) in f.magias_de_ataque.items():
+        armas.append(f"{nome_da_magia(m)}: {com_sinal(f.conjuracao[0])}, {dano} {traducao.dano(tipo)}")
+    e.add_field(name="Armas e magias de ataque" if f.magias_de_ataque else "Armas",
+                value=("\n".join(armas) or "Nenhuma")[:1024], inline=False)
+    if f.ferramentas:
+        e.add_field(name="Ferramentas (some o atributo)", inline=False,
+                    value=", ".join(f"{traducao.item(t)} {com_sinal(b)}" for t, b in f.ferramentas.items())[:1024])
     e.set_footer(text=f"Baixada do Ice5e em {hora(f.exportada)}")
     return e
 
@@ -334,8 +403,14 @@ async def cmd_inventario(it: discord.Interaction, filtro: str = ""):
         linhas.append(f"• {nome} ×{i.get('quantity', 1)}{marcas}")
         if filtro and i.get("description"):
             linhas.append(f"> {traducao.descricao(i['description'])[:500]}")
+        if filtro and i.get("notes"):
+            linhas.append(f"> {str(i['notes'])[:500]}")
+    tesouro = str((f.c.get("personality") or {}).get("treasure") or "").splitlines()
+    tesouro = [t.strip()[:300] for t in tesouro if t.strip() and normalizar(filtro) in normalizar(t)]
+    if tesouro:
+        linhas += ["", "**Tesouro anotado na ficha** (texto, não entra no peso)", *tesouro]
     moedas = ", ".join(f"{v} {k}" for k, v in f.moedas.items()) or "nenhuma"
-    topo = f"**Moedas:** {moedas}\n**Peso dos itens:** {peso(f.peso)}\n\n"
+    topo = f"**Moedas:** {moedas}\n**Peso dos itens:** {peso(f.peso)} de {peso(f.capacidade)}\n\n"
     await responder(it, "consulta", painel(f"💰 {f.nome}", topo + ("\n".join(linhas) or "Nenhum item.")), True)
 
 

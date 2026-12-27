@@ -21,6 +21,13 @@ PERICIAS = {
     "stealth": ("Furtividade", "dexterity"), "survival": ("Sobrevivência", "wisdom"),
 }
 MAX_BYTES = 2_000_000
+# magias de uma jogada de ataque: dados no menor espaço e tipo de dano (Livro do Jogador, 2014)
+MAGIAS_DE_ATAQUE = {
+    "Eldritch Blast": (1, 10, "Force"), "Fire Bolt": (1, 10, "Fire"), "Chill Touch": (1, 8, "Necrotic"),
+    "Ray of Frost": (1, 8, "Cold"), "Produce Flame": (1, 8, "Fire"), "Shocking Grasp": (1, 8, "Lightning"),
+    "Thorn Whip": (1, 6, "Piercing"), "Guiding Bolt": (4, 6, "Radiant"), "Ray of Sickness": (2, 8, "Poison"),
+    "Inflict Wounds": (3, 10, "Necrotic"), "Witch Bolt": (1, 12, "Lightning"), "Scorching Ray": (2, 6, "Fire"),
+}
 
 
 class ErroDeFicha(ValueError):
@@ -59,7 +66,7 @@ class Ficha:
             self.combate = self.c["combat"]
             for a in ATRIBUTOS:
                 int(self.c["attributes"][a]["score"])
-            validos = (isinstance(self.combate, dict) and isinstance(self.c["skills"], dict)
+            validos = (isinstance(self.combate, dict) and isinstance(self.combate.get("hitPoints") or {}, dict) and isinstance(self.c["skills"], dict)
                        and isinstance(self.c["equipment"], dict))
         except (KeyError, TypeError, ValueError):
             validos = False
@@ -74,12 +81,14 @@ class Ficha:
     def ajustes(self) -> dict:
         """Valores que o jogador fixou à mão no Ice5e (ex.: hp.max). O app mostra estes, não os calculados."""
         lista = self.c.get("overrides")
-        return {o["target"]: inteiro(o.get("value")) for o in lista if isinstance(o, dict) and o.get("op") == "set"
-                and isinstance(o.get("target"), str)} if isinstance(lista, list) else {}
+        return {o["target"]: o.get("value") for o in lista if isinstance(o, dict) and isinstance(o.get("target"), str)
+                } if isinstance(lista, list) else {}
 
     @property
     def pv_maximo(self) -> int:
-        return self.ajustes.get("hp.max", inteiro((self.combate.get("hitPoints") or {}).get("maximum")))
+        fixado = self.ajustes.get("hp.max")
+        fixado = 0 if isinstance(fixado, bool) else inteiro(fixado)
+        return fixado if fixado > 0 else inteiro((self.combate.get("hitPoints") or {}).get("maximum"))
 
     @classmethod
     def de_bytes(cls, bruto: bytes) -> "Ficha":
@@ -172,8 +181,8 @@ class Ficha:
     def arma(self, nome: str) -> dict | None:
         return next((a for a in self.armas if normalizar(a["name"]) == normalizar(nome)), None)
 
-    def ataque(self, arma: dict, duas_maos: bool = False) -> tuple[int, str]:
-        """Devolve (bônus de ataque, expressão de dano)."""
+    def ataque(self, arma: dict, duas_maos: bool = False, outra_mao: bool = False) -> tuple[int, str]:
+        """Devolve (bônus de ataque, expressão de dano). outra_mao: ataque bônus com a segunda arma leve."""
         forca, destreza = self.mod("strength"), self.mod("dexterity")
         if arma.get("isRanged"):
             mod = destreza
@@ -190,7 +199,61 @@ class Ficha:
         dado = str(arma.get("damage") or "1")
         if duas_maos and "versatile" in str(arma.get("properties")).lower():
             dado = {"1d6": "1d8", "1d8": "1d10", "1d10": "1d12"}.get(dado, dado)
+        if outra_mao and mod > 0 and not self.tem_estilo("Two-Weapon Fighting"):
+            mod = 0  # na outra mão o modificador só entra no dano se for negativo
         return acerto, f"{dado}{mod + magico:+d}" if mod + magico else dado
+
+    def quantidade(self, arma: dict) -> int | None:
+        """Quantas dessa arma há no inventário; None se ela não é um item (garras, ataque desarmado)."""
+        item = next((i for i in self.itens if i.get("id") and i.get("id") == arma.get("sourceItemId")), None)
+        return inteiro(item.get("quantity", 1)) if item else None
+
+    @property
+    def escudo_equipado(self) -> bool:
+        return any(a.get("equipped") and a.get("type") == "shield" for a in self.armaduras)
+
+    @property
+    def ferramentas(self) -> dict[str, int]:
+        """{nome no Ice5e: bônus de proficiência}, já com a Especialização."""
+        lista = (self.c.get("proficiencies") or {}).get("tools") or []
+        return {str(t["display"]): self.proficiencia * (2 if t.get("expertise") else 1)
+                for t in lista if isinstance(t, dict) and t.get("display")}
+
+    @property
+    def espacos(self) -> dict[int, tuple[int, int]]:
+        """{nível: (restam, total)}, com a Magia de Pacto junto."""
+        magia = self.c.get("magic") or {}
+        achados = {int(k[5:]): (inteiro(v.get("remaining")), inteiro(v.get("max")))
+                   for k, v in (magia.get("spellSlots") or {}).items()
+                   if re.fullmatch(r"level\d", k) and isinstance(v, dict) and inteiro(v.get("max"))}
+        pacto = magia.get("pactMagic") or {}
+        if inteiro(pacto.get("slotsMax")):
+            n = inteiro(pacto.get("slotLevel"), 1)
+            restam, total = achados.get(n, (0, 0))
+            achados[n] = restam + inteiro(pacto.get("slotsRemaining")), total + inteiro(pacto.get("slotsMax"))
+        return dict(sorted(achados.items()))
+
+    @property
+    def invocacoes(self) -> list[str]:
+        lista = (self.c.get("invocations") or {}).get("selected") or []
+        return [i["name"] for i in lista if isinstance(i, dict) and i.get("name") and not i.get("isPactBoon")]
+
+    @property
+    def magias_de_ataque(self) -> dict[str, tuple[str, str]]:
+        """{magia: (dano, tipo)} dos truques e magias preparadas que pedem jogada de ataque."""
+        achadas = {}
+        for m in (self.c.get("magic") or {}).get("spells") or []:
+            if not isinstance(m, dict) or m.get("name") not in MAGIAS_DE_ATAQUE:
+                continue
+            n, lados, tipo = MAGIAS_DE_ATAQUE[m["name"]]
+            if not inteiro(m.get("level")):
+                # truque cresce no 5º, 11º e 17º nível; o Raio Místico ganha raios, não dados
+                n *= 1 if m["name"] == "Eldritch Blast" else 1 + (self.nivel >= 5) + (self.nivel >= 11) + (self.nivel >= 17)
+            elif not (m.get("prepared") or m.get("alwaysPrepared")):
+                continue
+            bonus = self.mod("charisma") if m["name"] == "Eldritch Blast" and "Agonizing Blast" in self.invocacoes else 0
+            achadas[m["name"]] = f"{n}d{lados}" + (f"{bonus:+d}" if bonus else ""), tipo
+        return achadas if self.conjuracao else {}
 
     @property
     def conjuracao(self) -> tuple[int, int] | None:
@@ -216,6 +279,12 @@ class Ficha:
     def peso(self) -> float:
         # no Ice5e, "weight" é por unidade
         return sum(numero(i.get("weight")) * numero(i.get("quantity", 1)) for i in self.itens)
+
+    @property
+    def capacidade(self) -> int:
+        """Carga máxima em lb."""
+        return max(inteiro(self.c["attributes"]["strength"]["score"]) * 15,
+                   inteiro(self.c["equipment"].get("carryingCapacity")))
 
 
 class Arquivo:

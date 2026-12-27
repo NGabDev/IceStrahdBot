@@ -23,7 +23,7 @@ ANTECEDENTES = {
     "Acolyte": "Acólito", "Charlatan": "Charlatão", "Criminal": "Criminoso", "Entertainer": "Artista",
     "Folk Hero": "Herói do Povo", "Guild Artisan": "Artesão da Guilda", "Hermit": "Eremita", "Noble": "Nobre",
     "Outlander": "Forasteiro", "Sage": "Sábio", "Sailor": "Marinheiro", "Soldier": "Soldado", "Urchin": "Órfão",
-    "Haunted One": "Assombrado", "Astral Drifter": "Viajante Astral", "Custom Background": "Antecedente Personalizado",
+    "Haunted One": "Assombrado", "Astral Drifter": "Andarilho Astral", "Custom Background": "Antecedente Personalizado",
 }
 # itens como o Ice5e escreve, sem a parte entre parênteses
 ITENS = {
