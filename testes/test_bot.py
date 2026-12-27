@@ -405,3 +405,12 @@ def test_jogador_comum_nao_usa_comando_do_mestre():
         with pytest.raises(bot.app_commands.MissingPermissions):
             asyncio.run(bot.grupo_mestre.interaction_check(interacao(mestre=False)))
         assert comando.parent is bot.grupo_mestre
+
+
+def test_nenhum_sinonimo_apaga_outro():
+    import ast
+    for nome in ("sinonimos", "regras", "traducao", "fichas"):
+        for no in ast.walk(ast.parse((RAIZ / "icebot" / f"{nome}.py").read_text("utf-8"))):
+            if isinstance(no, ast.Dict):
+                chaves = [k.value for k in no.keys if isinstance(k, ast.Constant)]
+                assert len(chaves) == len(set(chaves)), (nome, [k for k in chaves if chaves.count(k) > 1])
