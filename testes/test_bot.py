@@ -220,7 +220,7 @@ def test_permissoes(mesa):
 def test_comandos_e_servidor():
     async def f():
         b = bot.Bot(10)
-        assert len([c.to_dict(b.tree) for c in b.tree.get_commands()]) == 12
+        assert len([c.to_dict(b.tree) for c in b.tree.get_commands()]) == 13
         assert await b.tree.interaction_check(interacao(guild=10))
         assert not await b.tree.interaction_check(interacao(guild=11))
     asyncio.run(f())
@@ -283,3 +283,59 @@ def test_perguntas_reais_da_mesa(pergunta, certas):
 @pytest.mark.parametrize("pergunta", ["strahd é imune a que", "quem é ireena", "mapa do castelo", "casa da morte", "asdfghjkl"])
 def test_campanha_e_lixo_nao_acham_nada(pergunta):
     assert bot.regras.buscar(pergunta) == []
+
+
+def texto_de(it):
+    return it.response.send_message.call_args.kwargs["embed"].description
+
+
+@pytest.mark.parametrize("natural, extra, espera", [(20, "", "volta com 1 PV"), (1, "5", "2 falhas"), (10, "", "1 sucesso"),
+                                                    (9, "", "1 falha"), (8, "2", "1 sucesso")])
+def test_teste_contra_a_morte(mesa, monkeypatch, natural, extra, espera):
+    monkeypatch.setattr(bot, "rolar_d20", lambda b, v, s: rolar_d20(b, v, rng=Fixo(natural, natural)))
+    it = interacao()
+    asyncio.run(bot.cmd_morte.callback(it, extra=extra))
+    assert espera in texto_de(it)
+
+
+def test_morte_com_exaustao_3_tem_desvantagem(mesa, monkeypatch):
+    mesa.fichas["ana"].combate["exhaustion"] = 3
+    pedidas = []
+    monkeypatch.setattr(bot, "rolar_d20", lambda b, v, s: pedidas.append(v) or rolar_d20(b, v))
+    asyncio.run(bot.cmd_morte.callback(interacao()))
+    asyncio.run(bot.cmd_morte.callback(interacao(), 1))
+    assert pedidas == [-1, 0]
+
+
+def test_arma_pesada_para_pequeno_tem_desvantagem(mesa, monkeypatch):
+    f = mesa.fichas["ana"]
+    f.armas[0]["properties"] = "Heavy, Two-Handed"
+    pedidas = []
+    monkeypatch.setattr(bot, "rolar_d20", lambda b, v, s: pedidas.append(v) or rolar_d20(b, v, rng=Fixo(9, 9)))
+    it = interacao()
+    asyncio.run(bot.cmd_ataque.callback(it, "Rapier"))
+    assert "Pequeno" in texto_de(it)
+    asyncio.run(bot.cmd_ataque.callback(interacao(), "Quarterstaff"))
+    f.c["details"]["species"] = "Human"
+    asyncio.run(bot.cmd_ataque.callback(interacao(), "Rapier"))
+    assert pedidas == [-1, 0, 0]
+
+
+def test_duelismo_soma_2_so_com_arma_em_uma_mao(ficha):
+    ficha.c["traits"]["class"] = [{"name": "Dueling"}]
+    ficha.c["equipment"]["items"] += [{"id": "r", "name": "Rapier"}, {"id": "q", "name": "Quarterstaff"}]
+    rapieira, bordao = ficha.armas
+    assert ficha.ataque(rapieira)[1] == "1d8+4"  # sem item no inventário não é arma empunhada
+    rapieira["sourceItemId"], bordao["sourceItemId"] = "r", "q"
+    assert ficha.ataque(rapieira)[1] == "1d8+6"
+    assert ficha.ataque(bordao)[1] == "1d6+2"
+    assert ficha.ataque(bordao, duas_maos=True)[1] == "1d8"
+    assert ficha.ataque(rapieira, outra_mao=True)[1] == "1d8"
+    rapieira["properties"] = "Two-Handed"
+    assert ficha.ataque(rapieira)[1] == "1d8+4"
+
+
+def test_dano_extra_so_com_espacos_e_ignorado(mesa):
+    it = interacao()
+    asyncio.run(bot.cmd_ataque.callback(it, "Rapier", 0, False, "   "))
+    assert "Acerto" in texto_de(it)

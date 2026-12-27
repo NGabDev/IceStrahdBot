@@ -201,12 +201,21 @@ class Ficha:
             dado = {"1d6": "1d8", "1d8": "1d10", "1d10": "1d12"}.get(dado, dado)
         if outra_mao and mod > 0 and not self.tem_estilo("Two-Weapon Fighting"):
             mod = 0  # na outra mão o modificador só entra no dano se for negativo
-        return acerto, f"{dado}{mod + magico:+d}" if mod + magico else dado
+        fixo = mod + magico
+        if (self.tem_estilo("Dueling") and not (arma.get("isRanged") or duas_maos or outra_mao)
+                and "two-handed" not in str(arma.get("properties")).lower() and self.quantidade(arma) is not None):
+            fixo += 2  # Duelismo: arma corpo a corpo numa mão só; garras e soco não são armas empunhadas
+        return acerto, f"{dado}{fixo:+d}" if fixo else dado
 
     def quantidade(self, arma: dict) -> int | None:
         """Quantas dessa arma há no inventário; None se ela não é um item (garras, ataque desarmado)."""
         item = next((i for i in self.itens if i.get("id") and i.get("id") == arma.get("sourceItemId")), None)
         return inteiro(item.get("quantity", 1)) if item else None
+
+    @property
+    def pequeno(self) -> bool:
+        d = self.c["details"]
+        return normalizar(d.get("sizeChoice")) == "small" or normalizar(d.get("species")) in ("halfling", "gnome")
 
     @property
     def escudo_equipado(self) -> bool:

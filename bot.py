@@ -155,7 +155,7 @@ def nome_da_magia(ingles: str) -> str:
 
 async def rolar_teste(it, ficha: Ficha, titulo: str, bonus: int, vantagem: int, secreto: bool, nota: str = "",
                       extra: str = ""):
-    soma = rolar(extra) if extra else None  # antes do d20: se o texto estiver errado, nada é rolado
+    soma = rolar(extra) if extra.strip() else None  # antes do d20: se o texto estiver errado, nada é rolado
     r = rolar_d20(bonus, vantagem, ficha.sortudo)
     texto = f"# {r.total + (soma.total if soma else 0)}\n{r.detalhe}" + (f" · extra: {soma.detalhe}" if soma else "")
     if nota:
@@ -246,6 +246,29 @@ async def cmd_salvaguarda(it: discord.Interaction, atributo: str, vantagem: int 
                       somar_vantagem(vantagem, exausto), secreto, nota_de(["exaustão"] * exausto, vantagem), extra)
 
 
+@app_commands.command(name="morte", description="Teste de resistência contra a morte, quando você está com 0 PV")
+@app_commands.describe(extra="Dado ou número a somar, ex.: 1d4 da Bênção", secreto="Só você e o Mestre veem")
+@app_commands.choices(vantagem=VANTAGEM)
+async def cmd_morte(it: discord.Interaction, vantagem: int = 0, secreto: bool = False, extra: str = ""):
+    ficha = minha_ficha(it)
+    exausto = ficha.exaustao >= 3
+    soma = rolar(extra) if extra.strip() else None
+    r = rolar_d20(0, somar_vantagem(vantagem, exausto), ficha.sortudo)
+    total = r.total + (soma.total if soma else 0)
+    if r.critico:
+        fim = "✨ **20 natural:** você volta com 1 PV e acorda."
+    elif r.falha_critica:
+        fim = "💀 **1 natural:** marque 2 falhas."
+    elif total >= 10:
+        fim = "🕯️ **Sucesso:** marque 1 sucesso."
+    else:
+        fim = "🩸 **Falha:** marque 1 falha."
+    nota = nota_de(["exaustão"] * exausto, vantagem)
+    await responder(it, "rolagem", painel(f"⚰️ {ficha.nome}: teste contra a morte", (
+        f"# {total}\n{r.detalhe}" + (f" · extra: {soma.detalhe}" if soma else "") + f"\n{fim}\n"
+        "-# Com 3 sucessos você fica estável; com 3 falhas, morre." + (f"\n-# {nota}" if nota else ""))), secreto)
+
+
 @app_commands.command(name="iniciativa", description="Rola a sua iniciativa")
 @app_commands.choices(vantagem=VANTAGEM)
 async def cmd_iniciativa(it: discord.Interaction, vantagem: int = 0):
@@ -265,8 +288,9 @@ async def cmd_ataque(it: discord.Interaction, arma: str, vantagem: int = 0, duas
                      dano_extra: str = "", secreto: bool = False, outra_mao: bool = False, acerto_extra: str = ""):
     ficha = minha_ficha(it)
     exausto = ficha.exaustao >= 3
-    nota, vantagem = nota_de(["exaustão"] * exausto, vantagem), somar_vantagem(vantagem, exausto)
-    dano, tipo, avisos = None, "", [nota] if nota else []
+    pesada = False
+    dano, tipo, avisos = None, "", []
+    dano_extra, acerto_extra = dano_extra.strip(), acerto_extra.strip()
     magia = next((m for m in ficha.magias_de_ataque
                   if normalizar(arma) in (normalizar(m), normalizar(nome_da_magia(m)))), None)
     if magia:
@@ -284,15 +308,17 @@ async def cmd_ataque(it: discord.Interaction, arma: str, vantagem: int = 0, duas
         propriedades = normalizar(dados_arma.get("properties"))
         if ficha.escudo_equipado and ("two handed" in propriedades or duas_maos and "versatile" in propriedades):
             avisos.append("o escudo está equipado, e este ataque usa as duas mãos")
+        pesada = ficha.pequeno and "heavy" in propriedades.split()
         if ficha.quantidade(dados_arma) == 0:
             avisos.append("a quantidade desta arma na ficha é 0")
         arma, tipo = traducao.item(dados_arma["name"]), traducao.dano(dados_arma.get("damageType"))
     if dano_extra:
-        dano_extra = dano_extra.strip()
         dano = dano + ("" if dano_extra[:1] in "+-" else "+") + dano_extra if dano else dano_extra
         rolar(dano, rng=random.Random())  # se o texto estiver errado, avisa antes de rolar o ataque
     mais = rolar(acerto_extra) if acerto_extra else None
-    r = rolar_d20(bonus, vantagem, ficha.sortudo)
+    nota = nota_de(["exaustão"] * exausto + ["arma pesada para quem é Pequeno"] * pesada, vantagem)
+    avisos = [nota] * bool(nota) + avisos
+    r = rolar_d20(bonus, somar_vantagem(vantagem, exausto, pesada), ficha.sortudo)
     linhas = [f"**Acerto: {r.total + (mais.total if mais else 0)}**" + (" 💥 CRÍTICO" if r.critico else " 💀 1 natural, erra" if r.falha_critica else ""),
               f"-# {r.detalhe}" + (f" · extra: {mais.detalhe}" if mais else "")]
     if dano and not r.falha_critica:
@@ -590,7 +616,7 @@ async def mestre_historico(it: discord.Interaction, personagem: str = "", tipo: 
 @app_commands.command(name="ajuda", description="O que eu sei fazer")
 async def cmd_ajuda(it: discord.Interaction):
     await it.response.send_message(embed=painel("🧛 IceStrahdBot", (
-        "**Dados:** `/rolar`, `/teste`, `/salvaguarda`, `/ataque`, `/iniciativa`\n"
+        "**Dados:** `/rolar`, `/teste`, `/salvaguarda`, `/ataque`, `/iniciativa`, `/morte`\n"
         "**Ficha:** `/ficha ver`, `/ficha analisar`, `/ficha atualizar`\n"
         "**Itens:** `/inventario`\n**Regras:** `/regra`\n**O que você já rolou:** `/historico`\n\n"
         "Mudou a ficha no Ice5e? Use `/ficha atualizar`.\n"
@@ -598,7 +624,7 @@ async def cmd_ajuda(it: discord.Interaction):
 
 
 def registrar(tree: app_commands.CommandTree) -> None:
-    for c in (cmd_rolar, cmd_teste, cmd_salvaguarda, cmd_iniciativa, cmd_ataque, grupo_ficha, cmd_inventario,
+    for c in (cmd_rolar, cmd_teste, cmd_salvaguarda, cmd_iniciativa, cmd_ataque, cmd_morte, grupo_ficha, cmd_inventario,
               cmd_regra, cmd_regras, cmd_historico, grupo_mestre, cmd_ajuda):
         tree.add_command(c)
 
