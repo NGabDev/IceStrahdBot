@@ -50,6 +50,7 @@
 |---|---|---|
 | Toda página abre, cabe no Discord e é achada pelo nome | ✅ | `test_bot.py` |
 | Números das magias conferidas, armas e armaduras iguais aos do SRD 5.1 | ✅ | `test_numeros_srd.py` (precisa da referência neste PC) |
-| Tabelas de nível das 7 classes da mesa | 🟡 | comparadas uma vez, sem teste fixo |
+| Níveis 1 a 5 das 7 classes da mesa: espaços, truques, magias, invocações, Fúria, Ataque Furtivo | ✅ | `test_numeros_srd.py` |
+| XP de cada nível | 🟡 | a referência não tem; só a conferência de quando foi escrito |
 | Números das 34 magias do livro que o SRD não tem | ✅ | `test_numeros_srd.py` |
 | Números das 7 magias de suplemento (XGE e TCE) | 🟡 | só a conferência de quando foram escritas |

@@ -141,3 +141,58 @@ def test_magia_fora_do_srd_continua_como_no_livro(nome):
     pes, dura = re.search(r"(\d+) pés", cab), re.search(r"(\d+) (minuto|hora|dia|rodada)", cab)
     assert CONFERIDAS_NO_LIVRO[nome] == (" ".join(sorted(set(re.findall(r"\d+d\d+", texto)))), pes[1] if pes else "",
                                          dura[0] if dura else "", "concentra" in cab.lower())
+
+
+CLASSES = {"barbarian": 12, "paladin": 10, "ranger": 10, "rogue": 8, "druid": 8, "warlock": 8, "wizard": 6}  # dado de vida
+LIVRO_VENCE = {("warlock", 4, "invocações"): 2}  # o arquivo do SRD diz 3; o livro (PDF 107) diz 2
+
+
+def pagina_da_classe(classe: str) -> str:
+    return next(e["texto"] for e in bot.regras.entradas if "visão geral" in e["nome"] and e["nome"].lower().endswith(f"({classe})"))
+
+
+def erros_da_classe(classe: str, texto: str) -> list[str]:
+    ruins = [] if re.search(rf"1d{CLASSES[classe]} por nível", texto) else ["dado de vida"]
+    linhas = {int(m[1]): m[0] for m in re.finditer(r"^- \*\*(\d)º.*$", texto, re.M)}
+    for n in (n for n in ler("Levels") if n["class"]["index"] == classe and n["level"] <= 5 and not n.get("subclass")):
+        nivel, linha = n["level"], linhas.get(n["level"], "")
+        c, s = n.get("class_specific") or {}, n.get("spellcasting") or {}
+        espacos = {(q, k) for k in range(1, 10) if (q := s.get(f"spell_slots_level_{k}"))}
+        if {(int(q), int(k)) for q, k in re.findall(r"(\d) (?:espaços? )?de (\d)º", linha)} != espacos:
+            ruins.append(f"{nivel}º espaços {espacos}")
+        for nome, certo, padrao in (
+                ("truques", s.get("cantrips_known"), r"(\d) truques"), ("magias", s.get("spells_known"), r"(\d) magias"),
+                ("invocações", c.get("invocations_known"), r"(?:Invocações Místicas \(|; )(\d)(?:\)| invocações)"),
+                ("Fúrias", c.get("rage_count"), r"(\d) Fúrias"), ("dano da Fúria", c.get("rage_damage_bonus"), r"\+(\d)\):"),
+                ("Ataque Furtivo", (c.get("sneak_attack") or {}).get("dice_count"), r"(\d)d6")):
+            certo = LIVRO_VENCE.get((classe, nivel, nome), certo)
+            if certo and ((m := re.search(padrao, linha)) is None or int(m[1]) != certo):
+                ruins.append(f"{nivel}º {nome} {certo}")
+        prof = n["prof_bonus"]
+        if not (re.search(rf"\((?:proficiência )?\+{prof}\b", linha) or "+2 do 1º ao 4º nível, +3 no 5º" in texto):
+            ruins.append(f"{nivel}º proficiência +{prof}")
+    return ruins
+
+
+@com_srd
+@pytest.mark.parametrize("classe", CLASSES)
+def test_tabela_da_classe_bate_com_o_srd(classe):
+    assert erros_da_classe(classe, pagina_da_classe(classe)) == []
+
+
+@com_srd
+@pytest.mark.parametrize("classe, certo, errado", [
+    ("barbarian", "3 Fúrias; +2", "4 Fúrias; +2"), ("barbarian", "+2; 2 Fúrias; +2", "+2; 2 Fúrias; +3"), ("barbarian", "1d12 por", "1d10 por"),
+    ("paladin", "2 de 2º", "3 de 2º"), ("paladin", "(+3;", "(+2;"), ("ranger", "4 magias", "5 magias"), ("rogue", "3d6", "4d6"),
+    ("druid", "4 de 1º e 3 de 2º", "4 de 1º e 2 de 2º"), ("wizard", "4 truques", "5 truques"), ("wizard", "+3 no 5º", "+4 no 5º"),
+    ("warlock", "3 invocações", "4 invocações"), ("warlock", "Místicas (2)", "Místicas (3)"), ("warlock", "2 espaços de 3º", "2 espaços de 2º")])
+def test_a_comparacao_da_classe_acusa_numero_trocado(classe, certo, errado):
+    texto = pagina_da_classe(classe)
+    assert certo in texto and erros_da_classe(classe, texto.replace(certo, errado, 1))
+
+
+@com_srd
+def test_proficiencia_do_1_ao_20_bate_com_o_srd():
+    texto = next(e["texto"] for e in bot.regras.entradas if e["nome"].endswith("(Character Advancement)"))
+    certos = {n["level"]: n["prof_bonus"] for n in ler("Levels") if n["class"]["index"] == "wizard" and not n.get("subclass")}
+    assert {int(n): int(p) for n, p in re.findall(r"\*\*Nível (\d+):\*\* [\d.]+ XP, \+(\d)", texto)} == certos and len(certos) == 20
