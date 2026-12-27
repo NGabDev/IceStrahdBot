@@ -25,6 +25,7 @@ Use `/mestre vincular` para ligar cada jogador ao personagem. Os comandos `/mest
 | `/regra` (ou `/regras`) | Regras, condições, magias, equipamento | só quem pediu (há a opção `publico`) |
 | `/historico` | O que o próprio jogador rolou, consultou e conferiu | só o jogador |
 | `/mestre vincular` `ver` `analisar` `fichas` `enviar` | Administra as fichas; `ver` não muda quem joga; vale um pedaço do nome, como `ana` | só o Mestre |
+| `/mestre monstro` | Ficha de um dos 334 monstros do SRD 5.1 (2014), por nome ou filtro (`nd 1/4 morto-vivo`) | só o Mestre |
 | `/mestre pedidos` `historico` | Fichas para baixar no Ice5e; histórico da mesa | só o Mestre |
 
 ## Limites
@@ -34,6 +35,7 @@ Use `/mestre vincular` para ligar cada jogador ao personagem. Os comandos `/mest
 - Nomes de itens, armas e avisos do Ice5e são traduzidos em `icebot/traducao.py`; o que o jogador escreveu fica como está.
 - Para mudar uma página conferida, edite o arquivo em `banco/pacotes/`, rode `python ferramentas/juntar_banco.py` e reinicie o bot. Os registros da conferência estão em `banco/checagem/`.
 - Sinônimos da busca e palavras bloqueadas da campanha ficam em `icebot/sinonimos.py`.
+- Monstros: `dados/monstros.json` é gerado por `python ferramentas/montar_monstros.py` a partir do SRD 5.1. Nomes e textos em português ficam em `banco/monstros/`; `--faltam` lista o que ainda está em inglês, que aparece no bot com 🇬🇧. Nada vem do D&D Beyond: os termos proíbem robôs e cópia, então o bot só mostra um link de busca.
 - As páginas do Notion são uma cópia: se mudarem lá, é preciso importar de novo (`ferramentas/importar_notion.py`). Só entram as páginas da lista fechada desse arquivo, e a importação para se achar um termo da campanha.
 - A análise não confere compra de pontos, quantidade de perícias e idiomas, magias nem equipamento inicial.
 - Bônus que dependem da situação (Fúria, Ataque Furtivo, Bênção) entram em `dano_extra` ou em `/rolar`.

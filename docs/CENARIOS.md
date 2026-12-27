@@ -34,6 +34,15 @@
 | Ataque Extra: lembrar do próximo golpe | 🟡 | `test_bot.py`; falta ver numa ficha real de nível 5 |
 | Duas classes: nível e PV | ✅ | `test_bot.py` |
 
+## Monstros (só o Mestre)
+
+| Cenário | Situação | Onde |
+|---|---|---|
+| Números dos 334 monstros iguais aos do SRD 5.1 | ✅ | `test_monstros.py` |
+| Achar por português, inglês, erro de digitação, ND e tipo | ✅ | `test_monstros.py` |
+| Jogador não vê monstro, nem pela lista nem pela `/regra` | ✅ | `test_monstros.py` |
+| Textos em português | 🟡 | 455 trechos ainda em inglês, marcados com 🇬🇧 |
+
 ## Bot e PC
 
 | Cenário | Situação | Onde |

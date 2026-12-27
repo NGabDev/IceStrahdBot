@@ -22,6 +22,11 @@ Cada item diz o que aconteceu, por quê, e o que impede de voltar. Acrescente os
 
 - **O bot rola um ataque por vez, e o jogador pode não saber que tem outros.** A partir do nível 5, o Raio Místico tem mais de um feixe. O Ataque Extra tem o mesmo problema. *Hoje:* a resposta lembra dos dois. *Guarda:* `test_raio_mistico_lembra_dos_outros_feixes` e `test_ataque_lembra_do_ataque_extra`.
 
+## Monstros
+
+- **Número certo sem a condição é informação errada.** "3 de dano se o enxame tiver metade dos PV" virou só "ou 3". Todos os números batiam, e o teste passava. *Hoje:* o dano só é separado do resto no fim da frase. *Guarda:* `test_trechos_traduzidos`.
+- **Leia amostras difíceis, não só o resultado do teste.** Esse erro só apareceu lendo a ficha do enxame.
+
 ## Quedas e arquivos
 
 - **Uma queda no meio da gravação deixa meia linha,** e a próxima emendava nela. *Hoje:* o histórico começa linha nova, e os vínculos têm cópia `.bak`. *Guarda:* `testes/extras/quedas.py`.

@@ -5,6 +5,7 @@ import random
 import re
 import socket
 import sys
+from urllib.parse import quote
 from datetime import datetime
 from pathlib import Path
 
@@ -19,6 +20,7 @@ from icebot.dados import ErroDeDado, rolar, rolar_d20
 from icebot.fichas import ATRIBUTOS, MAX_BYTES, PERICIAS, Arquivo, ErroDeFicha, Ficha, com_sinal, ler_textos, normalizar
 from icebot.historico import TIPOS, Historico
 from icebot.ice5e import Pedidos, Vigia
+from icebot.monstros import Monstros, partes
 from icebot.regras import Regras
 
 RAIZ = Path(__file__).resolve().parent
@@ -30,6 +32,7 @@ historico = Historico(RAIZ / "dados" / "historico.jsonl")
 pedidos = Pedidos(RAIZ / "dados" / "pedidos.json")
 _links = RAIZ / "dados" / "ice5e.json"  # {chave da ficha: endereço no Ice5e}, só neste PC
 LINKS: dict[str, str] = ler_textos(_links)
+monstros = Monstros(RAIZ / "dados" / "monstros.json")
 regras = Regras(*(RAIZ / "dados" / f"regras_{n}.json" for n in ("notion", "banco", "srd")))
 
 ESCOLHA_ATRIBUTO = [app_commands.Choice(name=v, value=k) for k, v in ATRIBUTOS.items()]
@@ -594,6 +597,29 @@ async def mestre_ver(it: discord.Interaction, personagem: str):
 async def mestre_analisar(it: discord.Interaction, personagem: str):
     f = achar(personagem)
     await responder(it, "analise", painel_analise(f), True, f)
+
+
+async def completar_monstro(it: discord.Interaction, atual: str):
+    if not it.permissions.manage_guild:
+        return []
+    return [app_commands.Choice(name=f"{m['nome']} ({m['en']}) · ND {m['nd']}"[:100], value=m["nome"]) for m in monstros.buscar(atual, 25)]
+
+
+@grupo_mestre.command(name="monstro", description="Ficha de um monstro do SRD 5.1 (2014). Só você vê")
+@app_commands.describe(nome="Nome em português ou inglês, ou um filtro: nd 1/4 morto-vivo")
+@app_commands.autocomplete(nome=completar_monstro)
+async def mestre_monstro(it: discord.Interaction, nome: str):
+    achados = monstros.buscar(nome, 1)
+    if not achados:
+        raise ErroDeFicha("Não achei esse monstro. Aqui só entram os do SRD 5.1, que é uma parte do Livro dos Monstros. "
+                          "Tente o nome em inglês ou um filtro, como `nd 1/4 morto-vivo`.")
+    m = achados[0]
+    busca = "https://www.dndbeyond.com/monsters?filter-search=" + quote(re.split(r"[,(/]", m["en"])[0].strip())
+    textos = partes(m["texto"] + f"\n\n-# SRD 5.1 (2014), CC-BY-4.0 · [Procurar no D&D Beyond](<{busca}>): lá, escolha a versão de 2014 (Legacy).")
+    titulo = f"👹 {m['nome']} ({m['en']})"
+    await responder(it, "consulta", painel(titulo, textos[0]), True)
+    for t in textos[1:]:
+        await it.followup.send(embed=painel(f"{titulo}, continuação", t), ephemeral=True)
 
 
 @grupo_mestre.command(name="pedidos", description="Fichas que os jogadores mudaram no Ice5e e falta você baixar")

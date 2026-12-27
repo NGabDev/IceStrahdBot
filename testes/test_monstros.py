@@ -1,0 +1,103 @@
+"""Monstros do SRD 5.1: só o Mestre vê, números iguais aos da referência, busca em português e em inglês."""
+import asyncio
+import json
+import re
+from pathlib import Path
+from unittest.mock import AsyncMock
+
+import pytest
+
+import bot
+from test_bot import interacao
+
+REF = Path(__file__).resolve().parents[2] / "referencias" / "srd51" / "5e-SRD-Monsters.json"
+com_srd = pytest.mark.skipif(not REF.exists(), reason="sem a referência do SRD 5.1 neste PC")
+
+
+def ver(nome, mestre=True):
+    it = interacao(9, mestre=mestre)
+    it.followup.send = AsyncMock()
+    asyncio.run(bot.mestre_monstro.callback(it, nome))
+    return it
+
+
+@pytest.mark.parametrize("busca, ingles", [
+    ("goblin", "Goblin"), ("Zumbi", "Zombie"), ("esqueleto", "Skeleton"), ("lobo", "Wolf"), ("lobo atroz", "Dire Wolf"), ("urso coruja", "Owlbear"),
+    ("dragão vermelho adulto", "Adult Red Dragon"), ("dragao vermelho adulto", "Adult Red Dragon"), ("esqeuleto", "Skeleton"),
+    ("carniçal", "Ghoul"), ("enxame de ratos", "Swarm of Rats"), ("giant spider", "Giant Spider"), ("aranha gigante", "Giant Spider")])
+def test_acha_monstro_em_portugues_ingles_e_com_erro(busca, ingles):
+    assert bot.monstros.buscar(busca)[0]["en"] == ingles
+
+
+def test_lista_filtra_por_nd_e_tipo():
+    achados = bot.monstros.buscar("nd 1/4 morto-vivo", 25)
+    assert {"Zombie", "Skeleton"} <= {m["en"] for m in achados}
+    assert all(m["nd"] == "1/4" and m["tipo"] == "morto-vivo" for m in achados)
+
+
+def test_monstro_e_secreto_e_cabe_no_discord():
+    for m in bot.monstros.todos:
+        it = ver(m["nome"])
+        envios = [it.response.send_message.call_args, *it.followup.send.call_args_list]
+        assert all(c.kwargs["ephemeral"] is True for c in envios), m["nome"]
+        quadros = [c.kwargs["embed"] for c in envios]
+        assert all(len(e.description) <= 4096 and len(e) <= 6000 for e in quadros)
+        assert re.sub(r"\s", "", "".join(e.description for e in quadros)).startswith(re.sub(r"\s", "", m["texto"])), m["nome"]
+
+
+def test_so_o_mestre_ve_monstro():
+    assert bot.mestre_monstro.parent is bot.grupo_mestre
+    with pytest.raises(bot.app_commands.MissingPermissions):
+        asyncio.run(bot.grupo_mestre.interaction_check(interacao(1)))
+    assert asyncio.run(bot.completar_monstro(interacao(1), "goblin")) == []
+    assert asyncio.run(bot.completar_monstro(interacao(9, mestre=True), "goblin"))[0].value == "Goblin"
+
+
+def test_nomes_sao_unicos_e_regra_nao_mostra_monstro():
+    nomes = [m["nome"] for m in bot.monstros.todos]
+    assert len(set(nomes)) == len(nomes) == 334
+    assert not {e["tipo"] for e in bot.regras.entradas} & {"Monstro"}
+
+
+def test_monstro_desconhecido_explica():
+    with pytest.raises(bot.ErroDeFicha, match="SRD"):
+        ver("xyzabc")
+
+
+@com_srd
+def test_numeros_dos_monstros_batem_com_o_srd():
+    por_en, ruins = {m["en"]: m for m in bot.monstros.todos}, []
+    for r in json.loads(REF.read_text("utf-8")):
+        t = por_en[r["name"]]["texto"]
+        nd = {0.125: "1/8", 0.25: "1/4", 0.5: "1/2"}.get(r["challenge_rating"], str(int(r["challenge_rating"])))
+        esperados = [f"**CA:** {r['armor_class'][0]['value']}", f"**PV:** {r['hit_points']} ({r['hit_points_roll']})",
+                     f"**ND:** {nd} (", f"Percepção passiva {r['senses']['passive_perception']}"]
+        esperados += [f"{sigla} {r[k]} (" for sigla, k in (("FOR", "strength"), ("DES", "dexterity"), ("CON", "constitution"),
+                                                          ("INT", "intelligence"), ("SAB", "wisdom"), ("CAR", "charisma"))]
+        ruins += [(r["name"], x) for x in esperados if x not in t]
+        for a in [a for k in ("special_abilities", "actions", "reactions", "legendary_actions") for a in r.get(k) or []]:
+            faltam = set(re.findall(r"\d+d\d+|\d+", a.get("desc", ""))) - set(re.findall(r"\d+d\d+|\d+", t))
+            if faltam:
+                ruins.append((r["name"], a["name"], faltam))
+    assert ruins == []
+
+
+def test_o_basico_do_combate_esta_em_portugues():
+    """Tendência, idiomas e a linha do ataque nunca ficam em inglês; o que falta traduzir vem marcado.
+
+    Os títulos das características ficam de fora: parte deles ainda está em inglês."""
+    for m in bot.monstros.todos:
+        limpo = "\n".join(re.sub(r"^- \*\*.*?:\*\*", "", l.split("🇬🇧")[0]) for l in m["texto"].split("\n"))
+        assert not re.search(r"\b(to hit|Weapon Attack|Spell Attack|lawful|chaotic|unaligned|understands|telepathy|languages?)\b", limpo), m["en"]
+        assert not re.search(r"\b(the|with|its|makes|attacks|saving throw|creature)\b", limpo), (m["en"], limpo)
+
+
+@pytest.mark.parametrize("nome, trecho", [
+    ("Dire Wolf", "o alvo faz um teste de resistência de Força CD 13; se falhar, cai"),
+    ("Troll", "Faz três ataques: um de mordida e dois de garras"), ("Zombie", "neutro e mau"),
+    ("Swarm of Rats", "ou 3 (1d6) de perfuração se o enxame estiver com metade dos PV ou menos"),
+    ("Druid", "ou 6 (1d8 + 2) de concussão com *shillelagh*"), ("Duergar", "enquanto estiver aumentado"),
+    ("Troll", "Recupera 10 PV no início do turno. Se sofrer dano de ácido ou de fogo"),
+    ("Brown Bear", "Faz dois ataques: um de mordida e um de garras")])
+def test_trechos_traduzidos(nome, trecho):
+    assert trecho in next(m["texto"] for m in bot.monstros.todos if m["en"] == nome)
