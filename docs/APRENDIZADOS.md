@@ -1,0 +1,47 @@
+# O que os testes ensinaram
+
+Cada item diz o que aconteceu, por quê, e o que impede de voltar. Acrescente os novos no fim da seção certa.
+
+## Busca de regras
+
+- **O comando que não existe parece lentidão.** Quem digitava `/regras` ficava esperando, porque só havia `/regra`. A busca leva uns 15 ms; quase todo o tempo (0,2 a 0,4 s) é a ida e volta ao Discord. *Hoje:* os dois comandos existem, e há teste de tempo da busca.
+- **Chave repetida num dicionário apaga a anterior sem avisar.** Três grupos de sinônimos sumiram assim. *Guarda:* `test_nenhum_sinonimo_apaga_outro`.
+- **Sinônimo que aponta para página inexistente nunca funciona, e ninguém percebe.** Havia dois. *Guarda:* `test_todo_sinonimo_aponta_para_uma_pagina`.
+- **Sinônimo largo demais estraga outra busca.** "Guardar arma" roubou "guardar minha ação", e "dormindo" roubou "matar inimigo dormindo". Use a frase estreita. *Guarda:* todas as perguntas antigas rodam de novo a cada mudança.
+- **Em palavra curta, letra trocada engana a comparação por semelhança** ("simte", "qeuda"). *Hoje:* primeiro procuro as mesmas letras em outra ordem. *Guarda:* `test_palavra_curta_com_letras_trocadas`.
+
+## Fichas
+
+- **Só confira o que alguém plantou errado.** Ao pôr erros de propósito nas fichas, oito tipos passavam em silêncio (dado de vida, atributo de conjuração, especialização sem proficiência, moeda negativa e outros). *Guarda:* `test_analise_pega_engano_de_digitacao`.
+- **Aviso dispensado no Ice5e some da ficha exportada.** Subclasse e Estilo de Luta podiam faltar sem ninguém saber. *Hoje:* a análise olha a escolha em si, não só o aviso. *Guarda:* `test_subclasse_faltando_no_nivel_certo`.
+- **Separe "corrigir" de "confirmar".** Atributo acima de 20 pode vir de item mágico. Alarme falso faz as pessoas ignorarem os avisos.
+- **Ajuste manual vence o cálculo.** PV máximo fixado à mão não sobe com o nível; o bot tem de avisar.
+- **Cada ficha escolhe se as moedas pesam.** O bot ignorava isso. *Guarda:* `test_peso_das_moedas_segue_a_ficha`.
+- **O formato do Ice5e pode mudar sem aviso.** Fichas estragadas quebravam comandos. *Hoje:* a ficha nova é ensaiada em tudo antes de valer; se falhar, a anterior continua. *Guarda:* `testes/extras/estrago.py`.
+- **Ficha antiga pode chegar depois da nova.** Por Downloads, a nova continua valendo. Por `/mestre enviar`, a troca acontece, mas com aviso. *Guarda:* `test_mestre_e_avisado_ao_enviar_ficha_antiga`.
+
+## Quedas e arquivos
+
+- **Uma queda no meio da gravação deixa meia linha,** e a próxima emendava nela. *Hoje:* o histórico começa linha nova, e os vínculos têm cópia `.bak`. *Guarda:* `testes/extras/quedas.py`.
+- **Limite conhecido:** esse teste mata o programa, não desliga o PC. Queda de luz não foi testada.
+- **Arquivo de cópia também tem dado pessoal.** O `.bak` dos vínculos guarda os IDs dos jogadores, e por isso está no `.gitignore`.
+- **O bot é leve; quem caiu foi o PC.** Ele fica perto de 65 MB e não cresce em 4.800 comandos. As quedas vieram de memória cheia com um jogo aberto.
+
+## Discord
+
+- **Duas cópias ligadas respondem em dobro.** *Hoje:* a segunda avisa e não abre. *Guarda:* `test_segunda_copia_do_bot_nao_liga`.
+- **Responder a um comando já expirado gera um segundo erro.** *Guarda:* `test_interacao_expirada_nao_vira_erro_novo`.
+- **O Mestre digita só um pedaço do nome, e pode escolher um bot na lista de pessoas.** *Guarda:* `test_mestre_acha_personagem_por_pedaco_do_nome` e `test_mestre_nao_vincula_um_bot`.
+
+## Conferência das regras
+
+- **A referência também erra.** O arquivo do SRD dizia 3 Invocações para o Bruxo de nível 4; o livro diz 2, e o bot estava certo. Diferença se resolve no livro.
+- **Comparar por nome parecido engana.** Uma magia foi comparada com outra de final igual. Olhe cada diferença antes de mudar a página.
+- **Número igual não garante texto certo.** A comparação automática só cobre dano, alcance, duração, custo e afins.
+
+## Sobre os próprios testes
+
+- **O teste também tem defeito.** Mais de uma "falha" era do teste: interação incompleta, gabarito errado, ponto de milhar em "1.500".
+- **Medição com um ponto só não prova nada.** O primeiro teste de memória ficou tão lento que mediu uma vez; foi refeito.
+- **Prove que o alarme toca.** Plante uma falha e veja o comando acusar.
+- **Rode as partes ao mesmo tempo.** A bateria caiu de 1 minuto para 30 segundos sem tirar nenhum teste.

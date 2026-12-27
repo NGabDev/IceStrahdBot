@@ -52,7 +52,9 @@ Ficam só neste PC, fora do Git: `fichas/`, `dados/vinculos.json` (com cópia `.
 
 ## Testes
 
-`.venv\Scripts\python -m pytest`
+`.venv\Scripts\python testes/rodar.py` (ou com `--tudo`, antes de enviar ao GitHub).
+
+O teste vem antes do código. Regras em `docs/COMO_TESTAR.md`, o que já aprendemos em `docs/APRENDIZADOS.md` e o que falta em `docs/CENARIOS.md`.
 
 Para testar mais uma pergunta de jogador, acrescente uma linha em `testes/perguntas.txt`: `pergunta = trecho do nome em inglês da página certa`.
 

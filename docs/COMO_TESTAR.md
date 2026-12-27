@@ -1,0 +1,43 @@
+# Como testar
+
+## A regra
+
+**Nenhuma mudança de comportamento entra no código sem um teste escrito antes.**
+
+1. **Escreva o teste** do que deveria acontecer, em `testes/`.
+2. **Rode e veja falhar.** Teste que já nasce passando não prova nada: ou o problema não existe, ou o teste não olha para ele.
+3. **Mude o código** só o necessário para o teste passar.
+4. **Rode a bateria** (abaixo). Tudo tem de passar.
+5. **Faça um commit** só desse assunto, com o teste e o código juntos.
+6. **Anote** em `APRENDIZADOS.md` o que o problema ensinou, e em `CENARIOS.md` o cenário novo.
+
+Antes de enviar ao GitHub, rode com `--tudo`. Só envie se terminar com `TUDO PASSOU`.
+
+Texto de documento, comentário e correção de ortografia não precisam de teste novo, mas a bateria tem de continuar passando.
+
+## Comandos
+
+| Quando | Comando | Tempo |
+|---|---|---|
+| A cada commit | `.venv\Scripts\python testes/rodar.py` | uns 30 segundos |
+| Antes de enviar ao GitHub | `.venv\Scripts\python testes/rodar.py --tudo` | 1 minuto e meio |
+| Um teste só | `.venv\Scripts\python -m pytest testes/test_bot.py -k "parte do nome"` | segundos |
+
+O comando roda as partes ao mesmo tempo, termina com erro se alguma falhar e confere se nenhum teste ficou de fora.
+
+## Onde pôr cada teste
+
+| O que mudou | Onde |
+|---|---|
+| Uma pergunta que a busca errou | uma linha em `testes/perguntas.txt`: `pergunta = trecho do nome em inglês` |
+| Comando, conta, análise, permissão | `testes/test_bot.py`, com a ficha inventada de `dados_ficha()` |
+| Histórico, pedidos, ficha chegando em Downloads | `testes/test_historico_ice5e.py` |
+| Algo que só aparece com as fichas reais | `testes/test_mesa_local.py` (fica só neste PC, fora do Git) |
+| Muitos comandos aleatórios, quedas, fichas estragadas | `testes/extras/` |
+
+## Cuidados
+
+- Teste nunca mexe nos dados de verdade: use pasta temporária ou memória.
+- Não ponha nome de jogador, ficha real nem nada da campanha em arquivo que vai para o Git.
+- Não use `/mestre vincular` no Discord para testar: tira a ficha do jogador. Use `/mestre ver`.
+- Quando o teste acusar um erro, confira primeiro se o errado não é o próprio teste.
