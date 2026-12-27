@@ -152,3 +152,14 @@ def test_lista_de_pedidos(downloads, monkeypatch):
     asyncio.run(bot.ficha_atualizar.callback(interacao()))
     asyncio.run(bot.mestre_pedidos.callback(it))
     assert "[Ana](https://ice5e.com/app/character/x)" in quadro(it).description
+
+
+def test_arquivo_ainda_aberto_pelo_navegador_e_tentado_de_novo(downloads, monkeypatch):
+    p = por(downloads, ficha(pv=3))
+    ler = Path.read_bytes
+    monkeypatch.setattr(Path, "read_bytes", lambda s: (_ for _ in ()).throw(PermissionError()) if s == p else ler(s))
+    bot.receber_fichas()
+    assert bot.arquivo.fichas["ana"].combate["hitPoints"]["current"] == 38
+    monkeypatch.setattr(Path, "read_bytes", ler)
+    bot.receber_fichas()
+    assert bot.arquivo.fichas["ana"].combate["hitPoints"]["current"] == 3

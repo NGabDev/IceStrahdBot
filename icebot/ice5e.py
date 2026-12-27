@@ -38,9 +38,13 @@ class Vigia:
                 chave = (p.name, s.st_mtime_ns)
                 if chave in self.vistos or not 0 < s.st_size <= MAX_BYTES:
                     continue
-                self.vistos.add(chave)
-                f = Ficha.de_bytes(p.read_bytes())
-            except (OSError, ErroDeFicha):
+                bruto = p.read_bytes()
+            except OSError:
+                continue  # ainda aberto pelo navegador: tenta de novo na próxima volta
+            self.vistos.add(chave)
+            try:
+                f = Ficha.de_bytes(bruto)
+            except ErroDeFicha:
                 continue  # outro JSON qualquer: não é da nossa conta
             if normalizar(f.nome) in self.arquivo.fichas:
                 candidatos.append((f.exportada, p, f))
