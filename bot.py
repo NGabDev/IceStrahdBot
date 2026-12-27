@@ -286,12 +286,65 @@ async def cmd_morte(it: discord.Interaction, vantagem: int = 0, secreto: bool = 
         "-# Com 3 sucessos você fica estável; com 3 falhas, morre." + (f"\n-# {nota}" if nota else ""))), secreto)
 
 
-@app_commands.command(name="iniciativa", description="Rola a sua iniciativa")
-@app_commands.choices(vantagem=VANTAGEM)
-async def cmd_iniciativa(it: discord.Interaction, vantagem: int = 0):
-    ficha = minha_ficha(it)
+def iniciativa_de(ficha: Ficha, vantagem: int = 0):
     s = situacao(ficha, "teste")
-    await rolar_teste(it, ficha, "Iniciativa", ficha.iniciativa, somar_vantagem(vantagem, *s.desvantagens), False, notas_da(s, vantagem))
+    return rolar_d20(ficha.iniciativa, somar_vantagem(vantagem, *s.desvantagens), ficha.sortudo), notas_da(s, vantagem)
+
+
+def ler_inimigos(texto: str) -> list[tuple[str, int, str]]:
+    """"3 lobos, Capanga +2, Vulto = vampiro" vira [(nome mostrado, bônus, ficha usada)]. Um dado por grupo de iguais."""
+    achados = []
+    for parte in filter(None, map(str.strip, texto.split(","))):
+        nome, igual, monstro = (p.strip() for p in parte.partition("="))
+        if fixo := re.fullmatch(r"(.*\S)\s*([+-])\s*(\d{1,2})", monstro if igual else nome):
+            nome, bonus, de = nome if igual else fixo[1], int(fixo[2] + fixo[3]), "bônus que você deu"
+        else:
+            procurado = re.sub(r"^\d+\s*x?\s+", "", monstro if igual else nome)
+            m = next(iter(monstros.buscar(procurado, 1)), None) if procurado and len(procurado) <= 60 else None
+            if not m or not nome:
+                raise ErroDeFicha(f"Não achei **{parte[:60]}** nos monstros. Escreva o bônus, como `Capanga +2`, ou a ficha a usar, como `Vulto = lobo`.")
+            bonus, de = int(re.search(r"DES \d+ \(([+-]\d+)\)", m["texto"])[1]), m["nome"]
+        achados.append((nome[:60], bonus, de))
+    if not 1 <= len(achados) <= 15:
+        raise ErroDeFicha("Escreva de 1 a 15 inimigos, separados por vírgula. Inimigos iguais usam um dado só: `3 lobos`.")
+    return achados
+
+
+async def iniciativa_da_mesa(it: discord.Interaction, vantagem: int, inimigos: str, ausentes: str) -> None:
+    fora = {normalizar(achar(n).nome) for n in ausentes.split(",") if n.strip()}
+    fichas = [f for k, f in arquivo.fichas.items() if k in arquivo.vinculos.values() and k not in fora]
+    if not fichas:
+        raise ErroDeFicha("Ninguém para rolar: ligue os jogadores com `/mestre vincular` ou confira os ausentes.")
+    lista = ler_inimigos(inimigos) if inimigos.strip() else []
+    ordem = []  # (total, é jogador, nome, detalhe)
+    for f in fichas:
+        r, nota = iniciativa_de(f, vantagem)
+        ordem.append((r.total, True, f.nome, r.detalhe + (f"\n-# {nota}" if nota else "")))
+    ordem += [(rolar_d20(bonus).total, False, nome, "") for nome, bonus, _ in lista]
+    ordem.sort(key=lambda o: -o[0])
+    linhas = [f"**{i}. {nome}: {total}**" + (f"\n-# {detalhe}" if detalhe else "") for i, (total, _, nome, detalhe) in enumerate(ordem, 1)]
+    for total, n in Counter(o[0] for o in ordem).items():
+        if n > 1:
+            iguais = [o for o in ordem if o[0] == total]
+            nomes = ", ".join(o[2] for o in iguais[:-1]) + " e " + iguais[-1][2]
+            linhas.append(f"⚖️ Empate em {total}: {nomes}. " + ("Vocês decidem entre si." if all(o[1] for o in iguais) else "Aqui, o Mestre decide."))
+    await responder(it, "rolagem", painel("⚔️ Ordem de iniciativa", "\n".join(linhas)), False)
+    if lista:  # só o Mestre vê de onde veio o bônus
+        await it.followup.send("Usei: " + "; ".join(f"**{n}** {com_sinal(b)} ({de})" for n, b, de in lista) + ".", ephemeral=True)
+
+
+@app_commands.command(name="iniciativa", description="Rola a sua iniciativa. Para o Mestre, rola a de todos e mostra a ordem")
+@app_commands.describe(inimigos="Só o Mestre. Ex.: 3 lobos, Capanga +2, Vulto = vampiro. Todos veem o nome antes do =",
+                       ausentes="Só o Mestre. Quem faltou, separado por vírgula")
+@app_commands.choices(vantagem=VANTAGEM)
+async def cmd_iniciativa(it: discord.Interaction, vantagem: int = 0, inimigos: str = "", ausentes: str = ""):
+    if it.permissions.manage_guild:
+        return await iniciativa_da_mesa(it, vantagem, inimigos, ausentes)
+    if inimigos or ausentes:
+        raise ErroDeFicha("Os campos inimigos e ausentes são só para o Mestre.")
+    ficha = minha_ficha(it)
+    r, nota = iniciativa_de(ficha, vantagem)
+    await responder(it, "rolagem", painel(f"🎲 {ficha.nome}: Iniciativa", f"# {r.total}\n{r.detalhe}" + (f"\n-# {nota}" if nota else "")), False)
 
 
 @app_commands.command(name="ataque", description="Ataca com uma arma ou magia da sua ficha: acerto e dano")
