@@ -11,6 +11,9 @@ class Monstros:
     def __init__(self, caminho: Path):
         self.todos: list[dict] = json.loads(caminho.read_text("utf-8"))
         self._chaves = [(normalizar(m["nome"]), normalizar(m["en"])) for m in self.todos]
+        # "vampiro" quer dizer o Vampiro, não a Cria de Vampiro; das formas dele, primeiro a que luta
+        self._bases = [tuple(normalizar(m[k].split(",")[0]) if "," in m[k] else "" for k in ("nome", "en")) for m in self.todos]
+        self._principal = [m["nome"].endswith(("forma de vampiro", "forma híbrida")) for m in self.todos]
         self._tipos = [normalizar(m["tipo"]) for m in self.todos]
 
     def buscar(self, texto: str, limite: int = 5) -> list[dict]:
@@ -23,6 +26,8 @@ class Monstros:
             if nd and m["nd"] != nd[1]:
                 continue
             nota = max(self._nota(alvo, c) for c in chaves)
+            if alvo and alvo in self._bases[i]:
+                nota = 0.96 if self._principal[i] else 0.95
             if self._tipos[i] == alvo:
                 nota = max(nota, 0.7)
             if not alvo or nota >= 0.7:

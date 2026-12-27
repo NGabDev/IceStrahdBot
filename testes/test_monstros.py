@@ -169,3 +169,12 @@ def test_magias_dos_monstros_em_portugues_e_completas():
 @com_srd
 def test_nenhuma_ficha_tem_trecho_em_ingles():
     assert [m["nome"] for m in bot.monstros.todos if "🇬🇧" in m["texto"]] == []
+
+
+@pytest.mark.parametrize("digitado, esperado", [
+    ("vampiro", "Vampiro, forma de vampiro"), ("Vampire", "Vampiro, forma de vampiro"), ("vampiro névoa", "Vampiro, forma de névoa"),
+    ("cria de vampiro", "Cria de Vampiro"), ("lobisomem", "Lobisomem, forma híbrida"), ("homem-rato", "Homem-rato, forma híbrida"), ("múmia", "Múmia"),
+])
+def test_nome_sem_a_forma_abre_o_proprio_monstro(digitado, esperado):
+    """'vampiro' + Enter abria a Cria de Vampiro (ND 5) no lugar do Vampiro (ND 13)."""
+    assert bot.monstros.buscar(digitado)[0]["nome"] == esperado
