@@ -260,7 +260,7 @@
  {
   "nome": "Herói do Povo (Folk Hero)",
   "tipo": "Antecedente",
-  "texto": "Herói do Povo dá proficiência nas perícias **Lidar com Animais e Sobrevivência**.\n\n- **Ferramentas:** 1 tipo de ferramenta de artesão e veículos terrestres\n- **Idiomas:** nenhum\n- **Equipamento:** 1 conjunto de ferramentas de artesão à escolha, pá, panela de ferro, roupas comuns e bolsa com 10 po\n- **Característica:** **Hospitalidade rústica (Rustic Hospitality).** Gente comum lhe dá lugar para se esconder, descansar ou se recuperar, a menos que você tenha se mostrado um perigo. Eles o escondem da lei e de perseguidores, mas não arriscam a vida por você.",
+  "texto": "Herói do Povo dá proficiência nas perícias **Adestrar Animais e Sobrevivência**.\n\n- **Ferramentas:** 1 tipo de ferramenta de artesão e veículos terrestres\n- **Idiomas:** nenhum\n- **Equipamento:** 1 conjunto de ferramentas de artesão à escolha, pá, panela de ferro, roupas comuns e bolsa com 10 po\n- **Característica:** **Hospitalidade rústica (Rustic Hospitality).** Gente comum lhe dá lugar para se esconder, descansar ou se recuperar, a menos que você tenha se mostrado um perigo. Eles o escondem da lei e de perseguidores, mas não arriscam a vida por você.",
   "pdf": [
    "132"
   ],
@@ -461,7 +461,7 @@
  {
   "nome": "Talentos: como funcionam (Feats)",
   "tipo": "Regra",
-  "texto": "Talento é regra **opcional**. Quando a classe dá Aumento no Valor de Habilidade (Ability Score Improvement), você pode abrir mão dele e pegar 1 talento.\n\n- Cada talento só pode ser escolhido **uma vez**, salvo se a descrição disser outra coisa.\n- É preciso cumprir o pré-requisito. Se deixar de cumprir, o talento para de funcionar até você voltar a cumprir.\n- Talentos que aumentam uma habilidade têm limite de 20.\n\n__Exemplo__\nAgarrador pede Força 13. Se a sua Força cair para 12, o talento fica suspenso até ela voltar a 13.",
+  "texto": "Talento é regra **opcional**. Quando a classe dá Aumento no Valor de Atributo (Ability Score Improvement), você pode abrir mão dele e pegar 1 talento.\n\n- Cada talento só pode ser escolhido **uma vez**, salvo se a descrição disser outra coisa.\n- É preciso cumprir o pré-requisito. Se deixar de cumprir, o talento para de funcionar até você voltar a cumprir.\n- Talentos que aumentam uma habilidade têm limite de 20.\n\n__Exemplo__\nAgarrador pede Força 13. Se a sua Força cair para 12, o talento fica suspenso até ela voltar a 13.",
   "pdf": [
    "166"
   ],

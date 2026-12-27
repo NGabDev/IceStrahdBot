@@ -2730,7 +2730,7 @@
  {
   "nome": "Druida: visão geral, níveis 1 a 5 (Druid)",
   "tipo": "Druida 1",
-  "texto": "O Druida conjura com **Sabedoria**, prepara magias da lista de Druida e, a partir do 2º nível, vira animais com a Forma Selvagem.\n\n__Base__\n- **PV:** 1d8 por nível. No 1º nível, 8 + mod. de Constituição; depois, 1d8 (ou 5) + mod. de Constituição por nível\n- **Armaduras:** leves, médias e escudos, mas druidas não usam armadura nem escudo de metal\n- **Armas:** clava, adaga, dardo, azagaia, maça, bordão, cimitarra, foice curta, funda e lança\n- **Ferramenta:** kit de herbalismo\n- **Testes de resistência:** Inteligência e Sabedoria\n- **Perícias (escolha 2):** Arcanismo, Lidar com Animais, Intuição, Medicina, Natureza, Percepção, Religião, Sobrevivência\n\n__Equipamento inicial (além do antecedente)__\n- Escudo de madeira **ou** uma arma simples\n- Cimitarra **ou** uma arma simples corpo a corpo\n- Armadura de couro, pacote de explorador e foco druídico\n\n__O que ganha por nível__\n- **1º:** Druídico, Conjuração; 2 truques; 2 espaços de 1º\n- **2º:** Forma Selvagem, Círculo Druídico; 2 truques; 3 espaços de 1º\n- **3º:** magias de 2º nível; 2 truques; 4 de 1º e 2 de 2º\n- **4º:** Forma Selvagem melhora, Aumento no Valor de Habilidade; 3 truques; 4 de 1º e 3 de 2º\n- **5º:** magias de 3º nível; 3 truques; 4 de 1º, 3 de 2º e 2 de 3º\n\nBônus de proficiência: +2 do 1º ao 4º nível, +3 no 5º. Magias preparadas: mod. de Sabedoria + nível de Druida (mínimo 1).",
+  "texto": "O Druida conjura com **Sabedoria**, prepara magias da lista de Druida e, a partir do 2º nível, vira animais com a Forma Selvagem.\n\n__Base__\n- **PV:** 1d8 por nível. No 1º nível, 8 + mod. de Constituição; depois, 1d8 (ou 5) + mod. de Constituição por nível\n- **Armaduras:** leves, médias e escudos, mas druidas não usam armadura nem escudo de metal\n- **Armas:** clava, adaga, dardo, azagaia, maça, bordão, cimitarra, foice curta, funda e lança\n- **Ferramenta:** kit de herbalismo\n- **Testes de resistência:** Inteligência e Sabedoria\n- **Perícias (escolha 2):** Arcanismo, Adestrar Animais, Intuição, Medicina, Natureza, Percepção, Religião, Sobrevivência\n\n__Equipamento inicial (além do antecedente)__\n- Escudo de madeira **ou** uma arma simples\n- Cimitarra **ou** uma arma simples corpo a corpo\n- Armadura de couro, pacote de explorador e foco druídico\n\n__O que ganha por nível__\n- **1º:** Druídico, Conjuração; 2 truques; 2 espaços de 1º\n- **2º:** Forma Selvagem, Círculo Druídico; 2 truques; 3 espaços de 1º\n- **3º:** magias de 2º nível; 2 truques; 4 de 1º e 2 de 2º\n- **4º:** Forma Selvagem melhora, Aumento no Valor de Atributo; 3 truques; 4 de 1º e 3 de 2º\n- **5º:** magias de 3º nível; 3 truques; 4 de 1º, 3 de 2º e 2 de 3º\n\nBônus de proficiência: +2 do 1º ao 4º nível, +3 no 5º. Magias preparadas: mod. de Sabedoria + nível de Druida (mínimo 1).",
   "pdf": [
    "66",
    "67",
@@ -2907,7 +2907,7 @@
  {
   "nome": "Bruxo: visão geral, níveis 1 a 5 (Warlock)",
   "tipo": "Bruxo 1",
-  "texto": "O Bruxo recebe magia de um patrono e conjura com **Carisma**. Tem poucos espaços de magia, todos do mesmo nível, que voltam no descanso curto ou longo.\n\n__Base__\n- **PV:** 1d8 por nível. No 1º nível, 8 + mod. de Constituição; depois, 1d8 (ou 5) + mod. de Constituição por nível\n- **Armaduras:** leves. **Armas:** simples. **Ferramentas:** nenhuma\n- **Testes de resistência:** Sabedoria e Carisma\n- **Perícias (escolha 2):** Arcanismo, Enganação, História, Intimidação, Investigação, Natureza, Religião\n\n__Equipamento inicial (além do antecedente)__\n- Besta leve e 20 virotes **ou** uma arma simples\n- Bolsa de componentes **ou** foco arcano\n- Pacote de estudioso **ou** pacote de explorador de masmorras (dungeoneer's pack)\n- Armadura de couro, uma arma simples e duas adagas\n\n__O que ganha por nível__\n- **1º:** Patrono Transcendental, Magia de Pacto; 2 truques, 2 magias, 1 espaço de 1º\n- **2º:** Invocações Místicas (2); 2 truques, 3 magias, 2 espaços de 1º\n- **3º:** Dádiva do Pacto; 2 truques, 4 magias, 2 espaços de 2º; 2 invocações\n- **4º:** Aumento no Valor de Habilidade; 3 truques, 5 magias, 2 espaços de 2º; 2 invocações\n- **5º:** 3 truques, 6 magias, 2 espaços de 3º; 3 invocações\n\nBônus de proficiência: +2 do 1º ao 4º nível, +3 no 5º.",
+  "texto": "O Bruxo recebe magia de um patrono e conjura com **Carisma**. Tem poucos espaços de magia, todos do mesmo nível, que voltam no descanso curto ou longo.\n\n__Base__\n- **PV:** 1d8 por nível. No 1º nível, 8 + mod. de Constituição; depois, 1d8 (ou 5) + mod. de Constituição por nível\n- **Armaduras:** leves. **Armas:** simples. **Ferramentas:** nenhuma\n- **Testes de resistência:** Sabedoria e Carisma\n- **Perícias (escolha 2):** Arcanismo, Enganação, História, Intimidação, Investigação, Natureza, Religião\n\n__Equipamento inicial (além do antecedente)__\n- Besta leve e 20 virotes **ou** uma arma simples\n- Bolsa de componentes **ou** foco arcano\n- Pacote de estudioso **ou** pacote de explorador de masmorras (dungeoneer's pack)\n- Armadura de couro, uma arma simples e duas adagas\n\n__O que ganha por nível__\n- **1º:** Patrono Transcendental, Magia de Pacto; 2 truques, 2 magias, 1 espaço de 1º\n- **2º:** Invocações Místicas (2); 2 truques, 3 magias, 2 espaços de 1º\n- **3º:** Dádiva do Pacto; 2 truques, 4 magias, 2 espaços de 2º; 2 invocações\n- **4º:** Aumento no Valor de Atributo; 3 truques, 5 magias, 2 espaços de 2º; 2 invocações\n- **5º:** 3 truques, 6 magias, 2 espaços de 3º; 3 invocações\n\nBônus de proficiência: +2 do 1º ao 4º nível, +3 no 5º.",
   "pdf": [
    "107",
    "108",
@@ -3169,7 +3169,7 @@
  {
   "nome": "Mago: visão geral, níveis 1 a 5 (Wizard)",
   "tipo": "Mago 1",
-  "texto": "O Mago conjura com **Inteligência**, guarda as magias num grimório e prepara parte delas a cada dia.\n\n__Base__\n- **PV:** 1d6 por nível. No 1º nível, 6 + mod. de Constituição; depois, 1d6 (ou 4) + mod. de Constituição por nível\n- **Armaduras:** nenhuma. **Ferramentas:** nenhuma\n- **Armas:** adaga, dardo, funda, bordão e besta leve\n- **Testes de resistência:** Inteligência e Sabedoria\n- **Perícias (escolha 2):** Arcanismo, História, Intuição, Investigação, Medicina, Religião\n\n__Equipamento inicial (além do antecedente)__\n- Bordão **ou** adaga\n- Bolsa de componentes **ou** foco arcano\n- Pacote de estudioso **ou** pacote de explorador\n- Grimório\n\n__O que ganha por nível__\n- **1º:** Conjuração, Recuperação Arcana; 3 truques; grimório com 6 magias; 2 espaços de 1º\n- **2º:** Tradição Arcana; 3 truques; +2 magias no grimório; 3 espaços de 1º\n- **3º:** magias de 2º nível; 3 truques; +2 magias; 4 de 1º e 2 de 2º\n- **4º:** Aumento no Valor de Habilidade; 4 truques; +2 magias; 4 de 1º e 3 de 2º\n- **5º:** magias de 3º nível; 4 truques; +2 magias; 4 de 1º, 3 de 2º e 2 de 3º\n\nBônus de proficiência: +2 do 1º ao 4º nível, +3 no 5º. Magias preparadas: mod. de Inteligência + nível de Mago (mínimo 1).",
+  "texto": "O Mago conjura com **Inteligência**, guarda as magias num grimório e prepara parte delas a cada dia.\n\n__Base__\n- **PV:** 1d6 por nível. No 1º nível, 6 + mod. de Constituição; depois, 1d6 (ou 4) + mod. de Constituição por nível\n- **Armaduras:** nenhuma. **Ferramentas:** nenhuma\n- **Armas:** adaga, dardo, funda, bordão e besta leve\n- **Testes de resistência:** Inteligência e Sabedoria\n- **Perícias (escolha 2):** Arcanismo, História, Intuição, Investigação, Medicina, Religião\n\n__Equipamento inicial (além do antecedente)__\n- Bordão **ou** adaga\n- Bolsa de componentes **ou** foco arcano\n- Pacote de estudioso **ou** pacote de explorador\n- Grimório\n\n__O que ganha por nível__\n- **1º:** Conjuração, Recuperação Arcana; 3 truques; grimório com 6 magias; 2 espaços de 1º\n- **2º:** Tradição Arcana; 3 truques; +2 magias no grimório; 3 espaços de 1º\n- **3º:** magias de 2º nível; 3 truques; +2 magias; 4 de 1º e 2 de 2º\n- **4º:** Aumento no Valor de Atributo; 4 truques; +2 magias; 4 de 1º e 3 de 2º\n- **5º:** magias de 3º nível; 4 truques; +2 magias; 4 de 1º, 3 de 2º e 2 de 3º\n\nBônus de proficiência: +2 do 1º ao 4º nível, +3 no 5º. Magias preparadas: mod. de Inteligência + nível de Mago (mínimo 1).",
   "pdf": [
    "114",
    "115",
@@ -3422,7 +3422,7 @@
   "origem": "banco"
  },
  {
-  "nome": "Aumento no Valor de Habilidade: Druida, Bruxo e Mago (Ability Score Improvement)",
+  "nome": "Aumento no Valor de Atributo: Druida, Bruxo e Mago (Ability Score Improvement)",
   "tipo": "Druida, Bruxo e Mago 4",
   "texto": "No **4º nível** da classe, você aumenta **um atributo em 2** ou **dois atributos em 1**.\n\n- **Limite:** esta característica não leva nenhum atributo acima de 20\n- **Repete:** 8º, 12º, 16º e 19º níveis da classe\n- **Conta o nível da classe**, não o nível total do personagem",
   "pdf": [
@@ -3436,7 +3436,8 @@
    "aumento de atributo do mago",
    "asi druida",
    "asi bruxo",
-   "asi mago"
+   "asi mago",
+   "aumento no valor de habilidade"
   ],
   "fonte": "PHB 2014",
   "origem": "banco"
@@ -3716,7 +3717,7 @@
  {
   "nome": "Herói do Povo (Folk Hero)",
   "tipo": "Antecedente",
-  "texto": "Herói do Povo dá proficiência nas perícias **Lidar com Animais e Sobrevivência**.\n\n- **Ferramentas:** 1 tipo de ferramenta de artesão e veículos terrestres\n- **Idiomas:** nenhum\n- **Equipamento:** 1 conjunto de ferramentas de artesão à escolha, pá, panela de ferro, roupas comuns e bolsa com 10 po\n- **Característica:** **Hospitalidade rústica (Rustic Hospitality).** Gente comum lhe dá lugar para se esconder, descansar ou se recuperar, a menos que você tenha se mostrado um perigo. Eles o escondem da lei e de perseguidores, mas não arriscam a vida por você.",
+  "texto": "Herói do Povo dá proficiência nas perícias **Adestrar Animais e Sobrevivência**.\n\n- **Ferramentas:** 1 tipo de ferramenta de artesão e veículos terrestres\n- **Idiomas:** nenhum\n- **Equipamento:** 1 conjunto de ferramentas de artesão à escolha, pá, panela de ferro, roupas comuns e bolsa com 10 po\n- **Característica:** **Hospitalidade rústica (Rustic Hospitality).** Gente comum lhe dá lugar para se esconder, descansar ou se recuperar, a menos que você tenha se mostrado um perigo. Eles o escondem da lei e de perseguidores, mas não arriscam a vida por você.",
   "pdf": [
    "132"
   ],
@@ -3929,7 +3930,7 @@
  {
   "nome": "Talentos: como funcionam (Feats)",
   "tipo": "Regra",
-  "texto": "Talento é regra **opcional**. Quando a classe dá Aumento no Valor de Habilidade (Ability Score Improvement), você pode abrir mão dele e pegar 1 talento.\n\n- Cada talento só pode ser escolhido **uma vez**, salvo se a descrição disser outra coisa.\n- É preciso cumprir o pré-requisito. Se deixar de cumprir, o talento para de funcionar até você voltar a cumprir.\n- Talentos que aumentam uma habilidade têm limite de 20.\n\n__Exemplo__\nAgarrador pede Força 13. Se a sua Força cair para 12, o talento fica suspenso até ela voltar a 13.",
+  "texto": "Talento é regra **opcional**. Quando a classe dá Aumento no Valor de Atributo (Ability Score Improvement), você pode abrir mão dele e pegar 1 talento.\n\n- Cada talento só pode ser escolhido **uma vez**, salvo se a descrição disser outra coisa.\n- É preciso cumprir o pré-requisito. Se deixar de cumprir, o talento para de funcionar até você voltar a cumprir.\n- Talentos que aumentam uma habilidade têm limite de 20.\n\n__Exemplo__\nAgarrador pede Força 13. Se a sua Força cair para 12, o talento fica suspenso até ela voltar a 13.",
   "pdf": [
    "166"
   ],
