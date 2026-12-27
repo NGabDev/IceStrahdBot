@@ -19,15 +19,17 @@ Use `/mestre vincular` para ligar cada jogador ao personagem. Os comandos `/mest
 
 | Comando | O que faz | Quem vê |
 |---|---|---|
-| `/rolar` `/teste` `/salvaguarda` `/ataque` `/iniciativa` | Rola dados; todos menos `/rolar` usam a ficha | todos (há a opção `secreto`, menos na iniciativa) |
+| `/rolar` `/teste` `/salvaguarda` `/ataque` `/iniciativa` `/morte` | Rola dados; todos menos `/rolar` usam a ficha | todos (há a opção `secreto`, menos na iniciativa) |
 | `/ficha ver` `/ficha analisar` `/ficha atualizar` | Só a própria ficha | só o jogador |
 | `/inventario` | Itens, moedas e peso | só o jogador |
-| `/regra` | Regras, condições, magias, equipamento | só quem pediu (há a opção `publico`) |
-| `/mestre vincular` `enviar` `fichas` `analisar` | Administra as fichas | só o Mestre |
+| `/regra` (ou `/regras`) | Regras, condições, magias, equipamento | só quem pediu (há a opção `publico`) |
+| `/historico` | O que o próprio jogador rolou, consultou e conferiu | só o jogador |
+| `/mestre vincular` `ver` `analisar` `fichas` `enviar` | Administra as fichas; `ver` não muda quem joga | só o Mestre |
+| `/mestre pedidos` `historico` | Fichas para baixar no Ice5e; histórico da mesa | só o Mestre |
 
 ## Limites
 
-- Tudo em português, de três lugares: 500 páginas conferidas (`banco/pacotes/`), páginas do Notion do Mestre e a tradução do SRD 5.1 (`banco/traducao/`), nessa ordem de preferência. Ainda não cobrem o livro inteiro. O original em inglês (`dados/regras.json`) só serve de fonte da tradução; o bot não o lê.
+- Tudo em português, de três lugares: 507 páginas (500 conferidas; as 7 de `09_perguntas_da_mesa.json` não passaram pela conferência completa) (`banco/pacotes/`), páginas do Notion do Mestre e a tradução do SRD 5.1 (`banco/traducao/`), nessa ordem de preferência. Ainda não cobrem o livro inteiro. O original em inglês (`dados/regras.json`) só serve de fonte da tradução; o bot não o lê.
 - Para mudar uma tradução, edite `banco/traducao/prontos/` e rode `python ferramentas/juntar_traducao.py`.
 - Nomes de itens, armas e avisos do Ice5e são traduzidos em `icebot/traducao.py`; o que o jogador escreveu fica como está.
 - Para mudar uma página conferida, edite o arquivo em `banco/pacotes/`, rode `python ferramentas/juntar_banco.py` e reinicie o bot. Os registros da conferência estão em `banco/checagem/`.
@@ -35,11 +37,24 @@ Use `/mestre vincular` para ligar cada jogador ao personagem. Os comandos `/mest
 - As páginas do Notion são uma cópia: se mudarem lá, é preciso importar de novo (`ferramentas/importar_notion.py`). Só entram as páginas da lista fechada desse arquivo, e a importação para se achar um termo da campanha.
 - A análise não confere compra de pontos, quantidade de perícias e idiomas, magias nem equipamento inicial.
 - Bônus que dependem da situação (Fúria, Ataque Furtivo, Bênção) entram em `dano_extra` ou em `/rolar`.
-- O bot não busca a ficha no Ice5e: quando ela mudar, é preciso enviar o JSON novo.
+- O bot não entra no Ice5e (o site exige login e os termos proíbem robôs sem permissão). Ver "Atualizar uma ficha".
+- `/ataque` já soma Arquearia e Duelismo e dá desvantagem com arma pesada para quem é Pequeno. *Shillelagh* não entra: some à mão.
+
+## Atualizar uma ficha
+
+1. O jogador muda a ficha no Ice5e e usa `/ficha atualizar`.
+2. O Mestre usa `/mestre pedidos`, abre o link e exporta o **JSON do ICE**.
+3. Em segundos o bot pega o arquivo em Downloads, confere, guarda e apaga o original. As versões antigas ficam em `fichas/versoes/`.
+
+Arquivo que não veio do Ice5e ou num formato que o bot não sabe ler é recusado, e a ficha anterior continua valendo.
+
+Ficam só neste PC, fora do Git: `fichas/`, `dados/vinculos.json` (com cópia `.bak`), `dados/historico.jsonl`, `dados/pedidos.json` e `dados/ice5e.json`.
 
 ## Testes
 
 `.venv\Scripts\python -m pytest`
+
+Para testar mais uma pergunta de jogador, acrescente uma linha em `testes/perguntas.txt`: `pergunta = trecho do nome em inglês da página certa`.
 
 ## Créditos
 
