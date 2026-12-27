@@ -439,3 +439,21 @@ def test_todo_sinonimo_aponta_para_uma_pagina():
     from icebot.sinonimos import JEITOS
     titulos = {t for e in bot.regras.entradas for t in e["_titulos"]}
     assert [k for k in JEITOS if bot.normalizar(k) not in titulos] == []
+
+
+def test_mestre_acha_personagem_por_pedaco_do_nome(mesa):
+    mesa.salvar(Ficha(dados_ficha("Caio Prado")))
+    mesa.salvar(Ficha(dados_ficha("Caio Lima")))
+    assert bot.achar("ana").nome == "Ana" and bot.achar("prado").nome == "Caio Prado"
+    with pytest.raises(ErroDeFicha, match="Mais de um"):
+        bot.achar("caio")
+    for ruim in ("", "  ", "zzz", "rado"):
+        with pytest.raises(ErroDeFicha, match="Não tenho"):
+            bot.achar(ruim)
+
+
+def test_mestre_nao_vincula_um_bot(mesa):
+    robo = SimpleNamespace(id=50, display_name="Robô", mention="<@50>", bot=True)
+    with pytest.raises(ErroDeFicha, match="bot"):
+        asyncio.run(bot.mestre_vincular.callback(interacao(9, mestre=True), robo, "Bia"))
+    assert "50" not in mesa.vinculos

@@ -521,12 +521,28 @@ grupo_mestre = GrupoMestre(name="mestre", description="Só para o Mestre",
                            default_permissions=discord.Permissions(manage_guild=True))
 
 
+def achar(personagem: str) -> Ficha:
+    """Ficha pelo nome inteiro, ou por um pedaço dele que só um personagem tenha."""
+    if f := arquivo.buscar(personagem):
+        return f
+    parte = normalizar(personagem)
+    achadas = [f for k, f in arquivo.fichas.items() if parte and f" {parte}" in f" {k}"]
+    if len(achadas) == 1:
+        return achadas[0]
+    if achadas:
+        raise ErroDeFicha("Mais de um personagem tem esse nome: " + ", ".join(f.nome for f in achadas[:10]) + ".")
+    raise ErroDeFicha("Não tenho ficha com esse nome. Escolha um da lista.")
+
+
 @grupo_mestre.command(name="vincular", description="Liga um jogador ao personagem dele")
 @app_commands.autocomplete(personagem=completar_personagem)
 async def mestre_vincular(it: discord.Interaction, jogador: discord.Member, personagem: str):
-    antes = next((u for u, k in arquivo.vinculos.items() if k == normalizar(personagem)), None)
+    if getattr(jogador, "bot", False):
+        raise ErroDeFicha("Esse é um bot. Escolha a pessoa que joga com o personagem.")
+    f = achar(personagem)
+    antes = next((u for u, k in arquivo.vinculos.items() if k == normalizar(f.nome)), None)
     outra = arquivo.do_jogador(jogador.id)
-    f = arquivo.vincular(jogador.id, personagem)
+    arquivo.vincular(jogador.id, f.nome)
     texto = f"{jogador.mention} agora joga com **{f.nome}**."
     if antes and antes != str(jogador.id):
         texto += (f"\n⚠️ Antes era <@{antes}>, que ficou **sem ficha**. Se foi sem querer, use `/mestre vincular` de novo com "
@@ -559,18 +575,14 @@ async def mestre_fichas(it: discord.Interaction):
 @grupo_mestre.command(name="ver", description="Mostra a ficha de um personagem, sem mudar quem joga com ele")
 @app_commands.autocomplete(personagem=completar_personagem)
 async def mestre_ver(it: discord.Interaction, personagem: str):
-    f = arquivo.buscar(personagem)
-    if not f:
-        raise ErroDeFicha("Não tenho ficha com esse nome.")
+    f = achar(personagem)
     await responder(it, "consulta", painel_ficha(f), True, f)
 
 
 @grupo_mestre.command(name="analisar", description="Confere a ficha de um personagem")
 @app_commands.autocomplete(personagem=completar_personagem)
 async def mestre_analisar(it: discord.Interaction, personagem: str):
-    f = arquivo.buscar(personagem)
-    if not f:
-        raise ErroDeFicha("Não tenho ficha com esse nome.")
+    f = achar(personagem)
     await responder(it, "analise", painel_analise(f), True, f)
 
 
