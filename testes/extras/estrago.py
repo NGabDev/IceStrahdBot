@@ -15,7 +15,7 @@ def caminhos(o,p=()):
     for k,v in it: yield p+(k,); yield from caminhos(v,p+(k,))
 async def usar(f):
     bot.arquivo.fichas={normalizar(f.nome):f}; bot.arquivo.vinculos={'1':normalizar(f.nome)}
-    for c,a in [(bot.ficha_ver,()),(bot.ficha_analisar,()),(bot.cmd_inventario,("",)),(bot.cmd_inventario,("a",)),(bot.cmd_iniciativa,()),(bot.cmd_teste,("p:stealth",)),(bot.cmd_salvaguarda,("wisdom",)),(bot.mestre_fichas,())]+[(bot.cmd_ataque,(str(x["name"]),0,True)) for x in f.armas[:3]]+[(bot.cmd_ataque,("Ataque mágico",)),(bot.completar_arma,("",)),(bot.completar_teste,("",))]:
+    for c,a in [(bot.ficha_ver,()),(bot.ficha_analisar,()),(bot.cmd_inventario,("",)),(bot.cmd_inventario,("a",)),(bot.cmd_iniciativa,()),(bot.cmd_teste,("p:stealth",)),(bot.cmd_salvaguarda,("wisdom",)),(bot.mestre_fichas,())]+[(bot.cmd_ataque,(str(x["name"]),0,True)) for x in f.armas[:3]]+[(bot.cmd_ataque,("Ataque mágico",)),(bot.completar_arma,("",)),(bot.completar_ferramenta,("",))]:
         it=interacao()
         try: await (c.callback(it,*a) if hasattr(c,'callback') else c(it,*a))
         except (ErroDeFicha,ErroDeDado): pass

@@ -30,6 +30,7 @@ Use `/mestre vincular` para ligar cada jogador ao personagem. Os comandos `/mest
 
 ## Limites
 
+- A lista que aparece ao digitar em `/regra`, `/ataque` e `/mestre monstro` leva perto de meio segundo, por causa da ida e volta ao Discord. Não precisa esperar: digite e aperte Enter. No `/teste` a lista é fixa e abre na hora; ferramenta tem campo próprio.
 - Tudo em português, de três lugares: 507 páginas (500 conferidas; as 7 de `09_perguntas_da_mesa.json` não passaram pela conferência completa) (`banco/pacotes/`), páginas do Notion do Mestre e a tradução do SRD 5.1 (`banco/traducao/`), nessa ordem de preferência. Ainda não cobrem o livro inteiro. O original em inglês (`dados/regras.json`) só serve de fonte da tradução; o bot não o lê.
 - Para mudar uma tradução, edite `banco/traducao/prontos/` e rode `python ferramentas/juntar_traducao.py`.
 - Nomes de itens, armas e avisos do Ice5e são traduzidos em `icebot/traducao.py`; o que o jogador escreveu fica como está.

@@ -5,6 +5,7 @@ Cada item diz o que aconteceu, por quê, e o que impede de voltar. Acrescente os
 ## Busca de regras
 
 - **O comando que não existe parece lentidão.** Quem digitava `/regras` ficava esperando, porque só havia `/regra`. A busca leva uns 15 ms; quase todo o tempo (0,2 a 0,4 s) é a ida e volta ao Discord. *Hoje:* os dois comandos existem, e há teste de tempo da busca.
+- **Lista que pergunta ao bot nunca é instantânea.** O Discord leva uns 220 ms só para receber a resposta, mais a ida do pedido, a cada pausa de quem digita; o bot gasta menos de 20 ms. *Hoje:* onde cabem 25 opções, elas são fixas e abrem na hora (`/teste`); no resto, dá para digitar e apertar Enter sem esperar. *Guarda:* `test_lista_do_teste_aparece_na_hora` e `test_ataque_aceita_digitado_sem_escolher_da_lista`.
 - **Chave repetida num dicionário apaga a anterior sem avisar.** Três grupos de sinônimos sumiram assim. *Guarda:* `test_nenhum_sinonimo_apaga_outro`.
 - **Sinônimo que aponta para página inexistente nunca funciona, e ninguém percebe.** Havia dois. *Guarda:* `test_todo_sinonimo_aponta_para_uma_pagina`.
 - **Sinônimo largo demais estraga outra busca.** "Guardar arma" roubou "guardar minha ação", e "dormindo" roubou "matar inimigo dormindo". Use a frase estreita. *Guarda:* todas as perguntas antigas rodam de novo a cada mudança.

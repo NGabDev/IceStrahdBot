@@ -1,4 +1,5 @@
 """IceStrahdBot: fichas, dados, regras e inventário para os jogadores. Ligue com: python bot.py"""
+import difflib
 import logging
 import os
 import random
@@ -170,24 +171,41 @@ async def rolar_teste(it, ficha: Ficha, titulo: str, bonus: int, vantagem: int, 
     await responder(it, "rolagem", painel(f"🎲 {ficha.nome}: {titulo}", texto), secreto)
 
 
-async def completar_arma(it: discord.Interaction, atual: str):
-    ficha = arquivo.do_jogador(it.user.id)
-    if not ficha:
-        return []
+def nomes_de_ataque(ficha: Ficha) -> dict[str, str]:
     nomes = {a["name"]: traducao.item(a["name"]) for a in ficha.armas}
     nomes |= {m: f"{nome_da_magia(m)} (magia)" for m in ficha.magias_de_ataque}
     if ficha.conjuracao:
         nomes["Ataque mágico"] = "Ataque mágico"
+    return nomes
+
+
+def arma_digitada(ficha: Ficha, texto: str) -> str:
+    """Quem não espera a lista digita um pedaço, ou erra uma letra. Se servir para mais de uma, pergunta."""
+    q, nomes = normalizar(texto), nomes_de_ataque(ficha)
+    if not q or any(q in (normalizar(n), normalizar(pt.removesuffix(" (magia)"))) for n, pt in nomes.items()):
+        return texto
+    achados = [n for n, pt in nomes.items() if f" {q}" in f" {normalizar(pt)}" or f" {q}" in f" {normalizar(n)}"]
+    if not achados:
+        achados = [n for n, pt in nomes.items()
+                   if difflib.get_close_matches(q, [normalizar(n), normalizar(pt.removesuffix(" (magia)"))], 1, 0.75)]
+    if len(achados) > 1:
+        raise ErroDeFicha("Qual delas? " + ", ".join(f"**{nomes[n]}**" for n in achados[:10]) + ".")
+    return achados[0] if achados else texto
+
+
+async def completar_arma(it: discord.Interaction, atual: str):
+    ficha = arquivo.do_jogador(it.user.id)
+    if not ficha:
+        return []
+    nomes = nomes_de_ataque(ficha)
     return [app_commands.Choice(name=pt[:100], value=n[:100]) for n, pt in nomes.items()
             if normalizar(atual) in normalizar(f"{pt} {n}")][:25]
 
 
-async def completar_teste(it: discord.Interaction, atual: str):
+async def completar_ferramenta(it: discord.Interaction, atual: str):
     ficha = arquivo.do_jogador(it.user.id)
-    opcoes = TESTES | {f"f:{t}"[:100]: f"{traducao.item(t)} (ferramenta)"[:100] for t in (ficha.ferramentas if ficha else ())}
-    # as ferramentas vêm antes: são poucas, e a lista do Discord só cabe 25
-    return [app_commands.Choice(name=n, value=k) for k, n in sorted(opcoes.items(), key=lambda o: o[0][0] != "f")
-            if normalizar(atual) in normalizar(n)][:25]
+    nomes = {t: traducao.item(t) for t in (ficha.ferramentas if ficha else ())}
+    return [app_commands.Choice(name=n[:100], value=t[:100]) for t, n in nomes.items() if normalizar(atual) in normalizar(f"{n} {t}")][:25]
 
 
 async def completar_regra(it: discord.Interaction, atual: str):
@@ -211,13 +229,18 @@ async def cmd_rolar(it: discord.Interaction, dados: str, secreto: bool = False):
 
 
 @app_commands.command(name="teste", description="Teste de perícia, atributo ou ferramenta com o bônus da sua ficha")
-@app_commands.describe(qual="Perícia, atributo ou ferramenta", extra="Dado ou número a somar, ex.: 1d4 ou 2",
+@app_commands.describe(qual="Perícia, atributo ou Ferramenta", ferramenta="Só se escolheu Ferramenta: qual delas", extra="Dado ou número a somar, ex.: 1d4 ou 2",
                        atributo="Só para ferramentas: o atributo que o Mestre pedir", secreto="Só você e o Mestre veem")
-@app_commands.choices(vantagem=VANTAGEM, atributo=ESCOLHA_ATRIBUTO)
-@app_commands.autocomplete(qual=completar_teste)
+# opções fixas aparecem na hora: o Discord não precisa perguntar ao bot. Cabem 25: as 18 perícias, os 6 atributos e "Ferramenta"
+@app_commands.choices(vantagem=VANTAGEM, atributo=ESCOLHA_ATRIBUTO, qual=[
+    *(app_commands.Choice(name=n, value=k) for k, n in TESTES.items()), app_commands.Choice(name="Ferramenta", value="ferramenta")])
+@app_commands.autocomplete(ferramenta=completar_ferramenta)
 async def cmd_teste(it: discord.Interaction, qual: str, vantagem: int = 0, secreto: bool = False, extra: str = "",
-                    atributo: str = ""):
+                    atributo: str = "", ferramenta: str = ""):
     ficha = minha_ficha(it)
+    pedida = ferramenta
+    if ferramenta:
+        qual = ferramenta
     ferramenta = next((t for t in ficha.ferramentas
                        if normalizar(qual) in (normalizar(f"f:{t}"), normalizar(t), normalizar(traducao.item(t)))), None)
     if ferramenta:
@@ -230,6 +253,9 @@ async def cmd_teste(it: discord.Interaction, qual: str, vantagem: int = 0, secre
                           ficha.mod(atributo) + ficha.ferramentas[ferramenta], somar_vantagem(vantagem, exausto),
                           secreto, nota_de(["exaustão"] * exausto, vantagem), extra)
         return
+    if pedida or qual == "ferramenta":
+        suas = ", ".join(traducao.item(t) for t in ficha.ferramentas)
+        raise ErroDeFicha(f"Preencha o campo **ferramenta** com uma das suas: {suas}." if suas else "A sua ficha não tem ferramenta com proficiência.")
     if qual not in TESTES:  # digitou sem escolher da lista
         qual = next((k for k, n in TESTES.items() if normalizar(n.split(" (")[0]) == normalizar(qual)), "")
     if not qual:
@@ -298,6 +324,7 @@ async def cmd_ataque(it: discord.Interaction, arma: str, vantagem: int = 0, duas
     pesada = False
     dano, tipo, avisos = None, "", []
     dano_extra, acerto_extra = dano_extra.strip(), acerto_extra.strip()
+    arma = arma_digitada(ficha, arma)
     magia = next((m for m in ficha.magias_de_ataque
                   if normalizar(arma) in (normalizar(m), normalizar(nome_da_magia(m)))), None)
     if magia:
@@ -310,7 +337,7 @@ async def cmd_ataque(it: discord.Interaction, arma: str, vantagem: int = 0, duas
         dados_arma = ficha.arma(arma) or next(
             (a for a in ficha.armas if normalizar(traducao.item(a["name"])) == normalizar(arma)), None)
         if not dados_arma:
-            raise ErroDeFicha("Essa arma não está na sua ficha. Escolha uma da lista.")
+            raise ErroDeFicha("Essa arma não está na sua ficha. As suas: " + ", ".join(nomes_de_ataque(ficha).values()) + ".")
         bonus, dano = ficha.ataque(dados_arma, duas_maos, outra_mao)
         propriedades = normalizar(dados_arma.get("properties"))
         if ficha.escudo_equipado and ("two handed" in propriedades or duas_maos and "versatile" in propriedades):
@@ -609,13 +636,16 @@ async def completar_monstro(it: discord.Interaction, atual: str):
 @app_commands.describe(nome="Nome em português ou inglês, ou um filtro: nd 1/4 morto-vivo")
 @app_commands.autocomplete(nome=completar_monstro)
 async def mestre_monstro(it: discord.Interaction, nome: str):
-    achados = monstros.buscar(nome, 1)
+    achados = monstros.buscar(nome, 6)
     if not achados:
         raise ErroDeFicha("Não achei esse monstro. Aqui só entram os do SRD 5.1, que é uma parte do Livro dos Monstros. "
                           "Tente o nome em inglês ou um filtro, como `nd 1/4 morto-vivo`.")
-    m = achados[0]
+    m, outros = achados[0], achados[1:]
+    if normalizar(nome) in (normalizar(m["nome"]), normalizar(m["en"])):
+        outros = []
     busca = "https://www.dndbeyond.com/monsters?filter-search=" + quote(re.split(r"[,(/]", m["en"])[0].strip())
-    textos = partes(m["texto"] + f"\n\n-# SRD 5.1 (2014), CC-BY-4.0 · [Procurar no D&D Beyond](<{busca}>): lá, escolha a versão de 2014 (Legacy).")
+    textos = partes(m["texto"] + f"\n\n-# SRD 5.1 (2014), CC-BY-4.0 · [Procurar no D&D Beyond](<{busca}>): lá, escolha a versão de 2014 (Legacy)."
+                    + (f"\n-# Não era esse? Parecidos: {', '.join(o['nome'] for o in outros)}." if outros else ""))
     titulo = f"👹 {m['nome']} ({m['en']})"
     await responder(it, "consulta", painel(titulo, textos[0]), True)
     for t in textos[1:]:

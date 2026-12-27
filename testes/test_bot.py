@@ -579,3 +579,58 @@ def test_ataque_lembra_do_ataque_extra(tmp_path, monkeypatch):
     assert "Ataque Extra" in rolar("Rapier")
     assert "Ataque Extra" not in rolar("Rapier", outra_mao=True)  # ação bônus não ganha outro ataque
     assert "Ataque Extra" not in rolar("Chill Touch")  # truque é Conjurar Magia, não a ação Atacar
+
+
+# --- não depender da lista do Discord, que leva meio segundo a cada letra ---
+def _titulo(comando, *args, **kw):
+    it = interacao()
+    asyncio.run(comando.callback(it, *args, **kw))
+    return it.response.send_message.call_args.kwargs["embed"].title
+
+
+@pytest.fixture
+def ana(tmp_path, monkeypatch):
+    f = Ficha(dados_ficha())
+    monkeypatch.setattr(bot, "minha_ficha", lambda it: f)
+    monkeypatch.setattr(bot, "historico", bot.Historico(tmp_path / "h.jsonl"))
+    return f
+
+
+@pytest.mark.parametrize("digitado", ["rapi", "rapeira", "RAPIEIRA", "rapier"])
+def test_ataque_aceita_digitado_sem_escolher_da_lista(ana, digitado):
+    assert "Rapieira" in _titulo(bot.cmd_ataque, digitado)
+
+
+def test_ataque_digitado_que_serve_para_varias_armas_pergunta(ana):
+    ana.combate["weapons"] = [{**ana.armas[0], "name": n} for n in ("Longsword", "Shortsword", "Dagger")]
+    with pytest.raises(ErroDeFicha, match="Espada.*Espada"):
+        _titulo(bot.cmd_ataque, "espada")
+    assert "Adaga" in _titulo(bot.cmd_ataque, "ada")
+    with pytest.raises(ErroDeFicha, match="não está na sua ficha"):
+        _titulo(bot.cmd_ataque, "bazuca")
+
+
+def test_lista_do_teste_aparece_na_hora():
+    """Opções fixas ficam guardadas no Discord de cada pessoa: abrem sem perguntar ao bot."""
+    qual = next(p for p in bot.cmd_teste.parameters if p.name == "qual")
+    nomes = {c.name for c in qual.choices}
+    assert set(bot.TESTES.values()) <= nomes and len(nomes) <= 25 and not qual.autocomplete
+
+
+def test_ferramenta_tem_campo_proprio(ana, monkeypatch):
+    monkeypatch.setattr(type(ana), "ferramentas", {"Thieves' Tools": 2, "Herbalism Kit": 2})
+    ladrao = bot.traducao.item("Thieves' Tools")
+    assert ladrao in _titulo(bot.cmd_teste, "ferramenta", ferramenta="Thieves' Tools")
+    assert ladrao in _titulo(bot.cmd_teste, "p:stealth", ferramenta=ladrao)  # o campo preenchido vale mais
+    with pytest.raises(ErroDeFicha, match="ferramenta"):
+        _titulo(bot.cmd_teste, "ferramenta")
+    with pytest.raises(ErroDeFicha, match="ferramenta"):
+        _titulo(bot.cmd_teste, "ferramenta", ferramenta="xqzw")
+
+
+def test_busca_de_monstro_e_rapida():
+    import time
+    t = time.perf_counter()
+    for q in ("", "l", "lobo", "dragão", "nd 1/4", "esqeuleto", "giant spi") * 5:
+        bot.monstros.buscar(q, 25)
+    assert (time.perf_counter() - t) / 35 < 0.006

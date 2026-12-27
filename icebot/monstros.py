@@ -11,6 +11,7 @@ class Monstros:
     def __init__(self, caminho: Path):
         self.todos: list[dict] = json.loads(caminho.read_text("utf-8"))
         self._chaves = [(normalizar(m["nome"]), normalizar(m["en"])) for m in self.todos]
+        self._tipos = [normalizar(m["tipo"]) for m in self.todos]
 
     def buscar(self, texto: str, limite: int = 5) -> list[dict]:
         """Por nome (português ou inglês), com erro de digitação, e por 'nd 1/4' e tipo."""
@@ -22,10 +23,16 @@ class Monstros:
             if nd and m["nd"] != nd[1]:
                 continue
             nota = max(self._nota(alvo, c) for c in chaves)
-            if normalizar(m["tipo"]) == alvo:
+            if self._tipos[i] == alvo:
                 nota = max(nota, 0.7)
             if not alvo or nota >= 0.7:
                 notas.append((-nota, len(chaves[0]), i))
+        if not notas and len(alvo) > 3:  # só procura erro de digitação quando nada bateu: é a parte lenta
+            for i, chaves in enumerate(self._chaves):
+                if not nd or self.todos[i]["nd"] == nd[1]:
+                    nota = max(difflib.SequenceMatcher(None, alvo, c).ratio() for c in chaves)
+                    if nota >= 0.8:
+                        notas.append((-nota, len(chaves[0]), i))
         return [self.todos[i] for *_, i in sorted(notas)[:limite]]
 
     @staticmethod
@@ -36,7 +43,7 @@ class Monstros:
             return 0.9
         if set(alvo.split()) <= set(chave.split()):
             return 0.85
-        return difflib.SequenceMatcher(None, alvo, chave).ratio() * 0.84 if len(alvo) > 3 else 0
+        return 0
 
 
 def partes(texto: str, limite: int = 3900) -> list[str]:

@@ -62,7 +62,7 @@ async def main():
         dt=time.perf_counter()-t0
         if dt>.15: lento.append((round(dt,2),cmd.qualified_name,str(a)[:60]))
         if n%7==0:
-            for fn in (bot.completar_arma,bot.completar_teste,bot.completar_regra,bot.completar_personagem):
+            for fn in (bot.completar_arma,bot.completar_ferramenta,bot.completar_regra,bot.completar_personagem):
                 r=await fn(it,E(lixo+perg)); assert len(r)<=25 and all(1<=len(c.name)<=100 and 1<=len(c.value)<=100 for c in r),(fn.__name__,[c.name for c in r])
     ruim=sum(falhas.values()); print('semente',seed,'|',N,'comandos | falhas',sum(falhas.values()),dict(falhas)); print('avisos ao usuário',erros.most_common(12)); print('lentos',len(lento),sorted(lento)[-5:]); print('histórico',(t/'h.jsonl').stat().st_size//1024,'KB'); return ruim
 sys.exit(bool(asyncio.run(main())))
