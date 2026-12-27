@@ -52,17 +52,25 @@ MAGIAS_PT = {
 # título em inglês -> outros jeitos de perguntar; valem mais que as chaves das outras páginas
 JEITOS = {
     "Unseen Attackers and Targets": "atacar invisível, atacar inimigo invisível",
-    "Prone": "levantar do chão, me levanto, levanto", "Shoving a Creature": "derrubar, derrubar inimigo, jogar no chão",
+    "Prone": "levantar do chão, me levanto, levanto", "Shoving a Creature": "derrubar, derrubar inimigo, jogar no chão, empurrar, empurrar inimigo, empurrar da escada",
     "Unconscious": "desmaiado, desmaiar", "Critical Hit": "crítico, critar", "Dropping to 0 Hit Points": "0 pv, zero pv, zero de vida, cair a 0",
-    "Damage Resistance and Vulnerability": "resistência a dano, resistência ao dano", "Passive Checks": "percepção passiva",
+    "Damage Resistance and Vulnerability": "resistência a dano, resistência ao dano, resistência reduz, resistência a fogo reduz, vulnerabilidade", "Passive Checks": "percepção passiva",
     "Carrying Capacity": "quanto peso posso carregar, peso posso carregar, carregar peso", "Long Jump": "pular, pulo, quanto pulo",
-    "Components: V": "componentes materiais, componente material", "Spell Save DC": "cd das magias, cd da magia, dc da magia",
+    "Components: V": "componentes materiais, componente material", "Spell Save DC": "cd das magias, cd da magia, dc da magia, cd das minhas magias, minha cd",
     "Investigation": "investigar", "Deception": "mentir, mentira, blefar", "Persuasion": "persuadir, convencer", "Intimidation": "intimidar, ameaçar",
     "Path of the Totem Warrior": "totem, guerreiro totêmico", "Bestow Curse": "maldição, amaldiçoar", "Remove Curse": "tirar maldição",
     "Two-Weapon Fighting": "lutar com duas armas, duas armas, atacar com duas armas", "Rage": "fúrias, entrar em fúria",
     "Spellbook": "grimório, copiar magia, copiar magia para o grimório",
     "Donning and Doffing Armor": "vestir armadura, tirar armadura", "Coinage": "moeda, dinheiro, peças de ouro, peças de prata, quantas pratas",
-    "Contests": "enganar jogador, enganar outro jogador, jogador contra jogador", "Pick a Lock": "porta trancada, abrir porta trancada, arrombar porta, arrombar",
+    "Contests": "enganar jogador, enganar outro jogador, jogador contra jogador", "Suffocating": "sem respirar, respirar, prender a respiração, prender o fôlego, afogar, afogando",
+    "Finesse": "arma de acuidade, armas de acuidade", "Improvised Weapons": "improvisar uma arma, arma improvisada",
+    "Wild Shape": "em que animal posso virar, virar animal, virar lobo, transformar em animal",
+    "Dash": "correr", "School of Necromancy": "recupero vida quando mato com magia, colheita sinistra, o que o necromante ganha",
+    "Druid Spellcasting": "quantas magias o druida prepara, magias do druida", "Magic Missile": "mizeis mágicos, misseis",
+    "Wizard Spellcasting": "quantas magias o mago prepara, detectar magia como ritual sem preparar, mago ritual, ritual do mago",
+    "Opportunity Attack": "inimigo fugiu, monstro fugiu, sair do alcance, fugir do combate",
+    "Interacting with Objects": "quebrar objeto, quebrar porta", "Drop an Item": "largar arma",
+    "Pick a Lock": "porta trancada, abrir porta trancada, arrombar porta, arrombar",
     "Stealth": "furtivo, stealth", "Ability Score Improvement": "aumento de atributo, asi", "Armor Table": "ca, classe de armadura, quanto de ca",
     "Égide": "escudo arcano, magia escudo", "Ataque Extra do Bárbaro": "ataque extra", "Tough": "robusto", "Fireball": "fire ball",
     "Silvered Weapons": "armas de prata, arma de prata", "Temporary Hit Points": "pv temporários", "Help": "ajuda", "Flying Movement": "voar",
@@ -78,7 +86,8 @@ VAZIAS = set("""a o as os um uma uns umas de do da dos das em no na nos nas por 
 seu sua como qual quais quando quanto quanta quantos quantas onde quem porque isso esse essa este esta alguem algum alguma outro outra player jogador
 personagem funciona funcionam acontece acontecem posso pode podem preciso precisa devo deve quero quer consigo tenho tem ter estou estar esta fico fica sou ser e
 faz fazer faco faco rola rolar rolo rodo roda usa usar uso custa custam vale valem dura duram serve tempo vez vezes dia diferenca entre regra regras magia magias
-nivel contra depois dano sobre explica explicar ajuda-me mesmo ao aos ate""".split())
+nivel contra depois dano sobre explica explicar ajuda-me mesmo ao aos ate meus minhas seus suas nosso nossa dele dela deles delas aqui ali la ai isto aquilo cara coisa so ja nao sim tipo
+to ta tava tou vou vai vamos ir q pq vc vcs tb tbm n pf pfv blz mano galera eh oq oque dai entao assim agora ainda tudo todo toda""".split())
 
 # assuntos da campanha: a busca nem tenta adivinhar
 FRASES_CAMPANHA = ("casa da morte", "death house", "maldicao de", "curse of")

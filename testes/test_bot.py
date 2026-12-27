@@ -267,3 +267,19 @@ def test_busca_rapida_para_cada_letra():
     for i in range(1, len(frase)):
         asyncio.run(bot.completar_regra(interacao(), frase[:i]))
     assert (time.perf_counter() - inicio) / len(frase) < 0.1
+
+
+def perguntas():
+    linhas = (Path(__file__).parent / "perguntas.txt").read_text("utf-8").splitlines()
+    return [linha.split(" = ") for linha in linhas if " = " in linha and linha[0] != "#"]
+
+
+@pytest.mark.parametrize("pergunta, certas", perguntas())
+def test_perguntas_reais_da_mesa(pergunta, certas):
+    achado = bot.regras.entradas[bot.regras.buscar(pergunta, 1)[0]]["nome"].lower()
+    assert any(c.lower() in achado for c in certas.split("|")), achado
+
+
+@pytest.mark.parametrize("pergunta", ["strahd é imune a que", "quem é ireena", "mapa do castelo", "casa da morte", "asdfghjkl"])
+def test_campanha_e_lixo_nao_acham_nada(pergunta):
+    assert bot.regras.buscar(pergunta) == []
