@@ -474,15 +474,17 @@ async def buscar_pelo_link(it: discord.Interaction, chave: str, url: str) -> tup
         raise ErroDeFicha(f"Esse link é da ficha de **{nova.nome[:80]}**, e aqui o personagem é **{antes.nome}**. "
                           "Se o nome mudou no Ice5e, avise o Mestre.")
     ensaiar(nova)
-    texto = novidades(antes, nova)
-    if nova.exportada >= antes.exportada:  # duas buscas juntas podem chegar fora de ordem
-        if nova.c != antes.c:
-            arquivo.salvar(nova)
-            anotar_troca(nova, "Buscada pelo link de dados", it)
-        else:
-            arquivo.fichas[chave] = nova  # igual, mas com a data de agora; não enche o disco de versões repetidas
+    if not nova.exportada:
+        raise ErroDeFicha("O Ice5e mandou a ficha sem data. Continuo com a anterior.")
+    if nova.exportada < antes.exportada:  # duas buscas juntas podem chegar fora de ordem
+        return "Já tenho uma versão mais nova que essa.", painel_analise(antes)
+    if nova.c != antes.c:
+        arquivo.salvar(nova)
+        anotar_troca(nova, "Buscada pelo link de dados", it)
+    else:
+        arquivo.fichas[chave] = nova  # igual, mas com a data de agora; não enche o disco de versões repetidas
     pedidos.fechar(chave)
-    return texto, painel_analise(arquivo.fichas[chave])
+    return novidades(antes, nova), painel_analise(nova)
 
 
 async def cadastrar_link(it: discord.Interaction, f: Ficha, endereco: str) -> None:

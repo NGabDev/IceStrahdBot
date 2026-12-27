@@ -130,8 +130,39 @@ def test_personagem_renomeado_no_ice5e_nao_cria_ficha_nova(mesa, site):
 def test_resposta_atrasada_nao_passa_por_cima_da_mais_nova(mesa, site):
     rodar(bot.ficha_link, interacao(), BOM)
     site["resposta"] = nova(ouro=1, quando="2098-01-01T00:00:00.000Z")
-    rodar(bot.ficha_atualizar, interacao())
-    assert mesa.fichas["ana"].moedas.get("po") != 1
+    texto, _ = rodar(bot.ficha_atualizar, interacao())
+    assert mesa.fichas["ana"].moedas.get("po") != 1 and "mais nova" in texto and "Moedas" not in texto
+
+
+def test_resposta_sem_data_e_recusada(mesa, site):
+    rodar(bot.ficha_link, interacao(), BOM)
+    antes, site["resposta"] = mesa.fichas["ana"], nova(ouro=1, quando=None)
+    with pytest.raises(ErroDeFicha):
+        rodar(bot.ficha_atualizar, interacao())
+    assert mesa.fichas["ana"] is antes
+
+
+@pytest.mark.parametrize("campo, valor", [("combat.weapons", 5), ("traits", [None]), ("skills.stealth", "x"), ("equipment.items", True),
+                                          ("details.species", {}), ("details.classes", 3.5), ("equipment.currency", "x")])
+def test_ficha_que_quebraria_o_bot_e_recusada_e_a_antiga_fica(mesa, site, campo, valor):
+    rodar(bot.ficha_link, interacao(), BOM)
+    antes, ruim = mesa.fichas["ana"], nova()
+    *meio, fim = campo.split(".")
+    alvo = ruim.c
+    for k in meio:
+        alvo = alvo[k]
+    alvo[fim] = valor
+    site["resposta"] = ruim
+    with pytest.raises(ErroDeFicha):
+        rodar(bot.ficha_atualizar, interacao())
+    assert mesa.fichas["ana"] is antes
+
+
+def test_toda_versao_diferente_fica_guardada(mesa, site):
+    for dia, ouro in ((1, 1), (2, 2), (3, 2)):  # a terceira é igual à segunda
+        site["resposta"] = nova(ouro=ouro, quando=f"2099-01-0{dia}T00:00:00.000Z")
+        rodar(bot.ficha_link, interacao(), BOM)
+    assert [p.name[:8] for p in sorted((mesa.pasta / "versoes" / "ana").glob("2099*"))] == ["20990101", "20990102"]
 
 
 def test_sem_link_continua_pedindo_ao_mestre_e_ensina_o_link(mesa, site):
