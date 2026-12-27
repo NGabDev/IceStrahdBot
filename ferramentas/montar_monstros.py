@@ -202,7 +202,19 @@ def habilidade(a: dict, nome: str) -> str:
         uso = re.sub(r"Recharge (\d)-(\d)", r"recarga \1-\2", re.sub(r"Recharge 6", "recarga 6", uso))
         uso = re.sub(r"(\d+)/Day", r"\1 por dia", uso).replace("Costs 2 Actions", "custa 2 ações").replace("Costs 3 Actions", "custa 3 ações")
         uso = re.sub(r"Recharges? after a Short or Long Rest", "recarrega após descanso curto ou longo", uso)
+        for a_en, a_pt in (("1/Turn", "1 por turno"), ("Hag Form Only", "só em forma de bruxa"), ("Bite in Beast Form", "mordida em forma de fera"),
+                           ("Boar or Hybrid Form Only", "só em forma de javali ou híbrida"), ("Object Form Only", "só em forma de objeto"),
+                           ("Oni Form Only", "só em forma de oni"), ("Fiend Form Only", "só em forma de corruptor")):
+            uso = uso.replace(a_en, a_pt)
         titulo += f" ({uso})"
+    if u := a.get("usage"):
+        if u["type"] == "recharge on roll":
+            limite = "recarga 6" if u["min_value"] == 6 else f"recarga {u['min_value']}-6"
+        elif u["type"] == "per day":
+            limite = f"{u['times']} por dia"
+        else:
+            limite = "recarrega após descanso curto ou longo"
+        titulo += f" ({limite})"
     texto = re.sub(r"\s+", " ", a.get("desc") or "").strip()  # uma linha só, para a marca 🇬🇧 valer para o texto todo
     pt = traduzir(texto, nome) or ataque(texto, nome)
     if pt is None:

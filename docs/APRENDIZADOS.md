@@ -26,6 +26,7 @@ Cada item diz o que aconteceu, por quê, e o que impede de voltar. Acrescente os
 ## Monstros
 
 - **Número certo sem a condição é informação errada.** "3 de dano se o enxame tiver metade dos PV" virou só "ou 3". Todos os números batiam, e o teste passava. *Hoje:* o dano só é separado do resto no fim da frase. *Guarda:* `test_trechos_traduzidos`.
+- **O dado pode estar num campo que ninguém olhou.** "Recarga 5-6" e "3 por dia" vêm fora do texto, e 117 habilidades apareciam sem limite de uso. Antes de converter uma fonte, liste todos os campos dela. *Guarda:* `test_limite_de_uso_aparece`.
 - **Leia amostras difíceis, não só o resultado do teste.** Esse erro só apareceu lendo a ficha do enxame.
 
 ## Quedas e arquivos

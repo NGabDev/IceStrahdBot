@@ -101,3 +101,31 @@ def test_o_basico_do_combate_esta_em_portugues():
     ("Brown Bear", "Faz dois ataques: um de mordida e um de garras")])
 def test_trechos_traduzidos(nome, trecho):
     assert trecho in next(m["texto"] for m in bot.monstros.todos if m["en"] == nome)
+
+
+@com_srd
+def test_titulos_das_caracteristicas_em_portugues():
+    iguais_nas_duas_linguas = {"Glaive"}
+    textos, ficaram = {m["en"]: m["texto"] for m in bot.monstros.todos}, set()
+    for r in json.loads(REF.read_text("utf-8")):
+        titulos = re.findall(r"^- \*\*(.*?)(?: \((.*)\))?:\*\*", textos[r["name"]], re.M)
+        nomes = {re.sub(r" \(.*", "", a["name"]) for k in ("special_abilities", "actions", "reactions", "legendary_actions") for a in r.get(k) or []}
+        ficaram |= {t for t, _ in titulos if t in nomes} | {u for _, u in titulos if re.search(r"\b(Form|Only|Turn|Costs|Recharge)\b", u)}
+    assert ficaram - iguais_nas_duas_linguas == set()
+
+
+@com_srd
+def test_limite_de_uso_aparece():
+    """'Recarga 5-6' e '3 por dia' vêm num campo separado da referência; sem eles o sopro pareceria livre todo turno."""
+    textos, sem = {m["en"]: m["texto"] for m in bot.monstros.todos}, []
+    for r in json.loads(REF.read_text("utf-8")):
+        usos = [a["usage"] for k in ("special_abilities", "actions", "reactions", "legendary_actions") for a in r.get(k) or [] if a.get("usage")]
+        t = textos[r["name"]]
+        recarga = [u for u in usos if u["type"] == "recharge on roll"]
+        por_dia = [u for u in usos if u["type"] == "per day"]
+        descanso = [u for u in usos if u["type"] == "recharge after rest"]
+        if (len(re.findall(r"^- \*\*.*\(recarga \d(?:-6)?\):", t, re.M)) != len(recarga) or len(re.findall(r"^- \*\*.*\(\d+ por dia\):", t, re.M)) != len(por_dia)
+                or len(re.findall(r"^- \*\*.*\(recarrega após descanso", t, re.M)) != len(descanso)):
+            sem.append(r["name"])
+    assert sem == []
+    assert "Sopro de Fogo (recarga 5-6)" in textos["Adult Red Dragon"] and "Resistência Lendária (3 por dia)" in textos["Adult Red Dragon"]
