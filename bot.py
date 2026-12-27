@@ -557,8 +557,13 @@ async def mestre_vincular(it: discord.Interaction, jogador: discord.Member, pers
 async def mestre_enviar(it: discord.Interaction, arquivo_json: discord.Attachment):
     await it.response.defer(ephemeral=True)
     f = await ler_anexo(arquivo_json)
+    antes = arquivo.buscar(f.nome)
     existia = arquivo.salvar(f)
-    await it.followup.send(f"Ficha de **{f.nome}** {'atualizada' if existia else 'guardada'}.",
+    texto = f"Ficha de **{f.nome}** {'atualizada' if existia else 'guardada'}."
+    if antes and f.exportada < antes.exportada:
+        texto += (f"\n⚠️ Este arquivo é **mais antigo** ({hora(f.exportada)}) que a ficha que eu tinha ({hora(antes.exportada)}). "
+                  "Se foi sem querer, exporte de novo do Ice5e e envie.")
+    await it.followup.send(texto,
                            embed=painel_analise(f), ephemeral=True)
     pedidos.fechar(normalizar(f.nome))
     anotar_troca(f, "Arquivo enviado pelo Mestre", it)

@@ -496,3 +496,14 @@ def test_analise_atributo_de_conjuracao_e_arma_pela_classe():
     k["name"] = "Classe Caseira"  # não inventa regra para classe que não conhece
     d["character"]["magic"]["spellcastingAbility"] = "strength"
     assert not any("conjuração" in t for t in bot.analisar(Ficha(d))[0])
+
+
+@pytest.mark.parametrize("quando, avisa", [("2026-12-01T00:00:00.000Z", True), ("2026-12-20T00:00:00.000Z", False), ("2026-12-26T00:00:00.000Z", False)])
+def test_mestre_e_avisado_ao_enviar_ficha_antiga(mesa, tmp_path, monkeypatch, quando, avisa):
+    monkeypatch.setattr(bot, "historico", bot.Historico(tmp_path / "h.jsonl"))
+    monkeypatch.setattr(bot, "pedidos", bot.Pedidos(tmp_path / "p.json"))
+    mesa.salvar(Ficha({**dados_ficha("Ana"), "exportedAt": "2026-12-20T00:00:00.000Z"}))
+    bruto = json.dumps({**dados_ficha("Ana"), "exportedAt": quando}).encode()
+    it = interacao(9, mestre=True)
+    asyncio.run(bot.mestre_enviar.callback(it, SimpleNamespace(size=len(bruto), read=AsyncMock(return_value=bruto))))
+    assert ("mais antigo" in it.followup.send.call_args.args[0]) is avisa
