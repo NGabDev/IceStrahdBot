@@ -3,6 +3,7 @@ import logging
 import os
 import random
 import re
+import socket
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -649,11 +650,23 @@ def registrar(tree: app_commands.CommandTree) -> None:
         tree.add_command(c)
 
 
+def travar(porta: int = 47115) -> socket.socket:
+    """Duas cópias ligadas responderiam em dobro. A porta fica presa enquanto o bot viver, e se solta sozinha se ele cair."""
+    s = socket.socket()
+    try:
+        s.bind(("127.0.0.1", porta))
+    except OSError:
+        s.close()
+        sys.exit("O bot já está ligado neste computador. Desligue a outra cópia antes.")
+    return s
+
+
 def main() -> None:
     load_dotenv(RAIZ / ".env", encoding="utf-8-sig")
     token, guild = os.getenv("DISCORD_TOKEN", "").strip(), os.getenv("GUILD_ID", "").strip()
     if not token or not guild.isdecimal():
         sys.exit("Preencha DISCORD_TOKEN e GUILD_ID (só números) no arquivo .env, salve e rode de novo.")
+    trava = travar()  # noqa: F841 (guardada para não soltar a porta)
     for problema in arquivo.problemas:
         print("Ficha ignorada:", problema)
     for assunto in ASSUNTOS_COMUNS:

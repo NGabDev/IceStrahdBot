@@ -384,6 +384,14 @@ def test_mestre_ve_ficha_sem_trocar_vinculo(mesa):
     assert it.response.send_message.call_args.kwargs["ephemeral"] and mesa.vinculos == antes
 
 
+def test_segunda_copia_do_bot_nao_liga():
+    primeira = bot.travar(47116)
+    with pytest.raises(SystemExit, match="já está ligado"):
+        bot.travar(47116)
+    primeira.close()
+    bot.travar(47116).close()
+
+
 def test_interacao_expirada_nao_vira_erro_novo():
     it = interacao()
     it.command, it.response.is_done = None, lambda: False
