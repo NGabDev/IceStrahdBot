@@ -204,3 +204,16 @@ def test_vinculos_estragados_voltam_da_copia(tmp_path, estrago):
     p = Pedidos(a.arq)
     p.abrir("ana", "2026-12-27T00:00:00")
     assert Pedidos(a.arq).abertos == {"ana": "2026-12-27T00:00:00"}
+
+
+def test_varias_fichas_juntas_com_copias_e_lixo(downloads):
+    bot.arquivo.salvar(Ficha(ficha("Bia", quando=VELHA)))
+    for nome in ("Ana", "Bia"):
+        por(downloads, ficha(nome, pv=5), f"{nome}.json")
+        por(downloads, ficha(nome, pv=5), f"{nome} (1).json")
+    por(downloads, "[1, 2]", "lista.json")
+    por(downloads, "", "vazio.json")
+    por(downloads, ficha("Desconhecida"), "outra.json")
+    bot.receber_fichas()
+    assert [bot.arquivo.fichas[k].combate["hitPoints"]["current"] for k in ("ana", "bia")] == [5, 5]
+    assert {p.name for p in downloads.iterdir()} == {"lista.json", "vazio.json", "outra.json"}
