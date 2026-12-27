@@ -42,7 +42,7 @@
 | Números dos 334 monstros iguais aos do SRD 5.1 | ✅ | `test_monstros.py` |
 | Achar por português, inglês, erro de digitação, ND e tipo | ✅ | `test_monstros.py` |
 | Jogador não vê monstro, nem pela lista nem pela `/regra` | ✅ | `test_monstros.py` |
-| Textos em português | 🟡 | 224 trechos ainda em inglês, marcados com 🇬🇧 |
+| Textos em português | ✅ | `test_nenhuma_ficha_tem_trecho_em_ingles`; a tradução é própria e só os números são conferidos por código |
 
 ## Bot e PC
 

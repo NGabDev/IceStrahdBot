@@ -129,3 +129,43 @@ def test_limite_de_uso_aparece():
             sem.append(r["name"])
     assert sem == []
     assert "Sopro de Fogo (recarga 5-6)" in textos["Adult Red Dragon"] and "Resistência Lendária (3 por dia)" in textos["Adult Red Dragon"]
+
+
+def test_numero_de_distancia_nao_troca_de_lugar():
+    """Os números entram na ordem do inglês: se a frase traduzida inverter a ordem, a CD vira distância."""
+    trocados = []
+    for linha in (Path(bot.__file__).parent / "banco/monstros/moldes.txt").read_text("utf-8").splitlines():
+        if " => " not in linha:
+            continue
+        en, pt = linha.split(" => ", 1)
+        a = [bool(re.match(r"[ -](?:ft|feet|foot)\b", en[m.end():])) for m in re.finditer("#", en)]
+        b = [m[0] == "{pes}" for m in re.finditer(r"\{pes\}|#", pt)]
+        if len(a) != len(b) or any(d and not e for e, d in zip(a, b)):
+            trocados.append(en[:90])
+        cd_en, cd_pt = ([i for i, m in enumerate(re.finditer(r"\{pes\}|#", t)) if t[:m.start()].endswith(s)] for t, s in ((en, ("DC ", "DC of ")), (pt, "CD ")))
+        if cd_en != cd_pt:
+            trocados.append("CD: " + en[:90])
+    assert trocados == []
+
+
+@com_srd
+def test_magias_dos_monstros_em_portugues_e_completas():
+    textos, erros = {m["en"]: m["texto"] for m in bot.monstros.todos}, []
+    for r in json.loads(REF.read_text("utf-8")):
+        for a in r.get("special_abilities") or []:
+            if s := a.get("spellcasting"):
+                linha = next((l for l in textos[r["name"]].splitlines() if l.startswith(("- **Conjuração", "- **Magia Inata"))), "")
+                if "🇬🇧" in linha or not linha:
+                    erros.append((r["name"], "inglês"))
+                elif len(re.findall(r"\*([^*]+)\*", re.sub(r"\*\*[^*]+\*\*", "", linha))) < len({x["name"] for x in s["spells"]}):
+                    erros.append((r["name"], "faltou magia"))
+                elif s.get("dc") and f"DC {s['dc']}" in a["desc"] and f"CD {s['dc']}" not in linha:
+                    erros.append((r["name"], "CD"))
+                elif any(f"{q} espaço" not in linha for q in (s.get("slots") or {}).values() if q):
+                    erros.append((r["name"], "espaços"))
+    assert erros == []
+
+
+@com_srd
+def test_nenhuma_ficha_tem_trecho_em_ingles():
+    assert [m["nome"] for m in bot.monstros.todos if "🇬🇧" in m["texto"]] == []

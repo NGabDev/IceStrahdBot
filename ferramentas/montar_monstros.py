@@ -116,6 +116,70 @@ def traduzir(texto: str, nome: str) -> str | None:
     return re.sub(r"\{pes\}|#", lambda m: pes(next(n)) if m[0] == "{pes}" else next(n), pt)
 
 
+def nomes_de_magia() -> dict[str, str]:
+    """'cure wounds' -> 'curar ferimentos', pelos nomes que a /regra já usa (o banco vale mais que o SRD)."""
+    nomes = {}
+    for arquivo in ("regras_srd.json", "regras_banco.json"):
+        if (caminho := RAIZ / "dados" / arquivo).exists():
+            dados = json.loads(caminho.read_text("utf-8"))
+            for r in dados if isinstance(dados, list) else next(v for v in dados.values() if isinstance(v, list)):
+                if r.get("tipo") == "Magia" and (m := re.fullmatch(r"(.+?) \((.+)\)", r["nome"])):
+                    nomes[m[2].lower()] = m[1].lower()
+    return nomes
+
+
+MAGIAS = {"teleport": "teletransporte", "acid arrow": "flecha ácida", **nomes_de_magia()}
+ATRIBUTOS = {"Intelligence": "Inteligência", "Wisdom": "Sabedoria", "Charisma": "Carisma"}
+CONJURADORES = {"cleric": "clérigo", "wizard": "mago", "druid": "druida"}
+OBSERVACOES = {"self only": "só em si", "any humanoid form": "qualquer forma humanoide", "air elemental only": "só elemental do ar", "fire elemental only": "só elemental do fogo",
+               "can create wine instead of water": "pode criar vinho em vez de água"}
+
+
+def conjuracao(texto: str) -> str | None:
+    """Lista de magias de quem conjura. Qualquer pedaço desconhecido devolve None, e o texto fica marcado em inglês."""
+    def magias(lista: str) -> str | None:
+        saida = []
+        for parte in lista.strip().rstrip(".").split(", "):
+            m = re.fullmatch(r"([^(*]+?)(?: \(([^)]+)\))?(\*?)", parte.strip())
+            if not m or m[1] not in MAGIAS or (m[2] and m[2] not in OBSERVACOES):
+                return None
+            saida.append(f"*{MAGIAS[m[1]]}*" + (f" ({OBSERVACOES[m[2]]})" if m[2] else "") + ("†" if m[3] else ""))
+        return ", ".join(saida)
+    texto = re.sub(r"’", "'", texto)
+    atributo = re.search(r"spell ?casting ability is (\w+)(?: \(spell save DC (\d+)(?:, \+(\d+) to hit with spell attacks)?\))?", texto)
+    marca = r"(At will|\d+/day(?: each)?|(?:- )?Cantrips \(at will\)|(?:- )?\d+(?:st|nd|rd|th) level \(\d+ slots?\)): "
+    pedacos = re.split(marca, texto)
+    if not atributo or len(pedacos) < 3:
+        return None
+    inicio, frases = pedacos[0], []
+    if m := re.search(r"is an? (\d+)\w\w-level spellcaster", inicio):
+        classe = re.search(r"following (\w+) spells prepared", inicio)
+        frases.append(f"Conjura como {CONJURADORES[classe[1]]} de {m[1]}º nível.")
+    frases.append(f"Atributo: {ATRIBUTOS[atributo[1]]}" + (f" (CD {atributo[2]}" + (f", +{atributo[3]} para acertar" if atributo[3] else "") + ")" if atributo[2] else "") + ".")
+    if "no material components" in inicio:
+        frases.append("Sem componentes materiais.")
+    elif "only verbal components" in inicio:
+        frases.append("Só componentes verbais.")
+    elif "no components" in inicio:
+        frases.append("Sem componentes.")
+    if m := re.search(r"can cast ([\w ]+) and ([\w ]+) at will", inicio):
+        frases.append(f"**À vontade:** {magias(m[1] + ', ' + m[2])}.")
+    nota = ""
+    if m := re.search(r" ?\* The \w+ casts these spells on itself before combat\.", pedacos[-1]):
+        pedacos[-1], nota = pedacos[-1][:m.start()], " († conjura em si antes do combate.)"
+    for rotulo, itens in zip(pedacos[1::2], pedacos[2::2]):
+        if (lista := magias(itens)) is None:
+            return None
+        if m := re.match(r"(\d+)/day( each)?", rotulo):
+            rotulo = f"{m[1]} por dia" + (" cada" if m[2] else "")
+        elif m := re.search(r"(\d+)\w\w level \((\d+)", rotulo):
+            rotulo = f"{m[1]}º nível ({m[2]} espaço{'s' if m[2] != '1' else ''})"
+        else:
+            rotulo = "Truques" if "Cantrips" in rotulo else "À vontade"
+        frases.append(f"**{rotulo}:** {lista}.")
+    return " ".join(frases) + nota
+
+
 def idiomas(texto: str) -> str:
     if texto:
         texto = re.sub(r"telepathy (\d+) ft\.?", lambda m: f"telepatia {pes(m[1])}", texto)
@@ -170,14 +234,14 @@ def ataque(texto: str, nome: str) -> str | None:
     alvo = re.sub(r"^(?: \(\+(\d+) to hit with shillelagh\))?, ", lambda x: f"(+{x[1]} com *shillelagh*), " if x[1] else "", m[3])
     for a, b in ((r"reach (\d+) ft\.?", lambda x: f"alcance {pes(x[1])}"),
                  (r"range (\d+)/(\d+) ft\.?", lambda x: f"distância {x[1]}/{x[2]} pés ({metros(x[1])}/{metros(x[2])} m)"),
-                 (r"range (\d+) ft\.?", lambda x: f"distância {pes(x[1])}"), (r"\bor\b", lambda x: "ou"),
+                 (r"range (\d+) ft\.?", lambda x: f"distância {pes(x[1])}"),
                  (r"one (\w+) or smaller creature$", lambda x: f"uma criatura de tamanho {TAMANHOS.get(x[1], x[1])} ou menor"),
                  (r"one creature in the swarm's space$", lambda x: "uma criatura no espaço do enxame"),
                  (r"one target in the swarm's space$", lambda x: "um alvo no espaço do enxame"), (r"one prone creature$", lambda x: "uma criatura caída"),
                  (r"one willing creature, or a creature that is grappled by the \w+, incapacitated, or restrained$",
                   lambda x: "uma criatura que aceite, ou que esteja agarrada por esta, incapacitada ou impedida"),
                  (r"one target not grappled by the \w+$", lambda x: "um alvo que esta criatura não esteja agarrando"),
-                 (r"one target$", lambda x: "um alvo"), (r"one creature$", lambda x: "uma criatura")):
+                 (r"one target$", lambda x: "um alvo"), (r"one creature$", lambda x: "uma criatura"), (r"\bor\b", lambda x: "ou")):
         alvo = re.sub(a, b, alvo)
     if re.search(r"\b(one|the|target|creature|reach|range)\b", alvo):
         return None
@@ -216,7 +280,7 @@ def habilidade(a: dict, nome: str) -> str:
             limite = "recarrega após descanso curto ou longo"
         titulo += f" ({limite})"
     texto = re.sub(r"\s+", " ", a.get("desc") or "").strip()  # uma linha só, para a marca 🇬🇧 valer para o texto todo
-    pt = traduzir(texto, nome) or ataque(texto, nome)
+    pt = traduzir(texto, nome) or (conjuracao(texto) if a.get("spellcasting") else None) or ataque(texto, nome)
     if pt is None:
         faltam[texto] += 1
         pt = f"🇬🇧 {texto}"
