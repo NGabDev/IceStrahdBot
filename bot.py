@@ -520,8 +520,16 @@ grupo_mestre = GrupoMestre(name="mestre", description="Só para o Mestre",
 @grupo_mestre.command(name="vincular", description="Liga um jogador ao personagem dele")
 @app_commands.autocomplete(personagem=completar_personagem)
 async def mestre_vincular(it: discord.Interaction, jogador: discord.Member, personagem: str):
+    antes = next((u for u, k in arquivo.vinculos.items() if k == normalizar(personagem)), None)
+    outra = arquivo.do_jogador(jogador.id)
     f = arquivo.vincular(jogador.id, personagem)
-    await it.response.send_message(f"{jogador.mention} agora joga com **{f.nome}**.", ephemeral=True)
+    texto = f"{jogador.mention} agora joga com **{f.nome}**."
+    if antes and antes != str(jogador.id):
+        texto += (f"\n⚠️ Antes era <@{antes}>, que ficou **sem ficha**. Se foi sem querer, use `/mestre vincular` de novo com "
+                  "essa pessoa. Para só olhar uma ficha, use `/mestre ver`.")
+    if outra and outra is not f:
+        texto += f"\n⚠️ **{outra.nome}** ficou sem jogador."
+    await it.response.send_message(texto, ephemeral=True)
     anotar(it, "mestre", f"Vínculo: {f.nome}", f"{getattr(jogador, 'display_name', jogador.id)} joga com {f.nome}.", f)
 
 
@@ -542,6 +550,15 @@ async def mestre_fichas(it: discord.Interaction):
     linhas = [f"• **{f.nome}** ({resumo(f)}): " + (f"<@{dono[k]}>" if k in dono else "sem jogador")
               for k, f in arquivo.fichas.items()]
     await it.response.send_message(embed=painel("Fichas da mesa", "\n".join(linhas) or "Nenhuma ficha."), ephemeral=True)
+
+
+@grupo_mestre.command(name="ver", description="Mostra a ficha de um personagem, sem mudar quem joga com ele")
+@app_commands.autocomplete(personagem=completar_personagem)
+async def mestre_ver(it: discord.Interaction, personagem: str):
+    f = arquivo.buscar(personagem)
+    if not f:
+        raise ErroDeFicha("Não tenho ficha com esse nome.")
+    await responder(it, "consulta", painel_ficha(f), True, f)
 
 
 @grupo_mestre.command(name="analisar", description="Confere a ficha de um personagem")

@@ -362,3 +362,23 @@ def test_toda_pagina_e_achada_pelo_proprio_nome():
         if nome not in achados:
             perdidas.append(e["nome"])
     assert perdidas == []
+
+
+def test_vincular_avisa_quem_ficou_sem_ficha(mesa):
+    def ligar(quem, ficha):
+        it = interacao(9, mestre=True)
+        asyncio.run(bot.mestre_vincular.callback(it, SimpleNamespace(id=quem, mention=f"<@{quem}>", display_name="x"), ficha))
+        return it.response.send_message.call_args.args[0]
+
+    assert "⚠️" not in ligar(1, "Ana")  # repetir o mesmo vínculo não tira nada de ninguém
+    assert "⚠️" not in ligar(2, "Bia")
+    texto = ligar(2, "Ana")
+    assert "Antes era <@1>" in texto and "**Bia** ficou sem jogador" in texto
+
+
+def test_mestre_ve_ficha_sem_trocar_vinculo(mesa):
+    antes = dict(mesa.vinculos)
+    it = interacao(9, mestre=True)
+    asyncio.run(bot.mestre_ver.callback(it, "bia"))
+    assert "Bia" in it.response.send_message.call_args.kwargs["embed"].title
+    assert it.response.send_message.call_args.kwargs["ephemeral"] and mesa.vinculos == antes
