@@ -18,6 +18,8 @@ Cada item diz o que aconteceu, por quê, e o que impede de voltar. Acrescente os
 - **Separe "corrigir" de "confirmar".** Atributo acima de 20 pode vir de item mágico. Alarme falso faz as pessoas ignorarem os avisos.
 - **Ajuste manual vence o cálculo.** PV máximo fixado à mão não sobe com o nível; o bot tem de avisar.
 - **Cada ficha escolhe se as moedas pesam.** O bot ignorava isso. *Guarda:* `test_peso_das_moedas_segue_a_ficha`.
+- **O link de dados não traz a história do personagem.** A análise diria "história sem preencher" por engano. *Hoje:* ela não cobra a história quando a ficha veio pelo link.
+- **Ficha igual também precisa da data nova.** Sem isso, uma resposta atrasada passava por cima da mais recente. *Guarda:* `test_resposta_atrasada_nao_passa_por_cima_da_mais_nova`.
 - **O formato do Ice5e pode mudar sem aviso.** Fichas estragadas quebravam comandos. *Hoje:* a ficha nova é ensaiada em tudo antes de valer; se falhar, a anterior continua. *Guarda:* `testes/extras/estrago.py`.
 - **Ficha antiga pode chegar depois da nova.** Por Downloads, a nova continua valendo. Por `/mestre enviar`, a troca acontece, mas com aviso. *Guarda:* `test_mestre_e_avisado_ao_enviar_ficha_antiga`.
 
