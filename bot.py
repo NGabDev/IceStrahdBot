@@ -45,21 +45,26 @@ class Arvore(app_commands.CommandTree):
         return it.guild_id == self.client.guild_id_da_mesa
 
     async def on_error(self, it: discord.Interaction, erro: app_commands.AppCommandError) -> None:
-        original = getattr(erro, "original", erro)
-        if isinstance(original, (ErroDeFicha, ErroDeDado)):
-            texto = str(original)
-        elif isinstance(erro, app_commands.MissingPermissions):
-            texto = "Só o Mestre pode usar esse comando."
-        elif isinstance(erro, app_commands.CheckFailure):
-            texto = "Só funciono no servidor da mesa."
-        else:
-            log.error("Erro em /%s", it.command.qualified_name if it.command else "?", exc_info=original)
-            texto = "Algo deu errado aqui. Avise o Mestre."
-        enviar = it.followup.send if it.response.is_done() else it.response.send_message
-        try:
-            await enviar(texto, ephemeral=True)
-        except discord.HTTPException:  # o Discord já desistiu desta interação (passou de 3 segundos ou caiu a rede)
-            log.warning("Não consegui responder /%s", it.command.qualified_name if it.command else "?")
+        await explicar_erro(it, erro)
+
+
+async def explicar_erro(it: discord.Interaction, erro: Exception) -> None:
+    original = getattr(erro, "original", erro)
+    comando = it.command.qualified_name if getattr(it, "command", None) else "painel"
+    if isinstance(original, (ErroDeFicha, ErroDeDado)):
+        texto = str(original)
+    elif isinstance(erro, app_commands.MissingPermissions):
+        texto = "Só o Mestre pode usar esse comando."
+    elif isinstance(erro, app_commands.CheckFailure):
+        texto = "Só funciono no servidor da mesa."
+    else:
+        log.error("Erro em /%s", comando, exc_info=original)
+        texto = "Algo deu errado aqui. Avise o Mestre."
+    enviar = it.followup.send if it.response.is_done() else it.response.send_message
+    try:
+        await enviar(texto, ephemeral=True)
+    except discord.HTTPException:  # o Discord já desistiu desta interação (passou de 3 segundos ou caiu a rede)
+        log.warning("Não consegui responder /%s", comando)
 
 
 class Bot(discord.Client):
@@ -291,6 +296,23 @@ def iniciativa_de(ficha: Ficha, vantagem: int = 0):
     return rolar_d20(ficha.iniciativa, somar_vantagem(vantagem, *s.desvantagens), ficha.sortudo), notas_da(s, vantagem)
 
 
+def rolar_iniciativa(ficha: Ficha, vantagem: int = 0):
+    r, nota = iniciativa_de(ficha, vantagem)
+    return r, r.detalhe + (" · " + nota.replace("\n-# ", " · ") if nota else "")
+
+
+def painel_da_ordem(ordem: list[tuple[int, bool, str, str]]) -> discord.Embed:
+    """ordem: (total, é jogador, nome, detalhe). A mesa inteira vê: nada de bônus nem de onde veio o monstro."""
+    ordem = sorted(ordem, key=lambda o: -o[0])
+    linhas = [f"{i}º **{nome}: {total}**" + (f" · {detalhe}" if detalhe else "") for i, (total, _, nome, detalhe) in enumerate(ordem, 1)]
+    for total, n in Counter(o[0] for o in ordem).items():
+        if n > 1:
+            iguais = [o for o in ordem if o[0] == total]
+            nomes = ", ".join(o[2] for o in iguais[:-1]) + " e " + iguais[-1][2]
+            linhas.append(f"⚖️ Empate em {total}: {nomes}. " + ("Vocês decidem entre si." if all(o[1] for o in iguais) else "Aqui, o Mestre decide."))
+    return painel("⚔️ Ordem de iniciativa", "\n".join(linhas))
+
+
 def ler_inimigos(texto: str) -> list[tuple[str, int, str]]:
     """"3 lobos, Capanga +2, Vulto = vampiro" vira [(nome mostrado, bônus, ficha usada)]. Um dado por grupo de iguais."""
     achados = []
@@ -316,19 +338,9 @@ async def iniciativa_da_mesa(it: discord.Interaction, vantagem: int, inimigos: s
     if not fichas:
         raise ErroDeFicha("Ninguém para rolar: ligue os jogadores com `/mestre vincular` ou confira os ausentes.")
     lista = ler_inimigos(inimigos) if inimigos.strip() else []
-    ordem = []  # (total, é jogador, nome, detalhe)
-    for f in fichas:
-        r, nota = iniciativa_de(f, vantagem)
-        ordem.append((r.total, True, f.nome, r.detalhe + (" · " + nota.replace("\n-# ", " · ") if nota else "")))
+    ordem = [(r.total, True, f.nome, detalhe) for f in fichas for r, detalhe in [rolar_iniciativa(f, vantagem)]]
     ordem += [(rolar_d20(bonus).total, False, nome, "") for nome, bonus, _ in lista]
-    ordem.sort(key=lambda o: -o[0])
-    linhas = [f"{i}º **{nome}: {total}**" + (f" · {detalhe}" if detalhe else "") for i, (total, _, nome, detalhe) in enumerate(ordem, 1)]
-    for total, n in Counter(o[0] for o in ordem).items():
-        if n > 1:
-            iguais = [o for o in ordem if o[0] == total]
-            nomes = ", ".join(o[2] for o in iguais[:-1]) + " e " + iguais[-1][2]
-            linhas.append(f"⚖️ Empate em {total}: {nomes}. " + ("Vocês decidem entre si." if all(o[1] for o in iguais) else "Aqui, o Mestre decide."))
-    await responder(it, "rolagem", painel("⚔️ Ordem de iniciativa", "\n".join(linhas)), False)
+    await responder(it, "rolagem", painel_da_ordem(ordem), False)
     if lista:  # só o Mestre vê de onde veio o bônus
         await it.followup.send("Usei: " + "; ".join(f"**{n}** {com_sinal(b)} ({de})" for n, b, de in lista) + ".", ephemeral=True)
 
