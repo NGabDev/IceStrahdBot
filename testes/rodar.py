@@ -1,6 +1,6 @@
 """Roda a bateria em partes simultâneas. Uso: python testes/rodar.py [--tudo]
 
-Sem opção: todos os testes do pytest (uns 30 segundos).
+Sem opção: todos os testes do pytest (uns 20 segundos).
 --tudo: inclui os de testes/extras, que usam as fichas reais desta pasta sem alterá-las (cerca de 1 minuto e meio).
 Termina com código 1 se qualquer parte falhar ou se algum teste ficar fora das partes.
 """
@@ -14,7 +14,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 TB = "testes/test_bot.py"
-PARTES = [[TB, "-k", "perguntas"], [TB, "-k", "toda_pagina_cabe"], [TB, "-k", "toda_pagina_e_achada"],
+PARTES = [[TB, "-k", "perguntas"], [TB, "-k", "toda_pagina_cabe"], *([TB, "-k", f"toda_pagina_e_achada and parte{i}"] for i in range(4)),
           [TB, "-k", "not perguntas and not toda_pagina_cabe and not toda_pagina_e_achada"], [f"--ignore={TB}", "testes"]]
 EXTRAS = [["caos.py", "1", "5000"], ["caos.py", "2", "5000"], ["contas.py", "1"], ["quedas.py", "1"], ["privacidade.py"],
           *(["estrago.py", str(i), "8"] for i in range(8))]

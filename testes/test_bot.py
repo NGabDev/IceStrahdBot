@@ -354,9 +354,10 @@ def test_toda_pagina_cabe_no_discord():
         assert 0 < len(e.title) <= 256 and 0 < len(e.description) <= 4096 and len(e) <= 6000, e.title
 
 
-def test_toda_pagina_e_achada_pelo_proprio_nome():
+@pytest.mark.parametrize("parte", range(4), ids="parte{}".format)  # em partes, para rodarem ao mesmo tempo
+def test_toda_pagina_e_achada_pelo_proprio_nome(parte):
     perdidas = []
-    for i, e in enumerate(bot.regras.entradas):
+    for e in bot.regras.entradas[parte::4]:
         nome = e["nome"].split(" (")[0]
         achados = [bot.regras.entradas[j]["nome"].split(" (")[0] for j in bot.regras.buscar(nome, 5)]
         if nome not in achados:
@@ -516,3 +517,34 @@ def test_peso_das_moedas_segue_a_ficha(ignora, peso):
     if ignora is not None:
         d["character"]["equipment"]["ignoreCoinWeight"] = ignora
     assert Ficha(d).peso == peso
+
+
+def _com_classes(*classes, conjura=None, magias=()):
+    d = dados_ficha()
+    d["character"]["details"]["classes"] = [
+        {"name": n, "level": nv, "hitDie": dado, "isStartingClass": i == 0, "subclass": "x"} for i, (n, nv, dado) in enumerate(classes)]
+    d["character"]["magic"] = {"spellcastingAbility": conjura, "spells": [{"name": m, "level": 0} for m in magias]}
+    return Ficha(d)
+
+
+@pytest.mark.parametrize("classes, pv", [  # Constituição +2, média fixa da mesa
+    ([("Rogue", 2, "d8")], 17), ([("Rogue", 3, "d8")], 24), ([("Rogue", 5, "d8")], 38),
+    ([("Rogue", 2, "d8"), ("Fighter", 1, "d10")], 25), ([("Fighter", 1, "d10"), ("Rogue", 2, "d8")], 26)])
+def test_pv_esperado_ao_subir_de_nivel_e_com_duas_classes(classes, pv):
+    from icebot.analise import pv_esperado
+    f = _com_classes(*classes)
+    assert pv_esperado(f) == pv and f.nivel == sum(c[1] for c in classes)
+
+
+@pytest.mark.parametrize("nivel, prof", [(1, 2), (4, 2), (5, 3), (8, 3), (9, 4), (13, 5), (17, 6), (20, 6)])
+def test_proficiencia_por_nivel(nivel, prof):
+    f = _com_classes(("Rogue", nivel, "d8"))
+    assert f.proficiencia == prof and f.ataque(f.arma("Rapier"))[0] == 4 + prof
+
+
+@pytest.mark.parametrize("ruim", [b"", b"[1]", b"\x89PNG\r\n", b'{"character": {"details"', b"{}"])
+def test_mestre_enviar_arquivo_ruim_nao_mexe_nas_fichas(mesa, ruim):
+    antes = {k: f.dados for k, f in mesa.fichas.items()}
+    with pytest.raises(ErroDeFicha):
+        asyncio.run(bot.mestre_enviar.callback(interacao(9, mestre=True), SimpleNamespace(size=len(ruim), read=AsyncMock(return_value=ruim))))
+    assert {k: f.dados for k, f in mesa.fichas.items()} == antes

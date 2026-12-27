@@ -19,7 +19,7 @@ Texto de documento, comentário e correção de ortografia não precisam de test
 
 | Quando | Comando | Tempo |
 |---|---|---|
-| A cada commit | `.venv\Scripts\python testes/rodar.py` | uns 30 segundos |
+| A cada commit | `.venv\Scripts\python testes/rodar.py` | uns 20 segundos |
 | Antes de enviar ao GitHub | `.venv\Scripts\python testes/rodar.py --tudo` | 1 minuto e meio |
 | Um teste só | `.venv\Scripts\python -m pytest testes/test_bot.py -k "parte do nome"` | segundos |
 
