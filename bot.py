@@ -6,6 +6,7 @@ import random
 import re
 import socket
 import sys
+from collections import Counter
 from urllib.parse import quote
 from datetime import datetime
 from pathlib import Path
@@ -15,10 +16,10 @@ from discord import app_commands
 from discord.ext import tasks
 from dotenv import load_dotenv
 
-from icebot import traducao
+from icebot import link, traducao
 from icebot.analise import NAO_CONFERIDO, analisar, ca
 from icebot.dados import ErroDeDado, rolar, rolar_d20
-from icebot.fichas import ATRIBUTOS, MAX_BYTES, PERICIAS, Arquivo, ErroDeFicha, Ficha, com_sinal, ler_textos, normalizar
+from icebot.fichas import ATRIBUTOS, MAX_BYTES, PERICIAS, Arquivo, ErroDeFicha, Ficha, com_sinal, inteiro, ler_textos, normalizar
 from icebot.historico import TIPOS, Historico
 from icebot.ice5e import Pedidos, Vigia
 from icebot.monstros import Monstros, partes
@@ -33,6 +34,7 @@ historico = Historico(RAIZ / "dados" / "historico.jsonl")
 pedidos = Pedidos(RAIZ / "dados" / "pedidos.json")
 _links = RAIZ / "dados" / "ice5e.json"  # {chave da ficha: endereço no Ice5e}, só neste PC
 LINKS: dict[str, str] = ler_textos(_links)
+links = link.Links(RAIZ / "dados" / "links.json")  # link de dados de cada ficha, só neste PC
 monstros = Monstros(RAIZ / "dados" / "monstros.json")
 regras = Regras(*(RAIZ / "dados" / f"regras_{n}.json" for n in ("notion", "banco", "srd")))
 
@@ -443,13 +445,83 @@ async def ler_anexo(anexo: discord.Attachment) -> Ficha:
     return f
 
 
-@grupo_ficha.command(name="atualizar", description="Mudou a ficha no Ice5e? Peça para trocar pela versão nova")
+def novidades(antes: Ficha, nova: Ficha) -> str:
+    """O que mudou de uma versão para a outra, em poucas linhas."""
+    if antes.c == nova.c:
+        return "Nada mudou desde a última vez."
+
+    def pv(f):
+        return f"{inteiro((f.combate.get('hitPoints') or {}).get('current'))}/{f.pv_maximo}"
+
+    def moedas(f):
+        return ", ".join(f"{n} {m}" for m, n in f.moedas.items()) or "nenhuma"
+
+    def itens(f):
+        return Counter({traducao.item(i["name"]): inteiro(i.get("quantity"), 1) for i in f.itens})
+    linhas = [f"• {nome}: {a} → {b}" for nome, a, b in (("Nível", antes.nivel, nova.nivel), ("PV", pv(antes), pv(nova)),
+                                                        ("Moedas", moedas(antes), moedas(nova))) if a != b]
+    for sinal, lista in (("Entrou", itens(nova) - itens(antes)), ("Saiu", itens(antes) - itens(nova))):
+        if lista:
+            linhas.append(f"• {sinal}: " + ", ".join(f"{n}x {i}" if n > 1 else i for i, n in lista.items()))
+    return ("\n".join(linhas) or "Mudaram outros detalhes da ficha.")[:1500]
+
+
+async def buscar_pelo_link(it: discord.Interaction, chave: str, url: str) -> tuple[str, discord.Embed]:
+    """Baixa, confere e troca a ficha. Qualquer erro deixa a ficha atual valendo."""
+    nova = await link.baixar(url)
+    antes = arquivo.fichas[chave]
+    if normalizar(nova.nome) != chave:
+        raise ErroDeFicha(f"Esse link é da ficha de **{nova.nome[:80]}**, e aqui o personagem é **{antes.nome}**. "
+                          "Se o nome mudou no Ice5e, avise o Mestre.")
+    ensaiar(nova)
+    texto = novidades(antes, nova)
+    if nova.exportada >= antes.exportada:  # duas buscas juntas podem chegar fora de ordem
+        if nova.c != antes.c:
+            arquivo.salvar(nova)
+            anotar_troca(nova, "Buscada pelo link de dados", it)
+        else:
+            arquivo.fichas[chave] = nova  # igual, mas com a data de agora; não enche o disco de versões repetidas
+    pedidos.fechar(chave)
+    return texto, painel_analise(arquivo.fichas[chave])
+
+
+async def cadastrar_link(it: discord.Interaction, f: Ficha, endereco: str) -> None:
+    url = link.limpar(endereco)
+    await it.response.defer(ephemeral=True)
+    chave = normalizar(f.nome)
+    texto, analise = await buscar_pelo_link(it, chave, url)
+    links.guardar(chave, url)
+    anotar(it, "ficha", f"Link de dados: {f.nome}", "Link cadastrado.", f)
+    await it.followup.send(f"🔗 Link de **{f.nome}** guardado. Mudou algo no Ice5e? Use `/ficha atualizar`, e eu busco na hora.\n{texto}",
+                           embed=analise, ephemeral=True)
+
+
+@grupo_ficha.command(name="link", description="Cadastra o link de dados do Ice5e, para eu buscar a sua ficha sozinho")
+@app_commands.describe(endereco="No Ice5e: Compartilhar > Avançado > Link de dados. Só você vê")
+async def ficha_link(it: discord.Interaction, endereco: str):
+    await cadastrar_link(it, minha_ficha(it), endereco)
+
+
+@grupo_ficha.command(name="atualizar", description="Mudou a ficha no Ice5e? Busco a versão nova")
 async def ficha_atualizar(it: discord.Interaction):
     f = minha_ficha(it)
+    if url := links.de(normalizar(f.nome)):
+        await it.response.defer(ephemeral=True)
+        try:
+            texto, analise = await buscar_pelo_link(it, normalizar(f.nome), url)
+        except link.ErroDeLink as e:
+            pedidos.abrir(normalizar(f.nome), datetime.now().isoformat(timespec="seconds"))
+            anotar(it, "ficha", f"Link não funcionou: {f.nome}", str(e), f)
+            await it.followup.send(f"⚠️ {e}\nContinuo com a ficha de {hora(f.exportada)}, e o pedido ficou anotado para o Mestre.",
+                                   ephemeral=True)
+            return
+        await it.followup.send(f"✅ **{f.nome}**, direto do Ice5e:\n{texto}", embed=analise, ephemeral=True)
+        return
     pedidos.abrir(normalizar(f.nome), datetime.now().isoformat(timespec="seconds"))
     # público de propósito: é assim que o Mestre fica sabendo
     await it.response.send_message(f"📥 **{f.nome}** mudou no Ice5e. Assim que a versão nova for baixada, eu troco e confiro "
-                                   f"sozinho.\n-# A que tenho é de {hora(f.exportada)}. Veja com `/ficha ver`.")
+                                   f"sozinho.\n-# A que tenho é de {hora(f.exportada)}. Quer que seja na hora? Cadastre o "
+                                   "seu link de dados com `/ficha link`.")
     anotar(it, "ficha", f"Pedido de atualização: {f.nome}", f"Versão guardada: {hora(f.exportada)}.", f)
 
 
@@ -588,6 +660,13 @@ async def mestre_vincular(it: discord.Interaction, jogador: discord.Member, pers
     anotar(it, "mestre", f"Vínculo: {f.nome}", f"{getattr(jogador, 'display_name', jogador.id)} joga com {f.nome}.", f)
 
 
+@grupo_mestre.command(name="link", description="Cadastra o link de dados do Ice5e de um personagem")
+@app_commands.describe(endereco="O endereço que começa com https://sheet.ice5e.com/. Só você vê")
+@app_commands.autocomplete(personagem=completar_personagem)
+async def mestre_link(it: discord.Interaction, personagem: str, endereco: str):
+    await cadastrar_link(it, achar(personagem), endereco)
+
+
 @grupo_mestre.command(name="enviar", description="Guarda ou atualiza a ficha de qualquer personagem")
 async def mestre_enviar(it: discord.Interaction, arquivo_json: discord.Attachment):
     await it.response.defer(ephemeral=True)
@@ -608,6 +687,7 @@ async def mestre_enviar(it: discord.Interaction, arquivo_json: discord.Attachmen
 async def mestre_fichas(it: discord.Interaction):
     dono = {k: u for u, k in arquivo.vinculos.items()}
     linhas = [f"• **{f.nome}** ({resumo(f)}): " + (f"<@{dono[k]}>" if k in dono else "sem jogador")
+              + (" · 🔗" if links.de(k) else "")
               for k, f in arquivo.fichas.items()]
     await it.response.send_message(embed=painel("Fichas da mesa", "\n".join(linhas) or "Nenhuma ficha."), ephemeral=True)
 
@@ -716,7 +796,7 @@ async def mestre_historico(it: discord.Interaction, personagem: str = "", tipo: 
 async def cmd_ajuda(it: discord.Interaction):
     await it.response.send_message(embed=painel("🧛 IceStrahdBot", (
         "**Dados:** `/rolar`, `/teste`, `/salvaguarda`, `/ataque`, `/iniciativa`, `/morte`\n"
-        "**Ficha:** `/ficha ver`, `/ficha analisar`, `/ficha atualizar`\n"
+        "**Ficha:** `/ficha ver`, `/ficha analisar`, `/ficha atualizar`, `/ficha link`\n"
         "**Itens:** `/inventario`\n**Regras:** `/regra`\n**O que você já rolou:** `/historico`\n\n"
         "Mudou a ficha no Ice5e? Use `/ficha atualizar`.\n"
         "Sobre a campanha, não conto nada. O que espera nas brumas, só o Mestre sabe. 🦇")), ephemeral=True)

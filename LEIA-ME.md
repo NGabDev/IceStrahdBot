@@ -20,11 +20,11 @@ Use `/mestre vincular` para ligar cada jogador ao personagem. Os comandos `/mest
 | Comando | O que faz | Quem vê |
 |---|---|---|
 | `/rolar` `/teste` `/salvaguarda` `/ataque` `/iniciativa` `/morte` | Rola dados; todos menos `/rolar` usam a ficha | todos (há a opção `secreto`, menos na iniciativa) |
-| `/ficha ver` `/ficha analisar` `/ficha atualizar` | Só a própria ficha | só o jogador |
+| `/ficha ver` `/ficha analisar` `/ficha atualizar` `/ficha link` | Só a própria ficha | só o jogador (sem link, o pedido de atualização é público) |
 | `/inventario` | Itens, moedas e peso | só o jogador |
 | `/regra` (ou `/regras`) | Regras, condições, magias, equipamento | só quem pediu (há a opção `publico`) |
 | `/historico` | O que o próprio jogador rolou, consultou e conferiu | só o jogador |
-| `/mestre vincular` `ver` `analisar` `fichas` `enviar` | Administra as fichas; `ver` não muda quem joga; vale um pedaço do nome, como `ana` | só o Mestre |
+| `/mestre vincular` `ver` `analisar` `fichas` `enviar` `link` | Administra as fichas; `ver` não muda quem joga; vale um pedaço do nome, como `ana` | só o Mestre |
 | `/mestre monstro` | Ficha de um dos 334 monstros do SRD 5.1 (2014), por nome ou filtro (`nd 1/4 morto-vivo`) | só o Mestre |
 | `/mestre pedidos` `historico` | Fichas para baixar no Ice5e; histórico da mesa | só o Mestre |
 
@@ -40,10 +40,14 @@ Use `/mestre vincular` para ligar cada jogador ao personagem. Os comandos `/mest
 - As páginas do Notion são uma cópia: se mudarem lá, é preciso importar de novo (`ferramentas/importar_notion.py`). Só entram as páginas da lista fechada desse arquivo, e a importação para se achar um termo da campanha.
 - A análise não confere compra de pontos, quantidade de perícias e idiomas, magias nem equipamento inicial.
 - Bônus que dependem da situação (Fúria, Ataque Furtivo, Bênção) entram em `dano_extra` ou em `/rolar`.
-- O bot não entra no Ice5e (o site exige login e os termos proíbem robôs sem permissão). Ver "Atualizar uma ficha".
+- O bot não entra na conta de ninguém no Ice5e. Ele só lê o link de dados que cada jogador liga, com a permissão que o site deu em 27/12/2026. Ver "Atualizar uma ficha".
 - `/ataque` já soma Arquearia e Duelismo e dá desvantagem com arma pesada para quem é Pequeno. *Shillelagh* não entra: some à mão.
 
 ## Atualizar uma ficha
+
+**Pelo link de dados (recomendado):** a pessoa dona da ficha abre o Ice5e em Compartilhar > Avançado > Link de dados, copia o endereço e usa `/ficha link` uma vez. O Mestre também pode cadastrar com `/mestre link`. Depois, `/ficha atualizar` busca, confere e troca na hora. Quem tem o endereço lê a ficha: não poste no canal. Para cancelar, desligue no Ice5e.
+
+**Sem link, ou se ele falhar:**
 
 1. O jogador muda a ficha no Ice5e e usa `/ficha atualizar`.
 2. O Mestre usa `/mestre pedidos`, abre o link e exporta o **JSON do ICE**.
@@ -51,7 +55,7 @@ Use `/mestre vincular` para ligar cada jogador ao personagem. Os comandos `/mest
 
 Arquivo que não veio do Ice5e ou num formato que o bot não sabe ler é recusado, e a ficha anterior continua valendo.
 
-Ficam só neste PC, fora do Git: `fichas/`, `dados/vinculos.json` (com cópia `.bak`), `dados/historico.jsonl`, `dados/pedidos.json` e `dados/ice5e.json`.
+Ficam só neste PC, fora do Git: `fichas/`, `dados/vinculos.json` (com cópia `.bak`), `dados/historico.jsonl`, `dados/pedidos.json`, `dados/ice5e.json` e `dados/links.json`.
 
 ## Testes
 
