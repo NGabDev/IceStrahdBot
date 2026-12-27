@@ -1,6 +1,6 @@
 """Conferência automática da ficha. Só aponta correções: nada de dicas nem de campanha."""
 from . import traducao
-from .fichas import ATRIBUTOS, Ficha, inteiro, normalizar
+from .fichas import ATRIBUTOS, PERICIAS, Ficha, inteiro, normalizar
 
 MEDIA_PV = {"d6": 4, "d8": 5, "d10": 6, "d12": 7}  # decisão da mesa: média fixa
 SALVAGUARDAS = {
@@ -14,6 +14,13 @@ SALVAGUARDAS = {
 AVISOS_IGNORADOS = {"review-features", "learn-spells", "choose-lineage-abilities"}
 NAO_CONFERIDO = ("atributos (compra de pontos), quantidade de perícias e idiomas, magias, equipamento inicial, "
                  "limite da mochila e contadores de recursos")
+# SRD 5.1: dado de vida e atributo de conjuração (o Artífice não está lá, então não é conferido)
+DADO_DE_VIDA = {"Barbarian": "d12", "Bard": "d8", "Cleric": "d8", "Druid": "d8", "Fighter": "d10", "Monk": "d8", "Paladin": "d10",
+                "Ranger": "d10", "Rogue": "d8", "Sorcerer": "d6", "Warlock": "d8", "Wizard": "d6"}
+CONJURA_COM = {"Bard": "charisma", "Cleric": "wisdom", "Druid": "wisdom", "Paladin": "charisma", "Ranger": "wisdom",
+               "Sorcerer": "charisma", "Warlock": "charisma", "Wizard": "intelligence"}
+MARCIAIS = {"Barbarian", "Fighter", "Paladin", "Ranger"}  # têm proficiência com todas as armas do livro
+MOEDAS = {"copper": "cobre", "silver": "prata", "electrum": "electro", "gold": "ouro", "platinum": "platina"}
 # nível em que cada classe de 2014 escolhe a subclasse; as outras escolhem no 3º
 NIVEL_SUBCLASSE = {"Cleric": 1, "Sorcerer": 1, "Warlock": 1, "Druid": 2, "Wizard": 2}
 INVOCACOES = {2: 2, 5: 3, 7: 4, 9: 5, 12: 6, 15: 7, 18: 8}  # nível de Bruxo: quantas invocações
@@ -93,6 +100,45 @@ def escolhas_faltando(f: Ficha) -> list[str]:
     return faltam
 
 
+def numeros_estranhos(f: Ficha) -> tuple[list[str], list[str]]:
+    """Enganos de digitação: valores que a ficha aceita, mas que não combinam com a classe. (corrigir, confirmar)"""
+    corrigir, confirmar = [], []
+    nomes = {k.get("name") for k in f.classes}
+    for k in f.classes:
+        certo = DADO_DE_VIDA.get(k.get("name"))
+        if certo and k.get("hitDie") != certo:
+            corrigir.append(f"O dado de vida de {traducao.classe(k['name'])} é {certo}, e a ficha está com {k.get('hitDie') or 'nenhum'}.")
+    atual = inteiro((f.combate.get("hitPoints") or {}).get("current"))
+    if atual > f.pv_maximo:
+        confirmar.append(f"PV atual ({atual}) está acima do máximo ({f.pv_maximo}).")
+    usados = {CONJURA_COM.get(n) for n in nomes} - {None}
+    anotado = (f.c.get("magic") or {}).get("spellcastingAbility")
+    if anotado in ATRIBUTOS and nomes <= DADO_DE_VIDA.keys() and usados and anotado not in usados:
+        corrigir.append(f"O atributo de conjuração está em {ATRIBUTOS[anotado]}; pela classe seria "
+                        f"{' ou '.join(sorted(ATRIBUTOS[u] for u in usados))}.")
+    for a, nome in ATRIBUTOS.items():
+        if inteiro(f.c["attributes"][a].get("score")) > 20:
+            confirmar.append(f"{nome} está acima de 20: confira se vem de um item ou característica.")
+    inicial = next((k for k in f.classes if k.get("isStartingClass")), (f.classes or [{}])[0]).get("name")
+    if inicial in SALVAGUARDAS and not f.tem_traco("Resilient"):
+        sobra = [ATRIBUTOS[a] for a in ATRIBUTOS
+                 if f.c["attributes"][a].get("savingThrowProficiency") and a not in SALVAGUARDAS[inicial].split()]
+        if sobra:
+            confirmar.append(f"Há proficiência a mais em salvaguarda ({', '.join(sobra)}): confira de onde vem.")
+    for k, (nome, _) in PERICIAS.items():
+        pericia = f.c["skills"].get(k) or {}
+        if pericia.get("expertise") and not pericia.get("proficiency"):
+            corrigir.append(f"{nome} está com especialização, mas sem proficiência.")
+    if nomes & MARCIAIS:
+        sem = [traducao.item(a["name"]) for a in f.armas if a.get("isProficient") is False]
+        if sem:
+            confirmar.append(f"Arma sem proficiência marcada: {', '.join(sem)}.")
+    moedas = (f.c.get("equipment") or {}).get("currency") or {}
+    if negativas := [pt for k, pt in MOEDAS.items() if inteiro(moedas.get(k)) < 0]:
+        corrigir.append(f"Moedas negativas: {', '.join(negativas)}.")
+    return corrigir, confirmar
+
+
 def analisar(f: Ficha) -> tuple[list[str], list[str]]:
     """Devolve (corrigir, confirmar)."""
     corrigir, confirmar = [], []
@@ -125,6 +171,9 @@ def analisar(f: Ficha) -> tuple[list[str], list[str]]:
             corrigir.append(f"Escolha pendente no Ice5e: {traducao.aviso(p.get('type'), p.get('title'))}.")
 
     corrigir += escolhas_faltando(f)
+    mais_corrigir, mais_confirmar = numeros_estranhos(f)
+    corrigir += mais_corrigir
+    confirmar += mais_confirmar
     for a in f.armas:
         if a.get("abilityOverride") in ATRIBUTOS:
             confirmar.append(f"{traducao.item(a['name'])} está com {ATRIBUTOS[a['abilityOverride']]} fixada no Ice5e. "

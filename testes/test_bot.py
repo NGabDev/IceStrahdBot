@@ -457,3 +457,42 @@ def test_mestre_nao_vincula_um_bot(mesa):
     with pytest.raises(ErroDeFicha, match="bot"):
         asyncio.run(bot.mestre_vincular.callback(interacao(9, mestre=True), robo, "Bia"))
     assert "50" not in mesa.vinculos
+
+
+def _na_ficha(caminho, valor):
+    def mudar(c):
+        *meio, fim = caminho
+        for p in meio:
+            c = c[p]
+        c[fim] = valor
+    return mudar
+
+
+@pytest.mark.parametrize("caminho, valor, lista, trecho", [
+    (("details", "classes", 0, "hitDie"), "d4", 0, "dado de vida de Ladino é d8"),
+    (("skills", "arcana", "expertise"), True, 0, "especialização, mas sem proficiência"),
+    (("equipment", "currency", "gold"), -5, 0, "Moedas negativas: ouro"),
+    (("combat", "hitPoints", "current"), 99, 1, "acima do máximo"),
+    (("attributes", "strength", "score"), 22, 1, "acima de 20"),
+    (("attributes", "wisdom", "savingThrowProficiency"), True, 1, "a mais em salvaguarda (Sabedoria)"),
+])
+def test_analise_pega_engano_de_digitacao(caminho, valor, lista, trecho):
+    d = dados_ficha()
+    assert trecho not in " ".join(bot.analisar(Ficha(d))[lista])
+    _na_ficha(caminho, valor)(d["character"])
+    assert trecho in " ".join(bot.analisar(Ficha(d))[lista])
+
+
+def test_analise_atributo_de_conjuracao_e_arma_pela_classe():
+    d = dados_ficha()
+    k = d["character"]["details"]["classes"][0]
+    k.update(name="Paladin", subclass="x", hitDie="d10")
+    d["character"]["magic"]["spellcastingAbility"] = "strength"
+    d["character"]["combat"]["weapons"][0]["isProficient"] = False
+    corrigir, confirmar = bot.analisar(Ficha(d))
+    assert any("pela classe seria Carisma" in t for t in corrigir) and any("Arma sem proficiência" in t for t in confirmar)
+    d["character"]["magic"]["spellcastingAbility"] = "charisma"
+    assert not any("conjuração" in t for t in bot.analisar(Ficha(d))[0])
+    k["name"] = "Classe Caseira"  # não inventa regra para classe que não conhece
+    d["character"]["magic"]["spellcastingAbility"] = "strength"
+    assert not any("conjuração" in t for t in bot.analisar(Ficha(d))[0])
