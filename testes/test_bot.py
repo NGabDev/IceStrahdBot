@@ -507,3 +507,12 @@ def test_mestre_e_avisado_ao_enviar_ficha_antiga(mesa, tmp_path, monkeypatch, qu
     it = interacao(9, mestre=True)
     asyncio.run(bot.mestre_enviar.callback(it, SimpleNamespace(size=len(bruto), read=AsyncMock(return_value=bruto))))
     assert ("mais antigo" in it.followup.send.call_args.args[0]) is avisa
+
+
+@pytest.mark.parametrize("ignora, peso", [(False, 13.0), (True, 3.0), (None, 3.0)])
+def test_peso_das_moedas_segue_a_ficha(ignora, peso):
+    d = dados_ficha()  # 2 itens de 1,5 lb
+    d["character"]["equipment"]["currency"] = {"gold": 400, "silver": 100}
+    if ignora is not None:
+        d["character"]["equipment"]["ignoreCoinWeight"] = ignora
+    assert Ficha(d).peso == peso

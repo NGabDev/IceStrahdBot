@@ -286,8 +286,9 @@ class Ficha:
 
     @property
     def peso(self) -> float:
-        # no Ice5e, "weight" é por unidade
-        return sum(numero(i.get("weight")) * numero(i.get("quantity", 1)) for i in self.itens)
+        # no Ice5e, "weight" é por unidade; 50 moedas pesam 1 lb, e cada ficha escolhe se isso conta
+        moedas = 0 if self.c["equipment"].get("ignoreCoinWeight", True) else sum(self.moedas.values()) / 50
+        return sum(numero(i.get("weight")) * numero(i.get("quantity", 1)) for i in self.itens) + moedas
 
     @property
     def capacidade(self) -> int:
