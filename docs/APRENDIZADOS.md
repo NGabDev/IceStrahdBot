@@ -62,3 +62,4 @@ Cada item diz o que aconteceu, por quê, e o que impede de voltar. Acrescente os
 - **Prove que o alarme toca.** Plante uma falha e veja o comando acusar.
 - **Rode as partes ao mesmo tempo.** A bateria caiu de 1 minuto para 20 segundos sem tirar nenhum teste.
 - O Discord quebra a linha depois de um negrito que começa com "1." (parece título de lista). Use `1º **Nome**`. Nenhum teste no código mostra isso: mudou o visual, olhe no Discord.
+- O que se digita num comando de resposta pública pode ficar visível para a mesa. Segredo do Mestre entra por janela (modal), nunca por campo do comando.

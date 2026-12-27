@@ -315,18 +315,20 @@ def painel_da_ordem(ordem: list[tuple[int, bool, str, str]]) -> discord.Embed:
     return painel("⚔️ Ordem de iniciativa", "\n".join(linhas))
 
 
-def ler_inimigos(texto: str) -> list[tuple[str, int, str]]:
+def ler_inimigos(texto: str, disfarce: bool = False) -> list[tuple[str, int, str]]:
     """"3 lobos, Capanga +2, Vulto = vampiro" vira [(nome mostrado, bônus, ficha usada)]. Um dado por grupo de iguais."""
     achados = []
     for parte in filter(None, map(str.strip, texto.split(","))):
         nome, igual, monstro = (p.strip() for p in parte.partition("="))
+        if igual and not disfarce:
+            raise ErroDeFicha("Para esconder o que o monstro é, use `/combate` ou `/monstro adicionar`: o Discord pode mostrar a todos o que você digita aqui.")
         if fixo := re.fullmatch(r"(.*\S)\s*([+-])\s*(\d{1,2})", monstro if igual else nome):
             nome, bonus, de = nome if igual else fixo[1], int(fixo[2] + fixo[3]), "bônus que você deu"
         else:
             procurado = re.sub(r"^\d+\s*x?\s+", "", monstro if igual else nome)
             m = next(iter(monstros.buscar(procurado, 1)), None) if procurado and len(procurado) <= 60 else None
             if not m or not nome:
-                raise ErroDeFicha(f"Não achei **{parte[:60]}** nos monstros. Escreva o bônus, como `Capanga +2`, ou a ficha a usar, como `Vulto = lobo`.")
+                raise ErroDeFicha(f"Não achei **{parte[:60]}** nos monstros. Escreva o bônus, como `Capanga +2`" + (", ou a ficha a usar, como `Vulto = lobo`." if disfarce else "."))
             bonus, de = int(re.search(r"DES \d+ \(([+-]\d+)\)", m["texto"])[1]), m["nome"]
         achados.append((nome[:60], bonus, de))
     if not 1 <= len(achados) <= 15:
@@ -367,7 +369,7 @@ async def completar_quem(it: discord.Interaction, atual: str):
 
 @app_commands.command(name="iniciativa", description="Rola a sua iniciativa. O Mestre escolhe: o combate, todos ou um personagem")
 @app_commands.describe(quem="Só o Mestre: Combate, Todos ou um personagem. Vazio = todos",
-                       inimigos="Só o Mestre. Ex.: 3 lobos, Capanga +2, Vulto = vampiro. Todos veem o nome antes do =",
+                       inimigos="Só o Mestre. Ex.: 3 lobos, Capanga +2. Para montar com calma, use /combate",
                        ausentes="Só o Mestre. Quem faltou, separado por vírgula")
 @app_commands.choices(vantagem=VANTAGEM)
 @app_commands.autocomplete(quem=completar_quem)
@@ -793,7 +795,7 @@ class JanelaMonstros(discord.ui.Modal, title="Adicionar monstros"):
                                  placeholder="3 lobos, Capanga +2, Vulto = vampiro (todos veem só o nome antes do =)")
 
     async def on_submit(self, it: discord.Interaction) -> None:
-        novos = ler_inimigos(self.quais.value)
+        novos = ler_inimigos(self.quais.value, disfarce=True)
         combate.abrir(list(fichas_da_mesa()))
         nomes = combate.adicionar(novos)
         usei = "; ".join(f"**{m['nome']}** {com_sinal(m['bonus'])} ({m['de']})" for m in combate.monstros if m["nome"] in nomes)

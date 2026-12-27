@@ -56,22 +56,21 @@ def test_jogador_nao_usa_as_opcoes_do_mestre(grupo):
 
 
 def test_inimigos_entram_pelo_nome_pelo_bonus_ou_disfarcados(grupo):
-    texto, _, it = ordem(inimigos="3 lobos, Capanga +4, Vulto = vampiro, Coisa -2")
+    texto, _, it = ordem(inimigos="3 lobos, Capanga +4, Coisa -2")
     nomes = [n for _, n, _ in linhas(texto)]
-    assert set(nomes) == {"Ana", "Bia", "3 lobos", "Capanga", "Vulto", "Coisa"}
-    assert "vampiro" not in texto.lower() and "+4" not in texto  # os jogadores não veem o bônus nem quem é o Vulto
+    assert set(nomes) == {"Ana", "Bia", "3 lobos", "Capanga", "Coisa"}
+    assert "+4" not in texto  # os jogadores não veem o bônus
     c = it.followup.send.call_args
-    assert c.kwargs["ephemeral"] and "Vampiro" in c.args[0] and "Lobo" in c.args[0]
-    assert "ampiro" not in str(bot.historico.ler())
+    assert c.kwargs["ephemeral"] and "Lobo" in c.args[0]
 
 
 def test_bonus_do_monstro_e_a_destreza_dele(grupo, monkeypatch):
     monkeypatch.setattr(bot, "rolar_d20", lambda bonus, *a: type("R", (), {"total": 10 + bonus, "detalhe": "x"})())
-    texto, *_ = ordem(inimigos="Vulto = vampiro, Capanga +4, Coisa -2")
-    assert {n: int(t) for _, n, t in linhas(texto) if n in ("Vulto", "Capanga", "Coisa")} == {"Vulto": 14, "Capanga": 14, "Coisa": 8}
+    texto, *_ = ordem(inimigos="vampiro, Capanga +4, Coisa -2")
+    assert {n: int(t) for _, n, t in linhas(texto) if n in ("vampiro", "Capanga", "Coisa")} == {"vampiro": 14, "Capanga": 14, "Coisa": 8}
 
 
-@pytest.mark.parametrize("ruim", ["xyzabc", "= lobo", "Vulto =", ", ,", "a" * 300, ",".join(["lobo"] * 40)])
+@pytest.mark.parametrize("ruim", ["xyzabc", "= lobo", "Vulto =", "Vulto = vampiro", ", ,", "a" * 300, ",".join(["lobo"] * 40)])
 def test_inimigo_que_nao_existe_avisa_antes_de_rolar(grupo, ruim):
     it = interacao(9, mestre=True)
     with pytest.raises(ErroDeFicha):
