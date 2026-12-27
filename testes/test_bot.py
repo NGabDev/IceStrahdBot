@@ -433,3 +433,9 @@ def test_subclasse_faltando_no_nivel_certo(classe, nivel, falta):
     k["subclass"] = "Qualquer"
     d["character"]["pendingActions"] = []
     assert "Falta escolher a subclasse." not in bot.analisar(Ficha(d))[0]
+
+
+def test_todo_sinonimo_aponta_para_uma_pagina():
+    from icebot.sinonimos import JEITOS
+    titulos = {t for e in bot.regras.entradas for t in e["_titulos"]}
+    assert [k for k in JEITOS if bot.normalizar(k) not in titulos] == []

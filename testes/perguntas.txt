@@ -323,3 +323,11 @@ flecha acabou = Ammunition|Arrow
 levantar do chão = Prone|Standing
 subir de nível = Level|Experience|Hit Points
 quanto recupero dormindo = Long Rest
+# quinta leva
+quantos ataques no nível 5 = Extra Attack
+magia de cura em morto-vivo = Cure Wounds
+escudo como reação = Égide
+posso agarrar com escudo = Grappl
+quanto tempo dura tocha = Torch
+largar arma no chão = Other Activity
+quantos ataques eu faço = Extra Attack
