@@ -17,6 +17,7 @@ from dotenv import load_dotenv
 
 from icebot import link, traducao
 from icebot.analise import NAO_CONFERIDO, analisar, ca
+from icebot.condicoes import CONDICOES, Situacao, situacao
 from icebot.dados import ErroDeDado, rolar, rolar_d20
 from icebot.fichas import ATRIBUTOS, MAX_BYTES, PERICIAS, Arquivo, ErroDeFicha, Ficha, com_sinal, inteiro, normalizar
 from icebot.historico import TIPOS, Historico
@@ -117,16 +118,24 @@ def painel(titulo: str, texto: str = "") -> discord.Embed:
     return discord.Embed(title=titulo[:250], description=texto, color=ROXO)
 
 
-def somar_vantagem(escolhida: int, *desvantagens: bool) -> int:
-    """Vantagem e desvantagem juntas se anulam."""
-    return (escolhida > 0) - (escolhida < 0 or any(desvantagens))
+def somar_vantagem(escolhida: int, *desvantagens, vantagens=()) -> int:
+    """Vantagem e desvantagem juntas se anulam, não importa quantas sejam."""
+    return (escolhida > 0 or bool(vantagens)) - (escolhida < 0 or any(desvantagens))
 
 
-def nota_de(desvantagens: list[str], escolhida: int) -> str:
-    if not desvantagens:
+def nota_de(desvantagens: list[str], escolhida: int, vantagens=()) -> str:
+    if not desvantagens and not vantagens:
         return ""
-    nota = "desvantagem por " + " e por ".join(desvantagens)
-    return nota + "; com a vantagem, as duas se anulam" if escolhida > 0 else nota
+    motivos = [f"{nome} por " + " e por ".join(lista) for nome, lista in (("vantagem", vantagens), ("desvantagem", desvantagens)) if lista]
+    if len(motivos) == 2:
+        return " e ".join(motivos) + ": as duas se anulam"
+    if desvantagens:
+        return motivos[0] + ("; com a vantagem, as duas se anulam" if escolhida > 0 else "")
+    return motivos[0] + ("; com a desvantagem, as duas se anulam" if escolhida < 0 else "")
+
+
+def notas_da(s: Situacao, vantagem: int) -> str:
+    return "\n-# ".join(filter(None, [nota_de(s.desvantagens, vantagem, s.vantagens), *(f"⚠️ {a[0].upper()}{a[1:]}." for a in s.avisos)]))
 
 
 def nome_da_magia(ingles: str) -> str:
@@ -222,10 +231,10 @@ async def cmd_teste(it: discord.Interaction, qual: str, vantagem: int = 0, secre
         atributo = atributo or ("dexterity" if ferramenta == "Thieves' Tools" else "")
         if not atributo:
             raise ErroDeFicha("Escolha também o **atributo** que o Mestre pediu para essa ferramenta.")
-        exausto = ficha.exaustao >= 1
+        s = situacao(ficha, "teste")
         await rolar_teste(it, ficha, f"{traducao.item(ferramenta)} ({ATRIBUTOS[atributo]})",
-                          ficha.mod(atributo) + ficha.ferramentas[ferramenta], somar_vantagem(vantagem, exausto),
-                          secreto, nota_de(["exaustão"] * exausto, vantagem), extra)
+                          ficha.mod(atributo) + ficha.ferramentas[ferramenta], somar_vantagem(vantagem, *s.desvantagens),
+                          secreto, notas_da(s, vantagem), extra)
         return
     if pedida or qual == "ferramenta":
         suas = ", ".join(traducao.item(t) for t in ficha.ferramentas)
@@ -235,11 +244,12 @@ async def cmd_teste(it: discord.Interaction, qual: str, vantagem: int = 0, secre
     if not qual:
         raise ErroDeFicha("Escolha a perícia ou o atributo na lista.")
     tipo, chave = qual.split(":")
-    armadura = chave == "stealth" and ficha.desvantagem_furtividade
-    notas = ["armadura"] * armadura + ["exaustão"] * (ficha.exaustao >= 1)
+    s = situacao(ficha, "teste")
+    if chave == "stealth" and ficha.desvantagem_furtividade:
+        s.desvantagens.insert(0, "armadura")
     bonus = ficha.pericia(chave) if tipo == "p" else ficha.teste_atributo(chave)
-    await rolar_teste(it, ficha, TESTES[qual], bonus, somar_vantagem(vantagem, armadura, ficha.exaustao >= 1),
-                      secreto, nota_de(notas, vantagem), extra)
+    await rolar_teste(it, ficha, TESTES[qual], bonus, somar_vantagem(vantagem, *s.desvantagens),
+                      secreto, notas_da(s, vantagem), extra)
 
 
 @app_commands.command(name="salvaguarda", description="Teste de resistência com o bônus da sua ficha")
@@ -248,9 +258,9 @@ async def cmd_teste(it: discord.Interaction, qual: str, vantagem: int = 0, secre
 async def cmd_salvaguarda(it: discord.Interaction, atributo: str, vantagem: int = 0, secreto: bool = False,
                           extra: str = ""):
     ficha = minha_ficha(it)
-    exausto = ficha.exaustao >= 3
+    s = situacao(ficha, "salvaguarda", atributo)
     await rolar_teste(it, ficha, f"Salvaguarda de {ATRIBUTOS[atributo]}", ficha.salvaguarda(atributo),
-                      somar_vantagem(vantagem, exausto), secreto, nota_de(["exaustão"] * exausto, vantagem), extra)
+                      somar_vantagem(vantagem, *s.desvantagens), secreto, notas_da(s, vantagem), extra)
 
 
 @app_commands.command(name="morte", description="Teste de resistência contra a morte, quando você está com 0 PV")
@@ -280,9 +290,8 @@ async def cmd_morte(it: discord.Interaction, vantagem: int = 0, secreto: bool = 
 @app_commands.choices(vantagem=VANTAGEM)
 async def cmd_iniciativa(it: discord.Interaction, vantagem: int = 0):
     ficha = minha_ficha(it)
-    exausto = ficha.exaustao >= 1
-    await rolar_teste(it, ficha, "Iniciativa", ficha.iniciativa, somar_vantagem(vantagem, exausto), False,
-                      nota_de(["exaustão"] * exausto, vantagem))
+    s = situacao(ficha, "teste")
+    await rolar_teste(it, ficha, "Iniciativa", ficha.iniciativa, somar_vantagem(vantagem, *s.desvantagens), False, notas_da(s, vantagem))
 
 
 @app_commands.command(name="ataque", description="Ataca com uma arma ou magia da sua ficha: acerto e dano")
@@ -294,7 +303,7 @@ async def cmd_iniciativa(it: discord.Interaction, vantagem: int = 0):
 async def cmd_ataque(it: discord.Interaction, arma: str, vantagem: int = 0, duas_maos: bool = False,
                      dano_extra: str = "", secreto: bool = False, outra_mao: bool = False, acerto_extra: str = ""):
     ficha = minha_ficha(it)
-    exausto = ficha.exaustao >= 3
+    s = situacao(ficha, "ataque")
     pesada = False
     dano, tipo, avisos = None, "", []
     dano_extra, acerto_extra = dano_extra.strip(), acerto_extra.strip()
@@ -323,12 +332,16 @@ async def cmd_ataque(it: discord.Interaction, arma: str, vantagem: int = 0, duas
     if dano_extra:
         dano = dano + ("" if dano_extra[:1] in "+-" else "+") + dano_extra if dano else dano_extra
         rolar(dano, rng=random.Random())  # se o texto estiver errado, avisa antes de rolar o ataque
+    if acerto_extra:
+        rolar(acerto_extra, rng=random.Random())
+    if pesada:
+        s.desvantagens.append("arma pesada para quem é Pequeno")
+    nota = nota_de(s.desvantagens, vantagem, s.vantagens)
+    avisos = [nota] * bool(nota) + s.avisos + avisos
     mais = rolar(acerto_extra) if acerto_extra else None
-    nota = nota_de(["exaustão"] * exausto + ["arma pesada para quem é Pequeno"] * pesada, vantagem)
-    avisos = [nota] * bool(nota) + avisos
-    r = rolar_d20(bonus, somar_vantagem(vantagem, exausto, pesada), ficha.sortudo)
+    r = rolar_d20(bonus, somar_vantagem(vantagem, *s.desvantagens, vantagens=s.vantagens), ficha.sortudo)
     linhas = [f"**Acerto: {r.total + (mais.total if mais else 0)}**" + (" 💥 CRÍTICO" if r.critico else " 💀 1 natural, erra" if r.falha_critica else ""),
-              f"-# {r.detalhe}" + (f" · extra: {mais.detalhe}" if mais else "")]
+               f"-# {r.detalhe}" + (f" · extra: {mais.detalhe}" if mais else "")]
     if dano and not r.falha_critica:
         d = rolar(dano, critico=r.critico)
         de_tipo = f" de {tipo}" + (", com o extra somado" if dano_extra else "") if tipo else ""
@@ -355,6 +368,8 @@ def painel_ficha(f: Ficha) -> discord.Embed:
     estado = [f"+{pv['temporary']} PV temporários"] if pv.get("temporary") else []
     if f.exaustao:
         estado.append(f"exaustão {f.exaustao}" + (" (PV máximo pela metade)" if f.exaustao >= 4 else ""))
+    if f.condicoes:
+        estado.append(", ".join(CONDICOES[c] for c in f.condicoes))
     espacos = ", ".join(f"{n}º: {restam} de {total}" for n, (restam, total) in f.espacos.items())
     e.add_field(name="Combate", inline=False, value=(
         f"PV {pv.get('current')}/{maximo} · CA {ca(f)} · "

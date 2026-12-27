@@ -5,6 +5,8 @@ import re
 import unicodedata
 from pathlib import Path
 
+from . import condicoes
+
 ATRIBUTOS = {
     "strength": "Força", "dexterity": "Destreza", "constitution": "Constituição",
     "intelligence": "Inteligência", "wisdom": "Sabedoria", "charisma": "Carisma",
@@ -164,6 +166,10 @@ class Ficha:
     @property
     def exaustao(self) -> int:
         return inteiro(self.combate.get("exhaustion"))
+
+    @property
+    def condicoes(self) -> list[str]:
+        return condicoes.ler(self.c.get("activeConditions"))
 
     @property
     def desvantagem_furtividade(self) -> bool:
