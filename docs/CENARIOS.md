@@ -21,7 +21,7 @@
 |---|---|---|
 | Jogador comum tentando usar `/mestre` | ✅ | `test_bot.py` |
 | Trocar o dono de um personagem | ✅ | `test_bot.py` |
-| Enviar arquivo errado, cortado, vazio ou antigo | 🟡 | antigo em `test_bot.py`; os outros foram testados à parte |
+| Enviar arquivo errado, cortado, vazio ou antigo | ✅ | `test_bot.py` |
 | Ficha com engano de digitação | ✅ | `test_bot.py` |
 
 ## Ficha e níveis
@@ -30,8 +30,9 @@
 |---|---|---|
 | Várias fichas chegando juntas, com cópias e lixo | ✅ | `test_historico_ice5e.py` |
 | Ficha estragada em qualquer campo | ✅ | `extras/estrago.py` |
-| Subir ao nível 3 e ao 5 | 🟡 | simulado à parte; em teste fixo, só a subclasse |
-| Duas classes | 🟡 | simulado à parte |
+| Subir de nível: PV, proficiência, subclasse e feixes | ✅ | `test_bot.py` |
+| Ataque Extra: o bot não lembra do segundo ataque | ⬜ | |
+| Duas classes: nível e PV | ✅ | `test_bot.py` |
 
 ## Bot e PC
 

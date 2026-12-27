@@ -329,6 +329,9 @@ async def cmd_ataque(it: discord.Interaction, arma: str, vantagem: int = 0, duas
         d = rolar(dano, critico=r.critico)
         de_tipo = f" de {tipo}" + (", com o extra somado" if dano_extra else "") if tipo else ""
         linhas += [f"**Dano: {max(0, d.total)}**{de_tipo}", f"-# {d.detalhe}"]
+    feixes = 1 + sum(ficha.nivel >= n for n in (5, 11, 17)) if magia == "Eldritch Blast" else 1
+    if feixes > 1:
+        linhas.append(f"-# São {feixes} feixes no seu nível, e este é um deles. Use `/ataque` de novo para cada um dos outros.")
     linhas += [f"-# ⚠️ {a[0].upper()}{a[1:]}." for a in avisos]
     await responder(it, "rolagem", painel(f"⚔️ {ficha.nome}: {arma}", "\n".join(linhas)), secreto)
 

@@ -20,6 +20,8 @@ Cada item diz o que aconteceu, por quê, e o que impede de voltar. Acrescente os
 - **O formato do Ice5e pode mudar sem aviso.** Fichas estragadas quebravam comandos. *Hoje:* a ficha nova é ensaiada em tudo antes de valer; se falhar, a anterior continua. *Guarda:* `testes/extras/estrago.py`.
 - **Ficha antiga pode chegar depois da nova.** Por Downloads, a nova continua valendo. Por `/mestre enviar`, a troca acontece, mas com aviso. *Guarda:* `test_mestre_e_avisado_ao_enviar_ficha_antiga`.
 
+- **O bot rola um ataque por vez, e o jogador pode não saber que tem outros.** A partir do nível 5, o Raio Místico tem mais de um feixe. *Hoje:* a resposta lembra. *Guarda:* `test_raio_mistico_lembra_dos_outros_feixes`.
+
 ## Quedas e arquivos
 
 - **Uma queda no meio da gravação deixa meia linha,** e a próxima emendava nela. *Hoje:* o histórico começa linha nova, e os vínculos têm cópia `.bak`. *Guarda:* `testes/extras/quedas.py`.
@@ -44,4 +46,4 @@ Cada item diz o que aconteceu, por quê, e o que impede de voltar. Acrescente os
 - **O teste também tem defeito.** Mais de uma "falha" era do teste: interação incompleta, gabarito errado, ponto de milhar em "1.500".
 - **Medição com um ponto só não prova nada.** O primeiro teste de memória ficou tão lento que mediu uma vez; foi refeito.
 - **Prove que o alarme toca.** Plante uma falha e veja o comando acusar.
-- **Rode as partes ao mesmo tempo.** A bateria caiu de 1 minuto para 30 segundos sem tirar nenhum teste.
+- **Rode as partes ao mesmo tempo.** A bateria caiu de 1 minuto para 20 segundos sem tirar nenhum teste.

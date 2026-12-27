@@ -548,3 +548,18 @@ def test_mestre_enviar_arquivo_ruim_nao_mexe_nas_fichas(mesa, ruim):
     with pytest.raises(ErroDeFicha):
         asyncio.run(bot.mestre_enviar.callback(interacao(9, mestre=True), SimpleNamespace(size=len(ruim), read=AsyncMock(return_value=ruim))))
     assert {k: f.dados for k, f in mesa.fichas.items()} == antes
+
+
+@pytest.mark.parametrize("nivel, feixes", [(4, 0), (5, 2), (11, 3), (17, 4)])
+def test_raio_mistico_lembra_dos_outros_feixes(tmp_path, monkeypatch, nivel, feixes):
+    f = _com_classes(("Warlock", nivel, "d8"), conjura="charisma", magias=("Eldritch Blast", "Chill Touch"))
+    monkeypatch.setattr(bot, "minha_ficha", lambda it: f)
+    monkeypatch.setattr(bot, "historico", bot.Historico(tmp_path / "h.jsonl"))
+
+    def rolar(nome):
+        it = interacao()
+        asyncio.run(bot.cmd_ataque.callback(it, nome))
+        return it.response.send_message.call_args.kwargs["embed"].description
+    texto = rolar("Eldritch Blast")
+    assert (f"{feixes} feixes" in texto) if feixes else ("feixes" not in texto)
+    assert "feixes" not in rolar("Chill Touch")
