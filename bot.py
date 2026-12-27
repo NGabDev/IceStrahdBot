@@ -349,12 +349,13 @@ async def cmd_iniciativa(it: discord.Interaction, vantagem: int = 0, inimigos: s
 
 @app_commands.command(name="ataque", description="Ataca com uma arma ou magia da sua ficha: acerto e dano")
 @app_commands.describe(arma="Arma ou magia de ataque da ficha", duas_maos="Usar arma versátil com as duas mãos",
-                       outra_mao="Ataque bônus com a segunda arma leve", dano_extra="A somar no dano, ex.: 1d6, 2 ou -1",
+                       outra_mao="Ataque bônus com a segunda arma leve", vezes="Quantos ataques iguais rolar de uma vez", dano_extra="A somar no dano, ex.: 1d6, 2 ou -1",
                        acerto_extra="A somar no acerto, ex.: 1d4", secreto="Só você e o Mestre veem")
 @app_commands.choices(vantagem=VANTAGEM)
 @app_commands.autocomplete(arma=completar_arma)
 async def cmd_ataque(it: discord.Interaction, arma: str, vantagem: int = 0, duas_maos: bool = False,
-                     dano_extra: str = "", secreto: bool = False, outra_mao: bool = False, acerto_extra: str = ""):
+                     dano_extra: str = "", secreto: bool = False, outra_mao: bool = False, acerto_extra: str = "",
+                     vezes: app_commands.Range[int, 1, 5] = 1):
     ficha = minha_ficha(it)
     s = situacao(ficha, "ataque")
     pesada = False
@@ -391,19 +392,24 @@ async def cmd_ataque(it: discord.Interaction, arma: str, vantagem: int = 0, duas
         s.desvantagens.append("arma pesada para quem é Pequeno")
     nota = nota_de(s.desvantagens, vantagem, s.vantagens)
     avisos = [nota] * bool(nota) + s.avisos + avisos
-    mais = rolar(acerto_extra) if acerto_extra else None
-    r = rolar_d20(bonus, somar_vantagem(vantagem, *s.desvantagens, vantagens=s.vantagens), ficha.sortudo)
-    linhas = [f"**Acerto: {r.total + (mais.total if mais else 0)}**" + (" 💥 CRÍTICO" if r.critico else " 💀 1 natural, erra" if r.falha_critica else ""),
-               f"-# {r.detalhe}" + (f" · extra: {mais.detalhe}" if mais else "")]
-    if dano and not r.falha_critica:
-        d = rolar(dano, critico=r.critico)
-        de_tipo = f" de {tipo}" + (", com o extra somado" if dano_extra else "") if tipo else ""
-        linhas += [f"**Dano: {max(0, d.total)}**{de_tipo}", f"-# {d.detalhe}"]
+    linhas = []
+    for n in range(1, vezes + 1):
+        mais = rolar(acerto_extra) if acerto_extra else None
+        r = rolar_d20(bonus, somar_vantagem(vantagem, *s.desvantagens, vantagens=s.vantagens), ficha.sortudo)
+        linhas += [f"**{n}º ataque**"] * (vezes > 1)
+        linhas += [f"**Acerto: {r.total + (mais.total if mais else 0)}**" + (" 💥 CRÍTICO" if r.critico else " 💀 1 natural, erra" if r.falha_critica else ""),
+                   f"-# {r.detalhe}" + (f" · extra: {mais.detalhe}" if mais else "")]
+        if dano and not r.falha_critica:
+            d = rolar(dano, critico=r.critico)
+            de_tipo = f" de {tipo}" + (", com o extra somado" if dano_extra else "") if tipo else ""
+            linhas += [f"**Dano: {max(0, d.total)}**{de_tipo}", f"-# {d.detalhe}"]
+    if vezes > 1 and dano_extra:
+        linhas.append("-# O dano extra entrou em cada ataque. Ataque Furtivo, por exemplo, só vale uma vez por turno.")
     feixes = 1 + sum(ficha.nivel >= n for n in (5, 11, 17)) if magia == "Eldritch Blast" else 1
-    if feixes > 1:
-        linhas.append(f"-# São {feixes} feixes no seu nível, e este é um deles. Use `/ataque` de novo para cada um dos outros.")
-    if not magia and dano and not outra_mao and ficha.tem_traco("Extra Attack", "class"):
-        linhas.append("-# Você tem Ataque Extra: na ação Atacar, use `/ataque` de novo para o próximo golpe.")
+    if feixes > vezes:
+        linhas.append(f"-# São {feixes} feixes no seu nível, e este é um deles. Use `/ataque` de novo para cada um dos outros, ou o campo `vezes`.")
+    if vezes == 1 and not magia and dano and not outra_mao and ficha.tem_traco("Extra Attack", "class"):
+        linhas.append("-# Você tem Ataque Extra: na ação Atacar, use `/ataque` de novo para o próximo golpe, ou o campo `vezes`.")
     linhas += [f"-# ⚠️ {a[0].upper()}{a[1:]}." for a in avisos]
     await responder(it, "rolagem", painel(f"⚔️ {ficha.nome}: {arma}", "\n".join(linhas)), secreto)
 

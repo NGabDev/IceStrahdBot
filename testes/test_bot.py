@@ -640,3 +640,16 @@ def test_historia_ausente_no_link_nao_e_acusada(mesa):
     sem["character"]["personality"] = {"backstory": ""}
     exportada, pelo_link = Ficha(sem), Ficha(sem | {"calculated": {}})
     assert "história" in str(bot.analisar(exportada)) and "história" not in str(bot.analisar(pelo_link))
+
+
+def test_ataque_varias_vezes(mesa):
+    it = interacao()
+    asyncio.run(bot.cmd_ataque.callback(it, "Rapier", vezes=3))
+    texto = it.response.send_message.call_args.kwargs["embed"].description
+    assert texto.count("Acerto") == 3 and "**3º ataque**" in texto and it.response.send_message.await_count == 1
+    it = interacao()
+    asyncio.run(bot.cmd_ataque.callback(it, "Rapier", vezes=2, dano_extra="1d6"))
+    assert "em cada" in it.response.send_message.call_args.kwargs["embed"].description
+    it = interacao()
+    asyncio.run(bot.cmd_ataque.callback(it, "Rapier"))
+    assert "º ataque" not in it.response.send_message.call_args.kwargs["embed"].description
