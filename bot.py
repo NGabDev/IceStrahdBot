@@ -322,7 +322,7 @@ async def iniciativa_da_mesa(it: discord.Interaction, vantagem: int, inimigos: s
         ordem.append((r.total, True, f.nome, r.detalhe + (" · " + nota.replace("\n-# ", " · ") if nota else "")))
     ordem += [(rolar_d20(bonus).total, False, nome, "") for nome, bonus, _ in lista]
     ordem.sort(key=lambda o: -o[0])
-    linhas = [f"**{i}. {nome}: {total}**" + (f" · {detalhe}" if detalhe else "") for i, (total, _, nome, detalhe) in enumerate(ordem, 1)]
+    linhas = [f"{i}º **{nome}: {total}**" + (f" · {detalhe}" if detalhe else "") for i, (total, _, nome, detalhe) in enumerate(ordem, 1)]
     for total, n in Counter(o[0] for o in ordem).items():
         if n > 1:
             iguais = [o for o in ordem if o[0] == total]

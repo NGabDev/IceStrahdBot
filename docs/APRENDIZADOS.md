@@ -61,3 +61,4 @@ Cada item diz o que aconteceu, por quê, e o que impede de voltar. Acrescente os
 - **Medição com um ponto só não prova nada.** O primeiro teste de memória ficou tão lento que mediu uma vez; foi refeito.
 - **Prove que o alarme toca.** Plante uma falha e veja o comando acusar.
 - **Rode as partes ao mesmo tempo.** A bateria caiu de 1 minuto para 20 segundos sem tirar nenhum teste.
+- O Discord quebra a linha depois de um negrito que começa com "1." (parece título de lista). Use `1º **Nome**`. Nenhum teste no código mostra isso: mudou o visual, olhe no Discord.

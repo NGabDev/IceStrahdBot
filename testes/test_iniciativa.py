@@ -24,7 +24,7 @@ def ordem(mestre=True, usuario=9, **k):
 
 
 def linhas(texto):
-    return re.findall(r"^\*\*(\d+)\. (.+): (-?\d+)\*\*", texto, re.M)
+    return re.findall(r"^(\d+)º \*\*(.+): (-?\d+)\*\*", texto, re.M)
 
 
 def test_mestre_rola_a_de_todos_em_ordem(grupo):
@@ -37,10 +37,11 @@ def test_mestre_rola_a_de_todos_em_ordem(grupo):
 
 
 def test_uma_linha_por_participante(grupo):
-    """No Discord, uma linha em letra pequena depois de cada nome deixava a lista cheia de espaços vazios."""
+    """No Discord, uma linha em letra pequena depois de cada nome deixava a lista cheia de espaços vazios,
+    e negrito começando com "1." quebrava a linha."""
     texto, *_ = ordem(inimigos="Capanga +90")
     assert "\n-# " not in texto and len([x for x in texto.split("\n") if "⚖️" not in x]) == 3
-    assert re.search(r"^\*\*\d\. Ana: -?\d+\*\* · d20 \[", texto, re.M)
+    assert re.search(r"^\dº \*\*Ana: -?\d+\*\* · d20 \[", texto, re.M)
 
 
 def test_jogador_continua_rolando_so_a_dele(grupo):
