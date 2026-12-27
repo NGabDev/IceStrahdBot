@@ -14,6 +14,8 @@ SALVAGUARDAS = {
 AVISOS_IGNORADOS = {"review-features", "learn-spells", "choose-lineage-abilities"}
 NAO_CONFERIDO = ("atributos (compra de pontos), quantidade de perícias e idiomas, magias, equipamento inicial, "
                  "limite da mochila e contadores de recursos")
+# nível em que cada classe de 2014 escolhe a subclasse; as outras escolhem no 3º
+NIVEL_SUBCLASSE = {"Cleric": 1, "Sorcerer": 1, "Warlock": 1, "Druid": 2, "Wizard": 2}
 INVOCACOES = {2: 2, 5: 3, 7: 4, 9: 5, 12: 6, 15: 7, 18: 8}  # nível de Bruxo: quantas invocações
 
 
@@ -80,6 +82,10 @@ def escolhas_faltando(f: Ficha) -> list[str]:
             isinstance(t, dict) and t.get("name") == "Fighting Style" and not t.get("choicesMade")
             for t in (f.c.get("traits") or {}).get("class") or []):
         faltam.append("Falta escolher o Estilo de Luta.")
+    if "choose-subclass" not in abertas and any(
+            k.get("name") in SALVAGUARDAS and not k.get("subclass")
+            and inteiro(k.get("level")) >= NIVEL_SUBCLASSE.get(k["name"], 3) for k in f.classes):
+        faltam.append("Falta escolher a subclasse.")
     bruxo = sum(inteiro(k.get("level")) for k in f.classes if k.get("name") == "Warlock")
     devidas = max((n for nivel, n in INVOCACOES.items() if bruxo >= nivel), default=0)
     if "choose-invocations" not in abertas and len(f.invocacoes) < devidas:

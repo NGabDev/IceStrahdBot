@@ -23,7 +23,7 @@ def dados_ficha(nome="Teste"):
     return {"character": {
         "ruleset": "2014",
         "details": {"name": nome, "species": "Halfling",
-                    "classes": [{"name": "Rogue", "level": 5, "hitDie": "d8", "isStartingClass": True}]},
+                    "classes": [{"name": "Rogue", "subclass": "Thief", "level": 5, "hitDie": "d8", "isStartingClass": True}]},
         "attributes": {k: {"score": v, "savingThrowProficiency": k in ("dexterity", "intelligence")} for k, v in notas.items()},
         "skills": {k: {"proficiency": k in ("stealth", "perception"), "expertise": k == "stealth", "bonus": 0} for k in PERICIAS},
         "combat": {"armorClass": 15, "hitPoints": {"maximum": 38, "current": 38}, "initiative": 0,
@@ -419,3 +419,17 @@ def test_nenhum_sinonimo_apaga_outro():
             if isinstance(no, ast.Dict):
                 chaves = [k.value for k in no.keys if isinstance(k, ast.Constant)]
                 assert len(chaves) == len(set(chaves)), (nome, [k for k in chaves if chaves.count(k) > 1])
+
+
+@pytest.mark.parametrize("classe, nivel, falta", [("Rogue", 2, False), ("Rogue", 3, True), ("Wizard", 1, False), ("Wizard", 2, True),
+                                                  ("Warlock", 1, True), ("Classe Caseira", 20, False)])
+def test_subclasse_faltando_no_nivel_certo(classe, nivel, falta):
+    d = dados_ficha()
+    k = d["character"]["details"]["classes"][0]
+    k.update(name=classe, level=nivel, subclass="")
+    assert ("Falta escolher a subclasse." in bot.analisar(Ficha(d))[0]) is falta
+    d["character"]["pendingActions"] = [{"type": "choose-subclass", "title": "Choose subclass"}]
+    assert "Falta escolher a subclasse." not in bot.analisar(Ficha(d))[0]  # o aviso do Ice5e já diz isso
+    k["subclass"] = "Qualquer"
+    d["character"]["pendingActions"] = []
+    assert "Falta escolher a subclasse." not in bot.analisar(Ficha(d))[0]
