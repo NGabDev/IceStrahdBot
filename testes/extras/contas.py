@@ -1,6 +1,6 @@
 """Refaz por outro caminho as contas dos dados e dos bônus das fichas reais, e compara com o bot."""
 import sys,re,random,json,math; from pathlib import Path; sys.path.insert(0,'.')
-from icebot.dados import rolar,ErroDeDado
+from icebot.dados import rolar
 import bot; from icebot.fichas import Ficha,PERICIAS,ATRIBUTOS
 import isolar  # noqa: F401 (links de verdade ficam de fora)
 random.seed(int(sys.argv[1])); ruim=0
