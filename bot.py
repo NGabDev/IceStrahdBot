@@ -383,7 +383,7 @@ async def cmd_iniciativa(it: discord.Interaction, vantagem: int = 0, quem: str =
             await it.followup.send("Há um combate montado, e esta rolagem não mexeu nele. Para usar o combate, escolha `quem`: **Combate**.", ephemeral=True)
         return
     if inimigos or ausentes:
-        raise ErroDeFicha("Os campos inimigos e ausentes só valem com `quem`: **Todos**. No combate, use `/combate`.")
+        raise ErroDeFicha("Os campos inimigos e ausentes só valem com `quem`: **Todos**. No combate, use `/combate` e `/monstro adicionar`.")
     if alvo.split()[0] == "combate":
         return await iniciativa_do_combate(it, vantagem)
     await iniciativa_de_um(it, achar(quem), vantagem)
@@ -851,6 +851,28 @@ async def cmd_combate(it: discord.Interaction):
     await it.response.send_message(embed=painel_combate(), view=PainelCombate(), ephemeral=True)
 
 
+grupo_monstro = GrupoMestre(name="monstro", description="Só para o Mestre: monstros no combate",
+                            default_permissions=discord.Permissions(manage_guild=True))
+
+
+async def completar_no_combate(it: discord.Interaction, atual: str):
+    if not it.permissions.manage_guild:
+        return []
+    return [app_commands.Choice(name=m["nome"][:100], value=m["nome"][:100]) for m in combate.monstros if normalizar(atual) in normalizar(m["nome"])]
+
+
+@grupo_monstro.command(name="adicionar", description="Coloca monstros no combate. Se já rolou, só os novos rolam")
+async def monstro_adicionar(it: discord.Interaction):
+    await it.response.send_modal(JanelaMonstros())
+
+
+@grupo_monstro.command(name="remover", description="Tira um monstro do combate")
+@app_commands.describe(qual="Nome do monstro no combate")
+@app_commands.autocomplete(qual=completar_no_combate)
+async def monstro_remover(it: discord.Interaction, qual: str):
+    await tirar_monstro(it, qual)
+
+
 def achar(personagem: str) -> Ficha:
     """Ficha pelo nome inteiro, ou por um pedaço dele que só um personagem tenha."""
     if f := arquivo.buscar(personagem):
@@ -1012,7 +1034,7 @@ async def cmd_ajuda(it: discord.Interaction):
 
 def registrar(tree: app_commands.CommandTree) -> None:
     for c in (cmd_rolar, cmd_teste, cmd_salvaguarda, cmd_iniciativa, cmd_ataque, cmd_morte, grupo_ficha, cmd_inventario,
-              cmd_regra, cmd_regras, cmd_historico, grupo_mestre, cmd_combate, cmd_ajuda):
+              cmd_regra, cmd_regras, cmd_historico, grupo_mestre, cmd_combate, grupo_monstro, cmd_ajuda):
         tree.add_command(c)
 
 

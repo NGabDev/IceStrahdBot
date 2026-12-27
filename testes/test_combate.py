@@ -82,12 +82,12 @@ def test_painel_e_so_do_mestre_e_ja_vem_com_todos(grupo):
     assert k["ephemeral"] and "Ana" in k["embed"].description and "Bia" in k["embed"].description
     menu = peca(k["view"], "jogadores")
     assert [(o.label, o.default) for o in menu.options] == [("Ana", True), ("Bia", True)] and menu.min_values == 0
-    assert bot.cmd_combate.default_permissions.manage_guild
+    assert bot.cmd_combate.default_permissions.manage_guild and bot.grupo_monstro.default_permissions.manage_guild
 
 
 def test_jogador_e_barrado_mesmo_se_o_servidor_liberar_o_comando(grupo):
     it = interacao(1)
-    for c in (bot.cmd_combate,):
+    for c in (bot.cmd_combate, bot.monstro_adicionar, bot.monstro_remover):
         with pytest.raises(bot.app_commands.MissingPermissions):
             asyncio.run(c._check_can_run(it))
 
@@ -99,6 +99,19 @@ def test_fluxo_completo(grupo):
     assert publico(it) == ""  # antes de rolar, montar o combate não avisa a mesa
     texto = iniciativa()
     assert set(linhas(texto)) == {"Ana", "3 lobos", "Vulto"} and "ampiro" not in texto
+
+
+def test_no_meio_do_combate_quem_ja_rolou_mantem_o_numero(grupo):
+    abrir()
+    adicionar("lobo")
+    antes = linhas(iniciativa())
+    it = adicionar("Vulto = vampiro")
+    depois = linhas(publico(it))
+    assert {n: t for n, t in depois.items() if n != "Vulto"} == antes and "Vulto" in depois
+    assert "ampiro" not in publico(it) and "ampiro" not in str(bot.historico.ler())
+    it = mestre()
+    asyncio.run(bot.monstro_remover.callback(it, "LOBO"))
+    assert set(linhas(publico(it))) == {"Ana", "Bia", "Vulto"}
 
 
 def test_iniciativa_de_novo_nao_rola_de_novo(grupo):
@@ -125,6 +138,32 @@ def test_monstros_com_o_mesmo_nome_ganham_numero(grupo):
     adicionar("lobo, lobo")
     adicionar("Lobo")
     assert set(linhas(iniciativa())) == {"Ana", "Bia", "lobo", "lobo 2", "Lobo 3"}
+
+
+def test_remover_pelo_menu_e_pelo_comando(grupo):
+    abrir()
+    adicionar("lobo, Capanga +2, Coisa +1")
+    usar("tirar", ["Capanga"])
+    assert [m["nome"] for m in bot.combate.monstros] == ["lobo", "Coisa"]
+    for ruim in ("dragão", "", "o"):  # "o" serviria para os dois
+        with pytest.raises(ErroDeFicha):
+            asyncio.run(bot.monstro_remover.callback(mestre(), ruim))
+    assert len(bot.combate.monstros) == 2
+
+
+def test_lista_do_remover_so_mostra_ao_mestre(grupo):
+    abrir()
+    adicionar("Vulto = vampiro")
+    assert [c.value for c in asyncio.run(bot.completar_no_combate(mestre(), "vul"))] == ["Vulto"]
+    assert asyncio.run(bot.completar_no_combate(interacao(1), "")) == []
+
+
+def test_adicionar_abre_a_janela_e_nao_deixa_a_resposta_no_comando(grupo):
+    """O Discord pode mostrar a todos o que foi digitado num comando com resposta pública; numa janela, não."""
+    it = mestre()
+    asyncio.run(bot.monstro_adicionar.callback(it))
+    it.response.send_modal.assert_awaited_once()
+    assert not bot.monstro_adicionar.parameters
 
 
 def test_monstro_errado_nao_estraga_o_combate(grupo):
