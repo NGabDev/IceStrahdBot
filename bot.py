@@ -185,7 +185,8 @@ async def completar_teste(it: discord.Interaction, atual: str):
 
 
 async def completar_regra(it: discord.Interaction, atual: str):
-    return [app_commands.Choice(name=regras.rotulo(regras.entradas[i]), value=f"#{i}") for i in regras.buscar(atual)]
+    achados = regras.buscar(atual, 10) if atual.strip() else [i for a in ASSUNTOS_COMUNS for i in regras.buscar(a, 1)]
+    return [app_commands.Choice(name=regras.rotulo(regras.entradas[i]), value=f"#{i}") for i in achados]
 
 
 async def completar_personagem(it: discord.Interaction, atual: str):
@@ -415,10 +416,27 @@ async def cmd_inventario(it: discord.Interaction, filtro: str = ""):
 
 
 # --- regras ---------------------------------------------------------------
+# aparecem antes de digitar qualquer coisa
+ASSUNTOS_COMUNS = ("ações em combate", "ataque de oportunidade", "vantagem e desvantagem", "agarrar", "esconder",
+                   "teste de morte", "descanso curto", "descanso longo", "concentração", "cobertura")
+
+
 @app_commands.command(name="regra", description="Consulta uma regra, condição, magia ou equipamento (D&D 5e, 2014)")
 @app_commands.describe(busca="Ex.: agarrar, caído, bola de fogo, quem pode usar besta", publico="Mostrar para todos")
 @app_commands.autocomplete(busca=completar_regra)
 async def cmd_regra(it: discord.Interaction, busca: str, publico: bool = False):
+    await responder_regra(it, busca, publico)
+
+
+# sem este, quem digita no plural fica esperando: o Discord não avisa que o comando não existe
+@app_commands.command(name="regras", description="O mesmo que /regra")
+@app_commands.describe(busca="Ex.: agarrar, caído, bola de fogo, quem pode usar besta", publico="Mostrar para todos")
+@app_commands.autocomplete(busca=completar_regra)
+async def cmd_regras(it: discord.Interaction, busca: str, publico: bool = False):
+    await responder_regra(it, busca, publico)
+
+
+async def responder_regra(it: discord.Interaction, busca: str, publico: bool) -> None:
     if re.fullmatch(r"#\d{1,5}", busca, re.ASCII) and int(busca[1:]) < len(regras.entradas):
         achados = [int(busca[1:])]
     else:
@@ -561,7 +579,7 @@ async def cmd_ajuda(it: discord.Interaction):
 
 def registrar(tree: app_commands.CommandTree) -> None:
     for c in (cmd_rolar, cmd_teste, cmd_salvaguarda, cmd_iniciativa, cmd_ataque, grupo_ficha, cmd_inventario,
-              cmd_regra, cmd_historico, grupo_mestre, cmd_ajuda):
+              cmd_regra, cmd_regras, cmd_historico, grupo_mestre, cmd_ajuda):
         tree.add_command(c)
 
 

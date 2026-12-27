@@ -220,7 +220,7 @@ def test_permissoes(mesa):
 def test_comandos_e_servidor():
     async def f():
         b = bot.Bot(10)
-        assert len([c.to_dict(b.tree) for c in b.tree.get_commands()]) == 11
+        assert len([c.to_dict(b.tree) for c in b.tree.get_commands()]) == 12
         assert await b.tree.interaction_check(interacao(guild=10))
         assert not await b.tree.interaction_check(interacao(guild=11))
     asyncio.run(f())
@@ -250,3 +250,20 @@ def test_ajuste_manual_do_ice5e():
     corrigir, confirmar = analisar(f)
     assert f.pv_maximo == 30 and "30" in corrigir[0] and any("ac" in t for t in confirmar)
     assert "38/30" in bot.painel_ficha(f).fields[0].value
+
+
+def test_regras_no_plural_e_lista_pronta():
+    it = interacao()
+    asyncio.run(bot.cmd_regras.callback(it, "agarrar"))
+    assert "Agarrar" in it.response.send_message.call_args.kwargs["embed"].title
+    prontas = asyncio.run(bot.completar_regra(it, " "))
+    assert len(prontas) == len(bot.ASSUNTOS_COMUNS) == len({c.value for c in prontas})
+
+
+def test_busca_rapida_para_cada_letra():
+    import time
+    frase = "como funciona um ataque furtivo com arco longo"
+    inicio = time.perf_counter()
+    for i in range(1, len(frase)):
+        asyncio.run(bot.completar_regra(interacao(), frase[:i]))
+    assert (time.perf_counter() - inicio) / len(frase) < 0.1

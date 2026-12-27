@@ -4,6 +4,7 @@ import json
 import math
 import re
 from collections import Counter
+from functools import lru_cache
 from pathlib import Path
 
 from .fichas import normalizar
@@ -131,6 +132,8 @@ class Regras:
             vistas.update(titulo | jeito | apelido)
         self._peso = {p: 1 + math.log(len(self.entradas) / n) for p, n in vistas.items()}
         self._vocabulario = [p for p in vistas if len(p) > 3]
+        # a mesma busca se repete a cada letra digitada e entre jogadores
+        self._guardadas = lru_cache(maxsize=2000)(self._buscar)
 
     @staticmethod
     def rotulo(e: dict) -> str:
@@ -180,7 +183,9 @@ class Regras:
 
     def buscar(self, consulta: str, limite: int = 25) -> list[int]:
         """Índices das entradas, da mais para a menos parecida. Aceita frase, plural e erro leve de digitação."""
-        q = normalizar(consulta[:200])
+        return list(self._guardadas(normalizar(consulta[:200]))[:limite])
+
+    def _buscar(self, q: str) -> list[int]:
         if not q or CAMPANHA & set(q.split()) or any(f in q for f in FRASES_CAMPANHA):
             return []
         cheias = [p for p in q.split() if p not in VAZIAS]
@@ -200,4 +205,4 @@ class Regras:
                 nota -= 8 if nota >= 75 else 15
             if nota:
                 notas.append((nota, i))
-        return [i for _, i in sorted(notas, key=lambda x: (-x[0], x[1]))][:limite]
+        return [i for _, i in sorted(notas, key=lambda x: (-x[0], x[1]))][:25]
