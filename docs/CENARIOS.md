@@ -17,6 +17,7 @@
 | `/morte` rolado de verdade no Discord | 🟡 | sem ficha ligada, recusa certo; falta rolar com uma ficha |
 | `/ficha atualizar` do pedido até a troca, a partir do Discord | 🟡 | o pedido foi colocado à mão na lista |
 | Link de dados: cadastro, troca, sem mudança, link de outra pessoa, link desligado | ✅ | `test_link.py`, `test_comandos_link.py` e à mão com um link real, 27/12 |
+| Link com site malcomportado, fichas embaralhadas, 105 atualizações juntas e queda ao gravar | ✅ | `extras/link_caos.py` |
 | `/ficha link` usado por um jogador no Discord | ⬜ | falta alguém da mesa usar |
 
 ## Mestre

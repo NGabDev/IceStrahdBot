@@ -16,7 +16,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 TB = "testes/test_bot.py"
 PARTES = [[TB, "-k", "perguntas"], [TB, "-k", "toda_pagina_cabe"], *([TB, "-k", f"toda_pagina_e_achada and parte{i}"] for i in range(4)),
           [TB, "-k", "not perguntas and not toda_pagina_cabe and not toda_pagina_e_achada"], [f"--ignore={TB}", "testes"]]
-EXTRAS = [["caos.py", "1", "5000"], ["caos.py", "2", "5000"], ["contas.py", "1"], ["quedas.py", "1"], ["privacidade.py"],
+EXTRAS = [["caos.py", "1", "5000"], ["caos.py", "2", "5000"], ["contas.py", "1"], ["quedas.py", "1"], ["privacidade.py"], ["link_caos.py", "1", "10"],
           *(["estrago.py", str(i), "8"] for i in range(8))]
 JUNTOS = max(2, min(10, (os.cpu_count() or 4) - 2))  # deixa folga para o bot e o resto do PC
 
