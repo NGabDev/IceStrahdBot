@@ -10,5 +10,6 @@ dados/*.tmp
 dados/historico.jsonl
 dados/pedidos.json
 dados/ice5e.json
+dados/links.json
 testes/test_mesa_local.py
 banco/traducao/errata_oficial.txt
