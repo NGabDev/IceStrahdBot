@@ -404,12 +404,12 @@ async def ler_anexo(anexo: discord.Attachment) -> Ficha:
     return f
 
 
-@grupo_ficha.command(name="atualizar", description="Mudou a ficha no Ice5e? Peça para o Mestre baixar a versão nova")
+@grupo_ficha.command(name="atualizar", description="Mudou a ficha no Ice5e? Peça para trocar pela versão nova")
 async def ficha_atualizar(it: discord.Interaction):
     f = minha_ficha(it)
     pedidos.abrir(normalizar(f.nome), datetime.now().isoformat(timespec="seconds"))
     # público de propósito: é assim que o Mestre fica sabendo
-    await it.response.send_message(f"📥 **{f.nome}** mudou no Ice5e. Quando o Mestre baixar a ficha, eu troco e confiro "
+    await it.response.send_message(f"📥 **{f.nome}** mudou no Ice5e. Assim que a versão nova for baixada, eu troco e confiro "
                                    f"sozinho.\n-# A que tenho é de {hora(f.exportada)}. Veja com `/ficha ver`.")
     anotar(it, "ficha", f"Pedido de atualização: {f.nome}", f"Versão guardada: {hora(f.exportada)}.", f)
 
