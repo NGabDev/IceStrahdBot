@@ -17,6 +17,7 @@ from dotenv import load_dotenv
 
 from icebot import link, traducao
 from icebot.analise import NAO_CONFERIDO, analisar, ca
+from icebot.combate import Combate
 from icebot.condicoes import CONDICOES, Situacao, situacao
 from icebot.dados import ErroDeDado, rolar, rolar_d20
 from icebot.fichas import ATRIBUTOS, MAX_BYTES, PERICIAS, Arquivo, ErroDeFicha, Ficha, com_sinal, inteiro, normalizar
@@ -31,6 +32,7 @@ log = logging.getLogger("icestrahdbot")
 arquivo = Arquivo(RAIZ / "fichas", RAIZ / "dados" / "vinculos.json")
 historico = Historico(RAIZ / "dados" / "historico.jsonl")
 links = link.Links(RAIZ / "dados" / "links.json")  # link de dados de cada ficha, só neste PC
+combate = Combate(RAIZ / "dados" / "combate.json")
 monstros = Monstros(RAIZ / "dados" / "monstros.json")
 regras = Regras(*(RAIZ / "dados" / f"regras_{n}.json" for n in ("notion", "banco", "srd")))
 
@@ -348,23 +350,23 @@ async def iniciativa_da_mesa(it: discord.Interaction, vantagem: int, inimigos: s
 async def iniciativa_de_um(it: discord.Interaction, ficha: Ficha, vantagem: int) -> None:
     r, nota = iniciativa_de(ficha, vantagem)
     await responder(it, "rolagem", painel(f"🎲 {ficha.nome}: Iniciativa", f"# {r.total}\n{r.detalhe}" + (f"\n-# {nota}" if nota else "")), False, ficha)
-
-
-def fichas_da_mesa() -> dict[str, Ficha]:
-    ligadas = set(arquivo.vinculos.values())
-    return {k: f for k, f in arquivo.fichas.items() if k in ligadas}
+    chave = normalizar(ficha.nome)
+    if it.permissions.manage_guild and combate.aberto and chave in no_combate():
+        combate.rolados[chave] = [r.total, r.detalhe + (" · " + nota.replace("\n-# ", " · ") if nota else "")]
+        combate.gravar()
+        await it.followup.send(f"Esse número passou a valer para {ficha.nome} no combate montado.", ephemeral=True)
 
 
 async def completar_quem(it: discord.Interaction, atual: str):
     if not it.permissions.manage_guild:
         return []
-    opcoes = [("Todos os jogadores", "todos")]
+    opcoes = [("Combate (o que você montou)", "combate")] * combate.aberto + [("Todos os jogadores", "todos")]
     opcoes += [(f.nome, f.nome) for f in fichas_da_mesa().values()]
     return [app_commands.Choice(name=n[:100], value=v[:100]) for n, v in opcoes if normalizar(atual) in normalizar(n)][:25]
 
 
-@app_commands.command(name="iniciativa", description="Rola a sua iniciativa. O Mestre escolhe: todos ou um personagem")
-@app_commands.describe(quem="Só o Mestre: Todos ou um personagem. Vazio = todos",
+@app_commands.command(name="iniciativa", description="Rola a sua iniciativa. O Mestre escolhe: o combate, todos ou um personagem")
+@app_commands.describe(quem="Só o Mestre: Combate, Todos ou um personagem. Vazio = todos",
                        inimigos="Só o Mestre. Ex.: 3 lobos, Capanga +2, Vulto = vampiro. Todos veem o nome antes do =",
                        ausentes="Só o Mestre. Quem faltou, separado por vírgula")
 @app_commands.choices(vantagem=VANTAGEM)
@@ -377,9 +379,13 @@ async def cmd_iniciativa(it: discord.Interaction, vantagem: int = 0, quem: str =
     alvo = normalizar(quem)
     if alvo in ("", "todos", "todos os jogadores"):
         await iniciativa_da_mesa(it, vantagem, inimigos, ausentes)
+        if combate.aberto:
+            await it.followup.send("Há um combate montado, e esta rolagem não mexeu nele. Para usar o combate, escolha `quem`: **Combate**.", ephemeral=True)
         return
     if inimigos or ausentes:
-        raise ErroDeFicha("Os campos inimigos e ausentes só valem com `quem`: **Todos**.")
+        raise ErroDeFicha("Os campos inimigos e ausentes só valem com `quem`: **Todos**. No combate, use `/combate`.")
+    if alvo.split()[0] == "combate":
+        return await iniciativa_do_combate(it, vantagem)
     await iniciativa_de_um(it, achar(quem), vantagem)
 
 
@@ -710,6 +716,141 @@ grupo_mestre = GrupoMestre(name="mestre", description="Só para o Mestre",
                            default_permissions=discord.Permissions(manage_guild=True))
 
 
+# --- combate ---------------------------------------------------------------
+def fichas_da_mesa() -> dict[str, Ficha]:
+    ligadas = set(arquivo.vinculos.values())
+    return {k: f for k, f in arquivo.fichas.items() if k in ligadas}
+
+
+def no_combate() -> dict[str, Ficha]:
+    return {k: f for k, f in fichas_da_mesa().items() if k in combate.jogadores}
+
+
+def rolar_combate(vantagem: int = 0) -> discord.Embed:
+    """Rola só quem ainda não rolou e devolve a ordem de todos."""
+    dentro = no_combate()
+    if not dentro and not combate.monstros:
+        raise ErroDeFicha("Ninguém no combate ainda. Escolha no `/combate`.")
+    for k, f in dentro.items():
+        if k not in combate.rolados:
+            r, detalhe = rolar_iniciativa(f, vantagem)
+            combate.rolados[k] = [r.total, detalhe]
+    for m in combate.monstros:
+        if m["total"] is None:
+            m["total"] = rolar_d20(m["bonus"]).total
+    combate.rolado = True
+    combate.gravar()
+    return painel_da_ordem([(combate.rolados[k][0], True, f.nome, combate.rolados[k][1]) for k, f in dentro.items()]
+                           + [(m["total"], False, m["nome"], "") for m in combate.monstros])
+
+
+async def iniciativa_do_combate(it: discord.Interaction, vantagem: int) -> None:
+    if not combate.aberto:
+        raise ErroDeFicha("Não há combate montado. Comece pelo `/combate`.")
+    ja = combate.rolado
+    await responder(it, "rolagem", rolar_combate(vantagem), False)
+    if ja:
+        await it.followup.send("Este combate já tinha rolado: mantive os números e só rolei quem faltava. "
+                               "Para começar outro, use `/combate` e **Encerrar**.", ephemeral=True)
+
+
+def painel_combate() -> discord.Embed:
+    linhas = ["**Jogadores**"]
+    linhas += [f"• {f.nome}" + (f": {combate.rolados[k][0]}" if k in combate.rolados else " (falta rolar)" if combate.rolado else "")
+               for k, f in no_combate().items()] or ["Ninguém."]
+    linhas += ["", "**Monstros**"]
+    linhas += [f"• {m['nome']} {com_sinal(m['bonus'])} ({m['de']})" + (f": {m['total']}" if m["total"] is not None else "")
+               for m in combate.monstros] or ["Nenhum."]
+    p = painel("⚔️ Combate", "\n".join(linhas))
+    p.set_footer(text="Só você vê este painel. Tudo pronto? Use o botão ou /iniciativa quem: Combate.")
+    return p
+
+
+async def mostrar_mudanca(it: discord.Interaction, aviso: str, publicar: bool) -> None:
+    """Atualiza o painel, se a mudança veio dele, e manda a ordem nova para a mesa."""
+    ordem = rolar_combate() if publicar else None
+    do_painel = getattr(it, "message", None) is not None
+    if do_painel:
+        await it.response.edit_message(embed=painel_combate(), view=PainelCombate())
+        if ordem:
+            await it.followup.send(embed=ordem)
+    elif ordem:
+        await it.response.send_message(embed=ordem)
+        await it.followup.send(aviso, ephemeral=True)
+    else:
+        await it.response.send_message(aviso, ephemeral=True)
+    if ordem:
+        anotar(it, "rolagem", ordem.title, ordem.description)
+
+
+async def tirar_monstro(it: discord.Interaction, qual: str) -> None:
+    nome = combate.remover(qual)
+    await mostrar_mudanca(it, f"**{nome}** saiu do combate.", combate.rolado and bool(no_combate() or combate.monstros))
+
+
+class JanelaMonstros(discord.ui.Modal, title="Adicionar monstros"):
+    quais = discord.ui.TextInput(label="Monstros, separados por vírgula", style=discord.TextStyle.paragraph, max_length=1000,
+                                 placeholder="3 lobos, Capanga +2, Vulto = vampiro (todos veem só o nome antes do =)")
+
+    async def on_submit(self, it: discord.Interaction) -> None:
+        novos = ler_inimigos(self.quais.value)
+        combate.abrir(list(fichas_da_mesa()))
+        nomes = combate.adicionar(novos)
+        usei = "; ".join(f"**{m['nome']}** {com_sinal(m['bonus'])} ({m['de']})" for m in combate.monstros if m["nome"] in nomes)
+        await mostrar_mudanca(it, f"Entraram: {usei}."[:1900], combate.rolado)
+
+    async def on_error(self, it: discord.Interaction, erro: Exception) -> None:
+        await explicar_erro(it, erro)
+
+
+class PainelCombate(discord.ui.View):
+    def __init__(self):
+        super().__init__(timeout=None)
+        if mesa := list(fichas_da_mesa().items())[:25]:
+            menu = discord.ui.Select(custom_id="jogadores", placeholder="Quais jogadores entram?", min_values=0, max_values=len(mesa), options=[
+                discord.SelectOption(label=f.nome[:100], value=k[:100], default=k in combate.jogadores) for k, f in mesa])
+            menu.callback = lambda it: self.escolher(it, menu.values)
+            self.add_item(menu)
+        if combate.monstros:
+            tirar = discord.ui.Select(custom_id="tirar", placeholder="Tirar um monstro", options=[
+                discord.SelectOption(label=m["nome"][:100], value=m["nome"][:100]) for m in combate.monstros])
+            tirar.callback = lambda it: tirar_monstro(it, tirar.values[0])
+            self.add_item(tirar)
+        for chave, texto, cor, acao in (("adicionar", "Adicionar monstros", discord.ButtonStyle.primary, self.adicionar),
+                                        ("rolar", "Rolar iniciativa", discord.ButtonStyle.success, self.rolar),
+                                        ("encerrar", "Encerrar", discord.ButtonStyle.danger, self.encerrar)):
+            botao = discord.ui.Button(label=texto, style=cor, custom_id=chave)
+            botao.callback = acao
+            self.add_item(botao)
+
+    async def escolher(self, it: discord.Interaction, chaves: list[str]) -> None:
+        combate.abrir([])
+        combate.escolher(chaves)
+        await it.response.edit_message(embed=painel_combate(), view=PainelCombate())
+
+    async def adicionar(self, it: discord.Interaction) -> None:
+        await it.response.send_modal(JanelaMonstros())
+
+    async def rolar(self, it: discord.Interaction) -> None:
+        combate.abrir(list(fichas_da_mesa()))
+        await mostrar_mudanca(it, "Pronto.", True)
+
+    async def encerrar(self, it: discord.Interaction) -> None:
+        combate.encerrar()
+        await it.response.edit_message(embed=painel("⚔️ Combate encerrado", "Para montar outro, use `/combate`."), view=None)
+
+    async def on_error(self, it: discord.Interaction, erro: Exception, item) -> None:
+        await explicar_erro(it, erro)
+
+
+@app_commands.command(name="combate", description="Só para o Mestre: monta o combate, com jogadores e monstros")
+@app_commands.default_permissions(manage_guild=True)
+@app_commands.checks.has_permissions(manage_guild=True)
+async def cmd_combate(it: discord.Interaction):
+    combate.abrir(list(fichas_da_mesa()))
+    await it.response.send_message(embed=painel_combate(), view=PainelCombate(), ephemeral=True)
+
+
 def achar(personagem: str) -> Ficha:
     """Ficha pelo nome inteiro, ou por um pedaço dele que só um personagem tenha."""
     if f := arquivo.buscar(personagem):
@@ -871,7 +1012,7 @@ async def cmd_ajuda(it: discord.Interaction):
 
 def registrar(tree: app_commands.CommandTree) -> None:
     for c in (cmd_rolar, cmd_teste, cmd_salvaguarda, cmd_iniciativa, cmd_ataque, cmd_morte, grupo_ficha, cmd_inventario,
-              cmd_regra, cmd_regras, cmd_historico, grupo_mestre, cmd_ajuda):
+              cmd_regra, cmd_regras, cmd_historico, grupo_mestre, cmd_combate, cmd_ajuda):
         tree.add_command(c)
 
 

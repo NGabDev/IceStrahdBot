@@ -4,6 +4,7 @@ from pathlib import Path
 
 import bot
 
+bot.combate = bot.Combate(Path(tempfile.mkdtemp()) / "combate.json")
 bot.links = bot.link.Links(Path(tempfile.mkdtemp()) / "links.json")
 
 

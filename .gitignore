@@ -9,5 +9,6 @@ dados/*.bak
 dados/*.tmp
 dados/historico.jsonl
 dados/links.json
+dados/combate.json
 testes/test_mesa_local.py
 banco/traducao/errata_oficial.txt

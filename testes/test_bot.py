@@ -220,7 +220,7 @@ def test_permissoes(mesa):
 def test_comandos_e_servidor():
     async def f():
         b = bot.Bot(10)
-        assert len([c.to_dict(b.tree) for c in b.tree.get_commands()]) == 13
+        assert len([c.to_dict(b.tree) for c in b.tree.get_commands()]) == 14
         assert await b.tree.interaction_check(interacao(guild=10))
         assert not await b.tree.interaction_check(interacao(guild=11))
     asyncio.run(f())
