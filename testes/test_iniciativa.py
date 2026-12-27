@@ -36,6 +36,13 @@ def test_mestre_rola_a_de_todos_em_ordem(grupo):
         assert totais == sorted(totais, reverse=True) and [int(p) for p, *_ in achadas] == [1, 2]
 
 
+def test_uma_linha_por_participante(grupo):
+    """No Discord, uma linha em letra pequena depois de cada nome deixava a lista cheia de espaços vazios."""
+    texto, *_ = ordem(inimigos="Capanga +90")
+    assert "\n-# " not in texto and len([x for x in texto.split("\n") if "⚖️" not in x]) == 3
+    assert re.search(r"^\*\*\d\. Ana: -?\d+\*\* · d20 \[", texto, re.M)
+
+
 def test_jogador_continua_rolando_so_a_dele(grupo):
     texto, _, it = ordem(mestre=False, usuario=1)
     assert not linhas(texto) and "Bia" not in texto and "Ana" in it.response.send_message.call_args.kwargs["embed"].title
