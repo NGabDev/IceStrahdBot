@@ -189,6 +189,8 @@ def analisar(f: Ficha) -> tuple[list[str], list[str]]:
 
     personalidade = f.c.get("personality") or {}
     campos = {"traits": "traços", "ideals": "ideais", "bonds": "vínculos", "flaws": "defeitos", "backstory": "história"}
+    if "calculated" in f.dados:  # veio pelo link de dados, que não traz a história
+        del campos["backstory"]
     vazios = [pt for k, pt in campos.items() if not normalizar(personalidade.get(k) or "")]
     if vazios:
         confirmar.append(f"Personalidade sem preencher: {', '.join(vazios)}.")

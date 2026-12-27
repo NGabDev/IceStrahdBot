@@ -634,3 +634,10 @@ def test_busca_de_monstro_e_rapida():
     for q in ("", "l", "lobo", "dragão", "nd 1/4", "esqeuleto", "giant spi") * 5:
         bot.monstros.buscar(q, 25)
     assert (time.perf_counter() - t) / 35 < 0.006
+
+
+def test_historia_ausente_no_link_nao_e_acusada(mesa):
+    sem = copy.deepcopy(dados_ficha("Ana"))
+    sem["character"]["personality"] = {"backstory": ""}
+    exportada, pelo_link = Ficha(sem), Ficha(sem | {"calculated": {}})
+    assert "história" in str(bot.analisar(exportada)) and "história" not in str(bot.analisar(pelo_link))
