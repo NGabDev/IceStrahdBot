@@ -8,7 +8,7 @@ import pytest
 import bot
 
 SRD = Path(__file__).resolve().parents[2] / "referencias" / "srd51"
-pytestmark = pytest.mark.skipif(not SRD.exists(), reason="sem a referência do SRD 5.1 neste PC")
+com_srd = pytest.mark.skipif(not SRD.exists(), reason="sem a referência do SRD 5.1 neste PC")
 MOEDA = {"cp": "pc", "sp": "pp", "ep": "pe", "gp": "po", "pp": "pl"}
 
 
@@ -63,6 +63,7 @@ def erros_do_equipamento(q: dict, texto: str) -> list[str]:
     return faltam
 
 
+@com_srd
 def test_magias_do_banco_batem_com_o_srd():
     banco = {k: e for k, e in paginas("Magia").items() if e["origem"] == "banco"}
     comuns = [(s, banco[simples(s["name"])]) for s in ler("Spells") if simples(s["name"]) in banco]
@@ -70,6 +71,7 @@ def test_magias_do_banco_batem_com_o_srd():
     assert {e["nome"]: x for s, e in comuns if (x := erros_da_magia(s, e["texto"]))} == {}
 
 
+@com_srd
 def test_armas_e_armaduras_batem_com_o_srd():
     pag, ruins, n = paginas("Equipamento"), {}, 0
     for q in ler("Equipment"):
@@ -82,6 +84,7 @@ def test_armas_e_armaduras_batem_com_o_srd():
     assert n > 40 and ruins == {}
 
 
+@com_srd
 def test_a_comparacao_acusa_numero_trocado():
     s = next(s for s in ler("Spells") if s["name"] == "Fireball")
     texto = paginas("Magia")["fireball"]["texto"]
@@ -90,3 +93,51 @@ def test_a_comparacao_acusa_numero_trocado():
     q = next(q for q in ler("Equipment") if q["name"] == "Greatsword")
     t = paginas("Equipamento")["greatsword"]["texto"]
     assert erros_do_equipamento(q, t) == [] and erros_do_equipamento(q, t.replace("2d6", "2d8"))
+
+
+# magias que o SRD não tem: valores conferidos com o texto do PHB 2014 em 27/12/2026 (dados, pés, duração, concentração)
+CONFERIDAS_NO_LIVRO = {
+    "Armor of Agathys": ("", "", "1 hora", False),
+    "Arms of Hadar": ("1d6 2d6", "10", "", False),
+    "Aura of Vitality": ("2d6", "30", "1 minuto", True),
+    "Beast Sense": ("", "", "1 hora", True),
+    "Blade Ward": ("", "", "1 rodada", False),
+    "Blinding Smite": ("3d8", "", "1 minuto", True),
+    "Chromatic Orb": ("1d8 3d8", "90", "", False),
+    "Cloud of Daggers": ("2d4 4d4", "60", "1 minuto", True),
+    "Compelled Duel": ("", "30", "1 minuto", True),
+    "Conjure Barrage": ("3d8", "60", "", False),
+    "Cordon of Arrows": ("1d6", "5", "8 hora", False),
+    "Crown of Madness": ("", "120", "1 minuto", True),
+    "Crusader's Mantle": ("1d4", "", "1 minuto", True),
+    "Dissonant Whispers": ("1d6 3d6", "60", "", False),
+    "Elemental Weapon": ("1d4 2d4 3d4", "", "1 hora", True),
+    "Ensnaring Strike": ("1d6", "", "1 minuto", True),
+    "Feign Death": ("", "", "1 hora", False),
+    "Friends": ("", "", "1 minuto", True),
+    "Hail of Thorns": ("1d10 6d10", "", "1 minuto", True),
+    "Hex": ("1d6", "90", "1 hora", True),
+    "Hunger of Hadar": ("2d6", "150", "1 minuto", True),
+    "Leomund's Tiny Hut": ("", "10", "1 minuto", False),
+    "Lightning Arrow": ("1d8 2d8 4d8", "", "1 minuto", True),
+    "Melf's Acid Arrow": ("1d4 2d4 4d4", "90", "", False),
+    "Nystul's Magic Aura": ("", "", "24 hora", False),
+    "Phantasmal Force": ("1d6", "60", "1 minuto", True),
+    "Ray of Sickness": ("1d8 2d8", "60", "", False),
+    "Searing Smite": ("1d6", "", "1 minuto", True),
+    "Tasha's Hideous Laughter": ("", "30", "1 minuto", True),
+    "Tenser's Floating Disk": ("", "30", "1 hora", False),
+    "Thorn Whip": ("1d6 2d6 3d6 4d6", "30", "", False),
+    "Thunderous Smite": ("2d6", "", "1 minuto", True),
+    "Witch Bolt": ("1d12", "30", "1 minuto", True),
+    "Wrathful Smite": ("1d6", "", "1 minuto", True),
+}
+
+
+@pytest.mark.parametrize("nome", CONFERIDAS_NO_LIVRO)
+def test_magia_fora_do_srd_continua_como_no_livro(nome):
+    texto = paginas("Magia")[simples(nome)]["texto"]
+    cab = texto.split("\n")[0]
+    pes, dura = re.search(r"(\d+) pés", cab), re.search(r"(\d+) (minuto|hora|dia|rodada)", cab)
+    assert CONFERIDAS_NO_LIVRO[nome] == (" ".join(sorted(set(re.findall(r"\d+d\d+", texto)))), pes[1] if pes else "",
+                                         dura[0] if dura else "", "concentra" in cab.lower())
