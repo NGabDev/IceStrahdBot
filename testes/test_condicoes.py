@@ -32,6 +32,14 @@ def test_le_a_condicao_em_varios_formatos(mesa, formato):
     assert com(mesa, formato).condicoes == ["poisoned"]
 
 
+def test_formato_real_do_ice5e(mesa):
+    """Visto no Data link em 27/12/2026, com Envenenado, Contido e Exaustão 1 marcados."""
+    f = com(mesa, {"condition": "poisoned"}, {"condition": "restrained"}, exaustao=1)
+    assert f.condicoes == ["poisoned", "restrained"]
+    assert situacao(f, "teste").desvantagens == ["exaustão", "envenenado"]
+    assert situacao(f, "salvaguarda", "dexterity").desvantagens == ["impedido"]
+
+
 @pytest.mark.parametrize("lixo", [None, 5, "x", {"a": 1}, [None, 3, {}, {"name": 5}, "inventada", []], {"poisoned": True}])
 def test_formato_estranho_nao_quebra(mesa, lixo):
     f = mesa.fichas["ana"]

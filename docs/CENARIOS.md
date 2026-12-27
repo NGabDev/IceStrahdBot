@@ -24,7 +24,7 @@
 | Cenário | Situação | Onde |
 |---|---|---|
 | Iniciativa de todos: empate, faltas, inimigos e nome disfarçado | ✅ | `test_iniciativa.py` |
-| Condição marcada de verdade no Ice5e | ⬜ | só com formatos imaginados, em `test_condicoes.py` |
+| Condição marcada de verdade no Ice5e | ✅ | formato visto no Data link, em `test_condicoes.py` |
 | Jogador comum tentando usar `/mestre` | ✅ | `test_bot.py` |
 | Trocar o dono de um personagem | ✅ | `test_bot.py` |
 | Enviar arquivo errado, cortado, vazio ou antigo | ✅ | `test_bot.py` |
