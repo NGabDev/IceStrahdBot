@@ -69,3 +69,11 @@ def test_vinculos_estragados_voltam_da_copia(tmp_path, estrago):
     a.arq.with_suffix(".bak").unlink()
     sem_copia = Arquivo(tmp_path / "f", a.arq)
     assert sem_copia.vinculos == {} and "vincular" in sem_copia.problemas[0]
+
+
+def test_rolagem_feita_no_ice5e_vem_marcada():
+    """`ferramentas/importar_feed.py` traz para o histórico o que foi rolado dentro do Ice5e."""
+    bot.historico.registrar("rolagem", "Iniciativa", "12", usuario=1, origem="ice5e")
+    bot.historico.registrar("rolagem", "Furtividade", "9", usuario=1)
+    marcadas = ["(Ice5e)" in linha for linha in bot.quadro_historico("t", bot.historico.ler(), False).description.splitlines() if "**" in linha]
+    assert sorted(marcadas) == [False, True]
