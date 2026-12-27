@@ -382,3 +382,18 @@ def test_mestre_ve_ficha_sem_trocar_vinculo(mesa):
     asyncio.run(bot.mestre_ver.callback(it, "bia"))
     assert "Bia" in it.response.send_message.call_args.kwargs["embed"].title
     assert it.response.send_message.call_args.kwargs["ephemeral"] and mesa.vinculos == antes
+
+
+def test_interacao_expirada_nao_vira_erro_novo():
+    it = interacao()
+    it.command, it.response.is_done = None, lambda: False
+    it.response.send_message.side_effect = bot.discord.NotFound(SimpleNamespace(status=404, reason="x"), "Unknown interaction")
+    asyncio.run(bot.Arvore.on_error(None, it, ErroDeFicha("x")))
+    assert it.response.send_message.await_count == 1
+
+
+def test_jogador_comum_nao_usa_comando_do_mestre():
+    for comando in bot.grupo_mestre.commands:
+        with pytest.raises(bot.app_commands.MissingPermissions):
+            asyncio.run(bot.grupo_mestre.interaction_check(interacao(mestre=False)))
+        assert comando.parent is bot.grupo_mestre

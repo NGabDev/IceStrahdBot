@@ -53,7 +53,10 @@ class Arvore(app_commands.CommandTree):
             log.error("Erro em /%s", it.command.qualified_name if it.command else "?", exc_info=original)
             texto = "Algo deu errado aqui. Avise o Mestre."
         enviar = it.followup.send if it.response.is_done() else it.response.send_message
-        await enviar(texto, ephemeral=True)
+        try:
+            await enviar(texto, ephemeral=True)
+        except discord.HTTPException:  # o Discord já desistiu desta interação (passou de 3 segundos ou caiu a rede)
+            log.warning("Não consegui responder /%s", it.command.qualified_name if it.command else "?")
 
 
 class Bot(discord.Client):
