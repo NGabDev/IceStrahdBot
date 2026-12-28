@@ -5,9 +5,12 @@ import { participantes } from "./Faixa.jsx";
 /** O número que importa do último resultado, grande, como no dado em cima da mesa. */
 function Placar({ c, abrir }) {
   if (!c) return <button type="button" className="placar" onClick={abrir}><span>Nada rolado ainda</span><small>Abrir o livro de regras <kbd>/</kbd></small></button>;
-  const m = c.r?.mensagens[0], texto = c.erro ?? m?.texto ?? "", total = /^(?:# |\*\*Ataque: |\*\*)(-?\d+)/m.exec(texto)?.[1];
+  const m = c.r?.mensagens[0], texto = c.erro ?? m?.texto ?? "", ataques = texto.split(/^(?=\*\*Ataque: )/m).slice(1);
+  const total = ataques.length > 1 ? null : /^(?:# |\*\*Ataque: |\*\*)(-?\d+)/m.exec(texto)?.[1];
   const linhas = texto.split("\n").filter((l) => l.trim() && !l.startsWith("# "));
-  const conta = (linhas.find((l) => /^(\*\*Dano|PV): /.test(l)) ?? linhas[0])?.replace(/^-# /, "").slice(0, 110);
+  const conta = ataques.length > 1 // vários de uma vez: nenhum número sozinho resume
+    ? ataques.map((a) => `${/-?\d+/.exec(a)[0]}${a.includes("CRÍTICO") ? " crítico" : ""} (${/\*\*Dano: (.+?)\*\*/.exec(a)?.[1] ?? "sem dano"})`).join(" · ")
+    : (linhas.find((l) => /^(\*\*Dano|PV): /.test(l)) ?? linhas[0])?.replace(/^-# /, "").slice(0, 110);
   return (
     <button type="button" className={`placar ${c.erro ? "ruim" : ""}`} aria-live="polite" onClick={abrir} title="Ver tudo">
       {total && <b key={c.id}>{total}</b>}
