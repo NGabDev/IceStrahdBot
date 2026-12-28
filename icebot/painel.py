@@ -223,7 +223,7 @@ async def monstro_dano(b, it, _, qual, partes, origem, quem=0):
                       + (f"\n-# {r.detalhe}" if "d" in r.detalhe else ""))
     antes = f["pv"][quem]
     depois = max(0, antes - soma)
-    if any(not tipo for _, tipo in contas) and any(luta.campo(f["texto"], t) for t in ("Vulnerável a", "Resistente a", "Imune a")):
+    if any(not tipo for _, tipo in contas) and tem_defesa(f["texto"]):
         linhas.append("⚠️ Sem tipo de dano, não apliquei resistência nem imunidade. Se for o caso, desfaça e escolha o tipo.")
     b.combate.lembrar(f"{soma} de dano em {nome}", f"m:{b.combate.monstro(qual)['nome']}")
     b.combate.editar(qual, {"pv": [depois if i == quem else pv for i, pv in enumerate(f["pv"])]}, livro_de(b, b.combate.monstro(qual)))
@@ -244,6 +244,29 @@ async def monstro_condicao(b, it, _, qual, condicao, nivel, quem=0):
     if nivel:
         titulo = f"{nome}: {dita}" + (f" {nivel}" if condicao == "exhaustion" else "")
         await it.followup.send(embed=b.painel(titulo, luta.EFEITOS[condicao]), ephemeral=True)
+
+
+def tipo_de(texto: str) -> str:
+    """"*Médio · fera · tendência...*" vira "fera"."""
+    partes = texto.strip().split("\n")[0].strip("*").split(" · ")
+    return partes[1] if len(partes) > 1 else ""
+
+
+def tem_defesa(texto: str) -> bool:
+    return any(luta.campo(texto, t) for t in ("Vulnerável a", "Resistente a", "Imune a"))
+
+
+def golpes_de(texto: str) -> list[dict]:
+    """O que saiu em cada ataque, lido do resultado que a mesa vê: assim a tela nunca diz um número diferente."""
+    golpes = []
+    for linha in texto.split("\n"):
+        if m := re.match(r"\*\*Ataque: (-?\d+)\*\*(.*)", linha):
+            golpes.append({"total": int(m[1]), "critico": "CRÍTICO" in m[2], "falha": "1 natural" in m[2], "danos": [], "efeito": ""})
+        elif golpes and (m := re.match(r"\*\*Dano: (.+?)\*\*(?: de ([^,\n]+))?", linha)):
+            golpes[-1]["danos"] = ([[int(n), t] for n, t in re.findall(r"(\d+) de ([^+=]+?)(?= \+| =|$)", m[1])] or [[int(m[1]), (m[2] or "").strip()]])
+        elif golpes and linha.startswith("**Se acertar:** "):
+            golpes[-1]["efeito"] = linha[16:]
+    return golpes
 
 
 def pv_de(b, f: Ficha) -> list[int]:
@@ -439,7 +462,7 @@ def criar_app(b, cliente) -> web.Application:
                   for k, f in list(b.arquivo.fichas.items())]
         rolados = b.combate.rolados
         monstros = [{k: v for k, v in b.combate.ficha(m, livro_de(b, m)).items() if k not in ("texto", "texto_mudado", "notas", "condicoes")}
-                    | {"lembrete": (re.search(r"\*\*Regeneração:\*\*\s*(.+)", b.combate.ficha(m, livro_de(b, m))["texto"]) or ["", ""])[1], "marcas": [", ".join(luta.NOMES[c] + (f" {n}" if c == "exhaustion" else "") for c, n in quem.items()) for quem in m.get("condicoes", [])]}
+                    | {"tipo": tipo_de(b.combate.ficha(m, livro_de(b, m))["texto"]), "defende": tem_defesa(b.combate.ficha(m, livro_de(b, m))["texto"]), "lembrete": (re.search(r"\*\*Regeneração:\*\*\s*(.+)", b.combate.ficha(m, livro_de(b, m))["texto"]) or ["", ""])[1], "marcas": [", ".join(luta.NOMES[c] + (f" {n}" if c == "exhaustion" else "") for c, n in quem.items()) for quem in m.get("condicoes", [])]}
                     for m in b.combate.monstros]
         return web.json_response({
             "ligado": cliente.is_ready(), "canais": nomes_dos_canais(cliente), "fichas": fichas,
@@ -448,7 +471,7 @@ def criar_app(b, cliente) -> web.Application:
                         "desfazer": b.combate.desfazer[-1][0] if b.combate.desfazer else "", "monstros": monstros,
                         "jogadores": [{"chave": k, "nome": f.nome, "dentro": k in dentro, "total": rolados.get(k, [None])[0],
                                          "pv": pv_de(b, f), "condicoes": b.combate.condicoes_de(k)} for k, f in mesa.items()]},
-            "testes": b.TESTES, "atributos": ATRIBUTOS, "pericias": {f"p:{k}": a for k, (_, a) in PERICIAS.items()}, "tipos": TIPOS, "danos": luta.TIPOS,
+            "testes": b.TESTES, "atributos": ATRIBUTOS, "pericias": {f"p:{k}": a for k, (_, a) in PERICIAS.items()}, "tipos": TIPOS, "danos": luta.TIPOS, "origens": luta.ORIGENS,
             "condicoes": [{"chave": k, "nome": n, "efeito": luta.EFEITOS[k]} for k, n in luta.NOMES.items()]})
 
     async def ficha(pedido):
@@ -514,7 +537,8 @@ def criar_app(b, cliente) -> web.Application:
         await fazer(b, it, cliente, **campos)
         for m in it.mensagens:
             m["texto"] = await nomes.trocar(m["texto"])
-        return web.json_response({"mensagens": it.mensagens, "enviado": it.enviado, "aviso": it.aviso})
+        return web.json_response({"mensagens": it.mensagens, "enviado": it.enviado, "aviso": it.aviso,
+                                  "golpes": golpes_de("\n".join(m["texto"] for m in it.mensagens)) if corpo["comando"] in ("ataque", "monstro_atacar") else []})
 
     app = web.Application(middlewares=[porteiro], client_max_size=2 * MAX_BYTES + 100_000)
     app.on_response_prepare.append(_cabecalhos)
