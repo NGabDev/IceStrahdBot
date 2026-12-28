@@ -1,0 +1,85 @@
+"""Banco online (Postgres, no Neon) no lugar dos arquivos do PC. Uma linha por arquivo, com o número da versão.
+
+A versão impede que duas mudanças feitas ao mesmo tempo se apaguem: só grava quem partiu da última.
+"""
+import json
+import threading
+
+import psycopg
+
+TABELAS = """
+CREATE TABLE IF NOT EXISTS arquivos (
+    caminho text PRIMARY KEY, versao bigint NOT NULL DEFAULT 1, conteudo text NOT NULL, quando timestamptz NOT NULL DEFAULT now());
+CREATE TABLE IF NOT EXISTS historico (id bigserial PRIMARY KEY, linha jsonb NOT NULL);
+"""
+VERSOES = "fichas/versoes/%"  # cópias antigas das fichas: guardadas, mas não são lidas a cada comando
+
+
+class Banco:
+    def __init__(self, endereco: str):
+        self._endereco, self._conexao, self._trava = endereco, None, threading.RLock()
+
+    def _usar(self, sql: str, dados=(), repetir: bool = False) -> list[tuple]:
+        """repetir: só para leitura. A conexão pode ter caído enquanto o Vercel dormia."""
+        with self._trava:
+            for tentativa in (1, 2):
+                try:
+                    if self._conexao is None or self._conexao.closed:
+                        # sem comandos preparados: o Neon divide as conexões entre as cópias do bot
+                        self._conexao = psycopg.connect(self._endereco, autocommit=True, prepare_threshold=None, connect_timeout=8)
+                    cursor = self._conexao.execute(sql, dados)
+                    return cursor.fetchall() if cursor.description else []
+                except (psycopg.OperationalError, psycopg.InterfaceError):
+                    if self._conexao is not None:
+                        self._conexao.close()
+                    self._conexao = None
+                    if tentativa == 2 or not repetir:
+                        raise
+
+    def conectar(self) -> None:
+        self._usar("SELECT 1", repetir=True)
+
+    def mudancas(self, versoes: dict[str, int]) -> list[tuple[str, int, str]]:
+        """O que mudou desde as versões que esta cópia já tem."""
+        return self._usar("SELECT caminho, versao, conteudo FROM arquivos WHERE caminho NOT LIKE %s "
+                          "AND versao IS DISTINCT FROM (%s::jsonb ->> caminho)::bigint", (VERSOES, json.dumps(versoes)), repetir=True)
+
+    def gravar(self, caminho: str, texto: str, versao: int | None) -> int | None:
+        """A versão nova, ou None se outra cópia gravou antes."""
+        if caminho.startswith(VERSOES[:-1]):
+            sql, dados = ("INSERT INTO arquivos (caminho, conteudo) VALUES (%s, %s) ON CONFLICT (caminho) DO UPDATE "
+                          "SET conteudo = excluded.conteudo, versao = arquivos.versao + 1, quando = now() RETURNING versao"), (caminho, texto)
+        elif versao is None:
+            sql, dados = "INSERT INTO arquivos (caminho, conteudo) VALUES (%s, %s) ON CONFLICT DO NOTHING RETURNING versao", (caminho, texto)
+        else:
+            sql, dados = ("UPDATE arquivos SET conteudo = %s, versao = versao + 1, quando = now() "
+                          "WHERE caminho = %s AND versao = %s RETURNING versao"), (texto, caminho, versao)
+        linhas = self._usar(sql, dados)
+        return linhas[0][0] if linhas else None
+
+    def anotar(self, linha: dict) -> None:
+        self._usar("INSERT INTO historico (linha) VALUES (%s::jsonb)", (json.dumps(linha, ensure_ascii=False),))
+
+    def ler_historico(self, quantos: int, usuario, ficha: str, tipo: str) -> list[dict]:
+        linhas = self._usar("SELECT linha FROM historico WHERE (%s = '' OR linha ->> 'usuario' = %s) AND (%s = '' OR linha ->> 'ficha' = %s) "
+                            "AND (%s = '' OR linha ->> 'tipo' = %s) ORDER BY linha ->> 'quando' DESC, id DESC LIMIT %s",
+                            (*[str(usuario) if usuario is not None else ""] * 2, *[ficha] * 2, *[tipo] * 2, quantos), repetir=True)
+        return [e for e, in linhas]
+
+    def importar(self, arquivos: dict[str, str], historico: list[dict]) -> int:
+        """Traz os dados do PC. O que já está no banco nunca é trocado."""
+        with self._trava:
+            self.conectar()
+            with self._conexao.transaction():
+                self._conexao.execute(TABELAS)
+                novos = sum(self._conexao.execute("INSERT INTO arquivos (caminho, conteudo) VALUES (%s, %s) ON CONFLICT DO NOTHING",
+                                                  par).rowcount for par in arquivos.items())
+                if historico and not self._conexao.execute("SELECT 1 FROM historico LIMIT 1").fetchone():
+                    with self._conexao.cursor() as c:
+                        c.executemany("INSERT INTO historico (linha) VALUES (%s::jsonb)",
+                                      [(json.dumps(e, ensure_ascii=False),) for e in historico])
+        return novos
+
+    def tudo(self) -> tuple[dict[str, str], list[dict]]:
+        return (dict(self._usar("SELECT caminho, conteudo FROM arquivos", repetir=True)),
+                [e for e, in self._usar("SELECT linha FROM historico ORDER BY id", repetir=True)])

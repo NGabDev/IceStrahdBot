@@ -2,6 +2,7 @@
 import json
 import os
 import sys
+import threading
 from http.server import BaseHTTPRequestHandler
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
@@ -10,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from icebot import nuvem  # noqa: E402
 
-LIMITE = 100_000
+LIMITE, LIMITE_COPIA = 100_000, 4_000_000
 
 
 class handler(BaseHTTPRequestHandler):
@@ -23,10 +24,13 @@ class handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         tamanho = self.headers.get("Content-Length") or "0"
-        if not tamanho.isdigit() or int(tamanho) > LIMITE:
+        copia = "copia" in parse_qs(urlsplit(self.path).query, keep_blank_values=True)
+        if not tamanho.isdigit() or int(tamanho) > (LIMITE_COPIA if copia else LIMITE):
             self.close_connection = True
             return self.mandar(413, {"erro": "Pedido grande demais."})
         corpo = self.rfile.read(int(tamanho))
+        if copia:
+            return self.mandar(*nuvem.copiar(self.headers, corpo))
         if not nuvem.confere(os.environ.get("DISCORD_PUBLIC_KEY", "").strip(), self.headers.get("X-Signature-Ed25519", ""),
                              self.headers.get("X-Signature-Timestamp", ""), corpo):
             return self.mandar(401, {"erro": "Assinatura inválida."})
@@ -34,10 +38,11 @@ class handler(BaseHTTPRequestHandler):
             pedido = json.loads(corpo)
         except ValueError:
             return self.mandar(400, {"erro": "Pedido inválido."})
-        self.mandar(200, nuvem.atender(pedido))
+        resposta = {"type": 1} if pedido.get("type") == 1 else nuvem.mesa().atender(pedido)
+        self.mandar(200 if resposta else 202, resposta)
 
-    def mandar(self, codigo: int, dados: dict) -> None:
-        corpo = json.dumps(dados, ensure_ascii=False).encode()
+    def mandar(self, codigo: int, dados: dict | None) -> None:
+        corpo = b"" if dados is None else json.dumps(dados, ensure_ascii=False).encode()
         self.send_response(codigo)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Cache-Control", "no-store")
@@ -49,4 +54,5 @@ class handler(BaseHTTPRequestHandler):
         pass
 
 
-nuvem.preparar()
+if os.environ.get("VERCEL"):  # abre o banco enquanto o servidor acorda, para o primeiro comando não esperar
+    threading.Thread(target=lambda: nuvem.mesa().aquecer(), daemon=True).start()

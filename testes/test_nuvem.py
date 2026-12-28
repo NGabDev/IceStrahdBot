@@ -1,4 +1,4 @@
-"""O /regras no Vercel: o Discord chama um endereço nosso, e o mesmo comando do bot responde."""
+"""O bot no Vercel: o Discord chama um endereço nosso, e o mesmo código do bot.py responde, com um banco no lugar dos arquivos."""
 import http.client
 import json
 import threading
@@ -10,25 +10,269 @@ from nacl.signing import SigningKey
 
 import bot
 from icebot import nuvem
+from icebot.fichas import Arquivo, ErroDeFicha, Ficha
+from test_bot import dados_ficha
 
 CHAVE = SigningKey.generate()
 PUBLICA = CHAVE.verify_key.encode().hex()
+MESA, MESTRE, JOGADORA, OUTRO = 777, 1, 2, 3
+TOKEN = "segredo-de-teste"
 
 
-def agora_id(atraso_ms=0):
-    return str(int(time.time() * 1000 - 1420070400000 - atraso_ms) << 22)
+class BancoFalso:
+    """As mesmas regras do banco de verdade, na memória."""
+    def __init__(self):
+        self.arquivos, self.linhas, self.leituras = {}, [], 0
+
+    def mudancas(self, versoes):
+        self.leituras += 1
+        return [(c, v, t) for c, (v, t) in self.arquivos.items() if versoes.get(c) != v and not c.startswith("fichas/versoes/")]
+
+    def gravar(self, caminho, texto, versao):
+        atual = self.arquivos.get(caminho, (None,))[0]
+        if atual != versao and not caminho.startswith("fichas/versoes/"):
+            return None
+        self.arquivos[caminho] = ((atual or 0) + 1, texto)
+        return self.arquivos[caminho][0]
+
+    def anotar(self, linha):
+        self.linhas.append(linha)
+
+    def ler_historico(self, quantos, usuario, ficha, tipo):
+        return [e for e in reversed(self.linhas) if (usuario is None or str(e["usuario"]) == str(usuario))
+                and (not ficha or e["ficha"] == ficha) and (not tipo or e["tipo"] == tipo)][:quantos]
+
+    def importar(self, arquivos, historico):
+        novos = {c: t for c, t in arquivos.items() if c not in self.arquivos}
+        self.arquivos |= {c: (1, t) for c, t in novos.items()}
+        if not self.linhas:
+            self.linhas = list(historico)
+        return len(novos)
+
+    def tudo(self):
+        return {c: t for c, (_, t) in self.arquivos.items()}, self.linhas
 
 
-def pedido(tipo, nome="regras", busca="agarrar", **extra):
-    return {"type": tipo, "id": agora_id(), "data": {"name": nome, "options": [
-        {"name": "busca", "type": 3, "value": busca, "focused": tipo == 4},
-        *({"name": k, "type": 5, "value": v} for k, v in extra.items())]}}
+def texto_da(ficha):
+    return json.dumps(ficha.dados, ensure_ascii=False)
 
 
 @pytest.fixture
-def servidor(monkeypatch):
+def mesa(monkeypatch, tmp_path):
+    f, g = (Ficha.de_bytes(json.dumps(dados_ficha(nome) | {"exportedAt": "2026-12-20T10:00:00Z"}).encode()) for nome in ("Primeira", "Outra Pessoa"))
+    n = bot.normalizar
+    b = BancoFalso()
+    b.importar({"config.json": json.dumps({"guild_id": str(MESA)}),
+                "fichas/a.json": texto_da(f), "fichas/b.json": texto_da(g),
+                "dados/vinculos.json": json.dumps({str(JOGADORA): n(f.nome), str(OUTRO): n(g.nome)})}, [])
+    for nome in ("arquivo", "links", "combate", "historico"):
+        monkeypatch.setattr(bot, nome, getattr(bot, nome))
+    monkeypatch.setattr(Arquivo, "_gravar", staticmethod(Arquivo._gravar))
+    m = nuvem.Mesa(b, tmp_path / "mesa", guild_id=0)
+    m.enviados = []
+
+    async def rede(rota, *_, payload=None, **__):
+        m.enviados.append((rota.path, payload))
+        if "/callback" in rota.path:
+            return {"interaction": {"id": "9", "type": 2}}
+        return {"id": "9", "channel_id": "5", "author": {"id": "8", "username": "b", "discriminator": "0", "avatar": None},
+                "content": "", "timestamp": "2026-12-28T00:00:00+00:00", "edited_timestamp": None, "tts": False,
+                "mention_everyone": False, "mentions": [], "mention_roles": [], "attachments": [], "embeds": [], "pinned": False, "type": 0}
+    monkeypatch.setattr(nuvem.AsyncWebhookAdapter, "request", lambda self, *a, **k: rede(*a, **k))
+    m.f, m.g = f, g
+    yield m
+    m.fechar()
+
+
+def pedido(tipo, dados, quem=JOGADORA, servidor=MESA, **extra):
+    return {"type": tipo, "id": str(int(time.time() * 1000 - 1420070400000) << 22), "token": "t", "version": 1, "application_id": "8",
+            "guild_id": str(servidor), "attachment_size_limit": 1, "channel": {"id": "5", "type": 0, "name": "x", "position": 0},
+            "member": {"user": {"id": str(quem), "username": "p", "discriminator": "0", "avatar": None}, "roles": [],
+                       "joined_at": "2026-01-01T00:00:00+00:00", "deaf": False, "mute": False, "flags": 0,
+                       "permissions": str(32 if quem == MESTRE else 0)}, "data": dados, **extra}
+
+
+def comando(caminho, foco="", **opcoes):
+    tipos = {bool: 5, int: 4, str: 3}
+    ops = [{"name": k, "type": tipos[type(v)], "value": v, **({"focused": True} if k == foco else {})} for k, v in opcoes.items()]
+    *grupo, nome = caminho.split()
+    if grupo:
+        ops, nome = [{"name": nome, "type": 1, "options": ops}], grupo[0]
+    return {"id": "1", "name": nome, "type": 1, "guild_id": str(MESA), "options": ops}
+
+
+def usar(m, caminho, quem=JOGADORA, **opcoes):
+    return m.atender(pedido(2, comando(caminho, **opcoes), quem))
+
+
+def clicar(m, qual, tipo=2, valores=(), quem=MESTRE):
+    msg = {"id": "9", "channel_id": "5", "author": {"id": "8", "username": "b", "discriminator": "0", "avatar": None}, "content": "",
+           "timestamp": "2026-12-28T00:00:00+00:00", "edited_timestamp": None, "tts": False, "mention_everyone": False, "mentions": [],
+           "mention_roles": [], "attachments": [], "embeds": [], "pinned": False, "type": 0}
+    return m.atender(pedido(3, {"custom_id": qual, "component_type": tipo, "values": list(valores)}, quem, message=msg))
+
+
+def janela(m, texto, **extra):
+    return m.atender(pedido(5, {"custom_id": "monstros", "components": [
+        {"type": 1, "components": [{"type": 4, "custom_id": "quais", "value": texto}]}]}, MESTRE, **extra))
+
+
+# --- comandos ------------------------------------------------------------------
+def test_ping(mesa):
+    assert mesa.atender({"type": 1}) == {"type": 1} and mesa.banco.leituras == 0
+
+
+@pytest.mark.parametrize("nome", ["regra", "regras"])
+def test_autofill_da_regra_nao_espera_o_banco(mesa, nome):
+    mesa.cliente.guild_id_da_mesa = MESA
+    r = mesa.atender(pedido(4, comando(nome, foco="busca", busca="agar")))
+    assert r["type"] == 8 and [c["value"] for c in r["data"]["choices"]] == [f"#{i}" for i in bot.regras.buscar("agar", 10)]
+    assert mesa.banco.leituras == 0
+
+
+def test_regra_responde_so_para_quem_pediu_e_entra_no_historico(mesa):
+    r = usar(mesa, "regras", busca="agarrar")
+    assert r["type"] == 4 and r["data"]["flags"] == 64 and "garrar" in r["data"]["embeds"][0]["title"]
+    assert mesa.banco.linhas[-1]["tipo"] == "consulta"
+
+
+def test_ficha_ver_mostra_a_do_jogador(mesa):
+    r = usar(mesa, "ficha ver")
+    assert mesa.f.nome in r["data"]["embeds"][0]["title"] and r["data"]["flags"] == 64
+
+
+def test_quem_nao_tem_ficha_recebe_explicacao(mesa):
+    r = usar(mesa, "ficha ver", quem=999)
+    assert r["data"]["flags"] == 64 and r["data"]["content"] and "errado" not in r["data"]["content"]
+
+
+@pytest.mark.parametrize("caminho", ["ficha analisar", "inventario", "iniciativa", "morte", "ajuda", "historico"])
+def test_comandos_dos_jogadores(mesa, caminho):
+    r = usar(mesa, caminho)
+    assert r["type"] == 4 and "Algo deu errado" not in (r["data"].get("content") or "")
+
+
+def test_rolagem_fica_no_historico(mesa):
+    assert usar(mesa, "rolar", dados="1d20+5")["type"] == 4
+    assert mesa.banco.linhas[-1]["tipo"] == "rolagem" and mesa.banco.linhas[-1]["usuario"] == JOGADORA
+    assert "1d20+5" in json.dumps(usar(mesa, "historico"), ensure_ascii=False)
+
+
+def test_comando_do_mestre_e_so_dele(mesa):
+    assert "Só o Mestre" in usar(mesa, "mestre fichas")["data"]["content"]
+    assert mesa.f.nome in json.dumps(usar(mesa, "mestre fichas", MESTRE), ensure_ascii=False)
+
+
+def test_outro_servidor_nao_ve_nada(mesa):
+    r = mesa.atender(pedido(2, comando("ficha ver"), servidor=555))
+    assert mesa.f.nome not in json.dumps(r or {}, ensure_ascii=False)
+
+
+def test_autofill_com_a_ficha(mesa):
+    r = mesa.atender(pedido(4, comando("ataque", foco="arma", arma="")))
+    assert r["type"] == 8 and r["data"]["choices"]
+
+
+def test_depois_do_esperar_a_resposta_vai_pela_rede(mesa, monkeypatch):
+    async def baixar(url):
+        return mesa.f
+    monkeypatch.setattr(bot.link, "baixar", baixar)
+    assert usar(mesa, "ficha link", endereco="https://sheet.ice5e.com/abcdefgh1234.json") is None  # já respondeu: 202
+    assert [c.split("/")[1] for c, _ in mesa.enviados] == ["interactions", "webhooks"]
+    assert mesa.enviados[0][1]["type"] == 5 and "guardado" in mesa.enviados[1][1]["content"]
+    assert "abcdefgh1234" in mesa.banco.arquivos["dados/links.json"][1]
+    assert "abcdefgh1234" not in json.dumps([mesa.enviados, mesa.banco.linhas], ensure_ascii=False)
+
+
+# --- combate -------------------------------------------------------------------
+def test_combate_inteiro(mesa):
+    r = usar(mesa, "combate", MESTRE)
+    assert r["data"]["flags"] == 64 and r["data"]["components"]
+    assert clicar(mesa, "adicionar")["type"] == 9
+    assert "Entraram" in json.dumps(janela(mesa, "3 lobos, Capanga +2"), ensure_ascii=False)
+    assert len(json.loads(mesa.banco.arquivos["dados/combate.json"][1])["monstros"]) == 2
+    r = clicar(mesa, "rolar")  # atualiza o painel e manda a ordem à mesa
+    assert r is None and mesa.enviados[0][1]["type"] == 7 and "Capanga" in json.dumps(mesa.enviados[1][1], ensure_ascii=False)
+    assert clicar(mesa, "tirar", 3, ["Capanga"]) is None
+    assert clicar(mesa, "encerrar")["type"] == 7
+    assert json.loads(mesa.banco.arquivos["dados/combate.json"][1])["aberto"] is False
+
+
+def test_combate_continua_noutra_copia(mesa, tmp_path):
+    usar(mesa, "combate", MESTRE)
+    janela(mesa, "Capanga +2")
+    outra = nuvem.Mesa(mesa.banco, tmp_path / "outra", guild_id=0)
+    try:
+        assert "Capanga" in json.dumps(usar(outra, "combate", MESTRE), ensure_ascii=False)
+    finally:
+        outra.fechar()
+
+
+def test_escolher_jogadores(mesa):
+    usar(mesa, "combate", MESTRE)
+    chave = bot.normalizar(mesa.f.nome)
+    assert clicar(mesa, "jogadores", 3, [chave])["type"] == 7
+    assert json.loads(mesa.banco.arquivos["dados/combate.json"][1])["jogadores"] == [chave]
+
+
+def test_painel_do_combate_e_so_do_mestre(mesa):
+    usar(mesa, "combate", MESTRE)
+    antes = mesa.banco.arquivos["dados/combate.json"]
+    r = clicar(mesa, "encerrar", quem=JOGADORA)
+    assert "Só o Mestre" in r["data"]["content"] and mesa.banco.arquivos["dados/combate.json"] == antes
+
+
+def test_botao_que_nao_existe_mais(mesa):
+    assert clicar(mesa, "tirar", 3, ["x"])["data"]["flags"] == 64
+
+
+# --- banco ---------------------------------------------------------------------
+def test_vinculo_vai_para_o_banco_e_volta(mesa):
+    usar(mesa, "ajuda")
+    bot.arquivo.vincular(55, mesa.f.nome)
+    assert "55" in mesa.banco.arquivos["dados/vinculos.json"][1]
+    assert not any(c.endswith(".bak") for c in mesa.banco.arquivos)
+    assert usar(mesa, "ficha ver", 55)["data"]["embeds"]
+
+
+def test_mudanca_feita_por_outra_copia_aparece(mesa):
+    usar(mesa, "ficha ver")
+    v, t = mesa.banco.arquivos["dados/vinculos.json"]
+    mesa.banco.arquivos["dados/vinculos.json"] = (v + 1, json.dumps({"66": bot.normalizar(mesa.f.nome)}))
+    assert usar(mesa, "ficha ver", 66)["data"]["embeds"]
+
+
+def test_duas_mudancas_ao_mesmo_tempo_nao_se_apagam(mesa):
+    usar(mesa, "ajuda")
+    v, t = mesa.banco.arquivos["dados/vinculos.json"]
+    novo = json.dumps(json.loads(t) | {"66": "x"})
+    mesa.banco.arquivos["dados/vinculos.json"] = (v + 1, novo)
+    with pytest.raises(ErroDeFicha, match="mesmo instante"):
+        bot.arquivo.vincular(55, mesa.f.nome)
+    assert mesa.banco.arquivos["dados/vinculos.json"][1] == novo
+    usar(mesa, "ajuda")  # o pedido seguinte já parte do que está no banco
+    assert "66" in bot.arquivo.vinculos and "55" not in bot.arquivo.vinculos
+
+
+def test_banco_fora_do_ar_avisa(mesa, monkeypatch):
+    monkeypatch.setattr(mesa.banco, "mudancas", lambda v: (_ for _ in ()).throw(OSError("senha-do-banco")))
+    r = usar(mesa, "ficha ver")
+    assert r["data"]["flags"] == 64 and "senha" not in json.dumps(r)
+
+
+def test_ficha_nova_guarda_a_versao(mesa):
+    usar(mesa, "ajuda")
+    bot.arquivo.salvar(mesa.f)
+    assert any(c.startswith("fichas/versoes/") for c in mesa.banco.arquivos)
+
+
+# --- porta de entrada ----------------------------------------------------------
+@pytest.fixture
+def servidor(monkeypatch, mesa):
     from api.index import handler
     monkeypatch.setenv("DISCORD_PUBLIC_KEY", PUBLICA)
+    monkeypatch.setenv("DISCORD_TOKEN", TOKEN)
+    monkeypatch.setattr(nuvem, "_mesa", mesa)
     s = ThreadingHTTPServer(("127.0.0.1", 0), handler)
     threading.Thread(target=s.serve_forever, daemon=True).start()
 
@@ -44,55 +288,6 @@ def servidor(monkeypatch):
 
 def assinado(corpo: bytes, quando="1700000000", chave=CHAVE):
     return {"X-Signature-Ed25519": chave.sign(quando.encode() + corpo).signature.hex(), "X-Signature-Timestamp": quando}
-
-
-def test_ping():
-    assert nuvem.atender({"type": 1}) == {"type": 1}
-
-
-@pytest.mark.parametrize("nome", ["regra", "regras"])
-def test_autofill_traz_o_mesmo_que_o_bot(nome):
-    r = nuvem.atender(pedido(4, nome, "agar"))
-    assert r["type"] == 8
-    assert [c["value"] for c in r["data"]["choices"]] == [f"#{i}" for i in bot.regras.buscar("agar", 10)]
-    assert all(0 < len(c["name"]) <= 100 for c in r["data"]["choices"])
-
-
-def test_autofill_vazio_traz_os_assuntos_comuns():
-    assert len(nuvem.atender(pedido(4, busca=""))["data"]["choices"]) >= 5
-
-
-def test_comando_responde_so_para_quem_pediu():
-    r = nuvem.atender(pedido(2, busca="agarrar"))
-    assert r["type"] == 4 and r["data"]["flags"] == 64
-    assert "garrar" in r["data"]["embeds"][0]["title"]
-
-
-def test_comando_publico():
-    assert not nuvem.atender(pedido(2, publico=True))["data"].get("flags")
-
-
-def test_nada_encontrado():
-    r = nuvem.atender(pedido(2, busca="zzqqxxyyww"))
-    assert "Não encontrei" in r["data"]["content"] and r["data"]["flags"] == 64
-
-
-def test_ninguem_pode_ser_marcado():
-    assert nuvem.atender(pedido(2, busca="@everyone zzqq", publico=True))["data"]["allowed_mentions"] == {"parse": []}
-
-
-def test_comando_desconhecido_avisa():
-    assert nuvem.atender(pedido(2, nome="ficha"))["data"]["flags"] == 64
-
-
-def test_tempo_desde_o_envio():
-    assert 1900 <= nuvem.demora({"id": agora_id(2000)}) <= 2500
-
-
-def test_resposta_mostra_o_tempo_e_o_da_ultima_lista():
-    nuvem.atender(pedido(4))
-    rodape = nuvem.atender(pedido(2))["data"]["embeds"][0]["footer"]["text"]
-    assert "ms" in rodape and "lista" in rodape
 
 
 def test_assinatura():
@@ -113,26 +308,45 @@ def test_http_discord(servidor):
     assert (codigo, r) == (200, {"type": 1}) and cab["Content-Type"].startswith("application/json")
     assert servidor("POST", "/api", corpo)[0] == 401
     assert servidor("POST", "/api", corpo, **assinado(corpo, chave=SigningKey.generate()))[0] == 401
-    ruim = b"nada"
-    assert servidor("POST", "/api", ruim, **assinado(ruim))[0] == 400
+    assert servidor("POST", "/api", b"nada", **assinado(b"nada"))[0] == 400
 
 
 def test_http_corpo_enorme(servidor):
     assert servidor("POST", "/api", b"", **{"Content-Length": "99999999"})[0] == 413
 
 
-def test_http_pagina(servidor):
+def test_http_pagina_nao_mexe_no_historico(servidor, mesa):
     codigo, r, _ = servidor("GET", "/api?busca=agarrar")
     assert codigo == 200 and r["achados"][0]["nome"] and "acordou_agora" in r
     codigo, regra, _ = servidor("GET", f"/api?regra={r['achados'][0]['id']}")
-    assert codigo == 200 and regra["texto"]
+    assert codigo == 200 and regra["texto"] and not mesa.banco.linhas
     for ruim in ("-1", "999999", "abc", "%C2%B2"):
         assert servidor("GET", f"/api?regra={ruim}")[0] == 404
 
 
-def test_visitante_nao_registra_comandos(servidor, monkeypatch):
-    """A página é pública: com o token no Vercel, só o PC do Mestre pode trocar os comandos do bot."""
-    chamadas = []
-    monkeypatch.setenv("DISCORD_TOKEN", "segredo-de-teste")
-    monkeypatch.setattr("urllib.request.urlopen", lambda *a, **k: chamadas.append(a))
-    assert servidor("POST", "/api?registrar")[0] == 401 and not chamadas
+def test_copia_so_com_a_chave_do_mestre(servidor, mesa):
+    corpo = json.dumps({"arquivos": {"dados/links.json": "{}"}, "historico": []}).encode()
+    for cab in ({}, nuvem.chave_da_copia("outro", corpo), nuvem.chave_da_copia(TOKEN, corpo + b" "),
+                nuvem.chave_da_copia(TOKEN, corpo, quando=int(time.time()) - 900)):
+        assert servidor("POST", "/api?copia", corpo, **cab)[0] == 401
+    assert "dados/links.json" not in mesa.banco.arquivos
+    codigo, r, _ = servidor("POST", "/api?copia", corpo, **nuvem.chave_da_copia(TOKEN, corpo))
+    assert codigo == 200 and r["novos"] == 1 and r["arquivos"]["dados/links.json"] == "{}"
+
+
+def test_copia_nunca_passa_por_cima(servidor, mesa):
+    antes = mesa.banco.arquivos["dados/vinculos.json"]
+    corpo = json.dumps({"arquivos": {"dados/vinculos.json": "{}"}, "historico": []}).encode()
+    assert servidor("POST", "/api?copia", corpo, **nuvem.chave_da_copia(TOKEN, corpo))[1]["novos"] == 0
+    assert mesa.banco.arquivos["dados/vinculos.json"] == antes
+
+
+def test_copia_so_aceita_caminhos_da_mesa(servidor, mesa):
+    for ruim in ("../fora.json", "/etc/x", "fichas/../../x.json", "dados/x.txt", "C:/x.json"):
+        corpo = json.dumps({"arquivos": {ruim: "{}"}, "historico": []}).encode()
+        assert servidor("POST", "/api?copia", corpo, **nuvem.chave_da_copia(TOKEN, corpo))[0] == 400
+
+
+def test_sem_token_ninguem_copia(servidor, monkeypatch):
+    monkeypatch.setenv("DISCORD_TOKEN", "")
+    assert servidor("POST", "/api?copia", b"{}", **nuvem.chave_da_copia("", b"{}"))[0] == 401
