@@ -20,7 +20,7 @@
       if (r.height < 28 || r.width < 28) pequeno.push(`${nome(e)} ${Math.round(r.width)}x${Math.round(r.height)}`);
       if (!(e.innerText?.trim() || e.getAttribute("aria-label") || e.labels?.length)) semNome.push(nome(e));
     }
-    if (e.scrollWidth > e.clientWidth + 2 && (s.overflowX !== "visible" || e.matches("button")) && s.display !== "inline" && !e.matches("input,select,textarea,.some")) cortado.push(nome(e));
+    if (e.scrollWidth > e.clientWidth + 2 && (s.overflowX !== "visible" || e.matches("button")) && !e.matches(".faixa ol, .faixa ul") && !e.closest("[aria-hidden]") && s.display !== "inline" && !e.matches("input,select,textarea,.some")) cortado.push(nome(e));
   }
   const alturas = Object.fromEntries([...document.querySelectorAll("section")].map((s) => [s.getAttribute("aria-label") || s.className, `${s.scrollHeight} de ${s.clientHeight}`]));
   return JSON.stringify({ janela: `${innerWidth}x${innerHeight}`, estouraDeLado: document.documentElement.scrollWidth > innerWidth, fraco: [...fraco], pequeno, semNome, cortado, alturas }, null, 1);

@@ -22,6 +22,14 @@ const js = async (expression) => { const r = await cdp("Runtime.evaluate", { exp
 const pausa = (ms) => new Promise((ok) => setTimeout(ok, ms));
 let ruim = 0;
 try {
+  const fotografar = async (nome, largura, altura) => {
+    await cdp("Emulation.setDeviceMetricsOverride", { width: largura, height: altura, deviceScaleFactor: 1, mobile: largura < 800 });
+    await pausa(500);
+    const r = JSON.parse(await js(medir)), falhas = [r.estouraDeLado && "estoura de lado", ...r.fraco, ...r.pequeno, ...r.semNome, ...r.cortado].filter(Boolean);
+    ruim += falhas.length;
+    console.log(`${largura}x${altura} ${nome}:`, falhas.length ? falhas.join(" | ") : "ok");
+    writeFileSync(join(pasta, `${largura}_${nome}.png`), Buffer.from((await cdp("Page.captureScreenshot", { captureBeyondViewport: largura < 800 })).data, "base64"));
+  };
   await cdp("Page.navigate", { url: link });
   await pausa(2500);
   // um combate completo, clicando como o Mestre
@@ -30,22 +38,25 @@ try {
     if (!achou) throw new Error(`não achei o botão ${texto}`);
     await pausa(700);
   };
-  if (await js(`!!document.querySelector(".passos")`)) {
+  const escrever = (id, valor) => js(`(() => { const i = document.getElementById("${id}"); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(i, "${valor}"); i.dispatchEvent(new Event("input", { bubbles: true })); })()`);
+  if (await js(`!!document.querySelector(".convite")`)) {
     await clicar("Montar combate");
-    await js(`(() => { const i = document.getElementById("monstros"); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(i, "3 lobos, Vulto = espectro, Capanga +2"); i.dispatchEvent(new Event("input", { bubbles: true })); })()`);
-    await clicar("Adicionar", ".combate form button");
-    await clicar("Rolar iniciativa", ".combate button");
+    await escrever("monstros", "3 lobos, Vulto = espectro, Capanga Zeca +2");
+    await clicar("Adicionar", ".preparar form button");
+    await fotografar("0_preparar", 1366, 768);
+    await clicar("Rolar iniciativa", ".preparar button");
     await clicar("Começar o combate");
   }
   for (const [largura, altura] of [[390, 844], [768, 1024], [1024, 768], [1366, 768], [1920, 1080]]) {
     await cdp("Emulation.setDeviceMetricsOverride", { width: largura, height: altura, deviceScaleFactor: 1, mobile: largura < 800 });
-    for (const [nome, abrir] of [["ficha", "Aventureira Um"], ["monstro", "3 lobos"]]) {
-      await clicar(abrir, ".quem .abre");
-      const r = JSON.parse(await js(medir)), falhas = [r.estouraDeLado && "estoura de lado", ...r.fraco, ...r.pequeno, ...r.semNome, ...r.cortado].filter(Boolean);
-      ruim += falhas.length;
-      console.log(`${largura}x${altura} ${nome}:`, falhas.length ? falhas.join(" | ") : "ok");
-      writeFileSync(join(pasta, `${largura}_${nome}.png`), Buffer.from((await cdp("Page.captureScreenshot", { captureBeyondViewport: largura < 800 })).data, "base64"));
-    }
+    if (!await js(`document.querySelector(".lado-alvo .quem h2")?.textContent.includes("lobos")`)) await clicar("3 lobos", ".faixa .abre");
+    await fotografar("luta", largura, altura);
+    await clicar("Testes", ".abas button").catch(() => clicar("Ficha", ".abas button"));
+    await fotografar("testes", largura, altura);
+    await clicar("Ataques", ".abas button");
   }
+  await clicar("Luz baixa");
+  await js(`document.querySelector(".golpes button").click()`);
+  await fotografar("noite", 1366, 768);
 } finally { chrome.kill(); }
 process.exit(ruim ? 1 : 0);
