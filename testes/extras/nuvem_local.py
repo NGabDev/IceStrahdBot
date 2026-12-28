@@ -1,6 +1,6 @@
 """Liga no PC o mesmo programa que vai para o Vercel, com uma mesa inventada na memória e sem falar com o Discord.
 
-Uso: npm run build --prefix web; python testes/extras/nuvem_local.py. Ele mostra o link de entrada da Mesa do Mestre.
+Uso: npm run build --prefix web; python testes/extras/nuvem_local.py [porta] [pasta das páginas]. Ele mostra o link de entrada da Mesa do Mestre.
 """
 import json
 import mimetypes
@@ -15,10 +15,12 @@ sys.path[:0] = [str(RAIZ), str(RAIZ / "testes")]
 os.environ |= {"DISCORD_TOKEN": "mesa-inventada", "DISCORD_PUBLIC_KEY": ""}
 from api.index import handler  # noqa: E402
 from icebot import nuvem  # noqa: E402
+from icebot.fichas import normalizar  # noqa: E402
 from test_bot import dados_ficha  # noqa: E402
 from test_nuvem import BancoFalso  # noqa: E402
 
-DIST = RAIZ / "web/dist"
+PORTA = int(sys.argv[1]) if sys.argv[1:] else 47316
+DIST = Path(sys.argv[2]).resolve() if sys.argv[2:] else RAIZ / "web/dist"
 CABECALHOS = {c["key"]: c["value"] for c in json.loads((RAIZ / "vercel.json").read_text("utf-8"))["headers"][0]["headers"]}
 
 
@@ -42,10 +44,11 @@ async def sem_discord(*_, **__):
     raise OSError
 
 
+NOMES = ("Aventureira Um", "Aventureiro Dois", "Barda de Nome Comprido", "Zé")
 banco = BancoFalso()
-banco.importar({"config.json": '{"guild_id": "777"}', "dados/vinculos.json": '{"2": "aventureira um"}'}
-               | {f"fichas/{i}.json": json.dumps(dados_ficha(n) | {"exportedAt": "2026-12-20T10:00:00Z"}) for i, n in enumerate(("Aventureira Um", "Aventureiro Dois"))}, [])
+banco.importar({"config.json": '{"guild_id": "777"}', "dados/vinculos.json": json.dumps({str(i + 2): normalizar(n) for i, n in enumerate(NOMES)})}
+               | {f"fichas/{i}.json": json.dumps(dados_ficha(n) | {"exportedAt": "2026-12-20T10:00:00Z"}) for i, n in enumerate(NOMES)}, [])
 nuvem._mesa = nuvem.Mesa(banco, Path(tempfile.mkdtemp(prefix="mesa")), 777)
 nuvem._mesa.cliente.http.request = sem_discord
-print(f"http://localhost:47316/mesa.html#chave={nuvem.assinar('entrada', 3600)}", flush=True)
-ThreadingHTTPServer(("127.0.0.1", 47316), Local).serve_forever()
+print(f"http://localhost:{PORTA}/mesa.html#chave={nuvem.assinar('entrada', 3600)}", flush=True)
+ThreadingHTTPServer(("127.0.0.1", PORTA), Local).serve_forever()
