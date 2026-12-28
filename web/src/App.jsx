@@ -52,15 +52,6 @@ export default function App() {
     }
   }
 
-  async function registrar() {
-    try {
-      const r = await chamar("/api?registrar", { method: "POST" });
-      setAviso(`Comandos prontos no Discord: /${r.registrados.join(", /")}`);
-    } catch (erro) {
-      setAviso(erro.message);
-    }
-  }
-
   return (
     <main>
       <h1>Regras da mesa <small>teste no Vercel</small></h1>
@@ -106,7 +97,6 @@ export default function App() {
             ))}
           </tbody>
         </table>
-        <button onClick={registrar}>Registrar comandos no bot de teste</button>
       </details>
     </main>
   );

@@ -27,8 +27,6 @@ class handler(BaseHTTPRequestHandler):
             self.close_connection = True
             return self.mandar(413, {"erro": "Pedido grande demais."})
         corpo = self.rfile.read(int(tamanho))
-        if "registrar" in parse_qs(urlsplit(self.path).query, keep_blank_values=True):
-            return self.mandar(*nuvem.registrar())
         if not nuvem.confere(os.environ.get("DISCORD_PUBLIC_KEY", "").strip(), self.headers.get("X-Signature-Ed25519", ""),
                              self.headers.get("X-Signature-Timestamp", ""), corpo):
             return self.mandar(401, {"erro": "Assinatura inválida."})

@@ -130,20 +130,9 @@ def test_http_pagina(servidor):
         assert servidor("GET", f"/api?regra={ruim}")[0] == 404
 
 
-def test_comandos_a_registrar():
-    comandos = nuvem.comandos()
-    assert [c["name"] for c in comandos] == ["regra", "regras"]
-    assert comandos[0]["options"][0]["autocomplete"] is True
-
-
-def test_registrar_sem_token_explica(servidor, monkeypatch):
-    monkeypatch.delenv("DISCORD_TOKEN", raising=False)
-    codigo, r, _ = servidor("POST", "/api?registrar")
-    assert codigo == 400 and "DISCORD_TOKEN" in r["erro"]
-
-
-def test_registrar_nunca_mostra_o_token(servidor, monkeypatch):
+def test_visitante_nao_registra_comandos(servidor, monkeypatch):
+    """A página é pública: com o token no Vercel, só o PC do Mestre pode trocar os comandos do bot."""
+    chamadas = []
     monkeypatch.setenv("DISCORD_TOKEN", "segredo-de-teste")
-    monkeypatch.setattr(nuvem, "_discord", lambda *a: (_ for _ in ()).throw(OSError("falhou com segredo-de-teste")))
-    codigo, r, _ = servidor("POST", "/api?registrar")
-    assert codigo == 502 and "segredo" not in json.dumps(r)
+    monkeypatch.setattr("urllib.request.urlopen", lambda *a, **k: chamadas.append(a))
+    assert servidor("POST", "/api?registrar")[0] == 401 and not chamadas

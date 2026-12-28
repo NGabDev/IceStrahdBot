@@ -3,15 +3,11 @@
 Usa os mesmos comandos do bot.py. Por enquanto, só /regra e /regras.
 """
 import asyncio
-import json
-import os
 import time
-import urllib.request
 from pathlib import Path
 from types import SimpleNamespace
 
 import discord
-from discord import app_commands
 from nacl.exceptions import BadSignatureError
 from nacl.signing import VerifyKey
 
@@ -112,32 +108,3 @@ def regra(numero: str) -> dict | None:
     it = Interacao()
     asyncio.run(bot.cmd_regra.callback(it, f"#{int(numero)}"))
     return quadro(discord.Embed.from_dict(it.dados["embeds"][0]))
-
-
-# --- registro dos comandos no bot de teste ------------------------------------
-def comandos() -> list[dict]:
-    arvore = app_commands.CommandTree(discord.Client(intents=discord.Intents.none()))
-    return [c.to_dict(arvore) for c in COMANDOS.values()]
-
-
-def _discord(metodo: str, caminho: str, token: str, corpo=None):
-    p = urllib.request.Request("https://discord.com/api/v10" + caminho, method=metodo,
-                               data=None if corpo is None else json.dumps(corpo).encode(),
-                               headers={"Authorization": f"Bot {token}", "Content-Type": "application/json",
-                                        "User-Agent": "DiscordBot (https://discord.com, 1.0)"})
-    with urllib.request.urlopen(p, timeout=10) as r:
-        return json.loads(r.read())
-
-
-def registrar() -> tuple[int, dict]:
-    """Repetir não faz mal: a lista de comandos é sempre a mesma."""
-    token = os.environ.get("DISCORD_TOKEN", "").strip()
-    if not token:
-        return 400, {"erro": "Falta a variável DISCORD_TOKEN no Vercel. Depois de criar, publique de novo."}
-    try:
-        app = _discord("GET", "/applications/@me", token)["id"]
-        feitos = _discord("PUT", f"/applications/{app}/commands", token, comandos())
-    except (OSError, ValueError, KeyError) as erro:
-        print("registro falhou:", type(erro).__name__, getattr(erro, "code", ""), flush=True)
-        return 502, {"erro": "O Discord não aceitou. Confira se o token é o do bot de teste."}
-    return 200, {"registrados": [c["name"] for c in feitos]}
