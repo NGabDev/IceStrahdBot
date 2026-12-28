@@ -15,6 +15,7 @@ from urllib.parse import urlsplit
 from aiohttp import web
 
 from .analise import ca
+from .combate import CONFERE
 from .condicoes import CONDICOES
 from .dados import ErroDeDado
 from .fichas import ATRIBUTOS, MAX_BYTES, ErroDeFicha, Ficha, inteiro, normalizar
@@ -114,6 +115,14 @@ async def monstro_adicionar(b, it, _, quais):
     await b.entrar_monstros(it, quais)
 
 
+def livro_de(b, m: dict) -> dict | None:
+    return next((x for x in b.monstros.todos if x["nome"] == m["de"]), None)
+
+
+async def monstro_editar(b, it, _, qual, **mudancas):
+    b.combate.editar(qual, mudancas, livro_de(b, b.combate.monstro(qual)))
+
+
 async def link(b, it, _, personagem, endereco):
     await b.cadastrar_link(it, b.achar(personagem), endereco)
 
@@ -150,6 +159,7 @@ COMANDOS = {  # nome: (o que faz, {campo: (confere, obrigatório)})
     "combate_encerrar": (combate_encerrar, {}),
     "monstro_adicionar": (monstro_adicionar, {"quais": texto(1000, True)}),
     "monstro_remover": (direto("monstro_remover"), {"qual": NOME}),
+    "monstro_editar": (monstro_editar, {"qual": NOME} | dict.fromkeys(CONFERE, (lambda v: True, False))),  # quem confere é o combate
     "atualizar": (do_personagem("ficha_atualizar"), {"personagem": NOME}),
     "link": (link, {"personagem": NOME, "endereco": texto(300, True)}),
     "enviar": (enviar, {"arquivo": texto(MAX_BYTES, True)}),
@@ -249,9 +259,11 @@ def criar_app(b, cliente) -> web.Application:
                    "jogador": await nomes.de(dono[k]) if k in dono else "", "link": bool(b.links.de(k))}
                   for k, f in list(b.arquivo.fichas.items())]
         rolados = b.combate.rolados
+        monstros = [{k: v for k, v in b.combate.ficha(m, livro_de(b, m)).items() if k not in ("texto", "texto_mudado", "notas")}
+                    for m in b.combate.monstros]
         return web.json_response({
             "ligado": cliente.is_ready(), "canais": nomes_dos_canais(cliente), "fichas": fichas,
-            "combate": {"aberto": b.combate.aberto, "rolado": b.combate.rolado, "monstros": b.combate.monstros,
+            "combate": {"aberto": b.combate.aberto, "rolado": b.combate.rolado, "monstros": monstros,
                         "jogadores": [{"chave": k, "nome": f.nome, "dentro": k in dentro, "total": rolados.get(k, [None])[0]} for k, f in mesa.items()]},
             "testes": b.TESTES, "atributos": ATRIBUTOS, "tipos": TIPOS})
 
@@ -264,6 +276,10 @@ def criar_app(b, cliente) -> web.Application:
             | {t: (f.pericia if t[0] == "p" else f.teste_atributo)(t[2:]) for t in b.TESTES},
             "armas": [{"valor": n, "nome": pt} for n, pt in b.nomes_de_ataque(f).items()],
             "ferramentas": [{"valor": t, "nome": item(t)} for t in f.ferramentas]})
+
+    async def monstro(pedido):
+        m = b.combate.monstro(pedido.query.get("nome", ""))
+        return web.json_response(b.combate.ficha(m, livro_de(b, m)))
 
     async def sugestoes(pedido):
         tipo, q = pedido.query.get("tipo"), pedido.query.get("q", "")[:100]
@@ -313,6 +329,7 @@ def criar_app(b, cliente) -> web.Application:
         app.router.add_get(caminho, pagina)
     app.router.add_get("/api/estado", estado)
     app.router.add_get("/api/ficha", ficha)
+    app.router.add_get("/api/monstro", monstro)
     app.router.add_get("/api/sugestoes", sugestoes)
     app.router.add_get("/api/historico", historico)
     app.router.add_post("/api/comando", comando)

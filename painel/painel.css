@@ -52,6 +52,7 @@ kbd{font:12px/1 Consolas,monospace;border:1px solid var(--linha);border-radius:4
 #c-corpo li button{min-height:32px;padding:2px 9px}
 #c-corpo li label{flex:1;display:flex;align-items:center;gap:10px;font-weight:400;font-size:15px;min-height:40px;cursor:pointer}
 input[type=checkbox]{width:18px;height:18px;min-height:0;flex:none;accent-color:var(--forte)}
+.abre{border:0;background:none;padding:0!important;min-height:0!important;text-align:left;font-weight:600;text-decoration:underline;text-decoration-color:var(--claro);text-underline-offset:3px}
 .botoes{display:flex;flex-wrap:wrap;gap:7px}
 
 #fichas{display:flex;flex-wrap:wrap;gap:6px}
@@ -75,6 +76,14 @@ details .opcoes{padding-top:6px}
 .ajuste{max-width:520px;padding:0 0 18px}
 .ajuste p{color:var(--fraca);margin:2px 0 6px}
 .ajuste .botoes{margin-top:7px}
+
+.opcoes .largo:not([type=checkbox]){width:230px}
+textarea{width:100%;font:inherit;color:inherit;background:var(--campo);border:1px solid var(--linha);border-radius:7px;padding:9px 11px;resize:vertical;margin:5px 0 8px}
+.vida{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:7px}
+.vida b{width:26px}.vida input{width:92px}.vida span{color:var(--fraca);min-width:48px}
+.caiu input:first-of-type{color:var(--claro);text-decoration:line-through}
+.folha{margin-top:12px;max-width:70ch}
+#p-topo .foi{color:var(--bom);font-weight:600}
 
 #lado form{margin-bottom:16px}
 #rapidos{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:6px}

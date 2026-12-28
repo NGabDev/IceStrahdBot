@@ -39,6 +39,7 @@ Com o bot ligado, abra **http://127.0.0.1:47116** no navegador deste PC. Com **F
 
 - **Rolagens vão para:** começa em "Só aqui". Escolha um canal para a mesa ver. A lista só traz canais onde o bot pode ver, escrever e mandar quadros (embeds).
 - Monstros, fichas e ajustes nunca vão para o canal. Regra só vai pelo botão "Mostrar para a mesa".
+- **Ficha do monstro:** clique no nome dele no combate. Dá para mudar nome, CA, PV de cada um, iniciativa, anotações e o texto. Vale só naquele combate; o original não muda.
 - Teclas: `r` para rolar dados, `/` para consultar.
 - Só abre neste PC e recusa pedidos de outros sites. Não tem senha: quem usa este computador consegue abrir.
 - Código: `icebot/painel.py` (servidor) e `painel/` (página). Comando novo no Discord precisa entrar em `ONDE_FICA`; um teste cobra.

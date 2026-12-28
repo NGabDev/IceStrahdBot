@@ -26,6 +26,7 @@
 | Iniciativa de todos: empate, faltas, inimigos e nome disfarçado | ✅ | `test_iniciativa.py` |
 | Combate montado: entrar e sair no meio, cliques em qualquer ordem, queda do bot | ✅ | `test_combate.py`, `extras/combate_caos.py` |
 | Painel no navegador: comandos, gravação, segredo, canal, site de fora, porta ocupada | ✅ | `test_painel.py` |
+| Ficha do monstro do combate: abrir, editar, valor errado, queda do bot, segredo | ✅ | `test_ficha_monstro.py` |
 | Condição marcada de verdade no Ice5e | ✅ | formato visto no Data link, em `test_condicoes.py` |
 | Jogador comum tentando usar `/mestre` | ✅ | `test_bot.py` |
 | Trocar o dono de um personagem | ✅ | `test_bot.py` |

@@ -1,14 +1,40 @@
 """O combate que o Mestre montou: quem está nele, os monstros e o que cada um já rolou. Fica salvo, para aguentar uma queda do bot."""
 import json
+import re
 from pathlib import Path
 
 from .fichas import Arquivo, ErroDeFicha, normalizar
 
 MAX_MONSTROS = 20
+MAX_IGUAIS = 20  # quantos do mesmo grupo têm PV à parte
+MAX_TEXTO = 20_000
 
 
 def _inteiro(v) -> bool:
     return isinstance(v, int) and not isinstance(v, bool)
+
+
+def _de_ate(v, menor: int, maior: int) -> bool:
+    return _inteiro(v) and menor <= v <= maior
+
+
+# o que o Mestre pode mudar na ficha de um monstro do combate, e o que cada campo aceita
+CONFERE = {
+    "nome": lambda v: isinstance(v, str) and 0 < len(v.strip()) <= 60,
+    "bonus": lambda v: _de_ate(v, -20, 50),
+    "total": lambda v: v is None or _de_ate(v, -30, 99),
+    "ca": lambda v: _de_ate(v, 0, 99),
+    "pv_maximo": lambda v: _de_ate(v, 1, 9999),
+    "pv": lambda v: isinstance(v, list) and 0 < len(v) <= MAX_IGUAIS and all(_de_ate(p, 0, 9999) for p in v),
+    "notas": lambda v: isinstance(v, str) and len(v) <= 2000,
+    "texto": lambda v: isinstance(v, str) and len(v) <= MAX_TEXTO,
+}
+
+
+def _quantos(nome: str) -> int:
+    """"3 lobos" são três; "Capanga" é um."""
+    n = re.match(r"(\d+)\s*x?\s+\S", nome)
+    return max(1, min(MAX_IGUAIS, int(n[1]))) if n else 1
 
 
 class Combate:
@@ -26,6 +52,12 @@ class Combate:
         self.jogadores = [j for j in lista("jogadores") if isinstance(j, str)]
         self.monstros = [m for m in lista("monstros") if isinstance(m, dict) and isinstance(m.get("nome"), str)
                          and isinstance(m.get("de"), str) and _inteiro(m.get("bonus")) and (m.get("total") is None or _inteiro(m["total"]))]
+        for m in self.monstros:  # campo da ficha estragado volta ao valor do livro, sem perder o monstro
+            for k in ("ca", "pv_maximo", "pv", "notas", "texto"):
+                if k in m and not CONFERE[k](m[k]):
+                    del m[k]
+            if not _de_ate(m.get("quantos"), 1, MAX_IGUAIS):
+                m["quantos"] = _quantos(m["nome"])
         rolados = d.get("rolados") if isinstance(d.get("rolados"), dict) else {}
         self.rolados = {k: v for k, v in rolados.items() if isinstance(v, list) and len(v) == 2 and _inteiro(v[0]) and isinstance(v[1], str)}
 
@@ -60,7 +92,7 @@ class Combate:
             while normalizar(livre) in usados:
                 n += 1
                 livre = f"{nome} {n}"
-            self.monstros.append({"nome": livre, "bonus": bonus, "de": de, "total": None})
+            self.monstros.append({"nome": livre, "bonus": bonus, "de": de, "total": None, "quantos": _quantos(nome)})
             nomes.append(livre)
         self.gravar()
         return nomes
@@ -75,3 +107,46 @@ class Combate:
         self.monstros.remove(achados[0])
         self.gravar()
         return achados[0]["nome"]
+
+    def monstro(self, nome: str) -> dict:
+        achado = next((m for m in self.monstros if normalizar(m["nome"]) == normalizar(nome)), None)
+        if not achado:
+            raise ErroDeFicha("Esse monstro não está mais no combate.")
+        return achado
+
+    @staticmethod
+    def ficha(m: dict, livro: dict | None) -> dict:
+        """O que o Mestre mudou, por cima do que está no livro (livro=None: monstro que só tem bônus)."""
+        texto = livro["texto"] if livro else ""
+        numero = lambda sigla: int(n[1]) if (n := re.search(rf"\*\*{sigla}:\*\* (\d+)", texto)) else None  # noqa: E731
+        ca, maximo = m.get("ca", numero("CA")), m.get("pv_maximo", numero("PV"))
+        pv = m.get("pv") if maximo else None
+        if not pv or len(pv) != m["quantos"]:
+            pv = [maximo] * m["quantos"]
+        for sigla, valor in (("CA", ca), ("PV", maximo)):  # o texto acompanha os campos
+            texto = re.sub(rf"(\*\*{sigla}:\*\* )\d+", rf"\g<1>{valor}", texto, count=1)
+        return {"nome": m["nome"], "de": m["de"], "bonus": m["bonus"], "total": m["total"], "ca": ca, "pv_maximo": maximo,
+                "pv": [min(p, maximo) if maximo else None for p in pv], "notas": m.get("notas", ""),
+                "texto": m.get("texto", texto), "texto_mudado": "texto" in m}
+
+    def editar(self, nome: str, mudancas: dict, livro: dict | None) -> None:
+        """Muda só este monstro, só neste combate. Um valor errado recusa tudo."""
+        m = self.monstro(nome)
+        antes = self.ficha(m, livro)
+        if not mudancas or not all(k in CONFERE and (CONFERE[k](v) or k == "texto" and v is None) for k, v in mudancas.items()):
+            raise ErroDeFicha("Esse valor não serve aqui. Confira o número e tente de novo.")
+        novo = m | mudancas
+        if "nome" in mudancas:
+            novo["nome"] = mudancas["nome"].strip()
+            if any(o is not m and normalizar(o["nome"]) == normalizar(novo["nome"]) for o in self.monstros):
+                raise ErroDeFicha(f"Outro monstro do combate já se chama **{novo['nome']}**.")
+        if novo.get("texto", "") is None:
+            del novo["texto"]  # volta ao do livro
+        maximo = novo.get("pv_maximo", antes["pv_maximo"])
+        if "pv" in mudancas and (not maximo or len(novo["pv"]) != m["quantos"] or max(novo["pv"]) > maximo):
+            raise ErroDeFicha("Os PV precisam ficar entre 0 e o máximo. Preencha antes o **PV máximo**.")
+        if "pv_maximo" in mudancas and "pv" not in mudancas:  # quem estava inteiro continua inteiro
+            novo["pv"] = [maximo if p in (None, antes["pv_maximo"]) else min(p, maximo) for p in antes["pv"]]
+        m.clear()
+        m.update(novo)
+        self.gravar()

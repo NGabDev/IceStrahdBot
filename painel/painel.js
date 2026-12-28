@@ -12,7 +12,7 @@ const guardar = (k, v) => { try { localStorage.setItem(k, v); } catch { /* sem m
 const lembrar = k => { try { return localStorage.getItem(k) || ""; } catch { return ""; } };
 const sinal = n => (n < 0 ? "−" : "+") + Math.abs(n);
 
-let estado = null, bruto = "", ficha = null, escolhido = lembrar("personagem"), aba = "rolar", vantagem = 0, onde = "regra";
+let estado = null, bruto = "", ficha = null, escolhido = lembrar("personagem"), aba = "rolar", vantagem = 0, onde = "regra", monstro = null; // monstro: { nome, preencher } da ficha aberta no meio
 
 // --- conversa com o bot -------------------------------------------------------
 async function pedir(caminho, corpo) {
@@ -28,11 +28,12 @@ async function pedir(caminho, corpo) {
 }
 
 /** Faz um comando do Discord. Devolve null se deu erro, que já fica na tela. */
-async function fazer(comando, campos = {}, { botao, canal = $("canal").value, quieto = false } = {}) {
+async function fazer(comando, campos = {}, { botao, canal = $("canal").value, quieto = false, depois } = {}) {
   if (botao) { if (botao.disabled) return null; botao.disabled = true; }
   try {
     const r = await pedir("/api/comando", { comando, campos, canal });
     if (!quieto) mostrar(r, comando, campos);
+    depois?.(); // antes de reler o estado
     if (r.aviso) erro(r.aviso);
     return r;
   } catch (e) { erro(e.message); return null; }
@@ -50,6 +51,7 @@ async function atualizar() {
     desenharCanais(); desenharCombate(); desenharFichas();
     const agora = estado.fichas.find(f => f.chave === escolhido);
     if (JSON.stringify(antes) !== JSON.stringify(agora)) await abrirFicha(escolhido, true);
+    if (monstro) await reverMonstro();
   } catch (e) {
     $("situacao").textContent = e.message; $("situacao").className = "";
   }
@@ -138,6 +140,9 @@ function desenharCanais() {
 $("canal").onchange = e => { guardar("canal", e.target.value); e.target.classList.toggle("publico", !!e.target.value); };
 
 // --- combate ----------------------------------------------------------------------------
+function linhaDoMonstro(m) {
+  return [m.nome.toLowerCase().includes(m.de.toLowerCase()) ? "" : m.de, `inic. ${sinal(m.bonus)}`, m.ca !== null && `CA ${m.ca}`, m.pv_maximo && `PV ${m.pv.join(", ")} de ${m.pv_maximo}`].filter(Boolean).join(" · ");
+}
 function desenharCombate() {
   const c = estado.combate, corpo = $("c-corpo");
   if (!c.aberto) {
@@ -152,7 +157,7 @@ function desenharCombate() {
   const falta = todos.some(t => t.total === null);
   const lista = h(c.rolado ? "ol" : "ul", {}, todos.filter(t => c.rolado || t.monstro).map(t => h("li", {}, // antes de rolar, os jogadores já estão na lista de marcar
     t.total !== null && h("b", {}, String(t.total)),
-    h("span", {}, t.nome, t.monstro && h("small", {}, `${sinal(t.monstro.bonus)} · ${t.monstro.de}`), t.total === null && c.rolado && h("small", {}, "falta rolar")),
+    h("span", {}, t.monstro ? h("button", { type: "button", className: "abre", onclick: () => abrirMonstro(t.nome) }, t.nome) : t.nome, t.monstro && h("small", {}, linhaDoMonstro(t.monstro)), t.total === null && c.rolado && h("small", {}, "falta rolar")),
     t.monstro && h("button", { type: "button", className: "leve", "aria-label": `Tirar ${t.nome}`, onclick: e => fazer("monstro_remover", { qual: t.nome }, { botao: e.currentTarget }) }, "Tirar"))));
   const trocar = (chave, entra) => fazer("combate_jogadores", { quais: c.jogadores.filter(j => j.chave === chave ? entra : j.dentro).map(j => j.chave) });
   const quem = h("details", { open: !c.rolado || (corpo.querySelector("details")?.open && corpo.dataset.rolado === "1") }, h("summary", {}, `Jogadores no combate: ${dentro.length} de ${c.jogadores.length}`), h("ul", {}, c.jogadores.map(j =>
@@ -173,12 +178,13 @@ $("f-monstros").onsubmit = async e => {
 const ABAS = { rolar: "Rolar", ficha: "Ficha", conferencia: "Conferência", itens: "Itens", ajustes: "Ajustes" };
 function desenharFichas() {
   if (!estado.fichas.some(f => f.chave === escolhido)) escolhido = estado.fichas[0]?.chave || "";
-  $("fichas").replaceChildren(...estado.fichas.map(f => h("button", { type: "button", "aria-pressed": String(f.chave === escolhido), onclick: () => abrirFicha(f.chave) }, f.nome)));
+  $("fichas").replaceChildren(...estado.fichas.map(f => h("button", { type: "button", "aria-pressed": String(!monstro && f.chave === escolhido), onclick: () => abrirFicha(f.chave) }, f.nome)));
   const h2 = $("h-ficha"), v = h2.value;
   h2.replaceChildren(h("option", { value: "" }, "Todos"), ...estado.fichas.map(f => h("option", { value: f.chave }, f.nome)));
   h2.value = v;
 }
 async function abrirFicha(chave, manter = false) {
+  if (!manter) monstro = null;
   if (!chave) { $("p-corpo").replaceChildren(h("p", { className: "vazio" }, "Nenhuma ficha guardada. Envie o arquivo JSON do Ice5e:"), envio()); return; }
   try {
     const nova = await pedir(`/api/ficha?nome=${encodeURIComponent(chave)}`);
@@ -187,6 +193,7 @@ async function abrirFicha(chave, manter = false) {
   } catch (e) { erro(e.message); }
 }
 function desenharPersonagem(manter) {
+  if (monstro) return; // a ficha do monstro está aberta por cima
   const f = estado.fichas.find(x => x.chave === ficha.chave);
   if (!f) return;
   $("p-topo").replaceChildren(h("strong", {}, f.nome), h("span", { className: "nums" }, `PV ${f.pv[0]}/${f.pv[1]} · CA ${f.ca}`),
@@ -197,6 +204,78 @@ function desenharPersonagem(manter) {
   if (manter && $("p-corpo").contains(document.activeElement) && document.activeElement.matches("input")) return;
   $("p-corpo").replaceChildren(...{ rolar: abaRolar, ficha: () => [h("div", { className: "md quadro" }, camposDe(ficha.ficha)), h("p", { className: "dica" }, ficha.ficha.rodape)],
     conferencia: () => [h("div", { className: "md" }, texto(ficha.analise.texto))], itens: abaItens, ajustes: () => abaAjustes(f) }[aba]());
+}
+
+// --- ficha do monstro que está no combate --------------------------------------------------
+async function abrirMonstro(nome) {
+  let f;
+  try { f = await pedir(`/api/monstro?nome=${encodeURIComponent(nome)}`); } catch (e) { return erro(e.message); }
+  const campos = {}, salvo = h("span", { role: "status", className: "foi" });
+  let relogio, editando = false;
+  const gravar = async mudancas => {
+    const r = await fazer("monstro_editar", { qual: f.nome, ...mudancas }, { quieto: true, canal: "", depois: () => { if (mudancas.nome) meu.nome = f.nome = mudancas.nome.trim(); } });
+    if (monstro !== meu) return r; // abriu outra ficha enquanto gravava
+    await reverMonstro(!r); // se foi recusado, volta o valor que está gravado
+    if (r) { salvo.textContent = "Gravado"; clearTimeout(relogio); relogio = setTimeout(() => { salvo.textContent = ""; }, 2500); }
+    return r;
+  };
+  const inteiro = i => i.value.trim() === "" ? null : Number(i.value);
+  const campo = (chave, nome, props, ler) => {
+    const i = campos[chave] = h("input", { id: `m-${chave}`, onchange: () => gravar({ [chave]: ler(i) }), ...props });
+    return h("div", {}, h("label", { htmlFor: i.id }, nome), i);
+  };
+  const vivos = f.pv.map((_, n) => {
+    const atual = h("input", { id: `m-pv-${n}`, type: "number", min: 0, "aria-label": `PV atual do ${n + 1}º` }), quanto = h("input", { id: `m-dano-${n}`, type: "number", min: 1, placeholder: "quanto", "aria-label": `Dano ou cura no ${n + 1}º` });
+    const mandar = v => gravar({ pv: f.pv.map((p, k) => k === n ? v : p) });
+    atual.onchange = () => mandar(inteiro(atual));
+    const mexer = s => { const q = Math.abs(Math.trunc(Number(quanto.value))); if (q) { quanto.value = ""; mandar(Math.min(f.pv_maximo, Math.max(0, f.pv[n] + s * q))); } };
+    quanto.onkeydown = e => { if (e.key === "Enter") mexer(-1); };
+    const botoes = [h("button", { type: "button", onclick: () => mexer(-1) }, "Dano"), h("button", { type: "button", onclick: () => mexer(1) }, "Cura")], de = h("span", {});
+    return { atual, quanto, botoes, de, linha: h("div", { className: "vida" }, f.pv.length > 1 && h("b", {}, `${n + 1}º`), atual, de, quanto, botoes) };
+  });
+  const ficha = h("div", {}), notas = campos.notas = h("textarea", { id: "m-notas", rows: 3, maxLength: 2000, onchange: () => gravar({ notas: notas.value }) });
+  const verTexto = () => {
+    editando = false;
+    ficha.replaceChildren(h("div", { className: "botoes" }, h("button", { type: "button", onclick: editarTexto }, f.texto ? "Editar o texto" : "Escrever a ficha"),
+      f.texto_mudado && comCerteza("Voltar ao original", "Perder o que você escreveu?", () => gravar({ texto: null }))), h("div", { className: "md folha" }, texto(f.texto)));
+  };
+  const editarTexto = () => {
+    editando = true;
+    const t = h("textarea", { id: "m-texto", rows: 22, maxLength: 20000, value: f.texto });
+    ficha.replaceChildren(h("label", { htmlFor: "m-texto" }, "Texto da ficha"), h("p", { className: "dica" }, "Use **negrito** e comece a linha com - para fazer lista."), t, h("div", { className: "botoes" },
+      h("button", { type: "button", className: "principal", onclick: async () => { if (await gravar({ texto: t.value })) verTexto(); } }, "Gravar texto"), h("button", { type: "button", onclick: verTexto }, "Cancelar")));
+    t.focus();
+  };
+  const topo = h("strong", {}), livro = h("span", {});
+  const preencher = (novo, tudo) => {
+    const mudou = novo.texto !== f.texto || novo.texto_mudado !== f.texto_mudado;
+    f = novo;
+    const por = (i, v) => { if (tudo || document.activeElement !== i) i.value = v ?? ""; }; // não troca o que está sendo digitado
+    for (const [k, i] of Object.entries(campos)) por(i, f[k]);
+    vivos.forEach((v, n) => {
+      por(v.atual, f.pv[n]); v.de.textContent = f.pv_maximo ? `de ${f.pv_maximo}` : "preencha o PV máximo";
+      v.linha.classList.toggle("caiu", f.pv[n] === 0);
+      for (const c of [v.atual, v.quanto, ...v.botoes]) c.disabled = !f.pv_maximo;
+    });
+    topo.textContent = f.nome; livro.textContent = f.de;
+    if (mudou && !editando) verTexto();
+  };
+  const meu = monstro = { nome: f.nome, preencher };
+  desenharFichas();
+  $("p-topo").replaceChildren(topo, livro, salvo);
+  $("abas").replaceChildren(h("button", { type: "button", onclick: () => abrirFicha(escolhido) }, "← Voltar aos personagens"));
+  const numero = { type: "number" };
+  $("p-corpo").replaceChildren(h("div", { className: "opcoes" }, campo("nome", "Nome que a mesa vê", { maxLength: 60, className: "largo" }, i => i.value), campo("ca", "CA", numero, inteiro), campo("pv_maximo", "PV máximo", numero, inteiro),
+      campo("bonus", "Bônus de iniciativa", numero, inteiro), campo("total", "Iniciativa rolada", { ...numero, placeholder: "ainda não" }, inteiro)),
+    h("h3", {}, "Pontos de vida"), ...vivos.map(v => v.linha), h("h3", {}, h("label", { htmlFor: "m-notas" }, "Anotações (só você vê)")), notas,
+    h("h3", {}, "Ficha"), ficha, h("p", { className: "dica" }, "Cada campo é gravado quando você sai dele. As mudanças valem só neste combate: o monstro original não muda."));
+  verTexto(); preencher(f, true);
+  $("personagem").scrollTop = 0;
+}
+async function reverMonstro(tudo = false) {
+  const aberto = monstro;
+  if (!estado.combate.monstros.some(m => m.nome === aberto.nome)) { if (!tudo) await abrirFicha(escolhido); return; } // saiu do combate
+  try { const f = await pedir(`/api/monstro?nome=${encodeURIComponent(aberto.nome)}`); if (monstro === aberto) aberto.preencher(f, tudo); } catch (e) { erro(e.message); }
 }
 
 function abaRolar() {
