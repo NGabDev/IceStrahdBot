@@ -45,4 +45,4 @@ class Historico:
                     achados.append(e)
             except (ValueError, AttributeError):
                 continue
-        return sorted(achados, key=lambda e: str(e["quando"]), reverse=True)[:quantos]
+        return sorted(reversed(achados), key=lambda e: str(e["quando"]), reverse=True)[:quantos]

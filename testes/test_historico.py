@@ -6,6 +6,7 @@ import pytest
 
 import bot
 from icebot.fichas import Arquivo, ErroDeFicha, Ficha
+from icebot.historico import Historico
 from test_bot import dados_ficha, interacao, mesa  # noqa: F401 (mesa é fixture)
 
 
@@ -77,3 +78,10 @@ def test_rolagem_feita_no_ice5e_vem_marcada():
     bot.historico.registrar("rolagem", "Furtividade", "9", usuario=1)
     marcadas = ["(Ice5e)" in linha for linha in bot.quadro_historico("t", bot.historico.ler(), False).description.splitlines() if "**" in linha]
     assert sorted(marcadas) == [False, True]
+
+
+def test_no_mesmo_segundo_o_ultimo_vem_primeiro(tmp_path):
+    h = Historico(tmp_path / "h.jsonl")
+    for n in range(3):
+        h.registrar("rolagem", str(n), quando="2026-12-27T20:00:00")
+    assert [e["titulo"] for e in h.ler(3)] == ["2", "1", "0"]
