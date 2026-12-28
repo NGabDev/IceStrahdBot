@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Botao, Campos, Grupo, pedir, Texto, useBusca, useMesa } from "./comum.jsx";
+import { Botao, Campos, Dado, Grupo, pedir, Texto, useBusca, useMesa } from "./comum.jsx";
 
 const SEM_DESTINO = new Set(["atualizar", "link", "enviar", "vincular"]);
 const DICAS = { regra: "agarrar, caído, bola de fogo", monstro: "lobo, ou nd 1/4 morto-vivo" };
@@ -10,8 +10,9 @@ function Cartao({ c }) {
   const { r, comando, campos } = c;
   const nome = r.mensagens[0].titulo.replace(/^\S+ /, "").replace(/ \([^(]*\)$/, "");
   const mostrar = () => canal ? fazer("regra", { ...campos, publico: true }) : erro(new Error("Escolha primeiro um canal em **Rolagens vão para**, no topo."));
+  const tudo = r.mensagens.map((m) => m.texto).join(" "), sorte = /CRÍTICO|20 natural/.test(tudo) ? "critico" : /1 natural/.test(tudo) ? "falha" : "";
   return (
-    <article className="md">
+    <article className={`md novo ${sorte}`}>
       {r.mensagens.map((m, i) => (
         <div key={i}>{m.titulo && <h3>{m.titulo}</h3>}<Texto>{m.texto}</Texto><Campos de={m} />{m.rodape && <p className="miudo">{m.rodape}</p>}</div>
       ))}
@@ -93,6 +94,7 @@ export default function Lado({ resultados, limpar }) {
   useEffect(() => {
     const atalho = (e) => {
       if (e.ctrlKey || e.altKey || e.metaKey || e.target.matches("input,select,textarea")) return;
+      if (e.key === "n" && !document.querySelector("dialog[open]")) return document.getElementById("proximo")?.click();
       const campo = document.getElementById({ "/": "busca", r: "dados" }[e.key]);
       if (campo) { e.preventDefault(); campo.focus(); campo.select(); }
     };
@@ -104,7 +106,7 @@ export default function Lado({ resultados, limpar }) {
       <form autoComplete="off" onSubmit={(e) => { e.preventDefault(); if (dados.trim()) fazer("rolar", { dados }); }}>
         <label htmlFor="dados">Rolar dados <kbd>r</kbd></label>
         <div className="junto"><input id="dados" maxLength={200} placeholder="2d6+3" value={dados} onChange={(e) => setDados(e.target.value)} /><button>Rolar</button></div>
-        <div className="rapidos">{[4, 6, 8, 10, 12, 20, 100].map((n) => <Botao key={n} acao={() => fazer("rolar", { dados: `1d${n}` })}>d{n}</Botao>)}</div>
+        <div className="rapidos">{[4, 6, 8, 10, 12, 20, 100].map((n) => <Botao key={n} aria-label={`Rolar d${n}`} title={`Rolar d${n}`} acao={() => fazer("rolar", { dados: `1d${n}` })}><Dado lados={n} /></Botao>)}</div>
       </form>
       <Consulta />
       <div className="linha">

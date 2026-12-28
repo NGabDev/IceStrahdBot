@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Botao, Campos, ComCerteza, Grupo, pedir, sinal, Texto, useBusca, useMesa, VANTAGENS } from "./comum.jsx";
+import { Botao, Campos, ComCerteza, Escudo, Grupo, pedir, sinal, Texto, useBusca, useMesa, VANTAGENS, Vida } from "./comum.jsx";
 
 const ABAS = { rolar: "Rolar", ficha: "Ficha", conferencia: "Conferência", itens: "Itens", ajustes: "Ajustes" };
 
@@ -20,11 +20,8 @@ function Rolar({ ficha }) {
   const atacar = (arma) => rolar("ataque", {
     personagem: ficha.nome, arma, vezes: Math.min(5, Math.max(1, Math.trunc(Number(vezes)) || 1)), dano_extra: dano, acerto_extra: extra, duas_maos: duas, outra_mao: outra,
   });
-  const Rola = ({ nome, bonus, acao }) => <Botao acao={acao}><span>{nome}</span>{bonus !== undefined && <i>{sinal(bonus)}</i>}</Botao>;
-  const testes = (tipo) => Object.entries(estado.testes).filter(([k]) => k.startsWith(tipo)).map(([k, nome]) => (
-    Rola({ nome: nome.replace(" (atributo)", ""), bonus: ficha.bonus[k], acao: () => doPersonagem("teste", { qual: k }) })
-  ));
-  const chaves = (itens) => itens.map((item, i) => <Chave key={i}>{item}</Chave>);
+  const sigla = (a) => estado.atributos[a].slice(0, 3).toUpperCase();
+  const pericias = Object.entries(estado.testes).filter(([k]) => k.startsWith("p:"));
   return (
     <>
       <div className="opcoes">
@@ -32,7 +29,7 @@ function Rolar({ ficha }) {
         <div><label htmlFor="extra">Somar no d20</label><input id="extra" maxLength={200} placeholder="1d4 ou 2" value={extra} onChange={(e) => setExtra(e.target.value)} /></div>
       </div>
       <h3>Ataques</h3>
-      {ficha.armas.length ? <div className="botoes">{ficha.armas.map((a) => <Botao key={a.valor} acao={() => atacar(a.valor)}>{a.nome}</Botao>)}</div> : <p className="dica">Nenhuma arma na ficha.</p>}
+      {ficha.armas.length ? <div className="botoes armas">{ficha.armas.map((a) => <Botao key={a.valor} acao={() => atacar(a.valor)}>{a.nome}</Botao>)}</div> : <p className="dica">Nenhuma arma na ficha.</p>}
       <details>
         <summary>Opções do ataque</summary>
         <div className="opcoes">
@@ -42,15 +39,27 @@ function Rolar({ ficha }) {
           <label className="marca"><input type="checkbox" checked={outra} onChange={(e) => setOutra(e.target.checked)} />Segunda arma leve</label>
         </div>
       </details>
-      <h3>Salvaguardas</h3>
-      <div className="grade">{chaves(Object.entries(estado.atributos).map(([k, nome]) => Rola({ nome, bonus: ficha.bonus[`s:${k}`], acao: () => doPersonagem("salvaguarda", { atributo: k }) })))}</div>
+      <h3>Atributos e salvaguardas</h3>
+      <div className="atributos">
+        {Object.entries(estado.atributos).map(([k, nome]) => (
+          <div className="atributo" key={k}>
+            <Botao title={`Teste de ${nome}`} acao={() => doPersonagem("teste", { qual: `a:${k}` })}><span>{nome}</span><b>{sinal(ficha.bonus[`a:${k}`])}</b><small>{ficha.atributos[k].valor}</small></Botao>
+            <Botao className={ficha.bonus[`s:${k}`] > ficha.atributos[k].mod ? "treinado" : ""} title={`Salvaguarda de ${nome}`} acao={() => doPersonagem("salvaguarda", { atributo: k })}><span>Salvar</span><i>{sinal(ficha.bonus[`s:${k}`])}</i></Botao>
+          </div>
+        ))}
+      </div>
       <h3>Perícias</h3>
-      <div className="grade">{chaves(testes("p:"))}</div>
-      <h3>Atributos e outros</h3>
-      <div className="grade">
-        {chaves(testes("a:"))}
-        {Rola({ nome: "Iniciativa", bonus: ficha.bonus.iniciativa, acao: () => rolar("iniciativa", { quem: ficha.nome }) })}
-        {Rola({ nome: "Contra a morte", acao: () => doPersonagem("morte") })}
+      <div className="pericias">
+        {pericias.map(([k, nome]) => {
+          const a = estado.pericias[k];
+          return <Botao key={k} className={ficha.bonus[k] > ficha.bonus[`a:${a}`] ? "treinado" : ""} acao={() => doPersonagem("teste", { qual: k })}><span>{nome} <small>{sigla(a)}</small></span><i>{sinal(ficha.bonus[k])}</i></Botao>;
+        })}
+      </div>
+      <p className="dica">O ponto cheio marca bônus acima do atributo puro, como o de quem tem proficiência.</p>
+      <h3>Outros</h3>
+      <div className="botoes">
+        <Botao acao={() => rolar("iniciativa", { quem: ficha.nome })}>Iniciativa <i>{sinal(ficha.bonus.iniciativa)}</i></Botao>
+        <Botao acao={() => doPersonagem("morte")}>Teste contra a morte</Botao>
       </div>
       {ficha.ferramentas.length > 0 && (
         <>
@@ -65,7 +74,6 @@ function Rolar({ ficha }) {
     </>
   );
 }
-const Chave = ({ children }) => children;
 
 function Itens({ ficha }) {
   const [filtro, setFiltro] = useState("");
@@ -148,11 +156,12 @@ export default function Personagem({ f }) {
   return (
     <>
       <div className="topo">
-        <strong>{f.nome}</strong>
-        <span className="nums">PV {f.pv[0]}/{f.pv[1]} · CA {f.ca}</span>
-        {f.condicoes.length > 0 && <span className="cond">{f.condicoes.join(", ")}</span>}
-        <span>{f.resumo}</span>
-        <span>{f.jogador ? `Joga: ${f.jogador}` : "Sem jogador"}</span>
+        <Escudo ca={f.ca} />
+        <div>
+          <strong>{f.nome}</strong>
+          <p>{f.resumo} · {f.jogador ? `joga: ${f.jogador}` : "sem jogador"}</p>
+        </div>
+        <div className="saude" title={`PV da ficha de ${f.exportada}`}><span>Pontos de vida</span><Vida pv={f.pv[0]} max={f.pv[1]} />{f.condicoes.map((c) => <span className="cond" key={c}>{c}</span>)}</div>
       </div>
       <nav className="abas" aria-label="Partes da ficha">
         {Object.entries(ABAS).map(([k, nome]) => <button key={k} type="button" aria-current={k === aba} onClick={() => setAba(k)}>{nome}</button>)}

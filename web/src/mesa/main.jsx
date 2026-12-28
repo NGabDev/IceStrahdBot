@@ -1,4 +1,7 @@
 import { createRoot } from "react-dom/client";
+import "@fontsource/grenze-gotisch/latin-600.css";
+import "@fontsource/alegreya-sans/latin-400.css";
+import "@fontsource/alegreya-sans/latin-700.css";
 import App from "./App.jsx";
 import "./mesa.css";
 
