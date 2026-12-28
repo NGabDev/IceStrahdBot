@@ -20,7 +20,7 @@ from .analise import ca
 from .combate import CONFERE
 from .condicoes import CONDICOES, situacao
 from .dados import ErroDeDado, rolar, rolar_d20
-from .fichas import ATRIBUTOS, MAX_BYTES, ErroDeFicha, Ficha, inteiro, normalizar
+from .fichas import ATRIBUTOS, MAX_BYTES, PERICIAS, ErroDeFicha, Ficha, inteiro, normalizar
 from .historico import TIPOS
 from .traducao import item
 
@@ -114,8 +114,22 @@ async def combate_montar(b, it, _):
 
 
 async def combate_jogadores(b, it, _, quais):
-    b.combate.abrir([])
-    b.combate.escolher([k for k in b.fichas_da_mesa() if k in quais])
+    b.escolher_jogadores([k for k in b.fichas_da_mesa() if k in quais])
+
+
+async def combate_vez(b, it, _, passo=0, para=""):
+    if not passo and not para:
+        raise ErroDeFicha("Diga de quem é a vez.")
+    if para:
+        b.combate.dar_a_vez(b.ordem_do_combate(), para)
+    else:
+        b.combate.passar(b.ordem_do_combate(), passo)
+    e = b.painel_da_vez()
+    await it.response.send_message(embed=e)
+
+
+async def combate_empate(b, it, _, quem):
+    b.combate.desempatar(quem)
 
 
 async def combate_rolar(b, it, _):
@@ -258,6 +272,8 @@ COMANDOS = {  # nome: (o que faz, {campo: (confere, obrigatório)})
     "combate_montar": (combate_montar, {}),
     "combate_jogadores": (combate_jogadores, {"quais": (lambda v: isinstance(v, list) and len(v) <= 100 and all(isinstance(q, str) for q in v), True)}),
     "combate_rolar": (combate_rolar, {}),
+    "combate_vez": (combate_vez, {"passo": um_de((1, -1)), "para": texto(120)}),
+    "combate_empate": (combate_empate, {"quem": texto(120, True)}),
     "combate_encerrar": (combate_encerrar, {}),
     "monstro_adicionar": (monstro_adicionar, {"quais": texto(1000, True)}),
     "monstro_remover": (direto("monstro_remover"), {"qual": NOME}),
@@ -372,15 +388,17 @@ def criar_app(b, cliente) -> web.Application:
                     for m in b.combate.monstros]
         return web.json_response({
             "ligado": cliente.is_ready(), "canais": nomes_dos_canais(cliente), "fichas": fichas,
-            "combate": {"aberto": b.combate.aberto, "rolado": b.combate.rolado, "monstros": monstros,
+            "combate": {"aberto": b.combate.aberto, "rolado": b.combate.rolado, "vez": b.combate.vez, "rodada": b.combate.rodada,
+                        "ordem": [o["quem"] for o in b.ordem_do_combate()], "monstros": monstros,
                         "jogadores": [{"chave": k, "nome": f.nome, "dentro": k in dentro, "total": rolados.get(k, [None])[0]} for k, f in mesa.items()]},
-            "testes": b.TESTES, "atributos": ATRIBUTOS, "tipos": TIPOS})
+            "testes": b.TESTES, "atributos": ATRIBUTOS, "pericias": {f"p:{k}": a for k, (_, a) in PERICIAS.items()}, "tipos": TIPOS})
 
     async def ficha(pedido):
         f = b.achar(pedido.query.get("nome", ""))
         return web.json_response({
             "chave": normalizar(f.nome), "nome": f.nome, "ficha": quadro(b.painel_ficha(f)), "analise": quadro(b.painel_analise(f)),
             "inventario": quadro(b.painel_inventario(f, pedido.query.get("filtro", "")[:100])),
+            "atributos": {k: {"valor": inteiro(f.c["attributes"][k]["score"], 10), "mod": f.mod(k)} for k in ATRIBUTOS},
             "bonus": {f"s:{k}": f.salvaguarda(k) for k in ATRIBUTOS} | {"iniciativa": f.iniciativa}
             | {t: (f.pericia if t[0] == "p" else f.teste_atributo)(t[2:]) for t in b.TESTES},
             "armas": [{"valor": n, "nome": pt} for n, pt in b.nomes_de_ataque(f).items()],

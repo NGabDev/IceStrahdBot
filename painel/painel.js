@@ -152,12 +152,14 @@ function desenharCombate() {
     return;
   }
   const dentro = c.jogadores.filter(j => j.dentro);
-  const todos = [...dentro.map(j => ({ nome: j.nome, total: j.total })), ...c.monstros.map(m => ({ nome: m.nome, total: m.total, monstro: m }))];
-  if (c.rolado) todos.sort((a, b) => (b.total ?? -99) - (a.total ?? -99));
+  const todos = [...dentro.map(j => ({ nome: j.nome, total: j.total, chave: j.chave })), ...c.monstros.map(m => ({ nome: m.nome, total: m.total, monstro: m }))];
+  const lugar = t => c.ordem.indexOf(t.monstro ? "m:" + t.nome : "j:" + t.chave);
+  if (c.rolado) todos.sort((a, b) => (lugar(a) + 1 || 999) - (lugar(b) + 1 || 999));
   const falta = todos.some(t => t.total === null);
   const lista = h(c.rolado ? "ol" : "ul", {}, todos.filter(t => c.rolado || t.monstro).map(t => h("li", {}, // antes de rolar, os jogadores já estão na lista de marcar
     t.total !== null && h("b", {}, String(t.total)),
-    h("span", {}, t.monstro ? h("button", { type: "button", className: "abre", onclick: () => abrirMonstro(t.nome) }, t.nome) : t.nome, t.monstro && h("small", {}, linhaDoMonstro(t.monstro)), t.total === null && c.rolado && h("small", {}, "falta rolar")),
+    h("span", {}, t.monstro ? h("button", { type: "button", className: "abre", onclick: () => abrirMonstro(t.nome) }, t.nome) : t.nome, t.monstro && h("small", {}, linhaDoMonstro(t.monstro)), t.total === null && c.rolado && h("small", {}, "falta rolar"), c.vez === (t.monstro ? "m:" + t.nome : "j:" + t.chave) && h("small", {}, `▶ joga agora, rodada ${c.rodada}`)),
+    c.ordem.length > 1 && t.total !== null && todos.filter(o => o.total === t.total).length > 1 && h("button", { type: "button", className: "leve", title: "Joga antes no empate", onclick: e => fazer("combate_empate", { quem: t.monstro ? "m:" + t.nome : "j:" + t.chave }, { botao: e.currentTarget }) }, "▲"),
     t.monstro && h("button", { type: "button", className: "leve", "aria-label": `Tirar ${t.nome}`, onclick: e => fazer("monstro_remover", { qual: t.nome }, { botao: e.currentTarget }) }, "Tirar"))));
   const trocar = (chave, entra) => fazer("combate_jogadores", { quais: c.jogadores.filter(j => j.chave === chave ? entra : j.dentro).map(j => j.chave) });
   const quem = h("details", { open: !c.rolado || (corpo.querySelector("details")?.open && corpo.dataset.rolado === "1") }, h("summary", {}, `Jogadores no combate: ${dentro.length} de ${c.jogadores.length}`), h("ul", {}, c.jogadores.map(j =>
@@ -165,6 +167,8 @@ function desenharCombate() {
   corpo.replaceChildren(todos.length ? lista : h("p", { className: "dica" }, "Marque quem entra ou adicione monstros."), h("div", { className: "botoes" },
     h("button", { type: "button", className: falta || !c.rolado ? "principal" : "", disabled: !todos.length, onclick: e => fazer("combate_rolar", {}, { botao: e.currentTarget }) },
       !c.rolado ? "Rolar iniciativa" : falta ? "Rolar quem falta" : "Mostrar a ordem"),
+    c.rolado && h("button", { type: "button", onclick: e => fazer("combate_vez", { passo: -1 }, { botao: e.currentTarget }) }, "Turno anterior"),
+    c.rolado && h("button", { type: "button", onclick: e => fazer("combate_vez", { passo: 1 }, { botao: e.currentTarget }) }, "Próximo turno"),
     comCerteza("Encerrar", "Encerrar mesmo?", b => fazer("combate_encerrar", {}, { botao: b }))), quem);
   corpo.dataset.rolado = c.rolado ? "1" : "";
 }

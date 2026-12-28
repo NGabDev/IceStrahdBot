@@ -4,6 +4,7 @@ import Combate from "./Combate.jsx";
 import Lado from "./Lado.jsx";
 import Monstro from "./Monstro.jsx";
 import Personagem from "./Personagem.jsx";
+import Turno from "./Turno.jsx";
 
 const DESCANSO = 300_000; // sem ninguém mexer, para de consultar: o banco grátis precisa dormir
 const RELER = 10_000; // o que os jogadores fazem no Discord aparece aqui sozinho
@@ -27,6 +28,8 @@ export default function App() {
   const [monstro, setMonstro] = useState(null);
   const [resultados, setResultados] = useState([]);
   const [aviso, setAviso] = useState("");
+  const [papel, setPapel] = useState(() => lembrar("folha") !== "noite");
+  const ajuda = useRef(null), jaAbriu = useRef(false);
   const publicoRef = useRef(""); // o canal só vale se o bot ainda puder escrever nele
   const bruto = useRef(""), vez = useRef(0), numero = useRef(0), aberto = useRef(null);
 
@@ -84,6 +87,20 @@ export default function App() {
     return () => { clearInterval(relogio); removeEventListener("visibilitychange", ver); for (const s of sinais) removeEventListener(s, mexer); };
   }, [atualizar]);
 
+  const abrir = useCallback((quem) => {
+    if (matchMedia("(max-width:760px)").matches) requestAnimationFrame(() => document.querySelector(".centro")?.scrollIntoView()); // no celular a ficha fica embaixo da lista
+    if (quem.startsWith("m:")) return abrirMonstro(quem.slice(2));
+    abrirMonstro(null);
+    setEscolhido(quem.slice(2));
+    guardar("personagem", quem.slice(2));
+  }, [abrirMonstro]);
+  const vezAoAbrir = estado?.combate.vez;
+  useEffect(() => { if (vezAoAbrir && !jaAbriu.current && !matchMedia("(max-width:760px)").matches) abrir(vezAoAbrir); if (estado) jaAbriu.current = true; }, [estado, vezAoAbrir, abrir]); // página recarregada no meio da luta
+  /** Muda a vez e já abre a ficha de quem joga. */
+  const passar = useCallback(async (passo) => {
+    if (await fazer("combate_vez", { passo }, { quieto: true })) abrir(JSON.parse(bruto.current).combate.vez);
+  }, [fazer, abrir]);
+
   useEffect(() => {
     if (!aviso) return;
     const relogio = setTimeout(() => setAviso(""), 7000);
@@ -102,14 +119,14 @@ export default function App() {
   const publico = estado.canais.some((c) => c.id === canal);
   publicoRef.current = publico ? canal : "";
   const atual = estado.fichas.find((f) => f.chave === escolhido) ?? estado.fichas[0];
-  const escolher = (chave) => { abrirMonstro(null); setEscolhido(chave); guardar("personagem", chave); };
+  const trocarFolha = () => { guardar("folha", papel ? "noite" : "papel"); setPapel(!papel); };
   const sair = async () => {
     await fetch("/api?sair", { method: "POST", headers: { "X-Painel": "1" }, body: "{}" }).catch(() => {});
     setFora("Você saiu.");
   };
 
   return (
-    <Mesa value={{ estado, canal: publico ? canal : "", fazer, erro, abrirMonstro }}>
+    <Mesa value={{ estado, canal: publico ? canal : "", fazer, erro, abrir, abrirMonstro, aberto: monstro ? `m:${monstro}` : `j:${atual?.chave}` }}>
       <header>
         <h1>Mesa do Mestre</h1>
         <p role="status" className={`situacao ${estado.ligado && !situacao ? "ligado" : ""}`}>{situacao || (estado.ligado ? "Ligado ao Discord" : "O Discord não respondeu")}</p>
@@ -118,18 +135,36 @@ export default function App() {
           <option value="">Só aqui (ninguém mais vê)</option>
           {estado.canais.map((c) => <option key={c.id} value={c.id}>#{c.nome}, para a mesa ver</option>)}
         </select>
+        <button type="button" onClick={trocarFolha}>{papel ? "Folha escura" : "Folha de papel"}</button>
+        <button type="button" onClick={() => ajuda.current.showModal()}>Ajuda</button>
         <button type="button" onClick={sair}>Sair</button>
       </header>
+      <Turno passar={passar} />
       <main>
         <Combate />
-        <section aria-label="Personagens" key={monstro ? "monstro" : "personagem"}>
+        <section aria-label="Ficha" className={`centro ${papel ? "papel" : ""}`} key={monstro ? "monstro" : "personagem"}>
           <div className="fichas" role="group" aria-label="Escolher personagem">
-            {estado.fichas.map((f) => <button key={f.chave} type="button" aria-pressed={!monstro && f === atual} onClick={() => escolher(f.chave)}>{f.nome}</button>)}
+            {estado.fichas.map((f) => <button key={f.chave} type="button" aria-pressed={!monstro && f === atual} onClick={() => abrir(`j:${f.chave}`)}>{f.nome}</button>)}
           </div>
           {monstro ? <Monstro key={monstro} nome={monstro} voltar={() => abrirMonstro(null)} /> : <Personagem f={atual} />}
         </section>
         <Lado resultados={resultados} limpar={() => setResultados([])} />
       </main>
+      <dialog ref={ajuda} aria-labelledby="t-ajuda">
+        <h2 id="t-ajuda">Como usar</h2>
+        <h3>Um combate do começo ao fim</h3>
+        <ol>
+          <li><b>Montar combate</b>, à esquerda. Desmarque quem não entra e adicione os monstros.</li>
+          <li><b>Rolar iniciativa</b>. Em empate, ▲ põe a pessoa na frente.</li>
+          <li><b>Começar o combate</b> e, depois, <b>Próximo turno</b>. A ficha de quem joga abre sozinha, pronta para atacar.</li>
+          <li>Acertaram um monstro? Clique nele, escreva o dano e aperte Enter.</li>
+        </ol>
+        <h3>Quem vê o quê</h3>
+        <p>Com <b>Só aqui</b>, ninguém mais vê. Com um canal escolhido, a mesa vê lá as rolagens e de quem é a vez. A vida, as resistências e as anotações dos monstros nunca aparecem para a mesa.</p>
+        <h3>Atalhos do teclado</h3>
+        <p><kbd>n</kbd> próximo turno · <kbd>r</kbd> rolar dados · <kbd>/</kbd> consultar regra ou monstro</p>
+        <form method="dialog"><button className="principal">Entendi</button></form>
+      </dialog>
       {aviso && <button type="button" className="aviso" onClick={() => { setAviso(""); document.getElementById("resultados")?.scrollIntoView(); }}>{aviso}</button>}
     </Mesa>
   );

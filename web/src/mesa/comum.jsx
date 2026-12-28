@@ -40,6 +40,7 @@ function trecho(t) {
 
 function linha(l) {
   if (l.startsWith("-# ")) return <p className="miudo">{trecho(l.slice(3))}</p>;
+  if (l.startsWith("**Acerto: ")) return <p className="acerto">{trecho(l)}</p>;
   if (l.startsWith("# ")) return <p className="grande">{trecho(l.slice(2))}</p>;
   if (/^#+ /.test(l)) return <p><b>{trecho(l.replace(/^#+ /, ""))}</b></p>;
   if (l.startsWith("> ")) return <blockquote>{trecho(l.slice(2))}</blockquote>;
@@ -62,15 +63,29 @@ export function Botao({ acao, disabled, children, ...resto }) {
 }
 
 /** Botão que pede um segundo clique antes de fazer algo que não se desfaz sozinho. */
-export function ComCerteza({ pergunta, acao, children }) {
+export function ComCerteza({ pergunta, acao, children, className = "", rotulo, ...resto }) {
   const [armado, setArmado] = useState(false);
   useEffect(() => {
     if (!armado) return;
     const relogio = setTimeout(() => setArmado(false), 4000);
     return () => clearTimeout(relogio);
   }, [armado]);
-  return <Botao className={armado ? "armado" : ""} acao={async () => { setArmado(!armado); if (armado) await acao(); }}>{armado ? pergunta : children}</Botao>;
+  return <Botao {...resto} className={`${className} ${armado ? "armado" : ""}`} aria-label={armado ? undefined : rotulo} acao={async () => { setArmado(!armado); if (armado) await acao(); }}>{armado ? pergunta : children}</Botao>;
 }
+
+export const Escudo = ({ ca }) => (
+  <span className="escudo" title="Classe de Armadura"><svg viewBox="0 0 40 46" aria-hidden="true"><path d="M20 2 37 7v15c0 11-7 18-17 22C10 40 3 33 3 22V7Z" /></svg><span className="some">CA </span><b>{ca ?? "?"}</b></span>
+);
+/** Barra de vida. O número vem sempre escrito: a cor sozinha não diz nada. */
+export const Vida = ({ pv, max, numero }) => (
+  <span className={`pv ${pv === 0 ? "zero" : pv * 2 <= max ? "ferido" : ""}`}>
+    {numero > 0 && <i>{numero}º</i>}
+    <span className="barra"><span style={{ width: `${max ? Math.min(100, (100 * pv) / max) : 0}%` }} /></span>
+    <span className="nums">{pv}/{max}</span>
+  </span>
+);
+const FORMAS = { 4: "20,4 37,35 3,35", 6: "6,6 34,6 34,34 6,34", 8: "20,2 36,20 20,38 4,20", 10: "20,3 37,17 31,31 20,37 9,31 3,17", 12: "20,3 36,14 30,34 10,34 4,14", 20: "20,2 36,11 36,29 20,38 4,29 4,11", 100: "20,2 32,7 38,20 32,33 20,38 8,33 2,20 8,7" };
+export const Dado = ({ lados }) => <svg className="dado" viewBox="0 0 40 40" aria-hidden="true"><polygon points={FORMAS[lados]} /><text x="20" y={lados === 4 ? 30 : 26}>{lados}</text></svg>;
 
 /** Um de vários: opcoes é [[valor, nome, bloqueado]]. */
 export const Grupo = ({ rotulo, opcoes, valor, mudar }) => (

@@ -764,8 +764,26 @@ def rolar_combate(vantagem: int = 0) -> discord.Embed:
             m["total"] = rolar_d20(m["bonus"]).total
     combate.rolado = True
     combate.gravar()
-    return painel_da_ordem([(combate.rolados[k][0], True, f.nome, combate.rolados[k][1]) for k, f in dentro.items()]
-                           + [(m["total"], False, m["nome"], "") for m in combate.monstros])
+    return painel_da_ordem([(o["total"], (joga := o["quem"][0] == "j"), o["nome"], combate.rolados[o["quem"][2:]][1] if joga else "")
+                            for o in ordem_do_combate()])
+
+
+def ordem_do_combate() -> list[dict]:
+    """Quem já rolou, na ordem de jogar. No empate, vale quem o Mestre pôs na frente."""
+    ordem = [{"quem": f"j:{k}", "nome": f.nome, "total": combate.rolados[k][0], "caiu": False}  # com 0 PV, quem joga ainda testa contra a morte
+             for k, f in no_combate().items() if k in combate.rolados]
+    ordem += [{"quem": f"m:{m['nome']}", "nome": m["nome"], "total": m["total"], "caiu": bool(m.get("pv")) and not any(m["pv"])}
+              for m in combate.monstros if m["total"] is not None]
+    frente = {q: i for i, q in enumerate(combate.frente)}
+    return sorted(ordem, key=lambda o: (-o["total"], frente.get(o["quem"], len(frente))))
+
+
+def painel_da_vez() -> discord.Embed:
+    """Vai para a mesa: só nomes, sem número nenhum."""
+    ordem = ordem_do_combate()
+    onde = next(i for i, o in enumerate(ordem) if o["quem"] == combate.vez)
+    depois = next((o["nome"] for o in ordem[onde + 1:] + ordem[:onde] if not o["caiu"]), "")
+    return painel(f"▶️ Vez de {ordem[onde]['nome']}", f"Rodada {combate.rodada}" + (f" · depois: {depois}" if depois else ""))
 
 
 async def iniciativa_do_combate(it: discord.Interaction, vantagem: int) -> None:
@@ -779,8 +797,16 @@ async def iniciativa_do_combate(it: discord.Interaction, vantagem: int) -> None:
                                "• Para rolar tudo de novo: `/combate`, **Encerrar**, e monte outro.", ephemeral=True)
 
 
+def escolher_jogadores(chaves: list[str]) -> None:
+    combate.abrir([])
+    antes = ordem_do_combate()
+    combate.escolher(chaves)
+    combate.acertar_a_vez(antes, ordem_do_combate())
+
+
 def painel_combate() -> discord.Embed:
-    linhas = ["**Jogadores**"]
+    agora = next((o["nome"] for o in ordem_do_combate() if o["quem"] == combate.vez), "")
+    linhas = [f"▶️ **Vez de {agora}** · rodada {combate.rodada}", ""] * bool(agora) + ["**Jogadores**"]
     linhas += [f"• {f.nome}" + (f": {combate.rolados[k][0]}" if k in combate.rolados else " (falta rolar)" if combate.rolado else "")
                for k, f in no_combate().items()] or ["Ninguém."]
     linhas += ["", "**Monstros**"]
@@ -809,7 +835,9 @@ async def mostrar_mudanca(it: discord.Interaction, aviso: str, publicar: bool) -
 
 
 async def tirar_monstro(it: discord.Interaction, qual: str) -> None:
+    antes = ordem_do_combate()
     nome = combate.remover(qual)
+    combate.acertar_a_vez(antes, ordem_do_combate())
     await mostrar_mudanca(it, f"**{nome}** saiu do combate.", combate.rolado and bool(no_combate() or combate.monstros))
 
 
@@ -850,14 +878,14 @@ class PainelCombate(discord.ui.View):
             self.add_item(tirar)
         for chave, texto, cor, acao in (("adicionar", "Adicionar monstros", discord.ButtonStyle.primary, self.adicionar),
                                         ("rolar", "Rolar iniciativa", discord.ButtonStyle.success, self.rolar),
+                                        *[("vez", "Próximo", discord.ButtonStyle.success, self.proximo)] * combate.rolado,
                                         ("encerrar", "Encerrar", discord.ButtonStyle.danger, self.encerrar)):
             botao = discord.ui.Button(label=texto, style=cor, custom_id=chave)
             botao.callback = acao
             self.add_item(botao)
 
     async def escolher(self, it: discord.Interaction, chaves: list[str]) -> None:
-        combate.abrir([])
-        combate.escolher(chaves)
+        escolher_jogadores(chaves)
         await it.response.edit_message(embed=painel_combate(), view=PainelCombate())
 
     async def adicionar(self, it: discord.Interaction) -> None:
@@ -866,6 +894,11 @@ class PainelCombate(discord.ui.View):
     async def rolar(self, it: discord.Interaction) -> None:
         combate.abrir(list(fichas_da_mesa()))
         await mostrar_mudanca(it, "Pronto.", True)
+
+    async def proximo(self, it: discord.Interaction) -> None:
+        combate.passar(ordem_do_combate(), 1)
+        await it.response.edit_message(embed=painel_combate(), view=PainelCombate())
+        await it.followup.send(embed=painel_da_vez())
 
     async def encerrar(self, it: discord.Interaction) -> None:
         combate.encerrar()

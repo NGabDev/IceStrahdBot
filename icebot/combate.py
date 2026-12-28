@@ -72,6 +72,9 @@ class Combate:
                 m.pop("condicoes", None)
         rolados = d.get("rolados") if isinstance(d.get("rolados"), dict) else {}
         self.rolados = {k: v for k, v in rolados.items() if isinstance(v, list) and len(v) == 2 and _inteiro(v[0]) and isinstance(v[1], str)}
+        self.vez = d["vez"] if isinstance(d.get("vez"), str) else None
+        self.rodada = d["rodada"] if _de_ate(d.get("rodada"), 0, 9999) else 0
+        self.frente = [q for q in lista("frente") if isinstance(q, str)]
 
     def encerrar(self, gravar: bool = True) -> None:
         self.aberto = False
@@ -79,11 +82,14 @@ class Combate:
         self.jogadores: list[str] = []
         self.monstros: list[dict] = []  # nome, bonus, de (de onde veio o bônus: só o Mestre vê), total
         self.rolados: dict[str, list] = {}  # personagem: [total, detalhe]
+        self.vez: str | None = None  # "j:chave" ou "m:nome"
+        self.rodada = 0
+        self.frente: list[str] = []  # quem o Mestre pôs na frente num empate
         if gravar:
             self.gravar()
 
     def gravar(self) -> None:
-        Arquivo._gravar(self.arq, {k: getattr(self, k) for k in ("aberto", "rolado", "jogadores", "monstros", "rolados")})
+        Arquivo._gravar(self.arq, {k: getattr(self, k) for k in ("aberto", "rolado", "jogadores", "monstros", "rolados", "vez", "rodada", "frente")})
 
     def abrir(self, todos: list[str]) -> None:
         if not self.aberto:
@@ -119,6 +125,48 @@ class Combate:
         self.monstros.remove(achados[0])
         self.gravar()
         return achados[0]["nome"]
+
+    # --- de quem é a vez: ordem é [{"quem", "nome", "total", "caiu"}], de quem joga antes para quem joga depois
+    def passar(self, ordem: list[dict], passo: int) -> None:
+        """Anda uma vez para a frente (1) ou para trás (-1), pulando quem caiu. No fim da lista, muda a rodada."""
+        if not self.rolado or not ordem:
+            raise ErroDeFicha("Role a iniciativa antes: é ela que dá a ordem.")
+        if all(o["caiu"] for o in ordem):
+            raise ErroDeFicha("Todos do combate caíram.")
+        onde, rodada = next((i for i, o in enumerate(ordem) if o["quem"] == self.vez), None), max(1, self.rodada)
+        if onde is None:
+            onde = -1 if passo > 0 else 0
+        while True:
+            onde += passo
+            if not 0 <= onde < len(ordem):
+                onde, rodada = onde % len(ordem), rodada + passo
+            if rodada < 1:
+                raise ErroDeFicha("Já está no começo do combate.")
+            if not ordem[onde]["caiu"]:
+                break
+        self.vez, self.rodada = ordem[onde]["quem"], rodada
+        self.gravar()
+
+    def dar_a_vez(self, ordem: list[dict], quem: str) -> None:
+        if not self.rolado or not any(o["quem"] == quem for o in ordem):
+            raise ErroDeFicha("Quem você escolheu não está na ordem do combate.")
+        self.vez, self.rodada = quem, max(1, self.rodada)
+        self.gravar()
+
+    def desempatar(self, quem: str) -> None:
+        self.frente = [quem] + [q for q in self.frente if q != quem]
+        self.gravar()
+
+    def acertar_a_vez(self, antes: list[dict], agora: list[dict]) -> None:
+        """Quem tinha a vez saiu do combate: ela passa para o seguinte."""
+        ficaram = [o["quem"] for o in agora]
+        if self.vez is None or self.vez in ficaram:
+            return
+        onde = next((i for i, o in enumerate(antes) if o["quem"] == self.vez), len(antes))
+        self.vez = next((o["quem"] for o in antes[onde + 1:] if o["quem"] in ficaram and not o["caiu"]), None)
+        if not self.vez and ficaram:
+            self.vez, self.rodada = next((o["quem"] for o in agora if not o["caiu"]), ficaram[0]), self.rodada + 1
+        self.gravar()
 
     def monstro(self, nome: str) -> dict:
         achado = next((m for m in self.monstros if normalizar(m["nome"]) == normalizar(nome)), None)
@@ -165,11 +213,12 @@ class Combate:
         antes = self.ficha(m, livro)
         if not mudancas or not all(k in CONFERE and (CONFERE[k](v) or k == "texto" and v is None) for k, v in mudancas.items()):
             raise ErroDeFicha("Esse valor não serve aqui. Confira o número e tente de novo.")
-        novo = m | mudancas
+        novo, troca = m | mudancas, {}
         if "nome" in mudancas:
             novo["nome"] = mudancas["nome"].strip()
             if any(o is not m and normalizar(o["nome"]) == normalizar(novo["nome"]) for o in self.monstros):
                 raise ErroDeFicha(f"Outro monstro do combate já se chama **{novo['nome']}**.")
+            troca = {f"m:{m['nome']}": f"m:{novo['nome']}"}
         if novo.get("texto", "") is None:
             del novo["texto"]  # volta ao do livro
         maximo = novo.get("pv_maximo", antes["pv_maximo"])
@@ -179,4 +228,5 @@ class Combate:
             novo["pv"] = [maximo if p in (None, antes["pv_maximo"]) else min(p, maximo) for p in antes["pv"]]
         m.clear()
         m.update(novo)
+        self.vez, self.frente = troca.get(self.vez, self.vez), [troca.get(q, q) for q in self.frente]
         self.gravar()

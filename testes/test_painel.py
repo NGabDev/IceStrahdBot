@@ -215,6 +215,8 @@ def test_estado_e_ficha_trazem_o_que_a_tela_mostra(cli):
     assert {a["valor"] for a in f["armas"]} >= {"Rapier", "Quarterstaff"}
     assert "Carta" in f["inventario"]["texto"] and "Conferência" in f["analise"]["titulo"] and f["ficha"]["campos"]
     assert f["bonus"]["p:stealth"] == 10 and f["bonus"]["s:dexterity"] == 7 and f["bonus"]["a:strength"] == 0
+    assert f["atributos"]["dexterity"]["mod"] == (f["atributos"]["dexterity"]["valor"] - 10) // 2
+    assert ok(cli("/api/estado"))["pericias"]["p:stealth"] == "dexterity"
     assert cli("/api/ficha?nome=ninguem")[0][0] == 400
     assert bot.historico.ler(5) == []  # abrir uma ficha não enche o histórico
 
