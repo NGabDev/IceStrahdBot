@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
-import Sofrer from "./Sofrer.jsx";
-import { Botao, Campos, ComCerteza, Escudo, Grupo, pedir, sinal, Texto, useBusca, useMesa, VANTAGENS, Vida, marcasDe } from "./comum.jsx";
+import Pesa from "./Pesa.jsx";
+import { Abas, Botao, Campos, ComCerteza, Grupo, pedir, sinal, Texto, useBusca, useMesa, VANTAGENS } from "./comum.jsx";
 
-const ABAS = { rolar: "Rolar", ficha: "Ficha", conferencia: "Conferência", itens: "Itens", ajustes: "Ajustes" };
+const ABAS = ["Ataques", "Testes", "Ficha", "Itens", "Conferência", "Ajustes"];
 
-function Rolar({ ficha }) {
+function Rolar({ ficha, aba }) {
   const { estado, fazer } = useMesa();
   const [vantagem, setVantagem] = useState(0);
   const [extra, setExtra] = useState("");
@@ -21,8 +21,6 @@ function Rolar({ ficha }) {
   const atacar = (arma) => rolar("ataque", {
     personagem: ficha.nome, arma, vezes: Math.min(5, Math.max(1, Math.trunc(Number(vezes)) || 1)), dano_extra: dano, acerto_extra: extra, duas_maos: duas, outra_mao: outra,
   });
-  const luta = estado.combate.jogadores.find((j) => j.dentro && j.chave === ficha.chave && estado.combate.aberto);
-  const sofrer = (comando, campos, opcoes) => fazer(comando, { personagem: ficha.nome, ...campos }, { para: "", ...opcoes });
   const sigla = (a) => estado.atributos[a].slice(0, 3).toUpperCase();
   const pericias = Object.entries(estado.testes).filter(([k]) => k.startsWith("p:"));
   return (
@@ -31,8 +29,9 @@ function Rolar({ ficha }) {
         <div><label>Próxima rolagem</label><Grupo rotulo="Vantagem" opcoes={VANTAGENS} valor={vantagem} mudar={setVantagem} /></div>
         <div><label htmlFor="extra">Somar no d20</label><input id="extra" maxLength={200} placeholder="1d4 ou 2" value={extra} onChange={(e) => setExtra(e.target.value)} /></div>
       </div>
-      <h3>Ataques</h3>
-      {ficha.armas.length ? <div className="botoes armas">{ficha.armas.map((a) => <Botao key={a.valor} acao={() => atacar(a.valor)}><span>{a.nome}</span><i>{sinal(a.acerto)}{a.dano && ` · ${a.dano}`}</i></Botao>)}</div> : <p className="dica">Nenhuma arma na ficha.</p>}
+      {aba === "Ataques" ? <>
+      <Pesa ataca={estado.combate.jogadores.find((j) => j.chave === ficha.chave && j.dentro)?.pesa.ataca} />
+      {ficha.armas.length ? <div className="golpes">{ficha.armas.map((a) => <Botao key={a.valor} acao={() => atacar(a.valor)}><b>{a.nome}</b><span>{sinal(a.acerto)}{a.dano && ` · ${a.dano}`}</span></Botao>)}</div> : <p className="dica">Nenhuma arma na ficha.</p>}
       <details>
         <summary>Opções do ataque</summary>
         <div className="opcoes">
@@ -42,17 +41,8 @@ function Rolar({ ficha }) {
           <label className="marca"><input type="checkbox" checked={outra} onChange={(e) => setOutra(e.target.checked)} />Segunda arma leve</label>
         </div>
       </details>
-      {luta && (
-        <>
-          <h3>Dano e condições</h3>
-          <Sofrer pv={luta.pv[0]} max={luta.pv[1]} tipos={estado.danos} lista={estado.condicoes} condicoes={luta.condicoes}
-            ferir={(partes, _, falhou) => sofrer("jogador_dano", { partes }, { falhou })}
-            mudarPv={(pv) => sofrer("jogador_editar", { pv }, { quieto: true })}
-            marcar={(condicao, nivel) => sofrer("jogador_condicao", { condicao, nivel })} />
-          <p className="dica">Vale só neste combate. A ficha no Ice5e não muda.</p>
-        </>
-      )}
-      <h3>Atributos e salvaguardas</h3>
+        <div className="botoes"><Botao acao={() => doPersonagem("morte")}>Teste contra a morte</Botao></div>
+      </> : <>
       <div className="atributos">
         {Object.entries(estado.atributos).map(([k, nome]) => (
           <div className="atributo" key={k}>
@@ -72,7 +62,6 @@ function Rolar({ ficha }) {
       <h3>Outros</h3>
       <div className="botoes">
         <Botao acao={() => rolar("iniciativa", { quem: ficha.nome })}>Iniciativa <i>{sinal(ficha.bonus.iniciativa)}</i></Botao>
-        <Botao acao={() => doPersonagem("morte")}>Teste contra a morte</Botao>
       </div>
       {ficha.ferramentas.length > 0 && (
         <>
@@ -84,6 +73,7 @@ function Rolar({ ficha }) {
           </div>
         </>
       )}
+      </>}
     </>
   );
 }
@@ -101,7 +91,7 @@ function Itens({ ficha }) {
   );
 }
 
-function Enviar() {
+export function Enviar() {
   const { fazer } = useMesa();
   const mandar = async (e) => {
     const campo = e.target, [arquivo] = campo.files;
@@ -127,7 +117,7 @@ function Ajustes({ f }) {
       <div className="ajuste">
         <label>Buscar a versão nova no Ice5e</label>
         <p>{!f.link && "Falta o link de dados. "}A que tenho é de {f.exportada}.</p>
-        <Botao className="principal" disabled={!f.link} acao={() => fazer("atualizar", { personagem: f.nome })}>Atualizar ficha</Botao>
+        <Botao className="cheio" disabled={!f.link} acao={() => fazer("atualizar", { personagem: f.nome })}>Atualizar ficha</Botao>
       </div>
       <div className="ajuste">
         <label htmlFor="endereco">{f.link ? "Trocar" : "Guardar"} o link de dados</label>
@@ -153,41 +143,27 @@ function Ajustes({ f }) {
   );
 }
 
-export default function Personagem({ f }) {
-  const { estado, erro } = useMesa();
-  const [aba, setAba] = useState("rolar");
+export default function Personagem({ f, aba, setAba }) {
+  const { erro } = useMesa();
   const [ficha, setFicha] = useState(null);
   const versao = JSON.stringify(f);
   useEffect(() => {
-    if (!f) return;
     let vale = true;
     pedir("ficha", { filtros: { nome: f.chave } }).then((r) => vale && setFicha(r), (e) => vale && erro(e));
     return () => { vale = false; };
   }, [versao, erro]);
-  if (!f) return <><p className="vazio">Nenhuma ficha guardada.</p><Enviar /></>;
-  const pronta = ficha?.chave === f.chave;
-  const luta = estado.combate.aberto && estado.combate.jogadores.find((j) => j.dentro && j.chave === f.chave), pv = luta ? luta.pv : f.pv;
+  const atual = ABAS.includes(aba) ? aba : ABAS[0];
   return (
     <>
-      <div className="topo">
-        <Escudo ca={f.ca} />
-        <div>
-          <strong>{f.nome}</strong>
-          <p>{f.resumo} · {f.jogador ? `joga: ${f.jogador}` : "sem jogador"}</p>
-        </div>
-        <div className="saude" title={luta ? `PV neste combate. Na ficha: ${f.pv[0]}/${f.pv[1]}` : `PV da ficha de ${f.exportada}`}><span>Pontos de vida</span><Vida pv={pv[0]} max={pv[1]} />{marcasDe(f, luta, estado).map((c) => <span className="cond" key={c}>{c}</span>)}</div>
-      </div>
-      <nav className="abas" aria-label="Partes da ficha">
-        {Object.entries(ABAS).map(([k, nome]) => <button key={k} type="button" aria-current={k === aba} onClick={() => setAba(k)}>{nome}</button>)}
-      </nav>
-      {!pronta ? <p className="dica" role="status">Abrindo a ficha…</p> : (
-        <div key={f.chave + aba}>
-          {aba === "rolar" && <Rolar ficha={ficha} />}
-          {aba === "ficha" && <><div className="md quadro"><Campos de={ficha.ficha} /></div><p className="dica">{ficha.ficha.rodape}</p></>}
-          {aba === "conferencia" && <div className="md"><Texto>{ficha.analise.texto}</Texto></div>}
-          {aba === "itens" && <Itens ficha={ficha} />}
-          {aba === "ajustes" && <Ajustes f={f} />}
-        </div>
+      <Abas nomes={ABAS} atual={atual} mudar={setAba} />
+      {ficha?.chave !== f.chave ? <p className="dica" role="status">Abrindo a ficha…</p> : (
+        <>
+          {(atual === "Ataques" || atual === "Testes") && <Rolar ficha={ficha} aba={atual} />}
+          {atual === "Ficha" && <><div className="md campos"><Campos de={ficha.ficha} /></div><p className="dica">{ficha.ficha.rodape}</p></>}
+          {atual === "Conferência" && <div className="md"><Texto>{ficha.analise.texto}</Texto></div>}
+          {atual === "Itens" && <Itens ficha={ficha} />}
+          {atual === "Ajustes" && <Ajustes f={f} />}
+        </>
       )}
     </>
   );

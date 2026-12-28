@@ -20,7 +20,7 @@ export default function Sofrer({ pv, max, tipos, lista, condicoes, ferir, mudarP
     const q = Math.trunc(Number(quanto));
     if (!(q > 0)) return setFalha("Para curar, escreva só o número de PV.");
     setFalha("");
-    if (await mudarPv(Math.min(max, pv + q))) setQuanto("");
+    if (await mudarPv(Math.min(max, pv + q), setFalha)) setQuanto("");
   };
   const porCondicao = async () => { if (nova && await marcar(nova, 1)) setNova(""); };
   const Tipos = (props) => <select {...props}><option value="">sem tipo</option>{tipos.map((t) => <option key={t}>{t}</option>)}</select>;
@@ -31,11 +31,11 @@ export default function Sofrer({ pv, max, tipos, lista, condicoes, ferir, mudarP
         <div><label htmlFor="d-quanto">Dano ou cura</label><input id="d-quanto" maxLength={60} placeholder="8 ou 2d6+3" value={quanto} disabled={parado} aria-describedby="d-falha" onChange={(e) => { setQuanto(e.target.value); setFalha(""); }} onKeyDown={enter(golpear)} /></div>
         <div><label htmlFor="d-tipo">Tipo de dano</label>{Tipos({ id: "d-tipo", disabled: parado, value: tipo, onChange: (e) => setTipo(e.target.value) })}</div>
         {temDefesa && <div><label htmlFor="d-origem">De onde veio</label><select id="d-origem" disabled={parado} value={origem} onChange={(e) => setOrigem(e.target.value)}>{Object.entries(origens).map(([k, nome]) => <option key={k} value={k}>{nome}</option>)}</select></div>}
-        <Botao className="principal" disabled={parado} acao={golpear}>Dar dano</Botao>
+        <Botao className="cheio" disabled={parado} acao={golpear}>Dar dano</Botao>
         <Botao disabled={parado} acao={curar}>Curar</Botao>
         <button type="button" className="leve" disabled={parado} title="Um golpe com dois tipos de dano" onClick={() => setSegundo(segundo ? null : { quanto: "", tipo: "" })}>{segundo ? "− Um tipo só" : "+ Outro tipo"}</button>
       </div>
-      <p id="d-falha" role="alert" className="cond">{falha}</p>
+      <p id="d-falha" role="alert" className="falhou">{falha}</p>
       {segundo && (
         <div className="opcoes">
           <div><label htmlFor="d-quanto2">Mais dano</label><input id="d-quanto2" maxLength={60} placeholder="1d6" value={segundo.quanto} onChange={(e) => setSegundo({ ...segundo, quanto: e.target.value })} onKeyDown={enter(golpear)} /></div>

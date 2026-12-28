@@ -8,11 +8,11 @@
   },
   "dependencies": {
     "@fontsource/alegreya-sans": "^6.0.1",
-    "@fontsource/grenze-gotisch": "^6.0.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@fontsource/londrina-solid": "^6.0.0",
     "@vitejs/plugin-react": "^6.4.0",
     "vite": "^8.4.6"
   }

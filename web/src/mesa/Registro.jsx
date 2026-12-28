@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Botao, Campos, Dado, Grupo, pedir, Texto, useBusca, useMesa } from "./comum.jsx";
+import { Botao, Campos, Grupo, pedir, semEmoji, Texto, useBusca, useMesa } from "./comum.jsx";
 
 const SEM_DESTINO = new Set(["atualizar", "link", "enviar", "vincular"]);
 const DICAS = { regra: "agarrar, caído, bola de fogo", monstro: "lobo, ou nd 1/4 morto-vivo" };
@@ -15,7 +15,7 @@ function Cartao({ c, primeiro }) {
   return (
     <article className={`md novo ${sorte}`}>
       {r.mensagens.map((m, i) => (
-        <div key={i}>{m.titulo && <h3>{m.titulo}</h3>}<Texto>{m.texto}</Texto><Campos de={m} />{m.rodape && <p className="miudo">{m.rodape}</p>}</div>
+        <div key={i}>{m.titulo && <h3>{semEmoji(m.titulo)}</h3>}<Texto>{m.texto}</Texto><Campos de={m} />{m.rodape && <p className="miudo">{m.rodape}</p>}</div>
       ))}
       <div className="onde">
         {r.enviado ? <span className="foi">A mesa viu no Discord</span> : !SEM_DESTINO.has(comando) && <span>Só você viu</span>}
@@ -45,9 +45,9 @@ function Historico() {
       </div>
       {linhas?.map((e, i) => (
         <article className="md" key={e.quando + i}>
-          <h3>{e.titulo}</h3>
+          <h3>{semEmoji(e.titulo)}</h3>
           {e.texto.length > 260 ? <details><summary>Ver tudo</summary><Texto>{e.texto}</Texto></details> : <Texto>{e.texto}</Texto>}
-          <p className="miudo">{`${e.quando.slice(8, 10)}/${e.quando.slice(5, 7)} ${e.quando.slice(11, 16)}`}{e.nome && ` · ${e.nome}`}{e.secreto && " · secreto"}</p>
+          <p className="miudo">{`${e.quando.slice(8, 10)}/${e.quando.slice(5, 7)} ${e.quando.slice(11, 16)}`}{e.nome && ` · ${e.nome}`}{e.secreto && " · só você viu"}</p>
         </article>
       ))}
       {linhas?.length === 0 && <p className="vazio">Nada registrado com esse filtro.</p>}
@@ -87,40 +87,24 @@ function Consulta() {
   );
 }
 
-export default function Lado({ resultados, limpar }) {
-  const { fazer } = useMesa();
-  const [dados, setDados] = useState("");
-  const [antes, setAntes] = useState(false);
-  const tela = useRef(null), ultimo = resultados[0]?.id;
-  useEffect(() => { if (ultimo) { setAntes(false); tela.current.scrollTop = 0; } }, [ultimo]);
-  useEffect(() => {
-    const atalho = (e) => {
-      if (e.ctrlKey || e.altKey || e.metaKey || e.target.matches("input,select,textarea")) return;
-      if (e.key === "n" && !document.querySelector("dialog[open]")) return document.getElementById("proximo")?.click();
-      const campo = document.getElementById({ "/": "busca", r: "dados" }[e.key]);
-      if (campo) { e.preventDefault(); campo.focus(); campo.select(); }
-    };
-    addEventListener("keydown", atalho);
-    return () => removeEventListener("keydown", atalho);
-  }, []);
+/** Gaveta da direita: consulta, resultados e histórico. */
+export default function Registro({ resultados, limpar, antes, setAntes, fechar }) {
+  const topo = useRef(null), ultimo = resultados[0]?.id;
+  useEffect(() => { if (ultimo) topo.current.scrollTop = 0; }, [ultimo]);
   return (
-    <section className="lado" aria-label="Dados, consulta e resultados" ref={tela}>
-      <form autoComplete="off" onSubmit={(e) => { e.preventDefault(); if (dados.trim()) fazer("rolar", { dados }); }}>
-        <label htmlFor="dados">Rolar dados <kbd>r</kbd></label>
-        <div className="junto"><input id="dados" maxLength={200} placeholder="2d6+3" value={dados} onChange={(e) => setDados(e.target.value)} /><button>Rolar</button></div>
-        <div className="rapidos">{[4, 6, 8, 10, 12, 20, 100].map((n) => <Botao key={n} aria-label={`Rolar d${n}`} title={`Rolar d${n}`} acao={() => fazer("rolar", { dados: `1d${n}` })}><Dado lados={n} /></Botao>)}</div>
-      </form>
+    <aside className="registro" aria-label="Consulta e resultados" ref={topo}>
+      <div className="titulo"><h2>Livro</h2><button type="button" className="leve" onClick={fechar}>Fechar <kbd>Esc</kbd></button></div>
       <Consulta />
       <div className="linha">
         <Grupo rotulo="O que mostrar" opcoes={[[false, "Resultados"], [true, "Histórico"]]} valor={antes} mudar={setAntes} />
         {!antes && <button type="button" className="leve" onClick={limpar}>Limpar</button>}
       </div>
       {antes ? <Historico /> : (
-        <div id="resultados" aria-live="polite">
+        <div id="resultados">
           {resultados.map((c, i) => <Cartao key={c.id} c={c} primeiro={i === 0} />)}
-          {!resultados.length && <p className="vazio">O que você rolar ou consultar aparece aqui.</p>}
+          {!resultados.length && <p className="dica">O que você rolar ou consultar aparece aqui.</p>}
         </div>
       )}
-    </section>
+    </aside>
   );
 }

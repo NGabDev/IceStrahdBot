@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { guardar, lembrar, Mesa, pedir } from "./comum.jsx";
-import Combate from "./Combate.jsx";
-import Lado from "./Lado.jsx";
-import Monstro from "./Monstro.jsx";
-import Personagem from "./Personagem.jsx";
-import Turno from "./Turno.jsx";
+import Alvo from "./Alvo.jsx";
+import Ator from "./Ator.jsx";
+import Barra from "./Barra.jsx";
+import Faixa, { participantes } from "./Faixa.jsx";
+import Preparar from "./Preparar.jsx";
+import Registro from "./Registro.jsx";
 
 const DESCANSO = 300_000; // sem ninguém mexer, para de consultar: o banco grátis precisa dormir
 const RELER = 10_000; // o que os jogadores fazem no Discord aparece aqui sozinho
@@ -17,6 +18,7 @@ async function entrarPeloLink() {
   const r = await fetch("/api?entrar", { method: "POST", headers: { "X-Painel": "1", "Content-Type": "application/json" }, body: JSON.stringify({ chave }) });
   if (!r.ok) throw Object.assign(new Error((await r.json()).erro), { codigo: r.status });
 }
+const LONGOS = new Set(["regra", "monstro", "atualizar", "link", "enviar"]); // resposta comprida: abre o livro sozinha
 let entrada; // uma vez só, mesmo que o React monte a tela de novo
 
 export default function App() {
@@ -24,24 +26,28 @@ export default function App() {
   const [fora, setFora] = useState("");
   const [situacao, setSituacao] = useState("Conectando…");
   const [canal, setCanal] = useState(() => lembrar("canal"));
-  const [escolhido, setEscolhido] = useState(() => lembrar("personagem"));
-  const [monstro, setMonstro] = useState(null);
+  const [escolhido, setEscolhido] = useState(() => lembrar("personagem") && `j:${lembrar("personagem")}`); // quem age
+  const [abaInicial, setAbaInicial] = useState("");
+  const [alvo, setAlvo] = useState(null);
+  const [alvoN, setAlvoN] = useState(0); // qual do grupo
+  const [golpes, setGolpes] = useState(null); // o que saiu no último ataque, à espera de aplicar
+  const [mudando, setMudando] = useState(false);
+  const [livro, setLivro] = useState(false);
+  const [antes, setAntes] = useState(false);
   const [resultados, setResultados] = useState([]);
-  const [aviso, setAviso] = useState("");
-  const [papel, setPapel] = useState(() => lembrar("folha") !== "noite");
+  const [noite, setNoite] = useState(() => lembrar("folha") === "noite");
   const ajuda = useRef(null), jaAbriu = useRef(false);
   const publicoRef = useRef(""); // o canal só vale se o bot ainda puder escrever nele
-  const bruto = useRef(""), vez = useRef(0), numero = useRef(0), aberto = useRef(null);
+  const bruto = useRef(""), vez = useRef(0), numero = useRef(0);
 
-  const abrirMonstro = useCallback((nome) => { aberto.current = nome; setMonstro(nome); }, []);
-  const por = useCallback((cartao, resumo) => {
+  const por = useCallback((cartao) => {
     const id = ++numero.current;
     setResultados((r) => [{ ...cartao, id }, ...r.filter((c) => !c.erro)].slice(0, 40));
-    setAviso(resumo);
+    setAntes(false);
   }, []);
   const erro = useCallback((e) => {
     if (e.codigo === 401) return setFora(e.message);
-    por({ erro: e.message }, e.message.replace(/[*`]/g, ""));
+    por({ erro: e.message });
   }, [por]);
 
   const atualizar = useCallback(async () => {
@@ -53,22 +59,21 @@ export default function App() {
       if (novo === bruto.current) return;
       bruto.current = novo;
       setEstado(r);
-      if (aberto.current && !r.combate.monstros.some((m) => m.nome === aberto.current)) abrirMonstro(null); // saiu do combate
     } catch (e) {
       if (minha !== vez.current) return;
       if (e.codigo === 401) setFora(e.message);
       setSituacao(e.message);
     }
-  }, [abrirMonstro]);
+  }, []);
 
   /** Faz um comando do Discord. Devolve null se deu erro, que já fica na tela. */
   const fazer = useCallback(async (comando, campos = {}, { para = publicoRef.current, quieto = false, depois, falhou } = {}) => {
     try {
       const r = await pedir("comando", { corpo: { comando, campos, canal: para } });
-      if (!quieto && r.mensagens.length) {
-        const [m] = r.mensagens, total = /^# (\S+)/m.exec(m.texto);
-        por({ r, comando, campos }, [m.titulo, total?.[1]].filter(Boolean).join(": ") || m.texto.replace(/[*`]/g, "").slice(0, 160));
-      }
+      if (!quieto && r.mensagens.length) por({ r, comando, campos });
+      if (quieto) setResultados((l) => (l[0]?.erro ? l.slice(1) : l)); // deu certo: o erro de antes não fica na tela
+      if (r.golpes.length) setGolpes(r.golpes);
+      if (LONGOS.has(comando)) setLivro(true);
       depois?.(); // antes de reler o estado
       if (r.aviso) erro(new Error(r.aviso));
       return r;
@@ -91,25 +96,41 @@ export default function App() {
     return () => { clearInterval(relogio); removeEventListener("visibilitychange", ver); for (const s of sinais) removeEventListener(s, mexer); };
   }, [atualizar]);
 
-  const abrir = useCallback((quem) => {
-    if (matchMedia("(max-width:760px)").matches) requestAnimationFrame(() => document.querySelector(".centro")?.scrollIntoView()); // no celular a ficha fica embaixo da lista
-    if (quem.startsWith("m:")) return abrirMonstro(quem.slice(2));
-    abrirMonstro(null);
-    setEscolhido(quem.slice(2));
-    guardar("personagem", quem.slice(2));
-  }, [abrirMonstro]);
+  const agirCom = useCallback((quem, aba = "") => {
+    setEscolhido(quem);
+    setAbaInicial(aba);
+    setAlvo((a) => (a === quem ? null : a));
+    setGolpes(null);
+    if (quem.startsWith("j:")) guardar("personagem", quem.slice(2));
+  }, []);
+  /** Clique na faixa: fora do combate abre a ficha; no combate vira o alvo. */
+  const mirar = (quem) => {
+    const c = estado.combate;
+    setMudando(false);
+    if (!c.aberto) return agirCom(quem);
+    if (quem !== alvo) setAlvoN(0);
+    setAlvo(quem === alvo ? null : quem);
+    if (matchMedia("(max-width:860px)").matches) requestAnimationFrame(() => document.querySelector(".lado-alvo")?.scrollIntoView());
+  };
   const vezAoAbrir = estado?.combate.vez;
-  useEffect(() => { if (vezAoAbrir && !jaAbriu.current && !matchMedia("(max-width:760px)").matches) abrir(vezAoAbrir); if (estado) jaAbriu.current = true; }, [estado, vezAoAbrir, abrir]); // página recarregada no meio da luta
-  /** Muda a vez e já abre a ficha de quem joga. */
+  useEffect(() => { if (vezAoAbrir && !jaAbriu.current) agirCom(vezAoAbrir); if (estado) jaAbriu.current = true; }, [estado, vezAoAbrir, agirCom]); // página recarregada no meio da luta
+  /** Muda a vez e já põe no palco quem joga. */
   const passar = useCallback(async (passo) => {
-    if (await fazer("combate_vez", { passo }, { quieto: true })) abrir(JSON.parse(bruto.current).combate.vez);
-  }, [fazer, abrir]);
-
+    if (!await fazer("combate_vez", { passo }, { quieto: true })) return;
+    agirCom(JSON.parse(bruto.current).combate.vez);
+    setMudando(false);
+  }, [fazer, agirCom]);
+  const renomear = useCallback((de, para) => {
+    const troca = (q) => (q === `m:${de}` ? `m:${para}` : q);
+    setEscolhido(troca);
+    setAlvo(troca);
+  }, []);
+  const abrirLivro = useCallback((buscar) => { setLivro(true); if (buscar) requestAnimationFrame(() => document.getElementById("busca")?.focus()); }, []);
   useEffect(() => {
-    if (!aviso) return;
-    const relogio = setTimeout(() => setAviso(""), 7000);
-    return () => clearTimeout(relogio);
-  }, [aviso]);
+    const sair = (e) => { if (e.key === "Escape" && !document.querySelector("dialog[open]")) setLivro(false); };
+    addEventListener("keydown", sair);
+    return () => removeEventListener("keydown", sair);
+  }, []);
 
   if (fora) return (
     <div className="porta">
@@ -122,54 +143,56 @@ export default function App() {
 
   const publico = estado.canais.some((c) => c.id === canal);
   publicoRef.current = publico ? canal : "";
-  const atual = estado.fichas.find((f) => f.chave === escolhido) ?? estado.fichas[0];
-  const trocarFolha = () => { guardar("folha", papel ? "noite" : "papel"); setPapel(!papel); };
+  const c = estado.combate, todos = c.aberto ? participantes(estado) : [];
+  const existe = (q) => todos.some((p) => p.quem === q) || estado.fichas.some((f) => `j:${f.chave}` === q);
+  const ator = [escolhido, c.vez, estado.fichas[0] && `j:${estado.fichas[0].chave}`].find((q) => q && existe(q)) ?? "";
+  const mirado = todos.some((p) => p.quem === alvo) ? alvo : null;
+  const preparando = !c.rolado || mudando, lado = (q) => (!q ? "neutro" : q.startsWith("m:") ? "inimigo" : "heroi");
   const sair = async () => {
     await fetch("/api?sair", { method: "POST", headers: { "X-Painel": "1" }, body: "{}" }).catch(() => {});
     setFora("Você saiu.");
   };
 
   return (
-    <Mesa value={{ estado, canal: publico ? canal : "", fazer, erro, abrir, abrirMonstro, aberto: monstro ? `m:${monstro}` : `j:${atual?.chave}` }}>
+    <Mesa value={{ estado, canal: publico ? canal : "", fazer, erro, ator, alvo: mirado, alvoN, setAlvoN, mirar, agirCom, renomear, preparando, preparar: () => setMudando(!mudando) }}>
       <header>
         <h1>Mesa do Mestre</h1>
         <p role="status" className={`situacao ${estado.ligado && !situacao ? "ligado" : ""}`}>{situacao || (estado.ligado ? "Ligado ao Discord" : "O Discord não respondeu")}</p>
         <label htmlFor="canal">Rolagens vão para</label>
         <select id="canal" className={publico ? "publico" : ""} value={publico ? canal : ""} onChange={(e) => { setCanal(e.target.value); guardar("canal", e.target.value); }}>
           <option value="">Só aqui (ninguém mais vê)</option>
-          {estado.canais.map((c) => <option key={c.id} value={c.id}>#{c.nome}, para a mesa ver</option>)}
+          {estado.canais.map((k) => <option key={k.id} value={k.id}>#{k.nome}, para a mesa ver</option>)}
         </select>
-        <button type="button" onClick={trocarFolha}>{papel ? "Folha escura" : "Folha de papel"}</button>
+        <button type="button" aria-pressed={noite} onClick={() => { guardar("folha", noite ? "papel" : "noite"); setNoite(!noite); }}>Luz baixa</button>
         <button type="button" onClick={() => ajuda.current.showModal()}>Ajuda</button>
         <button type="button" onClick={sair}>Sair</button>
       </header>
-      <Turno passar={passar} />
-      <main>
-        <Combate />
-        <section aria-label="Ficha" className={`centro ${papel ? "papel" : ""}`} key={monstro ? "monstro" : "personagem"}>
-          <div className="fichas" role="group" aria-label="Escolher personagem">
-            {estado.fichas.map((f) => <button key={f.chave} type="button" aria-pressed={!monstro && f === atual} onClick={() => abrir(`j:${f.chave}`)}>{f.nome}</button>)}
-          </div>
-          {monstro ? <Monstro key={monstro} nome={monstro} voltar={() => abrirMonstro(null)} /> : <Personagem f={atual} />}
+      <Faixa />
+      <main className={`${noite ? "noite" : ""} ${livro ? "com-livro" : ""}`}>
+        <section className={`palco lado-ator ${lado(ator)}`} aria-label="Quem age"><Ator key={ator + abaInicial} abaInicial={abaInicial} /></section>
+        <section className={`palco lado-alvo ${preparando ? "neutro" : lado(mirado)}`} aria-label={preparando ? "Preparar o combate" : "Alvo"}>
+          {preparando ? <Preparar fechar={c.rolado ? () => setMudando(false) : null} /> : <Alvo golpes={golpes} dispensar={() => setGolpes(null)} />}
         </section>
-        <Lado resultados={resultados} limpar={() => setResultados([])} />
+        {livro && <Registro resultados={resultados} limpar={() => setResultados([])} antes={antes} setAntes={setAntes} fechar={() => setLivro(false)} />}
       </main>
+      <Barra ultimo={resultados[0]} abrirLivro={abrirLivro} passar={passar} />
       <dialog ref={ajuda} aria-labelledby="t-ajuda">
         <h2 id="t-ajuda">Como usar</h2>
         <h3>Um combate do começo ao fim</h3>
         <ol>
-          <li><b>Montar combate</b>, à esquerda. Desmarque quem não entra e adicione os monstros.</li>
-          <li><b>Rolar iniciativa</b>. Em empate, ▲ põe a pessoa na frente.</li>
-          <li><b>Começar o combate</b> e, depois, <b>Próximo turno</b>. A ficha de quem joga abre sozinha, pronta para atacar.</li>
-          <li>Alguém se feriu? Clique no nome, escreva o dano e aperte Enter. Errou? <b>Desfazer</b>.</li>
+          <li><b>Montar combate</b>: marque quem entra, adicione os monstros e role a iniciativa.</li>
+          <li><b>Começar o combate</b>. À esquerda fica quem joga, já com os ataques.</li>
+          <li>Clique na faixa de cima em quem vai apanhar: é o <b>alvo</b>, à direita.</li>
+          <li>Role o ataque. A tela diz se acertou, e <b>Aplicar</b> tira os PV. Errou? <b>Desfazer</b>.</li>
+          <li><b>Próximo turno</b>. No meio da luta, <b>+</b> põe ou tira gente.</li>
         </ol>
         <h3>Quem vê o quê</h3>
         <p>Com <b>Só aqui</b>, ninguém mais vê. Com um canal escolhido, a mesa vê lá as rolagens e de quem é a vez. A vida e as condições que você marca, as resistências e as anotações nunca aparecem para a mesa.</p>
         <h3>Atalhos do teclado</h3>
-        <p><kbd>n</kbd> próximo turno · <kbd>r</kbd> rolar dados · <kbd>/</kbd> consultar regra ou monstro</p>
-        <form method="dialog"><button className="principal">Entendi</button></form>
+        <p><kbd>n</kbd> próximo turno · <kbd>r</kbd> rolar dados · <kbd>/</kbd> consultar regra ou monstro · <kbd>Esc</kbd> fechar o livro</p>
+        <p className="dica">Desenhos: <a href="https://game-icons.net" target="_blank" rel="noopener noreferrer">game-icons.net</a>, de Lorc, Delapouite e outros, licença CC BY 3.0.</p>
+        <form method="dialog"><button className="cheio">Entendi</button></form>
       </dialog>
-      {aviso && <button type="button" className="aviso" onClick={() => { setAviso(""); document.getElementById("resultados")?.scrollIntoView(); }}>{aviso}</button>}
     </Mesa>
   );
 }

@@ -1,0 +1,65 @@
+import { useState } from "react";
+import { Botao, ComCerteza, useMesa } from "./comum.jsx";
+import Retrato from "./Retrato.jsx";
+
+/** Montar o combate: quem entra, quais monstros, e rolar. Também serve no meio da luta. */
+export default function Preparar({ fechar }) {
+  const { estado, fazer } = useMesa(), c = estado.combate;
+  const [novos, setNovos] = useState("");
+  const [falha, setFalha] = useState("");
+  const [indo, setIndo] = useState("");
+  if (!c.aberto) return (
+    <div className="convite">
+      <h2>Vai ter briga?</h2>
+      <p>Monte o combate, escolha quem entra e role a iniciativa de todos de uma vez. Depois é só passar os turnos.</p>
+      <Botao className="cheio grande" acao={() => fazer("combate_montar", {}, { quieto: true })}>Montar combate</Botao>
+      <Botao className="leve" title="Rolagem avulsa: não monta um combate" acao={() => fazer("iniciativa", { quem: "todos", vantagem: 0 })}>Só rolar a iniciativa dos jogadores</Botao>
+    </div>
+  );
+  const adicionar = async (e) => {
+    e.preventDefault();
+    if (indo) return;
+    if (!novos.trim()) return setFalha("Escreva quem entra, como 3 lobos ou Capanga +2.");
+    setIndo("monstros"); setFalha("");
+    if (await fazer("monstro_adicionar", { quais: novos }, { falhou: setFalha })) setNovos("");
+    setIndo("");
+  };
+  const trocar = async (chave, entra) => {
+    setIndo(chave);
+    await fazer("combate_jogadores", { quais: c.jogadores.filter((j) => (j.chave === chave ? entra : j.dentro)).map((j) => j.chave) }, { quieto: true });
+    setIndo("");
+  };
+  const dentro = c.jogadores.filter((j) => j.dentro), falta = [...dentro, ...c.monstros].some((p) => p.total === null);
+  return (
+    <div className="preparar">
+      <div className="titulo"><h2>{c.rolado ? "Mudar o combate" : "Quem entra na briga"}</h2>{fechar && <button type="button" className="leve" onClick={fechar}>Fechar</button>}</div>
+      <fieldset className="elenco">
+        <legend>Jogadores: {dentro.length} de {c.jogadores.length}</legend>
+        {c.jogadores.map((j) => {
+          const entra = indo === j.chave ? !j.dentro : j.dentro;
+          return <label key={j.chave} className={entra ? "sim" : ""}><input type="checkbox" checked={entra} disabled={!!indo} onChange={(e) => trocar(j.chave, e.target.checked)} /><Retrato de={estado.fichas.find((f) => f.chave === j.chave) ?? {}} /><span>{j.nome}</span></label>;
+        })}
+      </fieldset>
+      <form autoComplete="off" onSubmit={adicionar}>
+        <label htmlFor="monstros">Adicionar monstros</label>
+        <div className="junto">
+          <input id="monstros" maxLength={1000} placeholder="3 lobos, Capanga +2" value={novos} aria-describedby="m-falha" onChange={(e) => { setNovos(e.target.value); setFalha(""); }} />
+          <button disabled={!!indo}>Adicionar</button>
+        </div>
+        <p id="m-falha" role="alert" className="falhou">{falha}</p>
+        <p className="dica">Para esconder o que ele é, escreva <b>Vulto = vampiro</b>. A mesa vê só “Vulto”.</p>
+      </form>
+      {c.monstros.length > 0 && (
+        <ul className="bando">{c.monstros.map((m) => (
+          <li key={m.nome}><Retrato de={{ monstro: m, nome: m.nome }} /><span><b>{m.nome}</b> {m.pv_maximo ? `${m.de} · CA ${m.ca} · ${m.pv_maximo} PV` : "sem ficha"}</span>
+            <ComCerteza className="firme" pergunta="Tirar?" rotulo={`Tirar ${m.nome} do combate`} acao={() => fazer("monstro_remover", { qual: m.nome })}>Tirar</ComCerteza></li>
+        ))}</ul>
+      )}
+      <div className="botoes">
+        <Botao className={`grande ${falta ? "cheio" : ""}`} disabled={!dentro.length && !c.monstros.length} acao={async () => { if (await fazer("combate_rolar") && c.rolado) fechar?.(); }}>
+          {!c.rolado ? "Rolar iniciativa" : falta ? "Rolar quem falta" : "Mostrar a ordem"}
+        </Botao>
+      </div>
+    </div>
+  );
+}

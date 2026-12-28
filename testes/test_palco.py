@@ -42,3 +42,12 @@ def test_estado_diz_o_tipo_da_criatura_para_escolher_o_desenho(luta):  # noqa: F
 def test_estado_avisa_quem_tem_defesa(luta):  # noqa: F811
     e = ok(luta("/api/estado"))
     assert {m["nome"]: m["defende"] for m in e["combate"]["monstros"]}["Vulto"] and "comum" in e["origens"]
+
+
+def test_todo_desenho_pedido_existe():
+    """Nome errado no mapa deixaria o retrato vazio."""
+    mapa = (bot.RAIZ / "web/src/mesa/Retrato.jsx").read_text("utf-8")
+    tem = set(re.findall(r'^  "?([\w-]+)"?: "', (bot.RAIZ / "web/src/mesa/icones.js").read_text("utf-8"), re.M))
+    pedidos = set(re.findall(r'(?:, |= )"([a-z-]+)"[\];]', mapa.split("// mapa")[1].split("// fim do mapa")[0]))
+    assert pedidos and pedidos == tem
+    assert "game-icons.net" in (bot.RAIZ / "web/src/mesa/App.jsx").read_text("utf-8")  # a licença pede o crédito
