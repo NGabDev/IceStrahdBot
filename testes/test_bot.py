@@ -654,3 +654,9 @@ def test_ataque_varias_vezes(mesa):
     it = interacao()
     asyncio.run(bot.cmd_ataque.callback(it, "Rapier"))
     assert "º ataque" not in it.response.send_message.call_args.kwargs["embed"].description
+
+
+def test_arquivo_em_disco_que_nao_grava(tmp_path, monkeypatch):
+    """No Vercel, a pasta do projeto é só leitura e as fichas não estão lá."""
+    monkeypatch.setattr("pathlib.Path.mkdir", lambda *a, **k: (_ for _ in ()).throw(OSError("só leitura")))
+    assert bot.Arquivo(tmp_path / "nada", tmp_path / "v.json").fichas == {}

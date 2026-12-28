@@ -320,7 +320,10 @@ class Arquivo:
 
     def __init__(self, pasta_fichas: Path, arquivo_vinculos: Path):
         self.pasta, self.arq = Path(pasta_fichas), Path(arquivo_vinculos)
-        self.pasta.mkdir(parents=True, exist_ok=True)
+        try:
+            self.pasta.mkdir(parents=True, exist_ok=True)
+        except OSError:  # no Vercel a pasta é só leitura: começa sem fichas
+            pass
         self.fichas: dict[str, Ficha] = {}
         self.problemas: list[str] = []
         for p in sorted(self.pasta.glob("*.json")):
