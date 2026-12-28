@@ -176,3 +176,10 @@ def test_banco_fora_do_ar(web, mesa, monkeypatch):  # noqa: F811
 
 def test_no_pc_o_comando_mostra_o_endereco_local():
     assert "127.0.0.1" in bot.endereco_do_painel()
+
+
+def test_todo_comando_tem_lugar_na_tela_em_react():
+    from icebot import painel
+    telas = "\n".join(a.read_text("utf-8") for a in (bot.RAIZ / "web/src/mesa").glob("*.jsx"))
+    assert [c for c in painel.COMANDOS if f'"{c}"' not in telas] == []
+    assert "dangerouslySetInnerHTML" not in telas and "localStorage.setItem(\"chave" not in telas

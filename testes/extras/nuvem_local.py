@@ -1,10 +1,51 @@
-"""Liga no PC o mesmo programa que vai para o Vercel. Uso: python testes/extras/nuvem_local.py"""
+"""Liga no PC o mesmo programa que vai para o Vercel, com uma mesa inventada na memória e sem falar com o Discord.
+
+Uso: npm run build --prefix web; python testes/extras/nuvem_local.py. Ele mostra o link de entrada da Mesa do Mestre.
+"""
+import json
+import mimetypes
+import os
 import sys
+import tempfile
 from http.server import ThreadingHTTPServer
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+RAIZ = Path(__file__).resolve().parents[2]
+sys.path[:0] = [str(RAIZ), str(RAIZ / "testes")]
+os.environ |= {"DISCORD_TOKEN": "mesa-inventada", "DISCORD_PUBLIC_KEY": ""}
 from api.index import handler  # noqa: E402
+from icebot import nuvem  # noqa: E402
+from test_bot import dados_ficha  # noqa: E402
+from test_nuvem import BancoFalso  # noqa: E402
 
-print("no ar em http://127.0.0.1:47316/api", flush=True)
-ThreadingHTTPServer(("127.0.0.1", 47316), handler).serve_forever()
+DIST = RAIZ / "web/dist"
+CABECALHOS = {c["key"]: c["value"] for c in json.loads((RAIZ / "vercel.json").read_text("utf-8"))["headers"][0]["headers"]}
+
+
+class Local(handler):
+    def do_GET(self):
+        caminho = self.path.split("?")[0]
+        if caminho == "/api":
+            return super().do_GET()
+        arquivo = (DIST / (caminho.lstrip("/") or "index.html")).resolve()
+        if not (arquivo.is_relative_to(DIST) and arquivo.is_file()):
+            return self.mandar(404, {"erro": "Não existe."})
+        corpo = arquivo.read_bytes()
+        self.send_response(200)
+        for nome, valor in (CABECALHOS | {"Content-Type": mimetypes.guess_type(arquivo.name)[0], "Content-Length": str(len(corpo))}).items():
+            self.send_header(nome, valor)
+        self.end_headers()
+        self.wfile.write(corpo)
+
+
+async def sem_discord(*_, **__):
+    raise OSError
+
+
+banco = BancoFalso()
+banco.importar({"config.json": '{"guild_id": "777"}', "dados/vinculos.json": '{"2": "aventureira um"}'}
+               | {f"fichas/{i}.json": json.dumps(dados_ficha(n) | {"exportedAt": "2026-12-20T10:00:00Z"}) for i, n in enumerate(("Aventureira Um", "Aventureiro Dois"))}, [])
+nuvem._mesa = nuvem.Mesa(banco, Path(tempfile.mkdtemp(prefix="mesa")), 777)
+nuvem._mesa.cliente.http.request = sem_discord
+print(f"http://localhost:47316/mesa.html#chave={nuvem.assinar('entrada', 3600)}", flush=True)
+ThreadingHTTPServer(("127.0.0.1", 47316), Local).serve_forever()
