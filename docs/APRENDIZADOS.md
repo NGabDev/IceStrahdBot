@@ -87,4 +87,17 @@ Como foi feito: medição automática da tela, comparação com rastreadores de 
 - **Largura do meio não é a largura da tela.** Num notebook de 1366 px o texto dos atributos se sobrepunha, e em 390 e 1920 px não. Meça vários tamanhos: `testes/extras/telas.mjs`.
 - **Trocar só o que vem depois do # no endereço não recarrega a página.** Depois de reconstruir a tela, recarregue de verdade antes de conferir.
 
+### Segunda rodada: a tela refeita (28/12/2026)
+
+O Mestre achou a primeira versão com "cara de IA". Trocar cor e letra não resolveu: foi preciso mudar a organização. Outro avaliador sem contexto deu 8 em usabilidade, 8,5 em visual e 8 em originalidade (antes: 7,5 e 8,5). As correções abaixo vieram depois dessas notas.
+
+- **Desfazer tem de cobrir tudo o que se faz com um clique.** Tirar um jogador não entrava na pilha, e o Desfazer mexia num dano antigo. O botão agora diz o que vai desfazer. *Guarda:* `test_desfazer_traz_de_volta_quem_saiu_e_nao_o_dano_antigo`.
+- **Um teste pode proteger um defeito.** Havia um teste que exigia aquele comportamento. Quando a avaliação contradiz o teste, confira quem está certo.
+- **Teste que depende da sorte falha um dia.** Um 1 natural não dá dano, e o teste esperava dano. Fixe o dado.
+- **Erro sem campo nem limite não ajuda.** "Esse valor não serve" virou "A CA vai de 0 a 99", ao lado do campo, sem apagar o que foi digitado. *Guarda:* `test_erro_diz_o_campo_e_o_limite`.
+- **Clique duplo não é confirmação.** O segundo clique em menos de meio segundo é ignorado.
+- **Barra de rolagem num corte diagonal vira uma lasca.** Ela foi para a beira esquerda.
+
+Desenhos: game-icons.net (CC BY 3.0, com crédito na Ajuda). Letra: Londrina Solid (licença OFL).
+
 Referências (só ideias, nenhum código copiado): dnd-battle-tracker, dnd-character-sheet e dm-dashboard-oss, no GitHub; reclamações do rastreador no fórum do D&D Beyond; heurísticas do Nielsen Norman Group.
