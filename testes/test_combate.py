@@ -339,3 +339,12 @@ def test_tirar_o_ultimo_de_um_combate_sem_jogadores_nao_da_erro(grupo):
     iniciativa()
     usar("tirar", ["lobo"])
     assert bot.combate.monstros == []
+
+
+def test_rolagem_avulsa_explica_o_que_aconteceu_e_o_que_fazer(grupo):
+    """Aviso que o Mestre não entendeu em 28/12: tem de dizer o que mudou e o próximo passo."""
+    abrir()
+    it = mestre()
+    asyncio.run(bot.cmd_iniciativa.callback(it, quem="todos"))
+    aviso = it.followup.send.call_args.args[0]
+    assert "avulsa" in aviso and "continua igual" in aviso and "/iniciativa" in aviso and "Encerrar" in aviso

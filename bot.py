@@ -395,7 +395,9 @@ async def cmd_iniciativa(it: discord.Interaction, vantagem: int = 0, quem: str =
     if alvo in ("", "todos", "todos os jogadores"):
         await iniciativa_da_mesa(it, vantagem, inimigos, ausentes)
         if combate.aberto:
-            await it.followup.send("Há um combate montado, e esta rolagem não mexeu nele. Para usar o combate, escolha `quem`: **Combate**.", ephemeral=True)
+            await it.followup.send("Essa foi uma rolagem **avulsa**. O combate que você montou continua igual, com os números de antes.\n"
+                                   "• Para rolar o combate montado: `/iniciativa` com `quem`: **Combate**.\n"
+                                   "• Para começar outro do zero: `/combate` e o botão **Encerrar**.", ephemeral=True)
         return
     if inimigos or ausentes:
         raise ErroDeFicha("Os campos inimigos e ausentes só valem com `quem`: **Todos**. No combate, use `/combate` e `/monstro adicionar`.")
@@ -772,8 +774,9 @@ async def iniciativa_do_combate(it: discord.Interaction, vantagem: int) -> None:
     ja = combate.rolado
     await responder(it, "rolagem", rolar_combate(vantagem), False)
     if ja:
-        await it.followup.send("Este combate já tinha rolado: mantive os números e só rolei quem faltava. "
-                               "Para começar outro, use `/combate` e **Encerrar**.", ephemeral=True)
+        await it.followup.send("Quem já tinha rolado ficou com o mesmo número; só rolou quem faltava.\n"
+                               "• Para passar os turnos: `/combate` e o botão **Próximo**.\n"
+                               "• Para rolar tudo de novo: `/combate`, **Encerrar**, e monte outro.", ephemeral=True)
 
 
 def painel_combate() -> discord.Embed:
