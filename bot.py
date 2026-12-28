@@ -696,17 +696,13 @@ async def cmd_regras(it: discord.Interaction, busca: str, publico: bool = False)
     await responder_regra(it, busca, publico)
 
 
-async def responder_regra(it: discord.Interaction, busca: str, publico: bool) -> None:
+def painel_regra(busca: str) -> discord.Embed | None:
     if re.fullmatch(r"#\d{1,5}", busca, re.ASCII) and int(busca[1:]) < len(regras.entradas):
         achados = [int(busca[1:])]
     else:
         achados = regras.buscar(busca, 6)
     if not achados:
-        await it.response.send_message(
-            "Não encontrei. Tente com outras palavras. A minha base não tem o livro inteiro, "
-            "então isso não quer dizer que a regra não existe: na dúvida, pergunte ao Mestre.", ephemeral=True)
-        anotar(it, "consulta", "📖 Não encontrei", busca[:200])
-        return
+        return None
     e = regras.entradas[achados[0]]
     p = painel(f"📖 {regras.rotulo(e)}", e["texto"])
     if len(achados) > 1:
@@ -715,6 +711,17 @@ async def responder_regra(it: discord.Interaction, busca: str, publico: bool) ->
     origem = {"notion": "Resumo do Mestre", "banco": "Resumo em português" + ("" if e["pdf"] else f" · {e.get('fonte', '')}")
               }.get(e["origem"], "Traduzido do SRD 5.1 (2014), Wizards of the Coast, CC-BY-4.0")
     p.set_footer(text=livro + origem)
+    return p
+
+
+async def responder_regra(it: discord.Interaction, busca: str, publico: bool) -> None:
+    p = painel_regra(busca)
+    if not p:
+        await it.response.send_message(
+            "Não encontrei. Tente com outras palavras. A minha base não tem o livro inteiro, "
+            "então isso não quer dizer que a regra não existe: na dúvida, pergunte ao Mestre.", ephemeral=True)
+        anotar(it, "consulta", "📖 Não encontrei", busca[:200])
+        return
     await it.response.send_message(embed=p, ephemeral=not publico)
     anotar(it, "consulta", p.title, "")
 
