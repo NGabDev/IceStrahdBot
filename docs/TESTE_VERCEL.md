@@ -34,3 +34,12 @@ O que ainda não existe: login, uso do banco, fichas, combate e os outros comand
 - O painel do combate é montado de novo a cada clique, porque quem recebe o clique pode ser outra cópia do bot. Por isso os botões e a janela têm nomes fixos.
 - `python ferramentas/copiar_mesa.py` leva os dados do PC ao banco, sem trocar o que já está lá. Com `--guardar pasta`, baixa uma cópia de segurança.
 - Medido no Discord, acordado: `/rolar` 151 ms, `/combate` 113 ms, `/mestre fichas` 220 ms. Ler o banco leva de 2 a 15 ms.
+
+## Mesa do Mestre no navegador
+
+- `/mestre painel`, no Discord, manda um link que só o Mestre vê. Ele vale 5 minutos e abre a mesa já dentro; o navegador fica lembrado por 30 dias.
+- A chave vai depois do `#`, que o navegador não manda ao servidor. A sessão fica num cookie que a página não consegue ler. Trocar o token do bot encerra todas as sessões.
+- A tela é React (`web/src/mesa`). O servidor é o mesmo painel do PC (`icebot/painel.py`), que no Vercel só escuta dentro da própria cópia; quem confere a sessão é `icebot/nuvem.py`.
+- A tela relê a mesa a cada 10 segundos, e só quando está à vista: assim o servidor grátis pode dormir.
+- Para experimentar sem dados reais: `npm run build --prefix web` e `python testes/extras/nuvem_local.py`.
+- Comando novo no bot? Rode `python ferramentas/registrar_comandos.py` no PC, para o Discord mostrar.
