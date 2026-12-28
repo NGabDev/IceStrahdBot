@@ -985,6 +985,15 @@ async def completar_monstro(it: discord.Interaction, atual: str):
     return [app_commands.Choice(name=f"{m['nome']} ({m['en']}) · ND {m['nd']}"[:100], value=m["nome"]) for m in monstros.buscar(atual, 25)]
 
 
+def endereco_do_painel() -> str:
+    return f"<http://127.0.0.1:{painel_web.PORTA}>\n-# Só abre no computador em que o bot está ligado."
+
+
+@grupo_mestre.command(name="painel", description="Abre a Mesa do Mestre no navegador. Só você vê o link")
+async def mestre_painel(it: discord.Interaction):
+    await it.response.send_message(f"🖥️ **Mesa do Mestre:** {endereco_do_painel()}", ephemeral=True)
+
+
 @grupo_mestre.command(name="monstro", description="Ficha de um monstro do SRD 5.1 (2014). Só você vê")
 @app_commands.describe(nome="Nome em português ou inglês, ou um filtro: nd 1/4 morto-vivo")
 @app_commands.autocomplete(nome=completar_monstro)

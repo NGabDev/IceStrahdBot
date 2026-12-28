@@ -279,7 +279,8 @@ ONDE_FICA = {
     "iniciativa": "Personagem e Combate", "combate": "Combate", "monstro adicionar": "Combate", "monstro remover": "Combate",
     "ficha ver": "Ficha", "ficha analisar": "Conferência", "ficha atualizar": "Ajustes", "ficha link": "Ajustes", "inventario": "Itens",
     "mestre ver": "Ficha", "mestre analisar": "Conferência", "mestre fichas": "lista de personagens", "mestre link": "Ajustes",
-    "mestre enviar": "Ajustes", "mestre vincular": "Ajustes", "mestre monstro": "Consulta", "mestre historico": "Histórico",
+    "mestre enviar": "Ajustes", "mestre vincular": "Ajustes", "mestre monstro": "Consulta", "mestre painel": "a própria tela",
+    "mestre historico": "Histórico",
     "regra": "Consulta", "regras": "Consulta", "historico": "Histórico", "ajuda": "a própria tela",
 }
 
