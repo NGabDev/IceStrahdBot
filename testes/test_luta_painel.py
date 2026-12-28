@@ -29,6 +29,22 @@ def test_condicao_diz_o_efeito_grava_e_respeita_imunidade(luta):
     assert ok(luta(ABRIR + "3 bandidos"))["condicoes"] == [{}, {}, {}]
 
 
+def test_espectro_toma_espadada_e_a_conta_fica_gravada(luta):
+    r = ok(luta(("monstro_dano", {"qual": "Vulto", "partes": [{"quanto": "9", "tipo": "corte"}], "origem": "comum"}, MESA)))
+    assert "metade" in texto(r) and "22 → **18" in texto(r) and not luta.discord.canal.send.called
+    assert Combate(bot.combate.arq).monstros[1]["pv"] == [18]
+    ok(luta(("monstro_dano", {"qual": "Vulto", "partes": [{"quanto": "9", "tipo": "corte"}, {"quanto": "5", "tipo": "radiante"}, {"quanto": "30", "tipo": "veneno"}],
+                              "origem": "magica"})))
+    assert ok(luta(ABRIR + "Vulto"))["pv"] == [4]
+    r = ok(luta(("monstro_dano", {"qual": "Vulto", "partes": [{"quanto": "2d6+10", "tipo": ""}], "origem": "comum"})))
+    assert "0 PV" in texto(r) and ok(luta(ABRIR + "Vulto"))["pv"] == [0]
+
+
+def test_dano_so_em_um_do_grupo(luta):
+    ok(luta(("monstro_dano", {"qual": "3 bandidos", "quem": 1, "partes": [{"quanto": "4", "tipo": "corte"}], "origem": "comum"})))
+    assert ok(luta(ABRIR + "3 bandidos"))["pv"] == [11, 7, 11]
+
+
 def test_condicao_estragada_no_arquivo_nao_trava(luta):
     d = json.loads(bot.combate.arq.read_text("utf-8"))
     for i, ruim in enumerate(([{"x": 1}], "nada", [{"prone": "sim"}])):

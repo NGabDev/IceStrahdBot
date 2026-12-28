@@ -18,7 +18,7 @@ from . import luta
 from .analise import ca
 from .combate import CONFERE
 from .condicoes import CONDICOES
-from .dados import ErroDeDado
+from .dados import ErroDeDado, rolar
 from .fichas import ATRIBUTOS, MAX_BYTES, ErroDeFicha, Ficha, inteiro, normalizar
 from .historico import TIPOS
 from .traducao import item
@@ -80,6 +80,11 @@ def ate(maior: int):
     return lambda v: type(v) is int and 0 <= v <= maior
 
 
+def partes_certas(v) -> bool:
+    return isinstance(v, list) and 1 <= len(v) <= 6 and all(
+        isinstance(p, dict) and p.keys() == {"quanto", "tipo"} and isinstance(p["quanto"], str) and p["tipo"] in ("", *luta.TIPOS) for p in v)
+
+
 LIGA = (lambda v: isinstance(v, bool), False)
 VANTAGEM = um_de((-1, 0, 1))
 NOME = texto(100, True)
@@ -134,6 +139,28 @@ def aberto(b, qual: str, quem: int = 0) -> tuple[dict, str]:
     return b.combate.ficha(m, livro_de(b, m)), m["nome"] + (f" ({quem + 1}º)" if m["quantos"] > 1 else "")
 
 
+async def monstro_dano(b, it, _, qual, partes, origem, quem=0):
+    f, nome = aberto(b, qual, quem)
+    if not f["pv_maximo"]:
+        raise ErroDeFicha("Preencha antes o **PV máximo** deste monstro.")
+    contas = [(rolar(p["quanto"]), p["tipo"]) for p in partes]
+    if any(r.total < 0 for r, _ in contas):
+        raise ErroDeFicha("O dano não pode ser negativo.")
+    linhas, soma = [], 0
+    for r, tipo in contas:
+        entra, por_que = luta.sofrer(f["texto"], r.total, tipo, origem, f["condicoes"][quem])
+        soma += entra
+        linhas.append(f"{r.total} de {tipo or 'dano sem tipo'} → **{entra}**" + (f" ({por_que})" if por_que else "")
+                      + (f"\n-# {r.detalhe}" if "d" in r.detalhe else ""))
+    antes = f["pv"][quem]
+    depois = max(0, antes - soma)
+    b.combate.editar(qual, {"pv": [depois if i == quem else pv for i, pv in enumerate(f["pv"])]}, livro_de(b, b.combate.monstro(qual)))
+    linhas.append(f"PV: {antes} → **{depois} PV**" + (" 💀 caiu" if not depois else ""))
+    e = b.painel(f"🩸 {nome} sofre {soma}", "\n".join(linhas))
+    await it.followup.send(embed=e, ephemeral=True)  # a resistência é segredo do Mestre
+    b.anotar(it, "mestre", e.title, e.description)
+
+
 async def monstro_condicao(b, it, _, qual, condicao, nivel, quem=0):
     f, nome = aberto(b, qual, quem)
     dita = luta.NOMES.get(condicao, "")
@@ -183,6 +210,7 @@ COMANDOS = {  # nome: (o que faz, {campo: (confere, obrigatório)})
     "monstro_adicionar": (monstro_adicionar, {"quais": texto(1000, True)}),
     "monstro_remover": (direto("monstro_remover"), {"qual": NOME}),
     "monstro_editar": (monstro_editar, {"qual": NOME} | dict.fromkeys(CONFERE, (lambda v: True, False))),  # quem confere é o combate
+    "monstro_dano": (monstro_dano, {"qual": NOME, "quem": (ate(19), False), "origem": um_de(luta.ORIGENS, True), "partes": (partes_certas, True)}),
     "monstro_condicao": (monstro_condicao, {"qual": NOME, "quem": (ate(19), False), "condicao": um_de(luta.NOMES, True), "nivel": (ate(6), True)}),
     "atualizar": (do_personagem("ficha_atualizar"), {"personagem": NOME}),
     "link": (link, {"personagem": NOME, "endereco": texto(300, True)}),
@@ -308,7 +336,7 @@ def criar_app(b, cliente) -> web.Application:
         titulos = {t: luta.campo(f["texto"], t) for t in ("Vulnerável a", "Resistente a", "Imune a", "Imune às condições")}
         imune = luta.imune_a(f["texto"])
         return web.json_response(f | {
-            "defesas": {t: v for t, v in titulos.items() if v},
+            "defesas": {t: v for t, v in titulos.items() if v}, "tipos": luta.TIPOS, "origens": luta.ORIGENS,
             "lista_condicoes": [{"chave": k, "nome": n, "efeito": luta.EFEITOS[k], "imune": k in imune} for k, n in luta.NOMES.items()]})
 
     async def sugestoes(pedido):

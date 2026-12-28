@@ -241,13 +241,21 @@ async function abrirMonstro(nome) {
       h("button", { type: "button", onclick: () => mudarCondicao(n, k, 0) }, "Tirar"))));
   });
   const vivos = f.pv.map((_, n) => {
-    const atual = h("input", { id: `m-pv-${n}`, type: "number", min: 0, "aria-label": `PV atual do ${n + 1}º` }), quanto = h("input", { id: `m-dano-${n}`, type: "number", min: 1, placeholder: "quanto", "aria-label": `Dano ou cura no ${n + 1}º` });
+    const atual = h("input", { id: `m-pv-${n}`, type: "number", min: 0, "aria-label": `PV atual do ${n + 1}º` }), quanto = h("input", { id: `m-dano-${n}`, maxLength: 60, placeholder: "8 ou 2d6+3", "aria-label": `Dano ou cura no ${n + 1}º` });
     const mandar = v => gravar({ pv: f.pv.map((p, k) => k === n ? v : p) });
     atual.onchange = () => mandar(inteiro(atual));
-    const mexer = s => { const q = Math.abs(Math.trunc(Number(quanto.value))); if (q) { quanto.value = ""; mandar(Math.min(f.pv_maximo, Math.max(0, f.pv[n] + s * q))); } };
-    quanto.onkeydown = e => { if (e.key === "Enter") mexer(-1); };
-    const botoes = [h("button", { type: "button", onclick: () => mexer(-1) }, "Dano"), h("button", { type: "button", onclick: () => mexer(1) }, "Cura")], de = h("span", {}), { escolher, lista } = marcas[n];
-    return { atual, quanto, botoes, de, linha: h("div", { className: "alvo" }, h("div", { className: "vida" }, f.pv.length > 1 && h("b", {}, `${n + 1}º`), atual, de, quanto, botoes, escolher), lista) };
+    const tipos = (id, rotulo) => h("select", { id, "aria-label": rotulo }, h("option", { value: "" }, "sem tipo"), f.tipos.map(t => h("option", { value: t }, t)));
+    const tipo = tipos(`m-tipo-${n}`, "Tipo de dano"), origem = h("select", { id: `m-origem-${n}`, "aria-label": "De onde veio o dano" }, Object.entries(f.origens).map(([k, nome]) => h("option", { value: k }, nome)));
+    const quanto2 = h("input", { id: `m-dano2-${n}`, maxLength: 60, placeholder: "mais 1d6", "aria-label": "Segundo dano" }), tipo2 = tipos(`m-tipo2-${n}`, "Tipo do segundo dano"), segundo = h("div", { className: "vida", hidden: true }, quanto2, tipo2);
+    const ferir = async e => {
+      const partes = [[quanto, tipo], [quanto2, tipo2]].filter(([q]) => q.value.trim()).map(([q, t]) => ({ quanto: q.value.trim(), tipo: t.value }));
+      if (partes.length && await usar("monstro_dano", { quem: n, partes, origem: origem.value }, e)) quanto.value = quanto2.value = "";
+    };
+    const curar = () => { const q = Math.trunc(Number(quanto.value)); if (q > 0) { quanto.value = ""; mandar(Math.min(f.pv_maximo, f.pv[n] + q)); } else erro("Para curar, escreva só o número de PV."); };
+    quanto.onkeydown = quanto2.onkeydown = e => { if (e.key === "Enter") ferir(); };
+    const mais = h("button", { type: "button", className: "leve", title: "Um golpe com dois tipos de dano", onclick: () => { segundo.hidden = !segundo.hidden; if (segundo.hidden) quanto2.value = ""; } }, "+ outro tipo");
+    const botoes = [h("button", { type: "button", onclick: e => ferir(e.currentTarget) }, "Dano"), h("button", { type: "button", onclick: curar }, "Cura")], de = h("span", {}), { escolher, lista } = marcas[n];
+    return { atual, quanto, botoes, de, linha: h("div", { className: "alvo" }, h("div", { className: "vida" }, f.pv.length > 1 && h("b", {}, `${n + 1}º`), atual, de, quanto, tipo, origem, botoes, mais, escolher), segundo, lista) };
   });
   const ficha = h("div", {}), notas = campos.notas = h("textarea", { id: "m-notas", rows: 3, maxLength: 2000, onchange: () => gravar({ notas: notas.value }) });
   const verTexto = () => {
