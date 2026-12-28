@@ -97,11 +97,14 @@ section{padding:16px 18px;overflow-y:auto;position:relative}
 .quem small{font-size:15px;color:var(--fraca)}.quem small.cond{color:var(--claro)}
 .nome{font-weight:700;overflow-wrap:anywhere}
 .inimigo .nome{color:var(--claro)}
-.acoes{display:flex;flex-direction:column;grid-column:4}.quem .escudo{grid-column:3}
+.acoes{display:flex;flex-direction:column;gap:5px;position:relative;grid-column:4}.quem .escudo{grid-column:3}
 .quem.vez{background:linear-gradient(90deg,#4a3815,#2a2b1c);border-left-color:var(--vela)}
 .quem.vez .total b,.quem.vez .nome{color:var(--vela)}
 .quem:has(.abre[aria-pressed=true]) .nome{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 .caiu .nome{text-decoration:line-through!important;color:var(--fraca)}
+.acoes .armado{position:absolute;right:0;bottom:0;width:auto;padding:0 12px;z-index:1}
+.firme{min-width:112px}
+.alvos .zero i{text-decoration:line-through}
 .jogadores{margin:0 0 14px}
 
 /* a ficha */

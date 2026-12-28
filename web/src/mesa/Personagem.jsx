@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Botao, Campos, ComCerteza, Escudo, Grupo, pedir, sinal, Texto, useBusca, useMesa, VANTAGENS, Vida } from "./comum.jsx";
+import Sofrer from "./Sofrer.jsx";
+import { Botao, Campos, ComCerteza, Escudo, Grupo, pedir, sinal, Texto, useBusca, useMesa, VANTAGENS, Vida, marcasDe } from "./comum.jsx";
 
 const ABAS = { rolar: "Rolar", ficha: "Ficha", conferencia: "Conferência", itens: "Itens", ajustes: "Ajustes" };
 
@@ -20,6 +21,8 @@ function Rolar({ ficha }) {
   const atacar = (arma) => rolar("ataque", {
     personagem: ficha.nome, arma, vezes: Math.min(5, Math.max(1, Math.trunc(Number(vezes)) || 1)), dano_extra: dano, acerto_extra: extra, duas_maos: duas, outra_mao: outra,
   });
+  const luta = estado.combate.jogadores.find((j) => j.dentro && j.chave === ficha.chave && estado.combate.aberto);
+  const sofrer = (comando, campos, opcoes) => fazer(comando, { personagem: ficha.nome, ...campos }, { para: "", ...opcoes });
   const sigla = (a) => estado.atributos[a].slice(0, 3).toUpperCase();
   const pericias = Object.entries(estado.testes).filter(([k]) => k.startsWith("p:"));
   return (
@@ -29,7 +32,7 @@ function Rolar({ ficha }) {
         <div><label htmlFor="extra">Somar no d20</label><input id="extra" maxLength={200} placeholder="1d4 ou 2" value={extra} onChange={(e) => setExtra(e.target.value)} /></div>
       </div>
       <h3>Ataques</h3>
-      {ficha.armas.length ? <div className="botoes armas">{ficha.armas.map((a) => <Botao key={a.valor} acao={() => atacar(a.valor)}>{a.nome}</Botao>)}</div> : <p className="dica">Nenhuma arma na ficha.</p>}
+      {ficha.armas.length ? <div className="botoes armas">{ficha.armas.map((a) => <Botao key={a.valor} acao={() => atacar(a.valor)}><span>{a.nome}</span><i>{sinal(a.acerto)}{a.dano && ` · ${a.dano}`}</i></Botao>)}</div> : <p className="dica">Nenhuma arma na ficha.</p>}
       <details>
         <summary>Opções do ataque</summary>
         <div className="opcoes">
@@ -39,6 +42,16 @@ function Rolar({ ficha }) {
           <label className="marca"><input type="checkbox" checked={outra} onChange={(e) => setOutra(e.target.checked)} />Segunda arma leve</label>
         </div>
       </details>
+      {luta && (
+        <>
+          <h3>Dano e condições</h3>
+          <Sofrer pv={luta.pv[0]} max={luta.pv[1]} tipos={estado.danos} lista={estado.condicoes} condicoes={luta.condicoes}
+            ferir={(partes, _, falhou) => sofrer("jogador_dano", { partes }, { falhou })}
+            mudarPv={(pv) => sofrer("jogador_editar", { pv }, { quieto: true })}
+            marcar={(condicao, nivel) => sofrer("jogador_condicao", { condicao, nivel })} />
+          <p className="dica">Vale só neste combate. A ficha no Ice5e não muda.</p>
+        </>
+      )}
       <h3>Atributos e salvaguardas</h3>
       <div className="atributos">
         {Object.entries(estado.atributos).map(([k, nome]) => (
@@ -141,7 +154,7 @@ function Ajustes({ f }) {
 }
 
 export default function Personagem({ f }) {
-  const { erro } = useMesa();
+  const { estado, erro } = useMesa();
   const [aba, setAba] = useState("rolar");
   const [ficha, setFicha] = useState(null);
   const versao = JSON.stringify(f);
@@ -153,6 +166,7 @@ export default function Personagem({ f }) {
   }, [versao, erro]);
   if (!f) return <><p className="vazio">Nenhuma ficha guardada.</p><Enviar /></>;
   const pronta = ficha?.chave === f.chave;
+  const luta = estado.combate.aberto && estado.combate.jogadores.find((j) => j.dentro && j.chave === f.chave), pv = luta ? luta.pv : f.pv;
   return (
     <>
       <div className="topo">
@@ -161,7 +175,7 @@ export default function Personagem({ f }) {
           <strong>{f.nome}</strong>
           <p>{f.resumo} · {f.jogador ? `joga: ${f.jogador}` : "sem jogador"}</p>
         </div>
-        <div className="saude" title={`PV da ficha de ${f.exportada}`}><span>Pontos de vida</span><Vida pv={f.pv[0]} max={f.pv[1]} />{f.condicoes.map((c) => <span className="cond" key={c}>{c}</span>)}</div>
+        <div className="saude" title={luta ? `PV neste combate. Na ficha: ${f.pv[0]}/${f.pv[1]}` : `PV da ficha de ${f.exportada}`}><span>Pontos de vida</span><Vida pv={pv[0]} max={pv[1]} />{marcasDe(f, luta, estado).map((c) => <span className="cond" key={c}>{c}</span>)}</div>
       </div>
       <nav className="abas" aria-label="Partes da ficha">
         {Object.entries(ABAS).map(([k, nome]) => <button key={k} type="button" aria-current={k === aba} onClick={() => setAba(k)}>{nome}</button>)}

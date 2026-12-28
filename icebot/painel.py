@@ -149,6 +149,8 @@ def livro_de(b, m: dict) -> dict | None:
 
 
 async def monstro_editar(b, it, _, qual, **mudancas):
+    if "pv" in mudancas:
+        b.combate.lembrar(f"PV de {qual}", f"m:{b.combate.monstro(qual)['nome']}")
     b.combate.editar(qual, mudancas, livro_de(b, b.combate.monstro(qual)))
 
 
@@ -221,6 +223,9 @@ async def monstro_dano(b, it, _, qual, partes, origem, quem=0):
                       + (f"\n-# {r.detalhe}" if "d" in r.detalhe else ""))
     antes = f["pv"][quem]
     depois = max(0, antes - soma)
+    if any(not tipo for _, tipo in contas) and any(luta.campo(f["texto"], t) for t in ("Vulnerável a", "Resistente a", "Imune a")):
+        linhas.append("⚠️ Sem tipo de dano, não apliquei resistência nem imunidade. Se for o caso, desfaça e escolha o tipo.")
+    b.combate.lembrar(f"{soma} de dano em {nome}", f"m:{b.combate.monstro(qual)['nome']}")
     b.combate.editar(qual, {"pv": [depois if i == quem else pv for i, pv in enumerate(f["pv"])]}, livro_de(b, b.combate.monstro(qual)))
     linhas.append(f"PV: {antes} → **{depois} PV**" + (" 💀 fora de combate" if not depois else ""))
     e = b.painel(f"🩸 {nome} sofre {soma}", "\n".join(linhas))
@@ -234,10 +239,55 @@ async def monstro_condicao(b, it, _, qual, condicao, nivel, quem=0):
     if nivel and condicao in luta.imune_a(f["texto"], f["condicoes"][quem]):
         await it.followup.send(embed=b.painel(f"🛡️ {nome} é imune a {dita}", "A condição não pega, e eu não marquei."), ephemeral=True)
         return
+    b.combate.lembrar(f"{dita} em {nome}", f"m:{b.combate.monstro(qual)['nome']}")
     b.combate.condicao(qual, quem, condicao, nivel)
     if nivel:
         titulo = f"{nome}: {dita}" + (f" {nivel}" if condicao == "exhaustion" else "")
         await it.followup.send(embed=b.painel(titulo, luta.EFEITOS[condicao]), ephemeral=True)
+
+
+def pv_de(b, f: Ficha) -> list[int]:
+    """[agora, máximo] neste combate. Começa com o que está na ficha."""
+    ferido = b.combate.feridos.get(normalizar(f.nome), {}).get("pv") if b.combate.aberto else None
+    return [inteiro((f.combate.get("hitPoints") or {}).get("current")) if ferido is None else ferido, f.pv_maximo]
+
+
+async def jogador_dano(b, it, _, personagem, partes):
+    f = b.achar(personagem)
+    chave, antes = normalizar(f.nome), pv_de(b, f)[0]
+    contas = [(rolar(p["quanto"]), p["tipo"]) for p in partes]
+    if any(r.total < 0 for r, _ in contas):
+        raise ErroDeFicha("O dano não pode ser negativo.")
+    b.combate.ferido(chave)  # recusa quem não está no combate
+    soma = sum(r.total for r, _ in contas)
+    depois = max(0, antes - soma)
+    b.combate.lembrar(f"{soma} de dano em {f.nome}", f"j:{chave}")
+    b.combate.mudar_pv(chave, depois)
+    linhas = [f"{r.total} de {tipo or 'dano sem tipo'}" + (f"\n-# {r.detalhe}" if "d" in r.detalhe else "") for r, tipo in contas]
+    linhas.append(f"PV: {antes} → **{depois} PV**" + (". Na próxima vez, faz o teste contra a morte." if not depois else ""))
+    e = b.painel(f"🩸 {f.nome} sofre {soma}", "\n".join(linhas))
+    await it.followup.send(embed=e, ephemeral=True)
+    b.anotar(it, "mestre", e.title, e.description)
+
+
+async def jogador_editar(b, it, _, personagem, pv):
+    f = b.achar(personagem)
+    b.combate.ferido(normalizar(f.nome))
+    b.combate.lembrar(f"PV de {f.nome}", f"j:{normalizar(f.nome)}")
+    b.combate.mudar_pv(normalizar(f.nome), pv)
+
+
+async def jogador_condicao(b, it, _, personagem, condicao, nivel):
+    f, dita = b.achar(personagem), luta.NOMES.get(condicao, "")
+    b.combate.ferido(normalizar(f.nome))
+    b.combate.lembrar(f"{dita} em {f.nome}", f"j:{normalizar(f.nome)}")
+    b.combate.condicao_de_jogador(normalizar(f.nome), condicao, nivel)
+    if nivel:
+        await it.followup.send(embed=b.painel(f"{f.nome}: {dita}" + (f" {nivel}" if condicao == "exhaustion" else ""), luta.EFEITOS[condicao]), ephemeral=True)
+
+
+async def combate_desfazer(b, it, _):
+    await it.followup.send(f"Desfeito: {b.combate.voltar_atras()}.", ephemeral=True)
 
 
 async def link(b, it, _, personagem, endereco):
@@ -283,6 +333,10 @@ COMANDOS = {  # nome: (o que faz, {campo: (confere, obrigatório)})
     "monstro_iniciativa": (monstro_iniciativa, {"qual": NOME, "vantagem": VANTAGEM}),
     "monstro_dano": (monstro_dano, {"qual": NOME, "quem": (ate(19), False), "origem": um_de(luta.ORIGENS, True), "partes": (partes_certas, True)}),
     "monstro_condicao": (monstro_condicao, {"qual": NOME, "quem": (ate(19), False), "condicao": um_de(luta.NOMES, True), "nivel": (ate(6), True)}),
+    "jogador_dano": (jogador_dano, {"personagem": NOME, "partes": (partes_certas, True)}),
+    "jogador_editar": (jogador_editar, {"personagem": NOME, "pv": (ate(9999), True)}),
+    "jogador_condicao": (jogador_condicao, {"personagem": NOME, "condicao": um_de(luta.NOMES, True), "nivel": (ate(6), True)}),
+    "combate_desfazer": (combate_desfazer, {}),
     "atualizar": (do_personagem("ficha_atualizar"), {"personagem": NOME}),
     "link": (link, {"personagem": NOME, "endereco": texto(300, True)}),
     "enviar": (enviar, {"arquivo": texto(MAX_BYTES, True)}),
@@ -385,24 +439,29 @@ def criar_app(b, cliente) -> web.Application:
                   for k, f in list(b.arquivo.fichas.items())]
         rolados = b.combate.rolados
         monstros = [{k: v for k, v in b.combate.ficha(m, livro_de(b, m)).items() if k not in ("texto", "texto_mudado", "notas", "condicoes")}
-                    | {"marcas": [", ".join(luta.NOMES[c] + (f" {n}" if c == "exhaustion" else "") for c, n in quem.items()) for quem in m.get("condicoes", [])]}
+                    | {"lembrete": (re.search(r"\*\*Regeneração:\*\*\s*(.+)", b.combate.ficha(m, livro_de(b, m))["texto"]) or ["", ""])[1], "marcas": [", ".join(luta.NOMES[c] + (f" {n}" if c == "exhaustion" else "") for c, n in quem.items()) for quem in m.get("condicoes", [])]}
                     for m in b.combate.monstros]
         return web.json_response({
             "ligado": cliente.is_ready(), "canais": nomes_dos_canais(cliente), "fichas": fichas,
             "combate": {"aberto": b.combate.aberto, "rolado": b.combate.rolado, "vez": b.combate.vez, "rodada": b.combate.rodada,
-                        "ordem": [o["quem"] for o in b.ordem_do_combate()], "monstros": monstros,
-                        "jogadores": [{"chave": k, "nome": f.nome, "dentro": k in dentro, "total": rolados.get(k, [None])[0]} for k, f in mesa.items()]},
-            "testes": b.TESTES, "atributos": ATRIBUTOS, "pericias": {f"p:{k}": a for k, (_, a) in PERICIAS.items()}, "tipos": TIPOS})
+                        "ordem": [o["quem"] for o in b.ordem_do_combate()], "empates": b.empates_abertos(),
+                        "desfazer": b.combate.desfazer[-1][0] if b.combate.desfazer else "", "monstros": monstros,
+                        "jogadores": [{"chave": k, "nome": f.nome, "dentro": k in dentro, "total": rolados.get(k, [None])[0],
+                                         "pv": pv_de(b, f), "condicoes": b.combate.condicoes_de(k)} for k, f in mesa.items()]},
+            "testes": b.TESTES, "atributos": ATRIBUTOS, "pericias": {f"p:{k}": a for k, (_, a) in PERICIAS.items()}, "tipos": TIPOS, "danos": luta.TIPOS,
+            "condicoes": [{"chave": k, "nome": n, "efeito": luta.EFEITOS[k]} for k, n in luta.NOMES.items()]})
 
     async def ficha(pedido):
         f = b.achar(pedido.query.get("nome", ""))
+        analise, numeros = quadro(b.painel_analise(f)), b.numeros_de_ataque(f)
+        analise["texto"] = analise["texto"].replace(" Se algo estiver certo do jeito que está, explique ao Mestre.", "")  # aqui quem lê é o Mestre
         return web.json_response({
-            "chave": normalizar(f.nome), "nome": f.nome, "ficha": quadro(b.painel_ficha(f)), "analise": quadro(b.painel_analise(f)),
+            "chave": normalizar(f.nome), "nome": f.nome, "ficha": quadro(b.painel_ficha(f)), "analise": analise,
             "inventario": quadro(b.painel_inventario(f, pedido.query.get("filtro", "")[:100])),
             "atributos": {k: {"valor": inteiro(f.c["attributes"][k]["score"], 10), "mod": f.mod(k)} for k in ATRIBUTOS},
             "bonus": {f"s:{k}": f.salvaguarda(k) for k in ATRIBUTOS} | {"iniciativa": f.iniciativa}
             | {t: (f.pericia if t[0] == "p" else f.teste_atributo)(t[2:]) for t in b.TESTES},
-            "armas": [{"valor": n, "nome": pt} for n, pt in b.nomes_de_ataque(f).items()],
+            "armas": [{"valor": n, "nome": pt, "acerto": numeros[n][0], "dano": numeros[n][1]} for n, pt in b.nomes_de_ataque(f).items()],
             "ferramentas": [{"valor": t, "nome": item(t)} for t in f.ferramentas]})
 
     async def monstro(pedido):

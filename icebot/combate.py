@@ -1,4 +1,5 @@
 """O combate que o Mestre montou: quem está nele, os monstros e o que cada um já rolou. Fica salvo, para aguentar uma queda do bot."""
+import copy
 import json
 import re
 from pathlib import Path
@@ -75,6 +76,11 @@ class Combate:
         self.vez = d["vez"] if isinstance(d.get("vez"), str) else None
         self.rodada = d["rodada"] if _de_ate(d.get("rodada"), 0, 9999) else 0
         self.frente = [q for q in lista("frente") if isinstance(q, str)]
+        feridos = d.get("feridos") if isinstance(d.get("feridos"), dict) else {}
+        self.feridos = {k: v for k, v in feridos.items() if isinstance(v, dict) and (v.get("pv") is None or _de_ate(v["pv"], 0, 9999))
+                        and _condicoes_certas([v.get("condicoes")], 1)}
+        self.desfazer = [u for u in lista("desfazer") if isinstance(u, list) and len(u) == 3 and isinstance(u[0], str) and isinstance(u[1], str)
+                         and (u[2] is None or isinstance(u[2], dict))]
 
     def encerrar(self, gravar: bool = True) -> None:
         self.aberto = False
@@ -85,11 +91,13 @@ class Combate:
         self.vez: str | None = None  # "j:chave" ou "m:nome"
         self.rodada = 0
         self.frente: list[str] = []  # quem o Mestre pôs na frente num empate
+        self.feridos: dict[str, dict] = {}  # personagem: {"pv", "condicoes"} só deste combate; a ficha não muda
+        self.desfazer: list[list] = []  # [o que foi, em quem, como estava antes]
         if gravar:
             self.gravar()
 
     def gravar(self) -> None:
-        Arquivo._gravar(self.arq, {k: getattr(self, k) for k in ("aberto", "rolado", "jogadores", "monstros", "rolados", "vez", "rodada", "frente")})
+        Arquivo._gravar(self.arq, {k: getattr(self, k) for k in ("aberto", "rolado", "jogadores", "monstros", "rolados", "vez", "rodada", "frente", "feridos", "desfazer")})
 
     def abrir(self, todos: list[str]) -> None:
         if not self.aberto:
@@ -125,6 +133,59 @@ class Combate:
         self.monstros.remove(achados[0])
         self.gravar()
         return achados[0]["nome"]
+
+    # --- vida e condições de quem joga, e desfazer
+    def ferido(self, chave: str) -> dict:
+        if not self.aberto or chave not in self.jogadores:
+            raise ErroDeFicha("Esse personagem não está no combate. Marque-o em **Jogadores no combate**.")
+        return self.feridos.setdefault(chave, {"pv": None, "condicoes": {}})
+
+    def condicoes_de(self, chave: str) -> dict:
+        return self.feridos.get(chave, {}).get("condicoes", {}) if self.aberto and chave in self.jogadores else {}
+
+    def mudar_pv(self, chave: str, pv: int) -> None:
+        if not _de_ate(pv, 0, 9999):
+            raise ErroDeFicha("Os PV vão de 0 a 9999.")
+        self.ferido(chave)["pv"] = pv
+        self.gravar()
+
+    def condicao_de_jogador(self, chave: str, qual: str, nivel: int) -> None:
+        if qual not in (*CONDICOES, "exhaustion") or nivel != 0 and not _nivel_certo(qual, nivel):
+            raise ErroDeFicha("Não conheço essa condição, ou o nível não serve. A exaustão vai de 1 a 6.")
+        condicoes = self.ferido(chave)["condicoes"]
+        condicoes.pop(qual, None)
+        if nivel:
+            condicoes[qual] = nivel
+        self.gravar()
+
+    def _estado_de(self, quem: str) -> dict | None:
+        if quem[0] == "j":
+            return copy.deepcopy(self.feridos.get(quem[2:]))
+        m = self.monstro(quem[2:])
+        return copy.deepcopy({k: m[k] for k in ("pv", "condicoes") if k in m})
+
+    def lembrar(self, o_que: str, quem: str) -> None:
+        """Chamar antes de mudar vida ou condição. Quem grava é a mudança."""
+        self.desfazer = [*self.desfazer, [o_que, quem, self._estado_de(quem)]][-10:]
+
+    def voltar_atras(self) -> str:
+        while self.desfazer:
+            o_que, quem, antes = self.desfazer.pop()
+            if quem[0] == "j":
+                self.feridos.pop(quem[2:], None)
+                if antes:
+                    self.feridos[quem[2:]] = antes
+            else:
+                m = next((m for m in self.monstros if m["nome"] == quem[2:]), None)
+                if m is None:  # já saiu do combate: desfaz o anterior
+                    continue
+                for k in ("pv", "condicoes"):
+                    m.pop(k, None)
+                m.update(antes or {})
+            self.gravar()
+            return o_que
+        self.gravar()
+        raise ErroDeFicha("Não há nada para desfazer.")
 
     # --- de quem é a vez: ordem é [{"quem", "nome", "total", "caiu"}], de quem joga antes para quem joga depois
     def passar(self, ordem: list[dict], passo: int) -> None:
@@ -229,4 +290,5 @@ class Combate:
         m.clear()
         m.update(novo)
         self.vez, self.frente = troca.get(self.vez, self.vez), [troca.get(q, q) for q in self.frente]
+        self.desfazer = [[o, troca.get(q, q), a] for o, q, a in self.desfazer]
         self.gravar()

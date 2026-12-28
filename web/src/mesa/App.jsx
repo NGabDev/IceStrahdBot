@@ -35,7 +35,8 @@ export default function App() {
 
   const abrirMonstro = useCallback((nome) => { aberto.current = nome; setMonstro(nome); }, []);
   const por = useCallback((cartao, resumo) => {
-    setResultados((r) => [{ ...cartao, id: ++numero.current }, ...r].slice(0, 40));
+    const id = ++numero.current;
+    setResultados((r) => [{ ...cartao, id }, ...r.filter((c) => !c.erro)].slice(0, 40));
     setAviso(resumo);
   }, []);
   const erro = useCallback((e) => {
@@ -61,7 +62,7 @@ export default function App() {
   }, [abrirMonstro]);
 
   /** Faz um comando do Discord. Devolve null se deu erro, que já fica na tela. */
-  const fazer = useCallback(async (comando, campos = {}, { para = publicoRef.current, quieto = false, depois } = {}) => {
+  const fazer = useCallback(async (comando, campos = {}, { para = publicoRef.current, quieto = false, depois, falhou } = {}) => {
     try {
       const r = await pedir("comando", { corpo: { comando, campos, canal: para } });
       if (!quieto && r.mensagens.length) {
@@ -71,7 +72,10 @@ export default function App() {
       depois?.(); // antes de reler o estado
       if (r.aviso) erro(new Error(r.aviso));
       return r;
-    } catch (e) { erro(e); return null; }
+    } catch (e) {
+      if (falhou && e.codigo !== 401) falhou(e.message.replace(/[*`]/g, "")); else erro(e); // o erro fica ao lado do campo, quando há um
+      return null;
+    }
     finally { await atualizar(); }
   }, [por, erro, atualizar]);
 
@@ -157,10 +161,10 @@ export default function App() {
           <li><b>Montar combate</b>, à esquerda. Desmarque quem não entra e adicione os monstros.</li>
           <li><b>Rolar iniciativa</b>. Em empate, ▲ põe a pessoa na frente.</li>
           <li><b>Começar o combate</b> e, depois, <b>Próximo turno</b>. A ficha de quem joga abre sozinha, pronta para atacar.</li>
-          <li>Acertaram um monstro? Clique nele, escreva o dano e aperte Enter.</li>
+          <li>Alguém se feriu? Clique no nome, escreva o dano e aperte Enter. Errou? <b>Desfazer</b>.</li>
         </ol>
         <h3>Quem vê o quê</h3>
-        <p>Com <b>Só aqui</b>, ninguém mais vê. Com um canal escolhido, a mesa vê lá as rolagens e de quem é a vez. A vida, as resistências e as anotações dos monstros nunca aparecem para a mesa.</p>
+        <p>Com <b>Só aqui</b>, ninguém mais vê. Com um canal escolhido, a mesa vê lá as rolagens e de quem é a vez. A vida e as condições que você marca, as resistências e as anotações nunca aparecem para a mesa.</p>
         <h3>Atalhos do teclado</h3>
         <p><kbd>n</kbd> próximo turno · <kbd>r</kbd> rolar dados · <kbd>/</kbd> consultar regra ou monstro</p>
         <form method="dialog"><button className="principal">Entendi</button></form>

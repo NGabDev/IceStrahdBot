@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
-import { Botao, ComCerteza, Escudo, Vida, useMesa } from "./comum.jsx";
+import { Botao, ComCerteza, Escudo, marcasDe, Vida, useMesa } from "./comum.jsx";
 
 /** Todos do combate, já na ordem de jogar. Quem ainda não rolou fica no fim. */
-export function participantes(c, fichas) {
+export function participantes(estado) {
+  const { combate: c, fichas } = estado;
   const lista = [
     ...c.jogadores.filter((j) => j.dentro).map((j) => {
       const f = fichas.find((x) => x.chave === j.chave);
-      return { quem: `j:${j.chave}`, nome: j.nome, total: j.total, ca: f?.ca, vidas: f ? [f.pv] : [], marcas: f?.condicoes ?? [] };
+      return { quem: `j:${j.chave}`, nome: j.nome, total: j.total, ca: f?.ca, vidas: [j.pv], marcas: marcasDe(f, j, estado) };
     }),
     ...c.monstros.map((m) => ({
       quem: `m:${m.nome}`, nome: m.nome, total: m.total, ca: m.ca, monstro: m, vidas: m.pv_maximo ? m.pv.map((p) => [p, m.pv_maximo]) : [],
@@ -31,7 +32,7 @@ function Participante({ p, anterior, c }) {
         {p.monstro && p.monstro.pv_maximo && !p.nome.toLowerCase().includes(p.monstro.de.toLowerCase()) && <small>{p.monstro.de}</small>}
         {p.vidas.map(([pv, max], n) => <Vida key={n} pv={pv} max={max} numero={p.vidas.length > 1 ? n + 1 : 0} />)}
         {p.marcas.map((m) => <small className="cond" key={m}>{m}</small>)}
-        {p.caiu && <small className="cond">caiu: perde a vez</small>}
+        {p.caiu && <small className="cond">fora de combate: perde a vez</small>}
         {p.monstro && !p.monstro.pv_maximo && <small>sem ficha: clique para pôr PV e CA</small>}
         {p.total === null && c.rolado && <small>falta rolar</small>}
       </button>
@@ -49,7 +50,7 @@ function Montado({ c }) {
   const [lista, setLista] = useState(!c.rolado);
   const [indo, setIndo] = useState("");
   useEffect(() => setLista(!c.rolado), [c.rolado]);
-  const todos = participantes(c, estado.fichas), falta = todos.some((t) => t.total === null);
+  const todos = participantes(estado), falta = todos.some((t) => t.total === null);
   const visiveis = todos.filter((t) => c.rolado || t.monstro); // antes de rolar, os jogadores já estão na lista de marcar
   const Lista = c.rolado ? "ol" : "ul";
   const trocar = async (chave, entra) => {
@@ -74,8 +75,10 @@ function Montado({ c }) {
         <Botao className={falta || !c.rolado ? "principal" : ""} disabled={!todos.length} acao={() => fazer("combate_rolar")}>
           {!c.rolado ? "Rolar iniciativa" : falta ? "Rolar quem falta" : "Mostrar a ordem"}
         </Botao>
-        <ComCerteza pergunta="Encerrar mesmo?" acao={() => fazer("combate_encerrar")}>Encerrar</ComCerteza>
+        <ComCerteza className="firme" pergunta="Encerrar?" acao={() => fazer("combate_encerrar")}>Encerrar</ComCerteza>
+        {c.desfazer && <Botao title={`Desfazer: ${c.desfazer}`} acao={() => fazer("combate_desfazer")}>Desfazer</Botao>}
       </div>
+      {c.desfazer && <p className="dica">Última mudança: {c.desfazer}.</p>}
       {c.rolado && jogadores}
     </>
   );
@@ -84,12 +87,14 @@ function Montado({ c }) {
 export default function Combate() {
   const { estado: { combate }, fazer } = useMesa();
   const [novos, setNovos] = useState("");
+  const [falha, setFalha] = useState("");
   const [indo, setIndo] = useState(false);
   const adicionar = async (e) => {
     e.preventDefault();
     if (!novos.trim() || indo) return;
     setIndo(true);
-    if (await fazer("monstro_adicionar", { quais: novos })) setNovos("");
+    setFalha("");
+    if (await fazer("monstro_adicionar", { quais: novos }, { falhou: setFalha })) setNovos("");
     setIndo(false);
   };
   return (
@@ -111,9 +116,10 @@ export default function Combate() {
       <form autoComplete="off" onSubmit={adicionar}>
         <label htmlFor="monstros">Adicionar monstros</label>
         <div className="junto">
-          <input id="monstros" maxLength={1000} placeholder="3 lobos, Capanga +2" value={novos} onChange={(e) => setNovos(e.target.value)} />
+          <input id="monstros" maxLength={1000} placeholder="3 lobos, Capanga +2" value={novos} aria-describedby="m-falha" onChange={(e) => { setNovos(e.target.value); setFalha(""); }} />
           <button disabled={indo}>Adicionar</button>
         </div>
+        <p id="m-falha" role="alert" className="cond">{falha}</p>
         <p className="dica">Para esconder o que ele é, escreva <b>Vulto = vampiro</b>. A mesa vê só “Vulto”.</p>
       </form>
     </section>

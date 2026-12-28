@@ -4,11 +4,12 @@ import { Botao, Campos, Dado, Grupo, pedir, Texto, useBusca, useMesa } from "./c
 const SEM_DESTINO = new Set(["atualizar", "link", "enviar", "vincular"]);
 const DICAS = { regra: "agarrar, caído, bola de fogo", monstro: "lobo, ou nd 1/4 morto-vivo" };
 
-function Cartao({ c }) {
-  const { fazer, erro, canal } = useMesa();
+function Cartao({ c, primeiro }) {
+  const { estado, fazer, erro, canal } = useMesa();
   if (c.erro) return <article className="erro" role="alert"><Texto>{c.erro}</Texto></article>;
   const { r, comando, campos } = c;
   const nome = r.mensagens[0].titulo.replace(/^\S+ /, "").replace(/ \([^(]*\)$/, "");
+  const golpe = /^\S+ (.+) sofre (\d+)$/.exec(r.mensagens[0].titulo), deste = golpe && estado.combate.desfazer === `${golpe[2]} de dano em ${golpe[1]}`; // só desfaz o próprio golpe
   const mostrar = () => canal ? fazer("regra", { ...campos, publico: true }) : erro(new Error("Escolha primeiro um canal em **Rolagens vão para**, no topo."));
   const tudo = r.mensagens.map((m) => m.texto).join(" "), sorte = /CRÍTICO|20 natural/.test(tudo) ? "critico" : /1 natural/.test(tudo) ? "falha" : "";
   return (
@@ -18,6 +19,7 @@ function Cartao({ c }) {
       ))}
       <div className="onde">
         {r.enviado ? <span className="foi">A mesa viu no Discord</span> : !SEM_DESTINO.has(comando) && <span>Só você viu</span>}
+        {primeiro && deste && <Botao title={`Desfazer: ${estado.combate.desfazer}`} acao={() => fazer("combate_desfazer")}>Desfazer</Botao>}
         {comando === "regra" && !r.enviado && <Botao acao={mostrar}>Mostrar para a mesa</Botao>}
         {comando === "monstro" && !nome.includes(",") && <Botao acao={() => fazer("monstro_adicionar", { quais: nome })}>Pôr no combate</Botao>}
       </div>
@@ -115,7 +117,7 @@ export default function Lado({ resultados, limpar }) {
       </div>
       {antes ? <Historico /> : (
         <div id="resultados" aria-live="polite">
-          {resultados.map((c) => <Cartao key={c.id} c={c} />)}
+          {resultados.map((c, i) => <Cartao key={c.id} c={c} primeiro={i === 0} />)}
           {!resultados.length && <p className="vazio">O que você rolar ou consultar aparece aqui.</p>}
         </div>
       )}

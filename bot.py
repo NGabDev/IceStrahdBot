@@ -7,6 +7,7 @@ import re
 import socket
 import sys
 import webbrowser
+from types import SimpleNamespace
 from collections import Counter
 from urllib.parse import quote
 from datetime import datetime
@@ -19,7 +20,8 @@ from dotenv import load_dotenv
 from icebot import link, painel as painel_web, traducao
 from icebot.analise import NAO_CONFERIDO, analisar, ca
 from icebot.combate import MAX_IGUAIS, Combate
-from icebot.condicoes import CONDICOES, Situacao, situacao
+from icebot import condicoes as regras_de_condicao
+from icebot.condicoes import CONDICOES, Situacao
 from icebot.dados import ErroDeDado, rolar, rolar_d20
 from icebot.fichas import ATRIBUTOS, MAX_BYTES, PERICIAS, Arquivo, ErroDeFicha, Ficha, com_sinal, inteiro, normalizar
 from icebot.historico import TIPOS, Historico
@@ -174,6 +176,13 @@ async def rolar_teste(it, ficha: Ficha, titulo: str, bonus: int, vantagem: int, 
     await responder(it, "rolagem", painel(f"🎲 {ficha.nome}: {titulo}", texto), secreto)
 
 
+def numeros_de_ataque(f: Ficha) -> dict[str, tuple[int, str]]:
+    """Acerto e dano de cada ataque, para mostrar no botão."""
+    todos = {a["name"]: (n[0], f"{n[1]} {traducao.dano(a.get('damageType'))}".strip()) for a in f.armas for n in [f.ataque(a)]}
+    todos |= {m: (f.conjuracao[0], f"{dano} {traducao.dano(tipo)}".strip()) for m, (dano, tipo) in f.magias_de_ataque.items()}
+    return todos | ({"Ataque mágico": (f.conjuracao[0], "")} if f.conjuracao else {})
+
+
 def nomes_de_ataque(ficha: Ficha) -> dict[str, str]:
     nomes = {a["name"]: traducao.item(a["name"]) for a in ficha.armas}
     nomes |= {m: f"{nome_da_magia(m)} (magia)" for m in ficha.magias_de_ataque}
@@ -316,12 +325,20 @@ def rolar_iniciativa(ficha: Ficha, vantagem: int = 0):
     return r, r.detalhe + (" · " + nota.replace("\n-# ", " · ") if nota else "")
 
 
-def painel_da_ordem(ordem: list[tuple[int, bool, str, str]]) -> discord.Embed:
+def situacao(ficha: Ficha, acao: str, atributo: str = "") -> Situacao:
+    """Junta as condições da ficha com as que o Mestre pôs neste combate."""
+    postas = combate.condicoes_de(normalizar(ficha.nome))
+    todas = SimpleNamespace(condicoes=sorted({*ficha.condicoes, *(c for c in postas if c != "exhaustion")}),
+                            exaustao=max(ficha.exaustao, postas.get("exhaustion", 0)))
+    return regras_de_condicao.situacao(todas, acao, atributo)
+
+
+def painel_da_ordem(ordem: list[tuple[int, bool, str, str]], decididos=()) -> discord.Embed:
     """ordem: (total, é jogador, nome, detalhe). A mesa inteira vê: nada de bônus nem de onde veio o monstro."""
     ordem = sorted(ordem, key=lambda o: -o[0])
     linhas = [f"{i}º **{nome}: {total}**" + (f" · {detalhe}" if detalhe else "") for i, (total, _, nome, detalhe) in enumerate(ordem, 1)]
     for total, n in Counter(o[0] for o in ordem).items():
-        if n > 1:
+        if n > 1 and total not in decididos:
             iguais = [o for o in ordem if o[0] == total]
             nomes = ", ".join(o[2] for o in iguais[:-1]) + " e " + iguais[-1][2]
             linhas.append(f"⚖️ Empate em {total}: {nomes}. " + ("Vocês decidem entre si." if all(o[1] for o in iguais) else "Aqui, o Mestre decide."))
@@ -769,7 +786,15 @@ def rolar_combate(vantagem: int = 0) -> discord.Embed:
     combate.rolado = True
     combate.gravar()
     return painel_da_ordem([(o["total"], (joga := o["quem"][0] == "j"), o["nome"], combate.rolados[o["quem"][2:]][1] if joga else "")
-                            for o in ordem_do_combate()])
+                            for o in ordem_do_combate()], {o["total"] for o in ordem_do_combate() if o["quem"] in combate.frente})
+
+
+def empates_abertos() -> list[list[str]]:
+    """Os empates que o Mestre ainda não decidiu."""
+    iguais = {}
+    for o in ordem_do_combate():
+        iguais.setdefault(o["total"], []).append(o)
+    return [[o["nome"] for o in g] for g in iguais.values() if len(g) > 1 and not any(o["quem"] in combate.frente for o in g)]
 
 
 def ordem_do_combate() -> list[dict]:

@@ -143,6 +143,18 @@ $("canal").onchange = e => { guardar("canal", e.target.value); e.target.classLis
 function linhaDoMonstro(m) {
   return [m.nome.toLowerCase().includes(m.de.toLowerCase()) ? "" : m.de, `inic. ${sinal(m.bonus)}`, m.ca !== null && `CA ${m.ca}`, m.pv_maximo && `PV ${m.pv.join(", ")} de ${m.pv_maximo}`, ...m.marcas.map((c, n) => c && (m.marcas.length > 1 ? `${n + 1}º ${c}` : c))].filter(Boolean).join(" · ");
 }
+/** PV e condições de quem joga, só deste combate. */
+function vidaDoJogador(j) {
+  const mudar = (comando, campos, e) => fazer(comando, { personagem: j.nome, ...campos }, { botao: e.currentTarget });
+  const quanto = h("input", { maxLength: 60, placeholder: "8 ou 2d6+3", "aria-label": `Dano ou cura em ${j.nome}` });
+  const tem = estado.condicoes.filter(k => k.chave in j.condicoes);
+  const condicao = h("select", { "aria-label": `Condição de ${j.nome}` }, h("option", { value: "" }, "Condição…"), estado.condicoes.map(k => h("option", { value: k.chave }, k.nome)));
+  return h("details", {}, h("summary", {}, [`PV ${j.pv[0]} de ${j.pv[1]}`, ...tem.map(k => k.nome)].join(" · ")), h("div", { className: "vida" }, quanto,
+    h("button", { type: "button", onclick: e => mudar("jogador_dano", { partes: [{ quanto: quanto.value.trim() || "0", tipo: "" }] }, e) }, "Dano"),
+    h("button", { type: "button", onclick: e => mudar("jogador_editar", { pv: Math.min(j.pv[1], j.pv[0] + Math.max(0, Math.trunc(Number(quanto.value)) || 0)) }, e) }, "Cura"),
+    condicao, h("button", { type: "button", onclick: e => condicao.value && mudar("jogador_condicao", { condicao: condicao.value, nivel: 1 }, e) }, "Pôr"),
+    tem.map(k => h("button", { type: "button", onclick: e => mudar("jogador_condicao", { condicao: k.chave, nivel: 0 }, e) }, `Tirar ${k.nome}`))));
+}
 function desenharCombate() {
   const c = estado.combate, corpo = $("c-corpo");
   if (!c.aberto) {
@@ -152,13 +164,13 @@ function desenharCombate() {
     return;
   }
   const dentro = c.jogadores.filter(j => j.dentro);
-  const todos = [...dentro.map(j => ({ nome: j.nome, total: j.total, chave: j.chave })), ...c.monstros.map(m => ({ nome: m.nome, total: m.total, monstro: m }))];
+  const todos = [...dentro.map(j => ({ nome: j.nome, total: j.total, chave: j.chave, jogador: j })), ...c.monstros.map(m => ({ nome: m.nome, total: m.total, monstro: m }))];
   const lugar = t => c.ordem.indexOf(t.monstro ? "m:" + t.nome : "j:" + t.chave);
   if (c.rolado) todos.sort((a, b) => (lugar(a) + 1 || 999) - (lugar(b) + 1 || 999));
   const falta = todos.some(t => t.total === null);
   const lista = h(c.rolado ? "ol" : "ul", {}, todos.filter(t => c.rolado || t.monstro).map(t => h("li", {}, // antes de rolar, os jogadores já estão na lista de marcar
     t.total !== null && h("b", {}, String(t.total)),
-    h("span", {}, t.monstro ? h("button", { type: "button", className: "abre", onclick: () => abrirMonstro(t.nome) }, t.nome) : t.nome, t.monstro && h("small", {}, linhaDoMonstro(t.monstro)), t.total === null && c.rolado && h("small", {}, "falta rolar"), c.vez === (t.monstro ? "m:" + t.nome : "j:" + t.chave) && h("small", {}, `▶ joga agora, rodada ${c.rodada}`)),
+    h("span", {}, t.monstro ? h("button", { type: "button", className: "abre", onclick: () => abrirMonstro(t.nome) }, t.nome) : t.nome, t.monstro && h("small", {}, linhaDoMonstro(t.monstro)), t.jogador && vidaDoJogador(t.jogador), t.total === null && c.rolado && h("small", {}, "falta rolar"), c.vez === (t.monstro ? "m:" + t.nome : "j:" + t.chave) && h("small", {}, `▶ joga agora, rodada ${c.rodada}`)),
     c.ordem.length > 1 && t.total !== null && todos.filter(o => o.total === t.total).length > 1 && h("button", { type: "button", className: "leve", title: "Joga antes no empate", onclick: e => fazer("combate_empate", { quem: t.monstro ? "m:" + t.nome : "j:" + t.chave }, { botao: e.currentTarget }) }, "▲"),
     t.monstro && h("button", { type: "button", className: "leve", "aria-label": `Tirar ${t.nome}`, onclick: e => fazer("monstro_remover", { qual: t.nome }, { botao: e.currentTarget }) }, "Tirar"))));
   const trocar = (chave, entra) => fazer("combate_jogadores", { quais: c.jogadores.filter(j => j.chave === chave ? entra : j.dentro).map(j => j.chave) });
@@ -169,6 +181,7 @@ function desenharCombate() {
       !c.rolado ? "Rolar iniciativa" : falta ? "Rolar quem falta" : "Mostrar a ordem"),
     c.rolado && h("button", { type: "button", onclick: e => fazer("combate_vez", { passo: -1 }, { botao: e.currentTarget }) }, "Turno anterior"),
     c.rolado && h("button", { type: "button", onclick: e => fazer("combate_vez", { passo: 1 }, { botao: e.currentTarget }) }, "Próximo turno"),
+    c.desfazer && h("button", { type: "button", title: `Desfazer: ${c.desfazer}`, onclick: e => fazer("combate_desfazer", {}, { botao: e.currentTarget }) }, "Desfazer"),
     comCerteza("Encerrar", "Encerrar mesmo?", b => fazer("combate_encerrar", {}, { botao: b }))), quem);
   corpo.dataset.rolado = c.rolado ? "1" : "";
 }

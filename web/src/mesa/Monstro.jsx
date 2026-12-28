@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import Sofrer from "./Sofrer.jsx";
 import { Botao, ComCerteza, Escudo, Gravavel, Grupo, pedir, sinal, Texto, useMesa, VANTAGENS, Vida } from "./comum.jsx";
 
 function Ataques({ f, n, usar, canal }) {
@@ -15,72 +16,7 @@ function Ataques({ f, n, usar, canal }) {
       <div className="botoes armas">
         {f.golpes.flatMap((g, i) => [golpe(g, i, 0, g.nome), ...g.outros.map((o, k) => golpe(g, i, k + 1, `${g.nome} (${o.quando || "outro dano"})`))])}
       </div>
-      {f.pv[n] === 0 && <p className="cond">Este está com 0 PV.</p>}
-    </>
-  );
-}
-
-/** Dano, cura e condições de um só. Num grupo, é o que está escolhido no alto da ficha. */
-function Sofrer({ f, n, usar, gravar }) {
-  const { erro } = useMesa();
-  const [quanto, setQuanto] = useState("");
-  const [tipo, setTipo] = useState("");
-  const [origem, setOrigem] = useState(Object.keys(f.origens)[0]);
-  const [segundo, setSegundo] = useState(null); // { quanto, tipo } quando o golpe tem dois tipos
-  const parado = !f.pv_maximo, condicoes = f.condicoes[n], temDefesa = Object.keys(f.defesas).length > 0;
-  const mudarPv = (v) => gravar({ pv: f.pv.map((p, k) => (k === n ? v : p)) });
-  const ferir = async () => {
-    const partes = [{ quanto, tipo }, segundo].filter((p) => p?.quanto.trim()).map((p) => ({ ...p, quanto: p.quanto.trim() }));
-    if (!partes.length) return erro(new Error("Escreva quanto de dano: um número, como 8, ou dados, como 2d6+3."));
-    if (await usar("monstro_dano", { quem: n, partes, origem })) { setQuanto(""); if (segundo) setSegundo({ ...segundo, quanto: "" }); }
-  };
-  const curar = async () => {
-    const q = Math.trunc(Number(quanto));
-    if (!(q > 0)) return erro(new Error("Para curar, escreva só o número de PV."));
-    if (await mudarPv(Math.min(f.pv_maximo, f.pv[n] + q))) setQuanto("");
-  };
-  const marcar = (condicao, nivel) => usar("monstro_condicao", { quem: n, condicao, nivel });
-  const Tipos = (props) => <select {...props}><option value="">sem tipo</option>{f.tipos.map((t) => <option key={t}>{t}</option>)}</select>;
-  const enter = (e) => { if (e.key === "Enter") ferir(); };
-  return (
-    <>
-      {parado && <p className="dica">Para marcar dano, preencha o <b>PV máximo</b> em “Mudar nome, CA, PV e iniciativa”.</p>}
-      <div className="opcoes">
-        <div><label htmlFor="d-quanto">Dano ou cura</label><input id="d-quanto" maxLength={60} placeholder="8 ou 2d6+3" value={quanto} disabled={parado} onChange={(e) => setQuanto(e.target.value)} onKeyDown={enter} /></div>
-        <div><label htmlFor="d-tipo">Tipo de dano</label>{Tipos({ id: "d-tipo", disabled: parado, value: tipo, onChange: (e) => setTipo(e.target.value) })}</div>
-        {temDefesa && <div><label htmlFor="d-origem">De onde veio</label><select id="d-origem" disabled={parado} value={origem} onChange={(e) => setOrigem(e.target.value)}>{Object.entries(f.origens).map(([k, nome]) => <option key={k} value={k}>{nome}</option>)}</select></div>}
-        <Botao className="principal" disabled={parado} acao={ferir}>Dar dano</Botao>
-        <Botao disabled={parado} acao={curar}>Curar</Botao>
-        <button type="button" className="leve" disabled={parado} title="Um golpe com dois tipos de dano" onClick={() => setSegundo(segundo ? null : { quanto: "", tipo: "" })}>{segundo ? "− Um tipo só" : "+ Outro tipo"}</button>
-      </div>
-      {segundo && (
-        <div className="opcoes">
-          <div><label htmlFor="d-quanto2">Mais dano</label><input id="d-quanto2" maxLength={60} placeholder="1d6" value={segundo.quanto} onChange={(e) => setSegundo({ ...segundo, quanto: e.target.value })} onKeyDown={enter} /></div>
-          <div><label htmlFor="d-tipo2">Tipo do segundo</label>{Tipos({ id: "d-tipo2", value: segundo.tipo, onChange: (e) => setSegundo({ ...segundo, tipo: e.target.value }) })}</div>
-        </div>
-      )}
-      <div className="md defesas">{Object.entries(f.defesas).map(([t, v]) => <p key={t}><b>{t}: </b>{v}</p>)}</div>
-      <div className="opcoes">
-        <div><label htmlFor="d-pv">PV agora</label><Gravavel numero min={0} id="d-pv" key={n} valor={f.pv[n]} gravar={mudarPv} disabled={parado} /></div>
-        <div><label htmlFor="d-cond">Pôr condição</label>
-          <select id="d-cond" value="" onChange={(e) => e.target.value && marcar(e.target.value, 1)}>
-            <option value="">Escolher…</option>
-            {f.lista_condicoes.filter((c) => !(c.chave in condicoes)).map((c) => <option key={c.chave} value={c.chave}>{c.nome}{c.imune && " (imune)"}</option>)}
-          </select></div>
-      </div>
-      <div className="marcas">
-        {Object.entries(condicoes).map(([k, nivel]) => {
-          const c = f.lista_condicoes.find((x) => x.chave === k), cansaco = k === "exhaustion";
-          return (
-            <p key={k}>
-              <b>{c.nome}{cansaco && ` ${nivel}`}</b> {c.efeito}{" "}
-              {cansaco && nivel < 6 && <Botao acao={() => marcar(k, nivel + 1)}>Subir nível</Botao>}
-              {cansaco && nivel > 1 && <Botao acao={() => marcar(k, nivel - 1)}>Baixar nível</Botao>}
-              <Botao acao={() => marcar(k, 0)}>Tirar</Botao>
-            </p>
-          );
-        })}
-      </div>
+      {f.pv[n] === 0 && <p className="cond">Este está fora de combate, com 0 PV.</p>}
     </>
   );
 }
@@ -114,9 +50,11 @@ export default function Monstro({ nome, voltar }) {
   const [f, setF] = useState(null);
   const [salvo, setSalvo] = useState(false);
   const [n, setN] = useState(0);
+  const escolheu = useRef(false);
   const reler = useCallback(async () => {
     try { const r = await pedir("monstro", { filtros: { nome } });
       const dita = Object.fromEntries(r.lista_condicoes.map((c) => [c.chave, c.nome]));
+      if (!escolheu.current) { escolheu.current = true; setN(Math.max(0, r.pv.findIndex((p) => p !== 0))); } // abre no primeiro de pé
       setF({ ...r, marcas: r.condicoes.map((c) => Object.keys(c).map((k) => dita[k]).join(", ")) });
      } catch (e) { erro(e); }
   }, [nome, erro]);
@@ -127,8 +65,8 @@ export default function Monstro({ nome, voltar }) {
     return () => clearTimeout(relogio);
   }, [salvo]);
   // rolagens e contas aparecem nos resultados, à direita
-  const usar = async (comando, campos, para = "") => {
-    const r = await fazer(comando, { qual: nome, ...campos }, { para });
+  const usar = async (comando, campos, para = "", falhou) => {
+    const r = await fazer(comando, { qual: nome, ...campos }, { para, falhou });
     if (r) await reler();
     return r;
   };
@@ -140,6 +78,8 @@ export default function Monstro({ nome, voltar }) {
   const campo = (chave, titulo, props) => (
     <div><label htmlFor={`m-${chave}`}>{titulo}</label><Gravavel id={`m-${chave}`} valor={f[chave]} gravar={(v) => gravar({ [chave]: v })} {...props} /></div>
   );
+  const [semFicha, setSemFicha] = useState(false); // capanga sem ficha: já abre onde se põe PV e CA
+  useEffect(() => { if (f && !f.pv_maximo) setSemFicha(true); }, [f]);
   return (
     <>
       <div className="topo">
@@ -158,8 +98,12 @@ export default function Monstro({ nome, voltar }) {
           <h3>Ataques</h3>
           <Ataques f={f} n={n} usar={usar} canal={canal} />
           <h3>Dano e condições</h3>
-          <Sofrer f={f} n={n} usar={usar} gravar={gravar} />
-          <details>
+          {!f.pv_maximo && <p className="dica">Para marcar dano, preencha o <b>PV máximo</b> logo abaixo.</p>}
+          <Sofrer key={n} pv={f.pv[n]} max={f.pv_maximo} tipos={f.tipos} lista={f.lista_condicoes} condicoes={f.condicoes[n]} origens={f.origens} defesas={f.defesas}
+            ferir={(partes, origem, falhou) => usar("monstro_dano", { quem: n, partes, origem }, "", falhou)}
+            mudarPv={(v) => gravar({ pv: f.pv.map((p, k) => (k === n ? v : p)) })}
+            marcar={(condicao, nivel) => usar("monstro_condicao", { quem: n, condicao, nivel })} />
+          <details open={semFicha || undefined}>
             <summary>Mudar nome, CA, PV e iniciativa</summary>
             <div className="opcoes">
               {campo("nome", "Nome que a mesa vê", { maxLength: 60, className: "largo" })}
