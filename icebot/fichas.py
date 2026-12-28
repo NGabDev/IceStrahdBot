@@ -117,6 +117,14 @@ class Ficha:
         return any(isinstance(t, dict) and t.get("name") == nome
                    for g in (grupos or tracos.keys()) for t in tracos.get(g) or [])
 
+    @property
+    def ataques(self) -> int:
+        """Quantos ataques a ação Atacar dá. Só o Guerreiro passa de dois."""
+        if not self.tem_traco("Extra Attack", "class"):
+            return 1
+        guerreiro = max((inteiro(k.get("level")) for k in self.classes if k.get("name") == "Fighter"), default=0)
+        return 2 + (guerreiro >= 11) + (guerreiro >= 20)
+
     def tem_estilo(self, nome: str) -> bool:
         """Estilo de Luta (Fighting Style) escolhido na ficha."""
         return any(isinstance(t, dict) and (t.get("name") == nome or

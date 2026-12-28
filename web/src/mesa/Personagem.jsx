@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import Pesa from "./Pesa.jsx";
-import { Abas, Botao, Campos, ComCerteza, Grupo, pedir, sinal, Texto, useBusca, useMesa, VANTAGENS } from "./comum.jsx";
+import { Abas, AtaqueDoTurno, Botao, Campos, ComCerteza, Grupo, pedir, sinal, Texto, useBusca, useMesa, VANTAGENS } from "./comum.jsx";
 
 const ABAS = ["Ataques", "Testes", "Ficha", "Itens", "Conferência", "Ajustes"];
 
@@ -8,24 +8,31 @@ function Rolar({ ficha, aba }) {
   const { estado, fazer } = useMesa();
   const [vantagem, setVantagem] = useState(0);
   const [extra, setExtra] = useState("");
-  const [vezes, setVezes] = useState("1");
+  const [qual, setQual] = useState(0);
+  const [mais, setMais] = useState(0); // ataques além dos da ficha, só neste turno
   const [dano, setDano] = useState("");
   const [duas, setDuas] = useState(false);
   const [outra, setOutra] = useState(false);
   const [atributo, setAtributo] = useState("dexterity");
+  const total = ficha.ataques + mais, { rodada, vez } = estado.combate;
+  useEffect(() => { setQual(0); setMais(0); }, [ficha.chave, rodada, vez]);
   // vantagem e extra valem para uma rolagem só: esquecer ligado estraga a próxima
   const rolar = async (comando, campos) => {
-    if (await fazer(comando, { vantagem, ...campos })) { setVantagem(0); setExtra(""); }
+    const saiu = await fazer(comando, { vantagem, ...campos });
+    if (saiu) { setVantagem(0); setExtra(""); }
+    return saiu;
   };
   const doPersonagem = (comando, campos) => rolar(comando, { personagem: ficha.nome, extra, ...campos });
-  const atacar = (arma) => rolar("ataque", {
-    personagem: ficha.nome, arma, vezes: Math.min(5, Math.max(1, Math.trunc(Number(vezes)) || 1)), dano_extra: dano, acerto_extra: extra, duas_maos: duas, outra_mao: outra,
-  });
+  const atacar = async (arma) => {
+    const saiu = await rolar("ataque", { personagem: ficha.nome, arma, dano_extra: dano, acerto_extra: extra, duas_maos: duas, outra_mao: outra });
+    if (saiu) { setOutra(false); setQual((q) => Math.min(q + 1, total)); }
+  };
   const sigla = (a) => estado.atributos[a].slice(0, 3).toUpperCase();
   const pericias = Object.entries(estado.testes).filter(([k]) => k.startsWith("p:"));
   return (
     <>
       <div className="opcoes">
+        {aba === "Ataques" && <AtaqueDoTurno total={total} qual={qual} mudar={setQual} mais={() => setMais(mais + 1)} />}
         <div><label>Próxima rolagem</label><Grupo rotulo="Vantagem" opcoes={VANTAGENS} valor={vantagem} mudar={setVantagem} /></div>
         <div><label htmlFor="extra">Somar no d20</label><input id="extra" maxLength={200} placeholder="1d4 ou 2" value={extra} onChange={(e) => setExtra(e.target.value)} /></div>
       </div>
@@ -35,7 +42,6 @@ function Rolar({ ficha, aba }) {
       <details>
         <summary>Opções do ataque</summary>
         <div className="opcoes">
-          <div><label htmlFor="vezes">Quantos ataques</label><input id="vezes" type="number" min={1} max={5} value={vezes} onChange={(e) => setVezes(e.target.value)} /></div>
           <div><label htmlFor="dano-extra">Somar no dano</label><input id="dano-extra" maxLength={200} placeholder="1d6" value={dano} onChange={(e) => setDano(e.target.value)} /></div>
           <label className="marca"><input type="checkbox" checked={duas} onChange={(e) => setDuas(e.target.checked)} />Duas mãos</label>
           <label className="marca"><input type="checkbox" checked={outra} onChange={(e) => setOutra(e.target.checked)} />Segunda arma leve</label>

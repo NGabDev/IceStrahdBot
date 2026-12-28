@@ -212,6 +212,7 @@ def test_estado_e_ficha_trazem_o_que_a_tela_mostra(cli):
     assert ana["nome"] == "Ana" and ana["pv"] == [38, 38] and ana["jogador"] == "Pessoa Um" and ana["link"] is False
     assert [c["nome"] for c in e["canais"]] == ["mesa"]  # só onde o bot consegue escrever
     f = ok(cli("/api/ficha?nome=ana&filtro=carta"))
+    assert f["ataques"] == 1
     assert {a["valor"] for a in f["armas"]} >= {"Rapier", "Quarterstaff"}
     assert "Carta" in f["inventario"]["texto"] and "Conferência" in f["analise"]["titulo"] and f["ficha"]["campos"]
     assert f["bonus"]["p:stealth"] == 10 and f["bonus"]["s:dexterity"] == 7 and f["bonus"]["a:strength"] == 0

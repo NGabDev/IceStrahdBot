@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import Pesa from "./Pesa.jsx";
-import { Abas, Botao, ComCerteza, Gravavel, Grupo, sinal, Texto, useMesa, useMonstro, VANTAGENS } from "./comum.jsx";
+import { Abas, AtaqueDoTurno, Botao, ComCerteza, Gravavel, Grupo, sinal, Texto, useMesa, useMonstro, VANTAGENS } from "./comum.jsx";
 
 function Ataques({ f, usar }) {
   const { canal, estado } = useMesa();
@@ -18,7 +18,7 @@ function Ataques({ f, usar }) {
       {f.multiplos && <p className="multiplos"><b>Ataques Múltiplos:</b> {f.multiplos.replace(/\*/g, "")}</p>}
       <div className="opcoes">
         {f.pv.length > 1 && <div><label>Quem ataca</label><Grupo rotulo="Quem ataca" opcoes={f.pv.map((p, k) => [k, `${k + 1}º`, p === 0])} valor={n} mudar={(k) => { setN(k); setQual(0); }} /></div>}
-        {f.ataques > 1 && <div><label>Ataque do turno</label><Grupo rotulo="Ataque do turno" opcoes={Array.from({ length: f.ataques }, (_, k) => [k, `${k + 1}º${k < qual ? " feito" : ""}`])} valor={qual} mudar={setQual} /></div>}
+        {f.ataques > 1 && <AtaqueDoTurno total={f.ataques} qual={qual} mudar={setQual} />}
         <div><label>Próxima rolagem</label><Grupo rotulo="Vantagem na próxima rolagem" opcoes={VANTAGENS} valor={modo} mudar={setModo} /></div>
       </div>
       <Pesa ataca={estado.combate.monstros.find((m) => m.nome === f.nome)?.pesa[n]?.ataca} />

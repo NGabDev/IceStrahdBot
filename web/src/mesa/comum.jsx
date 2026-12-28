@@ -108,6 +108,16 @@ export const Grupo = ({ rotulo, opcoes, valor, mudar }) => (
     {opcoes.map(([v, nome, bloqueado]) => <button key={v} type="button" disabled={!!bloqueado} aria-pressed={v === valor} onClick={() => mudar(v)}>{nome}</button>)}
   </div>
 );
+/** Qual dos ataques do turno vem agora. Com qual === total, já fez todos. */
+export const AtaqueDoTurno = ({ total, qual, mudar, mais }) => (
+  <div>
+    <label>Ataque do turno</label>
+    <div className="grupo">
+      <Grupo rotulo="Ataque do turno" opcoes={Array.from({ length: total }, (_, k) => [k, `${k + 1}º${k < qual ? " feito" : ""}`])} valor={qual} mudar={mudar} />
+      {mais && total < 9 && <button type="button" aria-label="Mais um ataque neste turno" title="Mais um ataque neste turno: segunda arma leve, magia, surto" onClick={mais}>+1</button>}
+    </div>
+  </div>
+);
 export const VANTAGENS = [[0, "Normal"], [1, "Vantagem"], [-1, "Desvantagem"]];
 
 /** Campo gravado ao sair dele. Enquanto se digita, o que chega do servidor não troca o texto. */

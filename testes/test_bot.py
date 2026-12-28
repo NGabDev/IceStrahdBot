@@ -660,3 +660,12 @@ def test_arquivo_em_disco_que_nao_grava(tmp_path, monkeypatch):
     """No Vercel, a pasta do projeto é só leitura e as fichas não estão lá."""
     monkeypatch.setattr("pathlib.Path.mkdir", lambda *a, **k: (_ for _ in ()).throw(OSError("só leitura")))
     assert bot.Arquivo(tmp_path / "nada", tmp_path / "v.json").fichas == {}
+
+
+@pytest.mark.parametrize("classe, nivel, traco, quantos", [("Rogue", 5, False, 1), ("Barbarian", 5, True, 2), ("Fighter", 5, True, 2), ("Fighter", 10, True, 2),
+                                                           ("Fighter", 11, True, 3), ("Fighter", 20, True, 4), ("Paladin", 20, True, 2)])
+def test_quantos_ataques_o_jogador_tem(classe, nivel, traco, quantos):
+    f = Ficha(dados_ficha())
+    f.c["details"]["classes"] = [{"name": classe, "level": nivel}]
+    f.c["traits"]["class"] = [{"name": "Extra Attack"}] * traco
+    assert f.ataques == quantos

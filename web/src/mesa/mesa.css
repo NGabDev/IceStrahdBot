@@ -41,7 +41,7 @@ label{font-weight:700;display:block}
 .opcoes{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;margin-bottom:12px}
 .opcoes input:not([type=checkbox],[type=number]){width:150px}.opcoes input.largo{width:260px}.opcoes select{width:auto}
 .marca{display:flex;gap:8px;align-items:center;font-weight:400;min-height:38px}
-.grupo{display:flex}.grupo button+button{border-left:0}
+.grupo{display:flex}.grupo button+button{border-left:0}.grupo>.grupo+button{border-left:0}
 .dica{font-size:16px;max-width:62ch;margin:8px 0}
 .falhou:not(:empty),.ruim{font-weight:700}
 .falhou:not(:empty){background:var(--tinta);color:var(--papel);padding:7px 12px;margin:8px 0;clip-path:var(--goiva)}

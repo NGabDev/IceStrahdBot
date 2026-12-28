@@ -501,7 +501,7 @@ def criar_app(b, cliente) -> web.Application:
             "atributos": {k: {"valor": inteiro(f.c["attributes"][k]["score"], 10), "mod": f.mod(k)} for k in ATRIBUTOS},
             "bonus": {f"s:{k}": f.salvaguarda(k) for k in ATRIBUTOS} | {"iniciativa": f.iniciativa}
             | {t: (f.pericia if t[0] == "p" else f.teste_atributo)(t[2:]) for t in b.TESTES},
-            "armas": [{"valor": n, "nome": pt, "acerto": numeros[n][0], "dano": numeros[n][1]} for n, pt in b.nomes_de_ataque(f).items()],
+            "ataques": f.ataques, "armas": [{"valor": n, "nome": pt, "acerto": numeros[n][0], "dano": numeros[n][1]} for n, pt in b.nomes_de_ataque(f).items()],
             "ferramentas": [{"valor": t, "nome": item(t)} for t in f.ferramentas]})
 
     async def monstro(pedido):
