@@ -44,10 +44,20 @@ async def sem_discord(*_, **__):
     raise OSError
 
 
+
+
+def com_magias(d, tem):
+    if tem:
+        d["character"]["magic"] = {"spellcastingAbility": "wisdom", "spellSlots": {"level1": {"max": 4, "remaining": 3}}, "spells": [
+            {"name": n, "level": nivel, "prepared": n != "Detect Magic", "ritual": n == "Detect Magic", "concentration": n == "Bless"} for n, nivel in (
+                ("Fire Bolt", 0), ("Sacred Flame", 0), ("Burning Hands", 1), ("Cure Wounds", 1), ("Bless", 1), ("Magic Missile", 1), ("Detect Magic", 1))]}
+    return d
+
+
 NOMES = ("Aventureira Um", "Aventureiro Dois", "Barda de Nome Comprido", "Zé")
 banco = BancoFalso()
 banco.importar({"config.json": '{"guild_id": "777"}', "dados/vinculos.json": json.dumps({str(i + 2): normalizar(n) for i, n in enumerate(NOMES)})}
-               | {f"fichas/{i}.json": json.dumps(dados_ficha(n) | {"exportedAt": "2026-12-20T10:00:00Z"}) for i, n in enumerate(NOMES)}, [])
+               | {f"fichas/{i}.json": json.dumps(com_magias(dados_ficha(n), i == 2) | {"exportedAt": "2026-12-20T10:00:00Z"}) for i, n in enumerate(NOMES)}, [])
 nuvem._mesa = nuvem.Mesa(banco, Path(tempfile.mkdtemp(prefix="mesa")), 777)
 nuvem._mesa.cliente.http.request = sem_discord
 print(f"http://localhost:{PORTA}/mesa.html#chave={nuvem.assinar('entrada', 3600)}", flush=True)

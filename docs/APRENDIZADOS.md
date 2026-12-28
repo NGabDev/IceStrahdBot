@@ -104,3 +104,5 @@ O Mestre achou a primeira versão com "cara de IA". Trocar cor e letra não reso
 Desenhos: game-icons.net (CC BY 3.0, com crédito na Ajuda). Letra: Londrina Solid (licença OFL).
 
 Referências (só ideias, nenhum código copiado): dnd-battle-tracker, dnd-character-sheet e dm-dashboard-oss, no GitHub; reclamações do rastreador no fórum do D&D Beyond; heurísticas do Nielsen Norman Group.
+
+- **Magias saem do texto da base** (`icebot/magias.py`): os dados e o teste são lidos da página da regra. "Vantagem em testes de resistência de Força" não é um teste pedido, e espaço de nível maior varia demais para somar sozinho.

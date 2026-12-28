@@ -15,7 +15,7 @@ from urllib.parse import urlsplit
 
 from aiohttp import web
 
-from . import luta
+from . import magias, luta
 from .analise import ca
 from .combate import CONFERE, _morte_certa
 from .condicoes import CONDICOES, contra, situacao
@@ -246,6 +246,47 @@ async def monstro_condicao(b, it, _, qual, condicao, nivel, quem=0):
         await it.followup.send(embed=b.painel(titulo, luta.EFEITOS[condicao]), ephemeral=True)
 
 
+def magias_de(b, f: Ficha) -> dict:
+    """As magias da ficha, com o texto da base de regras e o que cada uma rola."""
+    paginas = {e["nome"].rsplit("(", 1)[-1].rstrip(")"): e for e in b.regras.entradas if e["tipo"] == "Magia"}
+    magia, lista, de_ataque = f.c.get("magic") or {}, [], f.magias_de_ataque
+    mod = f.mod(magia["spellcastingAbility"]) if f.conjuracao else None
+    for m in magia.get("spells") or []:
+        if not isinstance(m, dict) or not m.get("name"):
+            continue
+        nome, nivel = str(m["name"]), inteiro(m.get("level"))
+        texto_ = paginas[nome]["texto"] if nome in paginas else ""
+        lida = magias.ler(texto_, f.nivel, mod)
+        pede_ataque = f.conjuracao and re.search(r"ataque (?:de magia|mágico)", texto_, re.I)
+        ataque = nome if nome in de_ataque else "Ataque mágico" if pede_ataque else ""
+        if ataque == nome:
+            lida["rolagens"] = []  # o botão de atacar já rola o dano
+        lista.append(lida | {"valor": nome, "nome": b.nome_da_magia(nome), "nivel": nivel, "texto": texto_, "ataque": ataque,
+                             "preparada": not nivel or bool(m.get("prepared") or m.get("alwaysPrepared")), "ritual": m.get("ritual") is True,
+                             "concentracao": m.get("concentration") is True})
+    lista.sort(key=lambda m: (m["nivel"], normalizar(m["nome"])))
+    ataque, cd = f.conjuracao or (None, None)
+    return {"ataque": ataque, "cd": cd, "espacos": [[n, *v] for n, v in f.espacos.items()], "lista": lista}
+
+
+async def conjurar(b, it, _, personagem, magia, rolagem=0, secreto=False):
+    f = b.achar(personagem)
+    todas = magias_de(b, f)
+    m = next((m for m in todas["lista"] if m["valor"] == magia), None)
+    if not m or rolagem and rolagem >= len(m["rolagens"]):
+        raise ErroDeFicha("Essa magia não está mais na ficha. Abra o personagem de novo.")
+    linhas = []
+    if m["salva"]:
+        linhas.append(f"**Teste de resistência: {m['salva']}" + (f", CD {todas['cd']}" if todas["cd"] else "") + "**" + (" · passou: metade" if m["metade"] else ""))
+    if m["rolagens"]:
+        r = m["rolagens"][rolagem]
+        d = rolar(r["dados"])
+        total = max(0, d.total)
+        linhas += [{"dano": f"**Dano: {total}** de {r['tipo']}", "cura": f"**Cura: {total} PV**", "temporarios": f"**PV temporários: {total}**"}.get(r["para"], f"# {total}"),
+                   f"-# {d.detalhe}"]
+    await b.responder(it, "rolagem", b.painel(f"✨ {f.nome}: {m['nome']}", "\n".join(linhas)), secreto)
+
+
 def tipo_de(texto: str) -> str:
     """"*Médio · fera · tendência...*" vira "fera"."""
     partes = texto.strip().split("\n")[0].strip("*").split(" · ")
@@ -256,13 +297,19 @@ def tem_defesa(texto: str) -> bool:
     return any(luta.campo(texto, t) for t in ("Vulnerável a", "Resistente a", "Imune a"))
 
 
-def golpes_de(texto: str) -> list[dict]:
+def golpes_de(texto: str, magia: bool = False) -> list[dict]:
     """O que saiu em cada ataque, lido do resultado que a mesa vê: assim a tela nunca diz um número diferente."""
     golpes = []
     for linha in texto.split("\n"):
         if m := re.match(r"\*\*Ataque: (-?\d+)\*\*(.*)", linha):
             golpes.append({"total": int(m[1]), "critico": "CRÍTICO" in m[2], "falha": "1 natural" in m[2], "danos": [], "efeito": ""})
-        elif golpes and (m := re.match(r"\*\*Dano: (.+?)\*\*(?: de ([^,\n]+))?", linha)):
+        elif m := re.match(r"\*\*Teste de resistência: (\w+)(?:, CD (\d+))?\*\*(.*)", linha):
+            golpes.append({"total": None, "critico": False, "falha": False, "danos": [], "efeito": "", "salva": m[1], "cd": int(m[2]) if m[2] else None, "metade": "metade" in m[3]})
+        elif m := re.match(r"\*\*Cura: (\d+) PV\*\*", linha):
+            golpes.append({"total": None, "critico": False, "falha": False, "danos": [], "efeito": "", "cura": int(m[1])})
+        elif (golpes or magia) and (m := re.match(r"\*\*Dano: (.+?)\*\*(?: de ([^,\n]+))?", linha)):
+            if not golpes:  # magia sem ataque nem teste, como Mísseis Mágicos
+                golpes.append({"total": None, "critico": False, "falha": False, "danos": [], "efeito": "", "direto": True})
             golpes[-1]["danos"] = ([[int(n), t] for n, t in re.findall(r"(\d+) de ([^+=]+?)(?= \+| =|$)", m[1])] or [[int(m[1]), (m[2] or "").strip()]])
         elif golpes and linha.startswith("**Se acertar:** "):
             golpes[-1]["efeito"] = linha[16:]
@@ -358,6 +405,7 @@ COMANDOS = {  # nome: (o que faz, {campo: (confere, obrigatório)})
     "ataque": (do_personagem("cmd_ataque"), {
         "personagem": NOME, "arma": NOME, "vantagem": VANTAGEM, "duas_maos": LIGA, "outra_mao": LIGA, "secreto": LIGA,
         "dano_extra": texto(), "acerto_extra": texto(), "vezes": (lambda v: type(v) is int and 1 <= v <= 5, False)}),
+    "magia": (conjurar, {"personagem": NOME, "magia": NOME, "rolagem": (ate(9), False), "secreto": LIGA}),
     "iniciativa": (direto("cmd_iniciativa"), {"quem": NOME, "vantagem": VANTAGEM}),
     "combate_montar": (combate_montar, {}),
     "combate_jogadores": (combate_jogadores, {"quais": (lambda v: isinstance(v, list) and len(v) <= 100 and all(isinstance(q, str) for q in v), True)}),
@@ -501,7 +549,7 @@ def criar_app(b, cliente) -> web.Application:
             "atributos": {k: {"valor": inteiro(f.c["attributes"][k]["score"], 10), "mod": f.mod(k)} for k in ATRIBUTOS},
             "bonus": {f"s:{k}": f.salvaguarda(k) for k in ATRIBUTOS} | {"iniciativa": f.iniciativa}
             | {t: (f.pericia if t[0] == "p" else f.teste_atributo)(t[2:]) for t in b.TESTES},
-            "ataques": f.ataques, "armas": [{"valor": n, "nome": pt, "acerto": numeros[n][0], "dano": numeros[n][1]} for n, pt in b.nomes_de_ataque(f).items()],
+            "magias": magias_de(b, f), "ataques": f.ataques, "armas": [{"valor": n, "nome": pt, "acerto": numeros[n][0], "dano": numeros[n][1]} for n, pt in b.nomes_de_ataque(f).items()],
             "ferramentas": [{"valor": t, "nome": item(t)} for t in f.ferramentas]})
 
     async def monstro(pedido):
@@ -556,7 +604,7 @@ def criar_app(b, cliente) -> web.Application:
         for m in it.mensagens:
             m["texto"] = await nomes.trocar(m["texto"])
         return web.json_response({"mensagens": it.mensagens, "enviado": it.enviado, "aviso": it.aviso,
-                                  "golpes": golpes_de("\n".join(m["texto"] for m in it.mensagens)) if corpo["comando"] in ("ataque", "monstro_atacar") else []})
+                                  "golpes": golpes_de("\n".join(m["texto"] for m in it.mensagens), corpo["comando"] == "magia") if corpo["comando"] in ("ataque", "monstro_atacar", "magia") else []})
 
     app = web.Application(middlewares=[porteiro], client_max_size=2 * MAX_BYTES + 100_000)
     app.on_response_prepare.append(_cabecalhos)

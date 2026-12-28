@@ -360,6 +360,7 @@ function abaRolar() {
   const saida = [h("div", { className: "opcoes" }, h("div", {}, h("label", {}, "Próxima rolagem"), modos), h("div", {}, h("label", { htmlFor: "extra" }, "Somar no d20"), extra)),
     h("h3", {}, "Ataques"), ficha.armas.length ? h("div", { className: "botoes" }, ficha.armas.map(ataque)) : h("p", { className: "dica" }, "Nenhuma arma na ficha."),
     h("details", {}, h("summary", {}, "Opções do ataque"), h("div", { className: "opcoes" }, cVezes, cDano, cDuas, cOutra)),
+    ...(ficha.magias.lista.length ? [h("h3", {}, "Magias"), h("div", { className: "botoes" }, ficha.magias.lista.flatMap(m => (m.rolagens.length ? m.rolagens : [null]).map((r, i) => h("button", { type: "button", onclick: e => { const b = e.currentTarget; fazer("magia", { personagem: ficha.nome, magia: m.valor, rolagem: i }, { botao: b }); } }, r ? `${m.nome} (${r.dados})` : m.nome))))] : []),
     h("h3", {}, "Salvaguardas"), h("div", { className: "grade" }, Object.entries(estado.atributos).map(([k, n]) => botao(n, ficha.bonus[`s:${k}`], "salvaguarda", { atributo: k }))),
     h("h3", {}, "Perícias"), h("div", { className: "grade" }, partes("p:").map(([k, n]) => botao(n, ficha.bonus[k], "teste", { qual: k }))),
     h("h3", {}, "Atributos e outros"), h("div", { className: "grade" }, partes("a:").map(([k, n]) => botao(n.replace(" (atributo)", ""), ficha.bonus[k], "teste", { qual: k })),

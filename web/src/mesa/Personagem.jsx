@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
+import Magias from "./Magias.jsx";
 import Pesa from "./Pesa.jsx";
 import { Abas, AtaqueDoTurno, Botao, Campos, ComCerteza, Grupo, pedir, sinal, Texto, useBusca, useMesa, VANTAGENS } from "./comum.jsx";
 
-const ABAS = ["Ataques", "Testes", "Ficha", "Itens", "Conferência", "Ajustes"];
+const ABAS = ["Ataques", "Magias", "Testes", "Ficha", "Itens", "Conferência", "Ajustes"];
 
 function Rolar({ ficha, aba }) {
   const { estado, fazer } = useMesa();
@@ -165,6 +166,7 @@ export default function Personagem({ f, aba, setAba }) {
       {ficha?.chave !== f.chave ? <p className="dica" role="status">Abrindo a ficha…</p> : (
         <>
           {(atual === "Ataques" || atual === "Testes") && <Rolar ficha={ficha} aba={atual} />}
+          {atual === "Magias" && <Magias ficha={ficha} />}
           {atual === "Ficha" && <><div className="md campos"><Campos de={ficha.ficha} /></div><p className="dica">{ficha.ficha.rodape}</p></>}
           {atual === "Conferência" && <div className="md"><Texto>{ficha.analise.texto}</Texto></div>}
           {atual === "Itens" && <Itens ficha={ficha} />}
