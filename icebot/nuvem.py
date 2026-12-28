@@ -12,10 +12,13 @@ import tempfile
 import threading
 import time
 from datetime import datetime, timedelta, timezone
+from http.cookies import CookieError, SimpleCookie
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import aiohttp
 import discord
+from aiohttp import web
 from discord.app_commands import AppCommandError, Namespace
 from discord.webhook.async_ import AsyncWebhookAdapter, async_context
 from nacl.exceptions import BadSignatureError
@@ -26,7 +29,7 @@ from icebot.combate import Combate
 from icebot.fichas import Arquivo, ErroDeFicha
 from icebot.historico import Historico
 from icebot.link import Links
-from icebot.painel import quadro
+from icebot.painel import criar_app, quadro
 
 SO_QUEM_PEDIU = 64
 BRASILIA = timezone(timedelta(hours=-3))  # o servidor fica nos EUA
@@ -109,10 +112,12 @@ class Mesa:
         self.banco, self.pasta, self.versoes = banco, Path(pasta), {}
         (self.pasta / "dados").mkdir(parents=True, exist_ok=True)
         self._no_disco = Arquivo._gravar
+        self._corredor, self._porta, self._servidor_ate = None, 0, 0.0
         self.cliente = discord.Client(intents=discord.Intents(guilds=True), allowed_mentions=discord.AllowedMentions.none())
         self.cliente.guild_id_da_mesa = guild_id
         self.arvore = bot.Arvore(self.cliente)
         bot.registrar(self.arvore)
+        bot.endereco_do_painel = link_da_mesa
         # um laço só, como no bot do PC: dois pedidos na mesma cópia não se atropelam
         self.laco = asyncio.new_event_loop()
         threading.Thread(target=self.laco.run_forever, daemon=True).start()
@@ -124,7 +129,12 @@ class Mesa:
     async def _ligar(self) -> None:
         await self.cliente._async_setup_hook()
         # conexão nova a cada envio: uma guardada pode ter morrido enquanto o Vercel dormia
-        self.cliente.http._HTTPClient__session = aiohttp.ClientSession(connector=aiohttp.TCPConnector(force_close=True))
+        http = self.cliente.http
+        http._HTTPClient__session = aiohttp.ClientSession(connector=aiohttp.TCPConnector(force_close=True))
+        http._global_over = asyncio.Event()
+        http._global_over.set()
+        http.token = os.environ.get("DISCORD_TOKEN", "").strip()
+        self.cliente.procurar_pessoas = self._procurar_pessoas
         self._usar_esta()
 
     def _usar_esta(self) -> None:
@@ -134,7 +144,7 @@ class Mesa:
         bot.links, bot.combate = Links(self.pasta / "dados/links.json"), Combate(self.pasta / "dados/combate.json")
 
     def fechar(self) -> None:
-        self._rodar(self.cliente.http._HTTPClient__session.close())
+        self._rodar(self._desligar())
         self.laco.call_soon_threadsafe(self.laco.stop)
 
     def aquecer(self) -> None:
@@ -142,6 +152,11 @@ class Mesa:
             self.banco.conectar()
         except Exception as erro:  # quem precisar do banco tenta de novo e avisa
             print("banco não abriu ao acordar:", type(erro).__name__, flush=True)
+
+    async def _desligar(self) -> None:
+        if self._corredor:
+            await self._corredor.cleanup()
+        await self.cliente.http._HTTPClient__session.close()
 
     def gravar(self, destino: Path, dados) -> None:
         """Entra no lugar da gravação em disco do bot: primeiro o banco, depois a cópia local."""
@@ -218,6 +233,51 @@ class Mesa:
             else:
                 await it.response.send_message("Este painel ficou velho. Abra outro com `/combate`.", ephemeral=True)
 
+    # --- Mesa do Mestre, no navegador ------------------------------------------
+    async def _conhecer_servidor(self) -> None:
+        """Canais e permissões. No PC eles chegam pela conexão; aqui é preciso perguntar, de dez em dez minutos."""
+        if time.monotonic() < self._servidor_ate:
+            return
+        self._servidor_ate = time.monotonic() + 60  # se falhar, tenta de novo daqui a pouco
+        http, ligacao, guild = self.cliente.http, self.cliente._connection, self.cliente.guild_id_da_mesa
+        try:
+            eu, dados, canais = await asyncio.gather(http.request(discord.http.Route("GET", "/users/@me")),
+                                                     http.get_guild(guild), http.get_all_guild_channels(guild))
+            ligacao.user = discord.ClientUser(state=ligacao, data=eu)
+            membro = await http.get_member(guild, int(eu["id"]))
+            ligacao._add_guild(discord.Guild(data={**dados, "channels": canais, "members": [membro]}, state=ligacao))
+            self.cliente._ready.set()
+            self._servidor_ate += 540
+        except Exception as erro:
+            print("servidor do Discord não respondeu:", type(erro).__name__, flush=True)
+
+    async def _procurar_pessoas(self, texto: str, limit: int) -> list[discord.Member]:
+        rota = discord.http.Route("GET", "/guilds/{guild_id}/members/search", guild_id=self.cliente.guild_id_da_mesa)
+        achados = await self.cliente.http.request(rota, params={"query": texto, "limit": limit})
+        servidor = self.cliente.get_guild(self.cliente.guild_id_da_mesa)
+        return [discord.Member(data=m, guild=servidor, state=self.cliente._connection) for m in achados]
+
+    def painel(self, rota: str, filtros: dict[str, str], corpo: bytes | None) -> tuple[int, dict | list]:
+        return self._rodar(self._painel_web(rota, filtros, corpo))
+
+    async def _painel_web(self, rota: str, filtros: dict[str, str], corpo: bytes | None) -> tuple[int, dict | list]:
+        """Repassa ao mesmo servidor do painel do PC, que aqui só escuta dentro desta cópia."""
+        try:
+            self.sincronizar()
+        except Exception as erro:
+            print("banco não abriu:", type(erro).__name__, flush=True)
+            return 503, {"erro": SEM_BANCO["data"]["content"]}
+        await self._conhecer_servidor()
+        if not self._corredor:
+            self._corredor = web.AppRunner(criar_app(bot, self.cliente), access_log=None)
+            await self._corredor.setup()
+            await web.TCPSite(self._corredor, "127.0.0.1", 0).start()
+            self._porta = self._corredor.addresses[0][1]
+        async with self.cliente.http._HTTPClient__session.request(
+                "GET" if corpo is None else "POST", f"http://127.0.0.1:{self._porta}/api/{rota}", params=filtros, data=corpo,
+                headers={"X-Painel": "1", "Content-Type": "application/json"}) as r:
+            return r.status, await r.json()
+
 
 _mesa: Mesa | None = None
 _trava = threading.Lock()
@@ -245,6 +305,71 @@ def regra(numero: str) -> dict | None:
     if not (numero.isascii() and numero.isdigit() and int(numero) < len(bot.regras.entradas)):
         return None
     return quadro(bot.painel_regra(f"#{int(numero)}"))
+
+
+# --- entrada do Mestre -------------------------------------------------------------
+LEITURAS, SESSAO = {"estado", "ficha", "monstro", "sugestoes", "historico"}, 30 * 86400
+
+
+def _selo(tipo: str, ate: str) -> str:
+    segredo = hashlib.sha256(b"mesa-do-mestre:" + os.environ.get("DISCORD_TOKEN", "").strip().encode()).digest()
+    return hmac.new(segredo, f"{tipo}.{ate}".encode(), "sha256").hexdigest()
+
+
+def assinar(tipo: str, segundos: int) -> str:
+    """Um passe que só o bot sabe fazer. Trocar o token do bot no Discord cancela todos."""
+    ate = str(int(time.time()) + segundos)
+    return f"{ate}.{_selo(tipo, ate)}"
+
+
+def vale(tipo: str, passe) -> bool:
+    if not isinstance(passe, str) or not os.environ.get("DISCORD_TOKEN", "").strip():
+        return False
+    ate, _, selo = passe.partition(".")
+    return (ate.isascii() and ate.isdigit() and hmac.compare_digest(_selo(tipo, ate).encode(), selo.encode("utf-8", "replace"))
+            and int(ate) > time.time())
+
+
+def link_da_mesa() -> str:
+    # a chave vai depois do #, que o navegador não manda ao servidor: não fica em registro nenhum
+    site = os.environ.get("VERCEL_PROJECT_PRODUCTION_URL", "ice-strahd-bot.vercel.app")
+    return f"<https://{site}/mesa.html#chave={assinar('entrada', 300)}>\n-# O link vale 5 minutos e abre a mesa inteira: não passe adiante. Depois de entrar, o navegador fica lembrado por 30 dias."
+
+
+def _biscoito(valor: str, segundos: int) -> dict[str, str]:
+    return {"Set-Cookie": f"mesa={valor}; Max-Age={segundos}; Path=/; HttpOnly; Secure; SameSite=Strict"}
+
+
+def de_fora(cabecalhos) -> bool:
+    """Outro site aberto no mesmo navegador não pode mandar comandos."""
+    origem = cabecalhos.get("Origin")
+    return cabecalhos.get("X-Painel") != "1" or (origem is not None and urlsplit(origem).netloc != cabecalhos.get("Host"))
+
+
+def entrar(corpo: bytes) -> tuple[int, dict, dict]:
+    try:
+        chave = json.loads(corpo)["chave"]
+    except (ValueError, KeyError, TypeError):
+        chave = None
+    if not vale("entrada", chave):
+        return 401, {"erro": "Este link venceu. Use /mestre painel no Discord para receber outro."}, {}
+    return 200, {"ok": True}, _biscoito(assinar("sessao", SESSAO), SESSAO)
+
+
+def sair() -> tuple[int, dict, dict]:
+    return 200, {"ok": True}, _biscoito("", 0)
+
+
+def painel_do_mestre(cabecalhos, rota: str, filtros: dict[str, str], corpo: bytes | None) -> tuple[int, dict | list]:
+    try:
+        passe = SimpleCookie(cabecalhos.get("Cookie", ""))["mesa"].value
+    except (KeyError, CookieError):
+        passe = None
+    if not vale("sessao", passe):
+        return 401, {"erro": "Entre pelo link do comando /mestre painel, no Discord."}
+    if rota not in (LEITURAS if corpo is None else {"comando"}):
+        return 404, {"erro": "Não existe."}
+    return mesa().painel(rota, filtros, corpo)
 
 
 # --- cópia dos dados entre o PC e o banco ----------------------------------------

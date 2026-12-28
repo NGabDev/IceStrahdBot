@@ -15,22 +15,32 @@ LIMITE, LIMITE_COPIA = 100_000, 4_000_000
 
 
 class handler(BaseHTTPRequestHandler):
+    def filtros(self) -> dict[str, str]:
+        return {k: v[0] for k, v in parse_qs(urlsplit(self.path).query, keep_blank_values=True).items()}
+
     def do_GET(self):
-        q = parse_qs(urlsplit(self.path).query, keep_blank_values=True)
+        q = self.filtros()
+        if "rota" in q:
+            return self.mandar(*nuvem.painel_do_mestre(self.headers, q.pop("rota"), q, None))
         if "regra" in q:
-            r = nuvem.regra(q["regra"][0])
+            r = nuvem.regra(q["regra"])
             return self.mandar(200 if r else 404, r or {"erro": "Não encontrei essa regra."})
-        self.mandar(200, nuvem.buscar(q.get("busca", [""])[0]))
+        self.mandar(200, nuvem.buscar(q.get("busca", "")))
 
     def do_POST(self):
         tamanho = self.headers.get("Content-Length") or "0"
-        copia = "copia" in parse_qs(urlsplit(self.path).query, keep_blank_values=True)
-        if not tamanho.isdigit() or int(tamanho) > (LIMITE_COPIA if copia else LIMITE):
+        q = self.filtros()
+        if not tamanho.isdigit() or int(tamanho) > (LIMITE_COPIA if "copia" in q or "rota" in q else LIMITE):
             self.close_connection = True
             return self.mandar(413, {"erro": "Pedido grande demais."})
         corpo = self.rfile.read(int(tamanho))
-        if copia:
+        if "copia" in q:
             return self.mandar(*nuvem.copiar(self.headers, corpo))
+        if q.keys() & {"entrar", "sair", "rota"}:
+            if nuvem.de_fora(self.headers):
+                return self.mandar(403, {"erro": "Pedido recusado."})
+            return self.mandar(*(nuvem.entrar(corpo) if "entrar" in q else nuvem.sair() if "sair" in q
+                                 else nuvem.painel_do_mestre(self.headers, q.pop("rota"), q, corpo)))
         if not nuvem.confere(os.environ.get("DISCORD_PUBLIC_KEY", "").strip(), self.headers.get("X-Signature-Ed25519", ""),
                              self.headers.get("X-Signature-Timestamp", ""), corpo):
             return self.mandar(401, {"erro": "Assinatura inválida."})
@@ -41,11 +51,13 @@ class handler(BaseHTTPRequestHandler):
         resposta = {"type": 1} if pedido.get("type") == 1 else nuvem.mesa().atender(pedido)
         self.mandar(200 if resposta else 202, resposta)
 
-    def mandar(self, codigo: int, dados: dict | None) -> None:
+    def mandar(self, codigo: int, dados: dict | list | None, extras: dict[str, str] | None = None) -> None:
         corpo = b"" if dados is None else json.dumps(dados, ensure_ascii=False).encode()
         self.send_response(codigo)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Cache-Control", "no-store")
+        for nome, valor in (extras or {}).items():
+            self.send_header(nome, valor)
         self.send_header("Content-Length", str(len(corpo)))
         self.end_headers()
         self.wfile.write(corpo)

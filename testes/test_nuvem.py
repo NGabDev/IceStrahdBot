@@ -65,7 +65,7 @@ def mesa(monkeypatch, tmp_path):
     b.importar({"config.json": json.dumps({"guild_id": str(MESA)}),
                 "fichas/a.json": texto_da(f), "fichas/b.json": texto_da(g),
                 "dados/vinculos.json": json.dumps({str(JOGADORA): n(f.nome), str(OUTRO): n(g.nome)})}, [])
-    for nome in ("arquivo", "links", "combate", "historico"):
+    for nome in ("arquivo", "links", "combate", "historico", "endereco_do_painel"):
         monkeypatch.setattr(bot, nome, getattr(bot, nome))
     monkeypatch.setattr(Arquivo, "_gravar", staticmethod(Arquivo._gravar))
     m = nuvem.Mesa(b, tmp_path / "mesa", guild_id=0)

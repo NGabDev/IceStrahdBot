@@ -3,6 +3,7 @@
 Cada botão chama o mesmo comando que existe no Discord, com um Pedido no lugar da interação. Assim as regras, os arquivos
 gravados e o histórico são os mesmos dos dois lados.
 """
+import asyncio
 import json
 import logging
 import re
@@ -358,6 +359,7 @@ def criar_app(b, cliente) -> web.Application:
 
     async def estado(_):
         dono = {k: u for u, k in b.arquivo.vinculos.items()}
+        await asyncio.gather(*(nomes.de(u) for u in dono.values()))  # todos de uma vez; depois ficam guardados
         mesa, dentro = b.fichas_da_mesa(), b.no_combate()
         fichas = [{"chave": k, "nome": f.nome, "resumo": b.resumo(f), "ca": ca(f), "exportada": b.hora(f.exportada),
                    "pv": [inteiro((f.combate.get("hitPoints") or {}).get("current")), f.pv_maximo],
@@ -399,7 +401,8 @@ def criar_app(b, cliente) -> web.Application:
             servidor = servidor_de(cliente)
             if not servidor or not q.strip():
                 return web.json_response([])
-            pessoas = await servidor.query_members(q.strip(), limit=10)
+            procurar = getattr(cliente, "procurar_pessoas", None) or servidor.query_members
+            pessoas = await procurar(q.strip(), limit=10)
             return web.json_response([{"nome": p.display_name, "valor": str(p.id)} for p in pessoas if not p.bot])
         completar = {"regra": b.completar_regra, "monstro": b.completar_monstro}.get(tipo)
         if not completar:
