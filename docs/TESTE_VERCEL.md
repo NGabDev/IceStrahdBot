@@ -24,3 +24,13 @@ Apague o **Interactions Endpoint URL** no Discord Developer Portal, salve e ligu
 - Página: na pasta `web`, `npm install` e `npm run dev`
 
 O que ainda não existe: login, uso do banco, fichas, combate e os outros comandos.
+
+## Todos os comandos, com banco (28/12)
+
+- `icebot/nuvem.py` entrega cada pedido do Discord aos mesmos comandos do `bot.py`. Só mudam a saída da resposta e o lugar dos dados.
+- `icebot/banco.py` guarda cada arquivo da mesa numa linha do Postgres, com o número da versão. Quem partiu de uma versão velha não grava, e o jogador lê "tente de novo".
+- O autofill de `/regra` e `/regras` não toca no banco.
+- A primeira resposta volta no próprio pedido. Só sai pela rede quando o comando avisa que vai demorar ou manda uma segunda mensagem.
+- O painel do combate é montado de novo a cada clique, porque quem recebe o clique pode ser outra cópia do bot. Por isso os botões e a janela têm nomes fixos.
+- `python ferramentas/copiar_mesa.py` leva os dados do PC ao banco, sem trocar o que já está lá. Com `--guardar pasta`, baixa uma cópia de segurança.
+- Medido no Discord, acordado: `/rolar` 151 ms, `/combate` 113 ms, `/mestre fichas` 220 ms. Ler o banco leva de 2 a 15 ms.
