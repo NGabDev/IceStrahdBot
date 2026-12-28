@@ -12,3 +12,6 @@ dados/links.json
 dados/combate.json
 testes/test_mesa_local.py
 banco/traducao/errata_oficial.txt
+node_modules/
+web/dist/
+.vercel/
