@@ -20,6 +20,7 @@ import aiohttp
 import discord
 from aiohttp import web
 from discord.app_commands import AppCommandError, Namespace
+from discord.http import Route
 from discord.webhook.async_ import AsyncWebhookAdapter, async_context
 from nacl.exceptions import BadSignatureError
 from nacl.signing import VerifyKey
@@ -32,6 +33,7 @@ from icebot.link import Links
 from icebot.painel import criar_app, quadro
 
 SO_QUEM_PEDIU = 64
+PACIENCIA = 2.0  # segundos desde o pedido: o Discord desiste aos 3
 BRASILIA = timezone(timedelta(hours=-3))  # o servidor fica nos EUA
 SEM_BANCO = {"type": 4, "data": {"content": "Não consegui abrir os dados da mesa agora. Tente de novo em instantes.", "flags": SO_QUEM_PEDIU}}
 CAMINHO = re.compile(r"config\.json|dados/(vinculos|links|combate)\.json|fichas/(versoes/[a-z0-9_]+/)?[\w-]+\.json")
@@ -66,14 +68,42 @@ class Saida(AsyncWebhookAdapter):
     """
     def __init__(self):
         super().__init__()
-        self.guardada, self._mandar = None, None
+        self.guardada, self._mandar, self.adiado = None, None, None
 
     async def create_interaction_response(self, interaction_id, token, *, params, **resto):
+        if self.adiado:
+            await self.entregar(params.payload)
+            return {"interaction": {"id": str(interaction_id), "type": 2}}
         mandar = super().create_interaction_response
         if params.payload["type"] in (5, 6):
             return await mandar(interaction_id, token, params=params, **resto)
         self.guardada, self._mandar = params.payload, lambda: mandar(interaction_id, token, params=params, **resto)
         return {"interaction": {"id": str(interaction_id), "type": 2}}
+
+    async def adiar(self, pedido: dict, sessao) -> None:
+        """Mostra "pensando…" só para quem pediu, para o Discord esperar mais."""
+        tipo = 5 if pedido["type"] == 2 else 6
+        aviso = {"type": tipo, "data": {"flags": SO_QUEM_PEDIU}} if tipo == 5 else {"type": tipo}
+        await self.request(Route("POST", "/interactions/{webhook_id}/{webhook_token}/callback", webhook_id=int(pedido["id"]),
+                                 webhook_token=pedido["token"]), sessao, payload=aviso)
+        self.adiado = pedido, sessao
+
+    async def entregar(self, resposta: dict) -> None:
+        """Entrega a resposta depois do "pensando…"."""
+        (pedido, sessao), tipo, dados = self.adiado, resposta["type"], resposta.get("data") or {}
+        if tipo in (5, 6):
+            return
+        if tipo == 9:  # janela só abre na hora do clique
+            tipo, dados = 4, {"content": "Eu estava acordando. Clique ou use o comando de novo, que agora a janela abre.", "flags": SO_QUEM_PEDIU}
+        base, ids = "/webhooks/{webhook_id}/{webhook_token}", {"webhook_id": int(pedido["application_id"]), "webhook_token": pedido["token"]}
+        original = base + "/messages/@original"
+        do_comando = pedido["type"] == 2
+        if tipo == 7 or (do_comando and dados.get("flags", 0) & SO_QUEM_PEDIU):
+            await self.request(Route("PATCH", original, **ids), sessao, payload={k: v for k, v in dados.items() if k not in ("flags", "tts")})
+            return
+        if do_comando:  # o "pensando…" era particular; a rolagem é da mesa toda
+            await self.request(Route("DELETE", original, **ids), sessao)
+        await self.request(Route("POST", base, **ids), sessao, payload=dados)
 
     async def soltar(self) -> None:
         if self.guardada:
@@ -164,8 +194,10 @@ class Mesa:
                 self.versoes[caminho] = versao
         self._no_disco(destino, dados)
 
-    def sincronizar(self) -> None:
-        novos = self.banco.mudancas(self.versoes)
+    async def sincronizar(self) -> None:
+        # em outra linha de execução, para o Discord poder ser avisado enquanto o banco acorda
+        lidos = await asyncio.to_thread(self.banco.mudancas, dict(self.versoes))
+        novos = [n for n in lidos if n[1] > self.versoes.get(n[0], 0)]  # outro pedido pode ter gravado durante a leitura
         for caminho, versao, texto in novos:
             alvo = self.pasta / caminho
             alvo.parent.mkdir(parents=True, exist_ok=True)
@@ -189,10 +221,20 @@ class Mesa:
         so_regras = pedido["type"] == 4 and dados.get("name") in ("regra", "regras") and self.cliente.guild_id_da_mesa
         try:
             if not so_regras:
-                self.sincronizar()
+                leitura = asyncio.ensure_future(self.sincronizar())
+                await asyncio.wait([leitura], timeout=None if pedido["type"] == 4 else max(0.0, PACIENCIA - demora(pedido) / 1000))
+                if not leitura.done():
+                    estado += ", com aviso de espera"
+                    await saida.adiar(pedido, self.cliente.http._HTTPClient__session)
+                await leitura
         except Exception as erro:  # a mensagem do erro pode trazer o endereço do banco
             print("banco não abriu:", type(erro).__name__, flush=True)
-            return {"type": 8, "data": {"choices": []}} if pedido["type"] == 4 else SEM_BANCO
+            if pedido["type"] == 4:
+                return {"type": 8, "data": {"choices": []}}
+            if saida.adiado:
+                await saida.entregar(SEM_BANCO)
+                return None
+            return SEM_BANCO
         banco = time.perf_counter() - inicio
         ligacao = self.cliente._connection
         if ligacao.user is None:  # sem ficar conectado, o bot só sabe quem ele é pelo pedido
@@ -235,7 +277,7 @@ class Mesa:
         self._servidor_ate = time.monotonic() + 60  # se falhar, tenta de novo daqui a pouco
         http, ligacao, guild = self.cliente.http, self.cliente._connection, self.cliente.guild_id_da_mesa
         try:
-            eu, dados, canais = await asyncio.gather(http.request(discord.http.Route("GET", "/users/@me")),
+            eu, dados, canais = await asyncio.gather(http.request(Route("GET", "/users/@me")),
                                                      http.get_guild(guild), http.get_all_guild_channels(guild))
             ligacao.user = discord.ClientUser(state=ligacao, data=eu)
             membro = await http.get_member(guild, int(eu["id"]))
@@ -246,7 +288,7 @@ class Mesa:
             print("servidor do Discord não respondeu:", type(erro).__name__, flush=True)
 
     async def _procurar_pessoas(self, texto: str, limit: int) -> list[discord.Member]:
-        rota = discord.http.Route("GET", "/guilds/{guild_id}/members/search", guild_id=self.cliente.guild_id_da_mesa)
+        rota = Route("GET", "/guilds/{guild_id}/members/search", guild_id=self.cliente.guild_id_da_mesa)
         achados = await self.cliente.http.request(rota, params={"query": texto, "limit": limit})
         servidor = self.cliente.get_guild(self.cliente.guild_id_da_mesa)
         return [discord.Member(data=m, guild=servidor, state=self.cliente._connection) for m in achados]
@@ -257,7 +299,7 @@ class Mesa:
     async def _painel_web(self, rota: str, filtros: dict[str, str], corpo: bytes | None) -> tuple[int, dict | list]:
         """Repassa ao mesmo servidor do painel do PC, que aqui só escuta dentro desta cópia."""
         try:
-            self.sincronizar()
+            await self.sincronizar()
         except Exception as erro:
             print("banco não abriu:", type(erro).__name__, flush=True)
             return 503, {"erro": SEM_BANCO["data"]["content"]}

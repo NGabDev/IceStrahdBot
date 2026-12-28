@@ -362,3 +362,65 @@ def test_o_que_o_pc_manda(tmp_path):
     r = juntar(tmp_path, "777")
     assert set(r["arquivos"]) == {"fichas/a.json", "fichas/versoes/a/1.json", "dados/links.json", "config.json"}
     assert r["historico"] == [{"tipo": "rolagem"}]
+
+
+# --- banco dormindo ------------------------------------------------------------
+@pytest.fixture
+def lento(mesa, monkeypatch):
+    """O banco leva um tempo para acordar, mais do que dá para esperar calado."""
+    ler = mesa.banco.mudancas
+
+    def devagar(versoes):
+        time.sleep(0.3)
+        return ler(versoes)
+    monkeypatch.setattr(mesa.banco, "mudancas", devagar)
+    monkeypatch.setattr(nuvem, "PACIENCIA", 0.05)
+    return mesa
+
+
+def passos(m):
+    return [c.split("/")[-1] for c, _ in m.enviados]
+
+
+def test_banco_lento_avisa_o_discord_e_responde_depois(lento):
+    assert usar(lento, "ficha ver") is None
+    assert passos(lento) == ["callback", "@original"]
+    assert lento.enviados[0][1] == {"type": 5, "data": {"flags": 64}}
+    assert lento.f.nome in lento.enviados[1][1]["embeds"][0]["title"]
+
+
+def test_banco_lento_nao_esconde_a_rolagem_da_mesa(lento):
+    usar(lento, "rolar", dados="1d20")
+    assert passos(lento) == ["callback", "@original", "{webhook_token}"]  # tira o "pensando", que é só de quem pediu, e publica
+    assert lento.enviados[1][1] is None and "1d20" in lento.enviados[2][1]["embeds"][0]["title"]
+    assert not lento.enviados[2][1].get("flags")
+
+
+def test_banco_lento_no_painel_do_combate(lento, monkeypatch):
+    monkeypatch.setattr(nuvem, "PACIENCIA", 9)
+    usar(lento, "combate", MESTRE)
+    monkeypatch.setattr(nuvem, "PACIENCIA", 0.05)
+    lento.enviados.clear()
+    clicar(lento, "encerrar")
+    assert lento.enviados[0][1]["type"] == 6 and passos(lento) == ["callback", "@original"]
+    lento.enviados.clear()
+    clicar(lento, "adicionar")  # janela não abre depois da espera: explica
+    assert "de novo" in lento.enviados[-1][1]["content"] and lento.enviados[-1][1]["flags"] == 64
+
+
+def test_banco_lento_com_comando_que_ja_espera(lento, monkeypatch):
+    async def baixar(url):
+        return lento.f
+    monkeypatch.setattr(bot.link, "baixar", baixar)
+    usar(lento, "ficha link", endereco="https://sheet.ice5e.com/abcdefgh1234.json")
+    assert [p["type"] for _, p in lento.enviados if p and "type" in p] == [5]  # avisa uma vez só
+    assert "guardado" in lento.enviados[-1][1]["content"]
+
+
+def test_banco_fora_do_ar_depois_do_aviso(lento, monkeypatch):
+    def cai(_):
+        time.sleep(0.3)
+        raise OSError("senha-do-banco")
+    monkeypatch.setattr(lento.banco, "mudancas", cai)
+    assert usar(lento, "ficha ver") is None
+    assert passos(lento)[-1] == "@original" and "Não consegui abrir" in lento.enviados[-1][1]["content"]
