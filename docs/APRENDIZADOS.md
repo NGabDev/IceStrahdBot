@@ -73,3 +73,18 @@ Cada item diz o que aconteceu, por quê, e o que impede de voltar. Acrescente os
 - **Duas rolagens no mesmo segundo saíam trocadas no histórico.** A hora só vai até o segundo. *Guarda:* `test_no_mesmo_segundo_o_ultimo_vem_primeiro`.
 - **O painel chama os comandos do Discord em vez de repetir as contas.** Um `Pedido` faz o papel da interação. Assim não existem duas versões da mesma regra. *Guarda:* `test_todo_comando_do_mestre_existe_no_painel`.
 - **Página local também precisa de tranca.** Qualquer site aberto no navegador pode tentar falar com `127.0.0.1`. *Guarda:* `test_site_de_fora_nao_le_nem_manda_no_painel`.
+
+## Usabilidade (28/12/2026)
+
+Como foi feito: medição automática da tela, comparação com rastreadores de combate abertos e do mercado, e um avaliador (agente de IA) sem nenhum contexto do projeto fazendo 12 tarefas de Mestre com dados inventados. **Ninguém de carne e osso testou ainda**: a prova final é uma sessão de verdade.
+
+- **Aviso que só conta o que aconteceu não ajuda.** O Mestre leu "esta rolagem não mexeu nele" e não entendeu. Aviso bom diz o que aconteceu e o próximo passo. *Guarda:* `test_rolagem_avulsa_explica_o_que_aconteceu_e_o_que_fazer`.
+- **Quem fez a tela não vê o que falta nela.** O avaliador achou em 6 minutos que dava para ferir monstro, mas não jogador. *Guarda:* `test_jogador_perde_pv_no_combate_e_a_ficha_nao_muda`. O PV do combate fica separado da ficha do Ice5e.
+- **"Acerto: 19" parece dizer que acertou.** Agora é "Ataque: 19". *Guarda:* `test_resultado_do_ataque_nao_parece_veredito`.
+- **Conta que ignora uma regra tem de avisar.** Dano sem tipo pulava a resistência calado. *Guarda:* `test_dano_sem_tipo_avisa_que_ha_resistencia`.
+- **Cortar em silêncio engana.** "99 lobos" virava 20. *Guarda:* `test_limite_e_avisado`.
+- **Lista que age enquanto se digita erra.** Digitar "ca" punha "cego" antes de "caído". Agora há o botão "Pôr condição".
+- **Largura do meio não é a largura da tela.** Num notebook de 1366 px o texto dos atributos se sobrepunha, e em 390 e 1920 px não. Meça vários tamanhos: `testes/extras/telas.mjs`.
+- **Trocar só o que vem depois do # no endereço não recarrega a página.** Depois de reconstruir a tela, recarregue de verdade antes de conferir.
+
+Referências (só ideias, nenhum código copiado): dnd-battle-tracker, dnd-character-sheet e dm-dashboard-oss, no GitHub; reclamações do rastreador no fórum do D&D Beyond; heurísticas do Nielsen Norman Group.
