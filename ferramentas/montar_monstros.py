@@ -313,7 +313,7 @@ def ficha(m: dict) -> dict:
     for rotulo, valor in (("Testes de resistência", ", ".join(resist)), ("Perícias", ", ".join(pericias)),
                           ("Vulnerável a", lista(m["damage_vulnerabilities"])), ("Resistente a", lista(m["damage_resistances"])),
                           ("Imune a", lista(m["damage_immunities"])),
-                          ("Imune às condições", ", ".join(CONDICOES[c["name"]] for c in m["condition_immunities"]))):
+                          ("Imune às condições", ", ".join(condicoes_imunes(m["condition_immunities"])))):
         if valor:
             linhas.append(f"**{rotulo}:** {valor}")
     linhas += [f"**Sentidos:** {', '.join([*sentidos, 'Percepção passiva ' + str(m['senses']['passive_perception'])])}",
@@ -322,6 +322,14 @@ def ficha(m: dict) -> dict:
         if m.get(chave):
             linhas += ["", f"__{titulo}__", *(habilidade(a, en) for a in m[chave])]
     return {"nome": nome_pt(en), "en": en, "nd": nd, "tipo": tipo, "texto": "\n".join(linhas)}
+
+
+def condicoes_imunes(lista: list[dict]) -> list[str]:
+    """Em 6 monstros a fonte repete Blinded no lugar de Deafened (a lista vem em ordem alfabética)."""
+    nomes = []
+    for c in lista:
+        nomes.append(CONDICOES["Deafened" if c["name"] == "Blinded" and "cego" in nomes else c["name"]])
+    return nomes
 
 
 def main() -> None:

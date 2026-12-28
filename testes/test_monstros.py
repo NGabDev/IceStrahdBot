@@ -183,3 +183,13 @@ def test_nome_sem_a_forma_abre_o_proprio_monstro(digitado, esperado):
 def test_ca_por_magia_ou_condicao_em_portugues():
     ingles = re.compile(r"\b(Mage|Armor|Barkskin|Shield|Prone|with|while)\b", re.I)
     assert [m["nome"] for m in bot.monstros.todos if ingles.search(m["texto"].split("**PV")[0])] == []
+
+
+def test_imunidade_a_condicao_nao_repete():
+    """A fonte repete Blinded no lugar de Deafened em 6 monstros."""
+    linhas = [linha for m in json.loads((Path(bot.__file__).parent / "dados" / "monstros.json").read_text("utf-8")) for linha in m["texto"].split("\n") if linha.startswith("**Imune às condições:**")]
+    assert len(linhas) > 80
+    for linha in linhas:
+        nomes = linha.split(":** ")[1].split(", ")
+        assert len(nomes) == len(set(nomes)), linha
+    assert sum("cego" in x and "surdo" in x for x in linhas) >= 6
