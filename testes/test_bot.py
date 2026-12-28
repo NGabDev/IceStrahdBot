@@ -386,11 +386,12 @@ def test_mestre_ve_ficha_sem_trocar_vinculo(mesa):
 
 
 def test_segunda_copia_do_bot_nao_liga():
-    primeira = bot.travar(47116)
+    primeira = bot.travar(0)  # porta livre qualquer: o bot de verdade pode estar ligado durante os testes
+    porta = primeira.getsockname()[1]
     with pytest.raises(SystemExit, match="já está ligado"):
-        bot.travar(47116)
+        bot.travar(porta)
     primeira.close()
-    bot.travar(47116).close()
+    bot.travar(porta).close()
 
 
 def test_interacao_expirada_nao_vira_erro_novo():
