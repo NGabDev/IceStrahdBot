@@ -347,6 +347,14 @@ def test_copia_so_aceita_caminhos_da_mesa(servidor, mesa):
         assert servidor("POST", "/api?copia", corpo, **nuvem.chave_da_copia(TOKEN, corpo))[0] == 400
 
 
+def test_monstros_da_mesa_chegam_pela_copia(servidor, mesa):
+    kettle = {"nome": "Chaleira Assombrada", "en": "Haunted Kettle", "nd": "1/4", "tipo": "constructo", "texto": "DES 17 (+3)"}
+    corpo = json.dumps({"arquivos": {"dados/monstros_da_mesa.json": json.dumps({"monstros": [kettle]})}, "historico": []}).encode()
+    assert servidor("POST", "/api?copia", corpo, **nuvem.chave_da_copia(TOKEN, corpo))[0] == 200
+    mesa._rodar(mesa.sincronizar())
+    assert bot.monstros.buscar("chaleira")[0]["en"] == "Haunted Kettle"
+
+
 def test_sem_token_ninguem_copia(servidor, monkeypatch):
     monkeypatch.setenv("DISCORD_TOKEN", "")
     assert servidor("POST", "/api?copia", b"{}", **nuvem.chave_da_copia("", b"{}"))[0] == 401
@@ -356,11 +364,11 @@ def test_o_que_o_pc_manda(tmp_path):
     from ferramentas.copiar_mesa import juntar
     (tmp_path / "fichas/versoes/a").mkdir(parents=True)
     (tmp_path / "dados").mkdir()
-    for c in ("fichas/a.json", "fichas/versoes/a/1.json", "dados/links.json", "dados/links.bak", "dados/regras.json"):
+    for c in ("fichas/a.json", "fichas/versoes/a/1.json", "dados/links.json", "dados/monstros_da_mesa.json", "dados/links.bak", "dados/regras.json"):
         (tmp_path / c).write_text("{}", "utf-8")
     (tmp_path / "dados/historico.jsonl").write_text('{"tipo":"rolagem"}\nestragada\n', "utf-8")
     r = juntar(tmp_path, "777")
-    assert set(r["arquivos"]) == {"fichas/a.json", "fichas/versoes/a/1.json", "dados/links.json", "config.json"}
+    assert set(r["arquivos"]) == {"fichas/a.json", "fichas/versoes/a/1.json", "dados/links.json", "dados/monstros_da_mesa.json", "config.json"}
     assert r["historico"] == [{"tipo": "rolagem"}]
 
 

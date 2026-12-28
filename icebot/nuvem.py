@@ -36,7 +36,7 @@ SO_QUEM_PEDIU = 64
 PACIENCIA = 2.0  # segundos desde o pedido: o Discord desiste aos 3
 BRASILIA = timezone(timedelta(hours=-3))  # o servidor fica nos EUA
 SEM_BANCO = {"type": 4, "data": {"content": "Não consegui abrir os dados da mesa agora. Tente de novo em instantes.", "flags": SO_QUEM_PEDIU}}
-CAMINHO = re.compile(r"config\.json|dados/(vinculos|links|combate)\.json|fichas/(versoes/[a-z0-9_]+/)?[\w-]+\.json")
+CAMINHO = re.compile(r"config\.json|dados/(vinculos|links|combate|monstros_da_mesa)\.json|fichas/(versoes/[a-z0-9_]+/)?[\w-]+\.json")
 _estado = {"acordou_agora": True}
 
 
@@ -171,6 +171,7 @@ class Mesa:
         Arquivo._gravar = staticmethod(self.gravar)
         bot.historico = HistoricoNoBanco(self.banco)
         bot.arquivo = Arquivo(self.pasta / "fichas", self.pasta / "dados/vinculos.json")
+        bot.monstros.usar(self.pasta / "dados/monstros_da_mesa.json")
         bot.links, bot.combate = Links(self.pasta / "dados/links.json"), Combate(self.pasta / "dados/combate.json")
 
     def fechar(self) -> None:
