@@ -405,6 +405,8 @@ addEventListener("keydown", e => {
   if (campo) { e.preventDefault(); $(campo).focus(); $(campo).select(); }
 });
 
+for (const tipo of ["error", "unhandledrejection"]) addEventListener(tipo, e => erro(`A tela teve um defeito. Recarregue com F5 e avise: ${String(e.message || e.reason).slice(0, 200)}`));
+
 // o que os jogadores fazem no Discord aparece aqui sozinho
 atualizar();
 setInterval(() => { if (!document.hidden) atualizar(); }, 3000);
