@@ -40,6 +40,6 @@ O que ainda não existe: login, uso do banco, fichas, combate e os outros comand
 - `/mestre painel`, no Discord, manda um link que só o Mestre vê. Ele vale 5 minutos e abre a mesa já dentro; o navegador fica lembrado por 30 dias.
 - A chave vai depois do `#`, que o navegador não manda ao servidor. A sessão fica num cookie que a página não consegue ler. Trocar o token do bot encerra todas as sessões.
 - A tela é React (`web/src/mesa`). O servidor é o mesmo painel do PC (`icebot/painel.py`), que no Vercel só escuta dentro da própria cópia; quem confere a sessão é `icebot/nuvem.py`.
-- A tela relê a mesa a cada 10 segundos, e só quando está à vista: assim o servidor grátis pode dormir.
+- A tela relê a mesa a cada 10 segundos, só quando está à vista e alguém mexeu nela nos últimos 5 minutos: assim o banco grátis pode dormir.
 - Para experimentar sem dados reais: `npm run build --prefix web` e `python testes/extras/nuvem_local.py`.
 - Comando novo no bot? Rode `python ferramentas/registrar_comandos.py` no PC, para o Discord mostrar.

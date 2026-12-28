@@ -5,6 +5,7 @@ import Lado from "./Lado.jsx";
 import Monstro from "./Monstro.jsx";
 import Personagem from "./Personagem.jsx";
 
+const DESCANSO = 300_000; // sem ninguém mexer, para de consultar: o banco grátis precisa dormir
 const RELER = 10_000; // o que os jogadores fazem no Discord aparece aqui sozinho
 
 /** Troca a chave do link pela sessão deste navegador e tira a chave do endereço. */
@@ -72,13 +73,15 @@ export default function App() {
   }, [por, erro, atualizar]);
 
   useEffect(() => {
-    let relogio;
+    let mexeu = Date.now();
     entrada ??= entrarPeloLink();
     entrada.catch(() => {}).then(atualizar); // link vencido: quem já tem sessão entra igual, e os outros leem o que fazer
-    const ver = () => { if (!document.hidden) atualizar(); };
-    relogio = setInterval(ver, RELER);
+    const ver = () => { if (!(document.hidden || Date.now() - mexeu > DESCANSO)) atualizar(); };
+    const mexer = () => { const parada = Date.now() - mexeu > DESCANSO; mexeu = Date.now(); if (parada) atualizar(); };
+    const relogio = setInterval(ver, RELER), sinais = ["pointermove", "pointerdown", "keydown", "focus"];
     addEventListener("visibilitychange", ver);
-    return () => { clearInterval(relogio); removeEventListener("visibilitychange", ver); };
+    for (const s of sinais) addEventListener(s, mexer);
+    return () => { clearInterval(relogio); removeEventListener("visibilitychange", ver); for (const s of sinais) removeEventListener(s, mexer); };
   }, [atualizar]);
 
   useEffect(() => {

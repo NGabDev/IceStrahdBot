@@ -183,3 +183,9 @@ def test_todo_comando_tem_lugar_na_tela_em_react():
     telas = "\n".join(a.read_text("utf-8") for a in (bot.RAIZ / "web/src/mesa").glob("*.jsx"))
     assert [c for c in painel.COMANDOS if f'"{c}"' not in telas] == []
     assert "dangerouslySetInnerHTML" not in telas and "localStorage.setItem(\"chave" not in telas
+
+
+def test_tela_esquecida_aberta_para_de_consultar():
+    """Consulta sem parar manteria o banco grátis acordado o mês inteiro."""
+    app = (bot.RAIZ / "web/src/mesa/App.jsx").read_text("utf-8")
+    assert "document.hidden || Date.now() - mexeu > DESCANSO" in app
