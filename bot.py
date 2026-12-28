@@ -819,8 +819,11 @@ async def entrar_monstros(it: discord.Interaction, quais: str) -> None:
 
 
 class JanelaMonstros(discord.ui.Modal, title="Adicionar monstros"):
-    quais = discord.ui.TextInput(label="Monstros, separados por vírgula", style=discord.TextStyle.paragraph, max_length=1000,
+    quais = discord.ui.TextInput(custom_id="quais", label="Monstros, separados por vírgula", style=discord.TextStyle.paragraph, max_length=1000,
                                  placeholder="3 lobos, Capanga +2, Vulto = vampiro (todos veem só o nome antes do =)")
+
+    def __init__(self):
+        super().__init__(custom_id="monstros")  # nome fixo: no Vercel, quem recebe a resposta pode ser outra cópia do bot
 
     async def on_submit(self, it: discord.Interaction) -> None:
         await entrar_monstros(it, self.quais.value)
