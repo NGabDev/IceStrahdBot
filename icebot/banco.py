@@ -3,6 +3,7 @@
 A versão impede que duas mudanças feitas ao mesmo tempo se apaguem: só grava quem partiu da última.
 """
 import json
+import os
 import threading
 
 import psycopg
@@ -83,3 +84,22 @@ class Banco:
     def tudo(self) -> tuple[dict[str, str], list[dict]]:
         return (dict(self._usar("SELECT caminho, conteudo FROM arquivos", repetir=True)),
                 [e for e, in self._usar("SELECT linha FROM historico ORDER BY id", repetir=True)])
+
+
+_unico, _trava = None, threading.Lock()
+
+
+def compartilhado() -> Banco:
+    global _unico
+    with _trava:
+        if _unico is None:
+            _unico = Banco(os.environ.get("DATABASE_URL", ""))
+        return _unico
+
+
+def aquecer() -> None:
+    """Acorda o banco enquanto o resto do programa ainda carrega."""
+    try:
+        compartilhado().conectar()
+    except Exception as erro:  # quem precisar do banco tenta de novo e avisa
+        print("banco não abriu ao acordar:", type(erro).__name__, flush=True)

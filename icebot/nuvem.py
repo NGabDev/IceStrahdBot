@@ -147,12 +147,6 @@ class Mesa:
         self._rodar(self._desligar())
         self.laco.call_soon_threadsafe(self.laco.stop)
 
-    def aquecer(self) -> None:
-        try:
-            self.banco.conectar()
-        except Exception as erro:  # quem precisar do banco tenta de novo e avisa
-            print("banco não abriu ao acordar:", type(erro).__name__, flush=True)
-
     async def _desligar(self) -> None:
         if self._corredor:
             await self._corredor.cleanup()
@@ -287,9 +281,9 @@ def mesa() -> Mesa:
     global _mesa
     with _trava:
         if _mesa is None:
-            from icebot.banco import Banco
+            from icebot.banco import compartilhado
             guild = os.environ.get("GUILD_ID", "").strip()
-            _mesa = Mesa(Banco(os.environ.get("DATABASE_URL", "")), Path(tempfile.mkdtemp(prefix="mesa")), int(guild) if guild.isdecimal() else 0)
+            _mesa = Mesa(compartilhado(), Path(tempfile.mkdtemp(prefix="mesa")), int(guild) if guild.isdecimal() else 0)
         return _mesa
 
 

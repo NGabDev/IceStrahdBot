@@ -9,6 +9,10 @@ from urllib.parse import parse_qs, urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+if os.environ.get("VERCEL"):  # vem antes dos outros módulos, que levam mais de um segundo para carregar
+    from icebot.banco import aquecer
+    threading.Thread(target=aquecer, daemon=True).start()
+
 from icebot import nuvem  # noqa: E402
 
 LIMITE, LIMITE_COPIA = 100_000, 4_000_000
@@ -66,5 +70,5 @@ class handler(BaseHTTPRequestHandler):
         pass
 
 
-if os.environ.get("VERCEL"):  # abre o banco enquanto o servidor acorda, para o primeiro comando não esperar
-    threading.Thread(target=lambda: nuvem.mesa().aquecer(), daemon=True).start()
+if os.environ.get("VERCEL"):  # deixa a mesa montada antes do primeiro comando
+    threading.Thread(target=nuvem.mesa, daemon=True).start()
