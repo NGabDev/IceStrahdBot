@@ -14,6 +14,7 @@ from urllib.parse import urlsplit
 
 from aiohttp import web
 
+from . import luta
 from .analise import ca
 from .combate import CONFERE
 from .condicoes import CONDICOES
@@ -75,6 +76,10 @@ def um_de(valores, obrigatorio=False):
     return lambda v: type(v) in (str, int) and v in valores, obrigatorio
 
 
+def ate(maior: int):
+    return lambda v: type(v) is int and 0 <= v <= maior
+
+
 LIGA = (lambda v: isinstance(v, bool), False)
 VANTAGEM = um_de((-1, 0, 1))
 NOME = texto(100, True)
@@ -123,6 +128,24 @@ async def monstro_editar(b, it, _, qual, **mudancas):
     b.combate.editar(qual, mudancas, livro_de(b, b.combate.monstro(qual)))
 
 
+def aberto(b, qual: str, quem: int = 0) -> tuple[dict, str]:
+    """A ficha do monstro e o nome de quem age, como "3 bandidos (2º)"."""
+    m = b.combate.individuo(qual, quem)
+    return b.combate.ficha(m, livro_de(b, m)), m["nome"] + (f" ({quem + 1}º)" if m["quantos"] > 1 else "")
+
+
+async def monstro_condicao(b, it, _, qual, condicao, nivel, quem=0):
+    f, nome = aberto(b, qual, quem)
+    dita = luta.NOMES.get(condicao, "")
+    if nivel and condicao in luta.imune_a(f["texto"], f["condicoes"][quem]):
+        await it.followup.send(embed=b.painel(f"🛡️ {nome} é imune a {dita}", "A condição não pega, e eu não marquei."), ephemeral=True)
+        return
+    b.combate.condicao(qual, quem, condicao, nivel)
+    if nivel:
+        titulo = f"{nome}: {dita}" + (f" {nivel}" if condicao == "exhaustion" else "")
+        await it.followup.send(embed=b.painel(titulo, luta.EFEITOS[condicao]), ephemeral=True)
+
+
 async def link(b, it, _, personagem, endereco):
     await b.cadastrar_link(it, b.achar(personagem), endereco)
 
@@ -160,6 +183,7 @@ COMANDOS = {  # nome: (o que faz, {campo: (confere, obrigatório)})
     "monstro_adicionar": (monstro_adicionar, {"quais": texto(1000, True)}),
     "monstro_remover": (direto("monstro_remover"), {"qual": NOME}),
     "monstro_editar": (monstro_editar, {"qual": NOME} | dict.fromkeys(CONFERE, (lambda v: True, False))),  # quem confere é o combate
+    "monstro_condicao": (monstro_condicao, {"qual": NOME, "quem": (ate(19), False), "condicao": um_de(luta.NOMES, True), "nivel": (ate(6), True)}),
     "atualizar": (do_personagem("ficha_atualizar"), {"personagem": NOME}),
     "link": (link, {"personagem": NOME, "endereco": texto(300, True)}),
     "enviar": (enviar, {"arquivo": texto(MAX_BYTES, True)}),
@@ -259,7 +283,8 @@ def criar_app(b, cliente) -> web.Application:
                    "jogador": await nomes.de(dono[k]) if k in dono else "", "link": bool(b.links.de(k))}
                   for k, f in list(b.arquivo.fichas.items())]
         rolados = b.combate.rolados
-        monstros = [{k: v for k, v in b.combate.ficha(m, livro_de(b, m)).items() if k not in ("texto", "texto_mudado", "notas")}
+        monstros = [{k: v for k, v in b.combate.ficha(m, livro_de(b, m)).items() if k not in ("texto", "texto_mudado", "notas", "condicoes")}
+                    | {"marcas": [", ".join(luta.NOMES[c] + (f" {n}" if c == "exhaustion" else "") for c, n in quem.items()) for quem in m.get("condicoes", [])]}
                     for m in b.combate.monstros]
         return web.json_response({
             "ligado": cliente.is_ready(), "canais": nomes_dos_canais(cliente), "fichas": fichas,
@@ -279,7 +304,12 @@ def criar_app(b, cliente) -> web.Application:
 
     async def monstro(pedido):
         m = b.combate.monstro(pedido.query.get("nome", ""))
-        return web.json_response(b.combate.ficha(m, livro_de(b, m)))
+        f = b.combate.ficha(m, livro_de(b, m))
+        titulos = {t: luta.campo(f["texto"], t) for t in ("Vulnerável a", "Resistente a", "Imune a", "Imune às condições")}
+        imune = luta.imune_a(f["texto"])
+        return web.json_response(f | {
+            "defesas": {t: v for t, v in titulos.items() if v},
+            "lista_condicoes": [{"chave": k, "nome": n, "efeito": luta.EFEITOS[k], "imune": k in imune} for k, n in luta.NOMES.items()]})
 
     async def sugestoes(pedido):
         tipo, q = pedido.query.get("tipo"), pedido.query.get("q", "")[:100]

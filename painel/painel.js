@@ -141,7 +141,7 @@ $("canal").onchange = e => { guardar("canal", e.target.value); e.target.classLis
 
 // --- combate ----------------------------------------------------------------------------
 function linhaDoMonstro(m) {
-  return [m.nome.toLowerCase().includes(m.de.toLowerCase()) ? "" : m.de, `inic. ${sinal(m.bonus)}`, m.ca !== null && `CA ${m.ca}`, m.pv_maximo && `PV ${m.pv.join(", ")} de ${m.pv_maximo}`].filter(Boolean).join(" · ");
+  return [m.nome.toLowerCase().includes(m.de.toLowerCase()) ? "" : m.de, `inic. ${sinal(m.bonus)}`, m.ca !== null && `CA ${m.ca}`, m.pv_maximo && `PV ${m.pv.join(", ")} de ${m.pv_maximo}`, ...m.marcas.map((c, n) => c && (m.marcas.length > 1 ? `${n + 1}º ${c}` : c))].filter(Boolean).join(" · ");
 }
 function desenharCombate() {
   const c = estado.combate, corpo = $("c-corpo");
@@ -224,14 +224,30 @@ async function abrirMonstro(nome) {
     const i = campos[chave] = h("input", { id: `m-${chave}`, onchange: () => gravar({ [chave]: ler(i) }), ...props });
     return h("div", {}, h("label", { htmlFor: i.id }, nome), i);
   };
+  // rolagens e contas: aparecem nos resultados, à direita
+  const usar = (comando, campos, botao, canal = "") => fazer(comando, { qual: f.nome, ...campos }, { botao, canal });
+  // cada um do grupo: condições marcadas e o que elas fazem
+  const nomeDe = k => f.lista_condicoes.find(c => c.chave === k);
+  const mudarCondicao = (quem, condicao, nivel) => usar("monstro_condicao", { quem, condicao, nivel }).then(() => reverMonstro());
+  const marcas = f.pv.map((_, n) => {
+    const escolher = h("select", { id: `m-cond-${n}`, "aria-label": `Pôr condição no ${n + 1}º`, onchange: () => { const c = escolher.value; escolher.value = ""; if (c) mudarCondicao(n, c, 1); } });
+    return { escolher, lista: h("div", { className: "marcas" }) };
+  });
+  const desenharMarcas = () => marcas.forEach(({ escolher, lista }, n) => {
+    const tem = f.condicoes[n];
+    if (document.activeElement !== escolher) escolher.replaceChildren(h("option", { value: "" }, "+ Condição"), ...f.lista_condicoes.filter(c => !(c.chave in tem)).map(c => h("option", { value: c.chave }, c.nome + (c.imune ? " (imune)" : ""))));
+    lista.replaceChildren(...Object.entries(tem).map(([k, nivel]) => h("p", {}, h("b", {}, nomeDe(k).nome + (k === "exhaustion" ? ` ${nivel}` : "")), " ", nomeDe(k).efeito, " ",
+      k === "exhaustion" && nivel < 6 && h("button", { type: "button", onclick: () => mudarCondicao(n, k, nivel + 1) }, "Subir nível"), k === "exhaustion" && nivel > 1 && h("button", { type: "button", onclick: () => mudarCondicao(n, k, nivel - 1) }, "Baixar nível"),
+      h("button", { type: "button", onclick: () => mudarCondicao(n, k, 0) }, "Tirar"))));
+  });
   const vivos = f.pv.map((_, n) => {
     const atual = h("input", { id: `m-pv-${n}`, type: "number", min: 0, "aria-label": `PV atual do ${n + 1}º` }), quanto = h("input", { id: `m-dano-${n}`, type: "number", min: 1, placeholder: "quanto", "aria-label": `Dano ou cura no ${n + 1}º` });
     const mandar = v => gravar({ pv: f.pv.map((p, k) => k === n ? v : p) });
     atual.onchange = () => mandar(inteiro(atual));
     const mexer = s => { const q = Math.abs(Math.trunc(Number(quanto.value))); if (q) { quanto.value = ""; mandar(Math.min(f.pv_maximo, Math.max(0, f.pv[n] + s * q))); } };
     quanto.onkeydown = e => { if (e.key === "Enter") mexer(-1); };
-    const botoes = [h("button", { type: "button", onclick: () => mexer(-1) }, "Dano"), h("button", { type: "button", onclick: () => mexer(1) }, "Cura")], de = h("span", {});
-    return { atual, quanto, botoes, de, linha: h("div", { className: "vida" }, f.pv.length > 1 && h("b", {}, `${n + 1}º`), atual, de, quanto, botoes) };
+    const botoes = [h("button", { type: "button", onclick: () => mexer(-1) }, "Dano"), h("button", { type: "button", onclick: () => mexer(1) }, "Cura")], de = h("span", {}), { escolher, lista } = marcas[n];
+    return { atual, quanto, botoes, de, linha: h("div", { className: "alvo" }, h("div", { className: "vida" }, f.pv.length > 1 && h("b", {}, `${n + 1}º`), atual, de, quanto, botoes, escolher), lista) };
   });
   const ficha = h("div", {}), notas = campos.notas = h("textarea", { id: "m-notas", rows: 3, maxLength: 2000, onchange: () => gravar({ notas: notas.value }) });
   const verTexto = () => {
@@ -246,6 +262,7 @@ async function abrirMonstro(nome) {
       h("button", { type: "button", className: "principal", onclick: async () => { if (await gravar({ texto: t.value })) verTexto(); } }, "Gravar texto"), h("button", { type: "button", onclick: verTexto }, "Cancelar")));
     t.focus();
   };
+  const defesas = h("div", { className: "md" }), desenharDefesas = () => defesas.replaceChildren(...Object.entries(f.defesas).map(([t, v]) => h("p", {}, h("b", {}, `${t}: `), v)));
   const topo = h("strong", {}), livro = h("span", {});
   const preencher = (novo, tudo) => {
     const mudou = novo.texto !== f.texto || novo.texto_mudado !== f.texto_mudado;
@@ -258,6 +275,7 @@ async function abrirMonstro(nome) {
       for (const c of [v.atual, v.quanto, ...v.botoes]) c.disabled = !f.pv_maximo;
     });
     topo.textContent = f.nome; livro.textContent = f.de;
+    desenharMarcas(); desenharDefesas();
     if (mudou && !editando) verTexto();
   };
   const meu = monstro = { nome: f.nome, preencher };
@@ -267,7 +285,7 @@ async function abrirMonstro(nome) {
   const numero = { type: "number" };
   $("p-corpo").replaceChildren(h("div", { className: "opcoes" }, campo("nome", "Nome que a mesa vê", { maxLength: 60, className: "largo" }, i => i.value), campo("ca", "CA", numero, inteiro), campo("pv_maximo", "PV máximo", numero, inteiro),
       campo("bonus", "Bônus de iniciativa", numero, inteiro), campo("total", "Iniciativa rolada", { ...numero, placeholder: "ainda não" }, inteiro)),
-    h("h3", {}, "Pontos de vida"), ...vivos.map(v => v.linha), h("h3", {}, h("label", { htmlFor: "m-notas" }, "Anotações (só você vê)")), notas,
+    h("h3", {}, "Vida, dano e condições"), defesas, ...vivos.map(v => v.linha), h("h3", {}, h("label", { htmlFor: "m-notas" }, "Anotações (só você vê)")), notas,
     h("h3", {}, "Ficha"), ficha, h("p", { className: "dica" }, "Cada campo é gravado quando você sai dele. As mudanças valem só neste combate: o monstro original não muda."));
   verTexto(); preencher(f, true);
   $("personagem").scrollTop = 0;

@@ -3,6 +3,7 @@ import json
 import re
 from pathlib import Path
 
+from .condicoes import CONDICOES
 from .fichas import Arquivo, ErroDeFicha, normalizar
 
 MAX_MONSTROS = 20
@@ -29,6 +30,15 @@ CONFERE = {
     "notas": lambda v: isinstance(v, str) and len(v) <= 2000,
     "texto": lambda v: isinstance(v, str) and len(v) <= MAX_TEXTO,
 }
+
+
+def _condicoes_certas(v, quantos: int) -> bool:
+    return isinstance(v, list) and len(v) == quantos and all(
+        isinstance(c, dict) and all(_nivel_certo(k, n) for k, n in c.items()) for c in v)
+
+
+def _nivel_certo(condicao, nivel) -> bool:
+    return _de_ate(nivel, 1, 6) if condicao == "exhaustion" else condicao in CONDICOES and _de_ate(nivel, 1, 1)
 
 
 def _quantos(nome: str) -> int:
@@ -58,6 +68,8 @@ class Combate:
                     del m[k]
             if not _de_ate(m.get("quantos"), 1, MAX_IGUAIS):
                 m["quantos"] = _quantos(m["nome"])
+            if not _condicoes_certas(m.get("condicoes"), m["quantos"]):
+                m.pop("condicoes", None)
         rolados = d.get("rolados") if isinstance(d.get("rolados"), dict) else {}
         self.rolados = {k: v for k, v in rolados.items() if isinstance(v, list) and len(v) == 2 and _inteiro(v[0]) and isinstance(v[1], str)}
 
@@ -127,7 +139,25 @@ class Combate:
             texto = re.sub(rf"(\*\*{sigla}:\*\* )\d+", rf"\g<1>{valor}", texto, count=1)
         return {"nome": m["nome"], "de": m["de"], "bonus": m["bonus"], "total": m["total"], "ca": ca, "pv_maximo": maximo,
                 "pv": [min(p, maximo) if maximo else None for p in pv], "notas": m.get("notas", ""),
+                "condicoes": m.get("condicoes") or [{} for _ in pv],
                 "texto": m.get("texto", texto), "texto_mudado": "texto" in m}
+
+    def individuo(self, nome: str, quem: int) -> dict:
+        m = self.monstro(nome)
+        if not _de_ate(quem, 0, m["quantos"] - 1):
+            raise ErroDeFicha("Esse grupo não tem tantos assim.")
+        return m
+
+    def condicao(self, nome: str, quem: int, qual: str, nivel: int) -> None:
+        """nivel 0 tira a condição."""
+        m = self.individuo(nome, quem)
+        if qual not in (*CONDICOES, "exhaustion") or nivel != 0 and not _nivel_certo(qual, nivel):
+            raise ErroDeFicha("Não conheço essa condição, ou o nível não serve. A exaustão vai de 1 a 6.")
+        todas = m.setdefault("condicoes", [{} for _ in range(m["quantos"])])
+        todas[quem].pop(qual, None)
+        if nivel:
+            todas[quem][qual] = nivel
+        self.gravar()
 
     def editar(self, nome: str, mudancas: dict, livro: dict | None) -> None:
         """Muda só este monstro, só neste combate. Um valor errado recusa tudo."""

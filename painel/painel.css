@@ -82,6 +82,10 @@ textarea{width:100%;font:inherit;color:inherit;background:var(--campo);border:1p
 .vida{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:7px}
 .vida b{width:26px}.vida input{width:92px}.vida span{color:var(--fraca);min-width:48px}
 .caiu input:first-of-type{color:var(--claro);text-decoration:line-through}
+.alvo{border-top:1px solid var(--linha);padding:9px 0 3px}
+.vida select{width:auto;max-width:170px}
+.marcas p{background:var(--caixa);border-radius:7px;padding:7px 11px;margin:0 0 6px;max-width:80ch}
+.marcas button{min-height:28px;padding:0 9px;margin-left:5px}
 .folha{margin-top:12px;max-width:70ch}
 #p-topo .foi{color:var(--bom);font-weight:600}
 
