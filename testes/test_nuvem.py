@@ -350,3 +350,15 @@ def test_copia_so_aceita_caminhos_da_mesa(servidor, mesa):
 def test_sem_token_ninguem_copia(servidor, monkeypatch):
     monkeypatch.setenv("DISCORD_TOKEN", "")
     assert servidor("POST", "/api?copia", b"{}", **nuvem.chave_da_copia("", b"{}"))[0] == 401
+
+
+def test_o_que_o_pc_manda(tmp_path):
+    from ferramentas.copiar_mesa import juntar
+    (tmp_path / "fichas/versoes/a").mkdir(parents=True)
+    (tmp_path / "dados").mkdir()
+    for c in ("fichas/a.json", "fichas/versoes/a/1.json", "dados/links.json", "dados/links.bak", "dados/regras.json"):
+        (tmp_path / c).write_text("{}", "utf-8")
+    (tmp_path / "dados/historico.jsonl").write_text('{"tipo":"rolagem"}\nestragada\n', "utf-8")
+    r = juntar(tmp_path, "777")
+    assert set(r["arquivos"]) == {"fichas/a.json", "fichas/versoes/a/1.json", "dados/links.json", "config.json"}
+    assert r["historico"] == [{"tipo": "rolagem"}]
