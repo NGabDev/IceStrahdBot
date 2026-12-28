@@ -34,9 +34,43 @@ _DANO = re.compile(rf"(?:\d+ \((\d+d\d+(?:\s*[+-]\s*\d+)?)\)|(\d+d\d+(?:\s*[+-]\
 _GOLPE = re.compile(r"^(?:[-•] )?\*\*(.+?):?\*\*:?\s*(.*?)([+-]\d+) para acertar(.*)$")
 
 
+_CONTA = {"dois": 2, "duas": 2, "três": 3, "quatro": 4, "cinco": 5, "seis": 6}
+_N = "|".join(_CONTA)
+_COISA = r"(?:(?:de|com) )?(?:(?:os|as|o|a) )?(?!(?:um|uma|dois|duas|três|quatro|cinco|seis)\b)([^.,;:()]+?)(?= ou | e | duas vezes| três vezes|[.,;:()]| \(|$)"
+
+
+def multiplos(texto: str) -> str:
+    """O que a ficha diz em Ataques Múltiplos (Multiattack)."""
+    m = re.search(r"^(?:[-•] )?\*\*Ataques Múltiplos[^*]*\*\*:?\s*(.+)$", texto, re.M)
+    return m[1].strip() if m else ""
+
+
+def _mesmo(coisa: str, nome: str) -> bool:
+    """"garras" é o ataque Garra, e "espada longa" é a Espada Longa Espectral."""
+    a, b = ([p.rstrip("s") for p in re.sub(r"\(.*?\)", "", t).lower().replace("ões", "ão").split()] for t in (coisa, nome))
+    n = min(len(a), len(b))
+    return n > 0 and a[:n] == b[:n]
+
+
+def _vezes(frase: str, nome: str, alcance: str) -> int:
+    """Quantas vezes seguidas este ataque pode sair. Na dúvida é 1: a tela mostra a frase, e o Mestre decide."""
+    achadas = [1]
+    for m in re.finditer(rf"\b({_N})(?: ataques?)?(?: corpo a corpo| à distância)?,? (?=(?:de|com) ){_COISA}((?: ou {_COISA})*)", frase, re.I):
+        if any(_mesmo(c, nome) for c in [m[2], *re.findall(rf" ou {_COISA}", m[3])]):
+            achadas.append(_CONTA[m[1].lower()])
+    for m in re.finditer(rf"\busa {_COISA}(?: \([^)]*\))? ({_N}) vezes", frase, re.I):
+        if _mesmo(m[1], nome):
+            achadas.append(_CONTA[m[2].lower()])
+    so_um = any(_mesmo(c, nome) for c in re.findall(rf"\bum deles pode ser {_COISA}", frase))
+    for m in re.finditer(rf"\b({_N})(?: (ataques))?( corpo a corpo| à distância)?(?: com arma)?(?=[.;]| ou |$)", frase, re.I):
+        if (m[2] or m[3]) and (m[3] or "").strip() in alcance and not so_um:
+            achadas.append(_CONTA[m[1].lower()])
+    return max(achadas)
+
+
 def golpes(texto: str) -> list[dict]:
-    """Os ataques da ficha: {nome, acerto, danos: [[dados, tipo]], outros: [{danos, quando}], efeito}."""
-    achados = []
+    """Os ataques da ficha: {nome, acerto, danos: [[dados, tipo]], outros: [{danos, quando}], efeito, vezes}."""
+    achados, frase_multipla = [], multiplos(texto)
     for linha in texto.replace("−", "-").split("\n"):
         m = _GOLPE.match(linha.strip())
         if not m or "Atributo:" in m[2]:  # conjuração traz bônus de ataque, mas não é um golpe
@@ -57,7 +91,8 @@ def golpes(texto: str) -> list[dict]:
             efeito = f"{frase}. {efeito}".strip()
         if not opcoes:
             efeito = f"{frase}. {efeito}" if efeito else frase
-        achados.append({"nome": m[1].rstrip(":"), "acerto": int(m[3]), "danos": opcoes[0]["danos"] if opcoes else [], "outros": opcoes[1:], "efeito": efeito.strip()})
+        achados.append({"nome": m[1].rstrip(":"), "acerto": int(m[3]), "danos": opcoes[0]["danos"] if opcoes else [], "outros": opcoes[1:], "efeito": efeito.strip(),
+                        "vezes": _vezes(frase_multipla, m[1].rstrip(":"), m[2])})
     return achados
 
 

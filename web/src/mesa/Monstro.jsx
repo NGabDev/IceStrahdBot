@@ -7,19 +7,21 @@ function Ataques({ f, usar }) {
   const [modo, setModo] = useState(0);
   const [n, setN] = useState(() => Math.max(0, f.pv.findIndex((p) => p !== 0)));
   if (!f.golpes.length) return <p className="dica">Não achei ataque no texto. Na aba <b>Ficha</b>, escreva assim: <b>Clava:</b> +4 para acertar. Acerto: 1d6+2 de concussão.</p>;
-  const golpe = (g, i, opcao, nome) => (
-    <Botao key={`${i}-${opcao}`} acao={async () => { if (await usar("monstro_atacar", { golpe: i, quem: n, vantagem: modo, opcao }, canal)) setModo(0); }}>
-      <b>{nome}</b><span>{sinal(g.acerto)}{(opcao ? g.outros[opcao - 1].danos : g.danos).map(([d, t]) => ` · ${d} ${t}`).join("")}</span>
+  const golpe = (g, i, opcao, nome, vezes = 1) => (
+    <Botao key={`${i}-${opcao}-${vezes}`} acao={async () => { if (await usar("monstro_atacar", { golpe: i, quem: n, vantagem: modo, opcao, vezes }, canal)) setModo(0); }}>
+      <b>{nome}{vezes > 1 && ` (${vezes} vezes)`}</b><span>{vezes > 1 && "Rola tudo junto · "}{sinal(g.acerto)}{(opcao ? g.outros[opcao - 1].danos : g.danos).map(([d, t]) => ` · ${d} ${t}`).join("")}</span>
     </Botao>
   );
+  const todos = (g, i, opcao, nome) => [golpe(g, i, opcao, nome), ...(g.vezes > 1 ? [golpe(g, i, opcao, nome, g.vezes)] : [])];
   return (
     <>
+      {f.multiplos && <p className="multiplos"><b>Ataques Múltiplos:</b> {f.multiplos.replace(/\*/g, "")}</p>}
       <div className="opcoes">
         {f.pv.length > 1 && <div><label>Quem ataca</label><Grupo rotulo="Quem ataca" opcoes={f.pv.map((p, k) => [k, `${k + 1}º`, p === 0])} valor={n} mudar={setN} /></div>}
-        <div><label>Próximo ataque</label><Grupo rotulo="Vantagem no próximo ataque" opcoes={VANTAGENS} valor={modo} mudar={setModo} /></div>
+        <div><label>Próxima rolagem</label><Grupo rotulo="Vantagem na próxima rolagem" opcoes={VANTAGENS} valor={modo} mudar={setModo} /></div>
       </div>
       <Pesa ataca={estado.combate.monstros.find((m) => m.nome === f.nome)?.pesa[n]?.ataca} />
-      <div className="golpes">{f.golpes.flatMap((g, i) => [golpe(g, i, 0, g.nome), ...g.outros.map((o, k) => golpe(g, i, k + 1, `${g.nome} (${o.quando || "outro dano"})`))])}</div>
+      <div className="golpes">{f.golpes.flatMap((g, i) => [...todos(g, i, 0, g.nome), ...g.outros.flatMap((o, k) => todos(g, i, k + 1, `${g.nome} (${o.quando || "outro dano"})`))])}</div>
     </>
   );
 }

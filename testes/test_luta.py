@@ -139,3 +139,37 @@ def test_toda_condicao_explica_o_efeito():
 def test_tipo_ou_origem_desconhecida(ruim):
     with pytest.raises(ValueError):
         luta.sofrer(ESPECTRO, 5, *ruim)
+
+
+def ficha_de(frase, *nomes, longe=()):
+    linhas = [f"- **{n}:** Ataque {'à distância' if n in longe else 'corpo a corpo'} com arma: +3 para acertar, {'distância' if n in longe else 'alcance'} 5 pés, um alvo. Acerto: 4 (1d6 + 1) de corte." for n in nomes]
+    return "\n".join([f"- **Ataques Múltiplos:** {frase}", *linhas])
+
+
+@pytest.mark.parametrize("frase, nomes, longe, vezes", [
+    ("Faz dois ataques corpo a corpo.", ("Pancada", "Arco"), ("Arco",), [2, 1]),
+    ("Faz três ataques corpo a corpo ou dois à distância.", ("Lança", "Arco"), ("Arco",), [3, 2]),
+    ("Faz três ataques: um de mordida e dois de garras.", ("Mordida", "Garra"), (), [1, 2]),
+    ("Faz três ataques: um de mordida e dois de garras ou de espada grande.", ("Mordida", "Garras", "Espada Grande"), (), [1, 2, 2]),
+    ("Faz dois ataques; só um deles pode ser mordida.", ("Ataque Desarmado", "Mordida"), (), [2, 1]),
+    ("Faz dois ataques com arma; um deles pode ser com a besta de mão.", ("Espada Curta", "Besta de Mão"), ("Besta de Mão",), [2, 1]),
+    ("Faz três ataques corpo a corpo: dois com a cimitarra e um com a adaga. Ou faz dois ataques à distância com as adagas.", ("Cimitarra", "Adaga"), (), [2, 2]),
+    ("Faz três ataques corpo a corpo (um com o cabelo de cobras e dois com a espada curta) ou dois ataques à distância com o arco longo.",
+     ("Cabelo de Cobras", "Espada Curta", "Arco Longo"), ("Arco Longo",), [1, 2, 2]),
+    ("Faz dois ataques corpo a corpo ou usa o Raio de Choque duas vezes.", ("Espada", "Raio de Choque"), ("Raio de Choque",), [2, 2]),
+    ("Faz dois ataques, com as garras ou com a glaive.", ("Garras", "Glaive"), (), [2, 2]),
+    ("Faz dois ataques corpo a corpo, cada um com uma arma diferente.", ("Mordida", "Clava"), (), [1, 1]),
+    ("Faz 1d4 ataques de Toque Podre.", ("Toque Podre",), (), [1]),
+    ("Pode fazer sete ataques: seis com as espadas longas e um com a cauda.", ("Espada Longa", "Cauda"), (), [6, 1]),
+    ("Faz quatro ataques com os tendões (tendrils), usa Puxar (Reel) e faz um ataque de mordida.", ("Tendão", "Mordida"), (), [4, 1]),
+    ("Faz três ataques.", ("Espada", "Arco"), ("Arco",), [3, 3]),
+])
+def test_quantas_vezes_cada_ataque(frase, nomes, longe, vezes):
+    texto = ficha_de(frase, *nomes, longe=longe)
+    assert [g["vezes"] for g in luta.golpes(texto)] == vezes
+    assert luta.multiplos(texto) == frase
+
+
+def test_sem_ataques_multiplos_e_um_so():
+    texto = ficha_de("x", "Garra").split("\n")[1]
+    assert luta.multiplos(texto) == "" and luta.golpes(texto)[0]["vezes"] == 1

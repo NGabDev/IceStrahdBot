@@ -114,6 +114,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.12fr) min
 .quem .pv{max-width:380px;margin-top:6px}.quem button{margin-top:8px}
 .abas{display:flex;flex-wrap:wrap;gap:0 4px;border-bottom:4px solid var(--tinta);margin-bottom:16px}
 .abas button{border:0;font:400 21px/1 var(--titulo);padding:8px 12px 7px}.abas button[aria-current=true]{background:var(--tinta);color:var(--papel)}
+.multiplos{margin:0 0 12px}
 .golpes{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px;margin:4px 0 14px}
 .golpes button{text-align:left;padding:11px 15px 12px;background:var(--tinta);color:var(--papel);border:0;clip-path:var(--goiva)}
 .golpes button:hover:not(:disabled){background:color-mix(in srgb,var(--tinta) 80%,var(--papel))}

@@ -129,3 +129,15 @@ def test_texto_editado_muda_botoes_e_defesas(luta):
     assert [g["nome"] for g in f["golpes"]] == ["Tapa"] and f["defesas"] == {"Resistente a": "fogo"}
     ok(luta(("monstro_condicao", {"qual": "Vulto", "condicao": "poisoned", "nivel": 1})))
     assert ok(luta(ABRIR + "Vulto"))["condicoes"] == [{"poisoned": 1}]
+
+
+def test_ataques_multiplos_de_uma_vez(luta, monkeypatch):
+    monkeypatch.setattr("random.randint", lambda a, b: max(a, b - 1))
+    ok(luta(("monstro_adicionar", {"quais": "Vigia = capanga"})))
+    f = ok(luta(ABRIR + "Vigia"))
+    assert f["multiplos"].startswith("Faz dois ataques") and f["golpes"][0]["vezes"] == 2
+    r = ok(luta(("monstro_atacar", {"qual": "Vigia", "golpe": 0, "vezes": 2}, MESA)))
+    assert texto(r).count("**Ataque:") == 2 and "2º ataque" in texto(r)
+    assert luta.discord.canal.send.call_args.kwargs["embed"].description.count("Ataque:") == 2
+    for ruim in (0, 7, "2", True):
+        assert luta(("monstro_atacar", {"qual": "Vigia", "golpe": 0, "vezes": ruim}))[0][0] == 400
