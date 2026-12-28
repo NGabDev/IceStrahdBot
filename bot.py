@@ -309,10 +309,30 @@ async def cmd_morte(it: discord.Interaction, vantagem: int = 0, secreto: bool = 
         fim = "🕯️ **Sucesso:** marque 1 sucesso."
     else:
         fim = "🩸 **Falha:** marque 1 falha."
+    fim += marcar_morte(ficha, r, total)
     nota = nota_de(["exaustão"] * exausto, vantagem)
     await responder(it, "rolagem", painel(f"⚰️ {ficha.nome}: teste contra a morte", (
         f"# {total}\n{r.detalhe}" + (f" · extra: {soma.detalhe}" if soma else "") + f"\n{fim}\n"
         "-# Com 3 sucessos você fica estável; com 3 falhas, morre." + (f"\n-# {nota}" if nota else ""))), secreto)
+
+
+def marcar_morte(ficha: Ficha, r, total: int) -> str:
+    """No combate e com 0 PV, o bot marca o teste contra a morte sozinho. Devolve a contagem, para mostrar."""
+    chave = normalizar(ficha.nome)
+    if chave not in no_combate() or painel_web.pv_de(sys.modules[__name__], ficha)[0]:
+        return ""
+    combate.lembrar(f"teste contra a morte de {ficha.nome}", f"j:{chave}")
+    if r.critico:
+        combate.mudar_pv(chave, 1)
+        return ""
+    bons, ruins = combate.morte_de(chave)
+    if total >= 10 and not r.falha_critica:
+        bons = min(3, bons + 1)
+    else:
+        ruins = min(3, ruins + 1 + r.falha_critica)
+    combate.marcar_morte(chave, [bons, ruins])
+    conta = f"\n**Marcado:** {bons} de 3 sucessos, {ruins} de 3 falhas."
+    return conta + (" **Morreu.**" if ruins == 3 else " **Está estável.**" if bons == 3 else "")
 
 
 def iniciativa_de(ficha: Ficha, vantagem: int = 0):

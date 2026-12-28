@@ -55,6 +55,56 @@ def test_quem_so_entra_nao_vira_algo_para_desfazer(luta):  # noqa: F811
     assert ok(luta("/api/estado"))["combate"]["desfazer"] == ""
 
 
+def cair(luta):  # noqa: F811
+    do(luta, "jogador_editar", **ANA, pv=0)
+
+
+@pytest.mark.parametrize("n, morte", [(12, [1, 0]), (5, [0, 1]), (1, [0, 2])])
+def test_teste_contra_a_morte_marca_sozinho(luta, monkeypatch, n, morte):  # noqa: F811
+    cair(luta)
+    assert jogador(luta)["morte"] == [0, 0]
+    dado(monkeypatch, n)
+    do(luta, "morte", **ANA)
+    assert jogador(luta)["morte"] == morte
+    do(luta, "combate_desfazer")
+    assert jogador(luta)["morte"] == [0, 0]
+
+
+def test_tres_marcas_e_20_natural(luta, monkeypatch):  # noqa: F811
+    cair(luta)
+    dado(monkeypatch, 12)
+    for _ in range(4):
+        r = do(luta, "morte", **ANA)
+    assert jogador(luta)["morte"] == [3, 0] and "estável" in texto(r).lower()
+    dado(monkeypatch, 20)
+    do(luta, "morte", **ANA)
+    assert jogador(luta)["pv"][0] == 1 and jogador(luta)["morte"] == [0, 0]
+
+
+def test_de_pe_o_teste_nao_marca_nada(luta, monkeypatch):  # noqa: F811
+    dado(monkeypatch, 5)
+    do(luta, "jogador_editar", **ANA, pv=8)
+    do(luta, "morte", **ANA)
+    assert jogador(luta)["morte"] == [0, 0]
+
+
+def test_dano_em_quem_esta_com_0_pv_e_uma_falha(luta):  # noqa: F811
+    cair(luta)
+    r = do(luta, "jogador_dano", **ANA, partes=[{"quanto": "1", "tipo": "corte"}])
+    assert jogador(luta)["morte"] == [0, 1] and "crítico" in texto(r)
+
+
+def test_mestre_acerta_as_marcas_na_mao_e_a_cura_apaga(luta):  # noqa: F811
+    cair(luta)
+    do(luta, "jogador_editar", **ANA, morte=[2, 1])
+    assert jogador(luta)["morte"] == [2, 1]
+    for ruim in ([4, 0], [1], "x", [True, 0]):
+        erro(luta(("jogador_editar", ANA | {"morte": ruim})))
+    do(luta, "jogador_editar", **ANA, pv=3)
+    assert jogador(luta)["morte"] == [0, 0]
+    assert bot.Combate(bot.combate.arq).feridos == bot.combate.feridos  # sobrevive a desligar
+
+
 def test_se_acertar_chega_ao_mestre_e_nunca_a_mesa(luta, monkeypatch):  # noqa: F811
     dado(monkeypatch, 15)
     r = ok(luta(("monstro_atacar", {"qual": "Vulto", "golpe": 0}, NA_MESA)))

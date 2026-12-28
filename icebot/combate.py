@@ -41,6 +41,10 @@ LIMITES = {
 }
 
 
+def _morte_certa(v) -> bool:
+    return isinstance(v, list) and len(v) == 2 and all(_de_ate(n, 0, 3) for n in v)
+
+
 def _condicoes_certas(v, quantos: int) -> bool:
     return isinstance(v, list) and len(v) == quantos and all(
         isinstance(c, dict) and all(_nivel_certo(k, n) for k, n in c.items()) for c in v)
@@ -87,6 +91,9 @@ class Combate:
         feridos = d.get("feridos") if isinstance(d.get("feridos"), dict) else {}
         self.feridos = {k: v for k, v in feridos.items() if isinstance(v, dict) and (v.get("pv") is None or _de_ate(v["pv"], 0, 9999))
                         and _condicoes_certas([v.get("condicoes")], 1)}
+        for v in self.feridos.values():
+            if not _morte_certa(v.get("morte", [0, 0])):
+                del v["morte"]
         self.desfazer = [u for u in lista("desfazer") if isinstance(u, list) and len(u) == 3 and isinstance(u[0], str) and isinstance(u[1], str)
                          and (u[2] is None or isinstance(u[2], dict))]
 
@@ -158,6 +165,18 @@ class Combate:
         if not _de_ate(pv, 0, 9999):
             raise ErroDeFicha("Os PV vão de 0 a 9999.")
         self.ferido(chave)["pv"] = pv
+        if pv:  # recuperou PV: as marcas do teste contra a morte zeram
+            self.feridos[chave].pop("morte", None)
+        self.gravar()
+
+    def morte_de(self, chave: str) -> list[int]:
+        """[sucessos, falhas] do teste contra a morte. Só vale com 0 PV."""
+        return list(self.feridos.get(chave, {}).get("morte", [0, 0]))
+
+    def marcar_morte(self, chave: str, morte: list[int]) -> None:
+        if not _morte_certa(morte):
+            raise ErroDeFicha("São até 3 sucessos e até 3 falhas.")
+        self.ferido(chave)["morte"] = list(morte)
         self.gravar()
 
     def condicao_de_jogador(self, chave: str, qual: str, nivel: int) -> None:

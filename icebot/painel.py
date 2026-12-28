@@ -17,7 +17,7 @@ from aiohttp import web
 
 from . import luta
 from .analise import ca
-from .combate import CONFERE
+from .combate import CONFERE, _morte_certa
 from .condicoes import CONDICOES, situacao
 from .dados import ErroDeDado, rolar, rolar_d20
 from .fichas import ATRIBUTOS, MAX_BYTES, PERICIAS, ErroDeFicha, Ficha, inteiro, normalizar
@@ -286,18 +286,27 @@ async def jogador_dano(b, it, _, personagem, partes):
     depois = max(0, antes - soma)
     b.combate.lembrar(f"{soma} de dano em {f.nome}", f"j:{chave}")
     b.combate.mudar_pv(chave, depois)
+    if caido := antes == 0 and soma > 0:  # PDF 198: dano com 0 PV é uma falha
+        bons, ruins = b.combate.morte_de(chave)
+        b.combate.marcar_morte(chave, [bons, min(3, ruins + 1)])
     linhas = [f"{r.total} de {tipo or 'dano sem tipo'}" + (f"\n-# {r.detalhe}" if "d" in r.detalhe else "") for r, tipo in contas]
     linhas.append(f"PV: {antes} → **{depois} PV**" + (". Na próxima vez, faz o teste contra a morte." if not depois else ""))
+    if caido:
+        linhas.append(f"Já estava com 0 PV: marquei **1 falha** no teste contra a morte ({min(3, ruins + 1)} de 3). Se foi acerto crítico, são 2: marque a outra."
+                      + (" O dano chega ao PV máximo: morte na hora." if soma >= f.pv_maximo else ""))
     e = b.painel(f"🩸 {f.nome} sofre {soma}", "\n".join(linhas))
     await it.followup.send(embed=e, ephemeral=True)
     b.anotar(it, "mestre", e.title, e.description)
 
 
-async def jogador_editar(b, it, _, personagem, pv):
+async def jogador_editar(b, it, _, personagem, pv=None, morte=None):
     f = b.achar(personagem)
     b.combate.ferido(normalizar(f.nome))
-    b.combate.lembrar(f"PV de {f.nome}", f"j:{normalizar(f.nome)}")
-    b.combate.mudar_pv(normalizar(f.nome), pv)
+    b.combate.lembrar(f"{'PV' if morte is None else 'marcas da morte'} de {f.nome}", f"j:{normalizar(f.nome)}")
+    if morte is not None:
+        b.combate.marcar_morte(normalizar(f.nome), morte)
+    if pv is not None:
+        b.combate.mudar_pv(normalizar(f.nome), pv)
 
 
 async def jogador_condicao(b, it, _, personagem, condicao, nivel):
@@ -357,7 +366,7 @@ COMANDOS = {  # nome: (o que faz, {campo: (confere, obrigatório)})
     "monstro_dano": (monstro_dano, {"qual": NOME, "quem": (ate(19), False), "origem": um_de(luta.ORIGENS, True), "partes": (partes_certas, True)}),
     "monstro_condicao": (monstro_condicao, {"qual": NOME, "quem": (ate(19), False), "condicao": um_de(luta.NOMES, True), "nivel": (ate(6), True)}),
     "jogador_dano": (jogador_dano, {"personagem": NOME, "partes": (partes_certas, True)}),
-    "jogador_editar": (jogador_editar, {"personagem": NOME, "pv": (ate(9999), True)}),
+    "jogador_editar": (jogador_editar, {"personagem": NOME, "pv": (ate(9999), False), "morte": (_morte_certa, False)}),
     "jogador_condicao": (jogador_condicao, {"personagem": NOME, "condicao": um_de(luta.NOMES, True), "nivel": (ate(6), True)}),
     "combate_desfazer": (combate_desfazer, {}),
     "atualizar": (do_personagem("ficha_atualizar"), {"personagem": NOME}),
@@ -470,7 +479,7 @@ def criar_app(b, cliente) -> web.Application:
                         "ordem": [o["quem"] for o in b.ordem_do_combate()], "empates": b.empates_abertos(),
                         "desfazer": b.combate.desfazer[-1][0] if b.combate.desfazer else "", "monstros": monstros,
                         "jogadores": [{"chave": k, "nome": f.nome, "dentro": k in dentro, "total": rolados.get(k, [None])[0],
-                                         "pv": pv_de(b, f), "condicoes": b.combate.condicoes_de(k)} for k, f in mesa.items()]},
+                                         "pv": pv_de(b, f), "condicoes": b.combate.condicoes_de(k), "morte": b.combate.morte_de(k)} for k, f in mesa.items()]},
             "testes": b.TESTES, "atributos": ATRIBUTOS, "pericias": {f"p:{k}": a for k, (_, a) in PERICIAS.items()}, "tipos": TIPOS, "danos": luta.TIPOS, "origens": luta.ORIGENS,
             "condicoes": [{"chave": k, "nome": n, "efeito": luta.EFEITOS[k]} for k, n in luta.NOMES.items()]})
 
