@@ -113,7 +113,9 @@ class Combate:
             self.aberto, self.jogadores = True, list(todos)
             self.gravar()
 
-    def escolher(self, chaves: list[str]) -> None:
+    def escolher(self, chaves: list[str], saiu: str = "") -> None:
+        if saiu:
+            self.desfazer = [*self.desfazer, [f"saída de {saiu}", "*", {"jogadores": self.jogadores}]][-10:]
         self.jogadores = list(chaves)  # o que já foi rolado fica guardado: um clique errado não perde o número
         self.gravar()
 
@@ -138,7 +140,8 @@ class Combate:
         if len(achados) != 1:
             nomes = ", ".join(m["nome"] for m in achados or self.monstros) or "nenhum monstro"
             raise ErroDeFicha(("Mais de um monstro combina com isso" if achados else "Esse monstro não está no combate") + f". Tenho: {nomes}.")
-        self.monstros.remove(achados[0])
+        onde = self.monstros.index(achados[0])
+        self.desfazer = [*self.desfazer, [f"saída de {achados[0]['nome']}", "*", {"monstro": self.monstros.pop(onde), "onde": onde}]][-10:]
         self.gravar()
         return achados[0]["nome"]
 
@@ -179,7 +182,15 @@ class Combate:
     def voltar_atras(self) -> str:
         while self.desfazer:
             o_que, quem, antes = self.desfazer.pop()
-            if quem[0] == "j":
+            if quem == "*":  # alguém saiu: volta como estava
+                m = (antes or {}).get("monstro")
+                if isinstance(m, dict) and all(x["nome"] != m.get("nome") for x in self.monstros):
+                    self.monstros.insert(antes.get("onde", 0), m)
+                elif isinstance((antes or {}).get("jogadores"), list):
+                    self.jogadores = antes["jogadores"]
+                else:
+                    continue
+            elif quem[:1] == "j":
                 self.feridos.pop(quem[2:], None)
                 if antes:
                     self.feridos[quem[2:]] = antes

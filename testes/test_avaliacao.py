@@ -76,12 +76,12 @@ def test_desfazer_volta_um_passo_de_cada_vez(luta):  # noqa: F811
     assert ok(luta("/api/estado"))["combate"]["desfazer"] == "" and luta(("combate_desfazer", {}))[0][0] == 400
 
 
-def test_desfazer_ignora_quem_ja_saiu(luta):  # noqa: F811
+def test_desfazer_segue_a_ordem_do_que_aconteceu(luta):  # noqa: F811
     ok(luta(("jogador_dano", dano("6"))))
     ok(luta(("monstro_dano", {"qual": "Vulto", "origem": "comum", "partes": [{"quanto": "3", "tipo": "corte"}]})))
     ok(luta(("monstro_remover", {"qual": "Vulto"})))
-    ok(luta(("combate_desfazer", {})))
-    assert jogador(luta)["pv"] == [38, 38]
+    ditos = [texto(ok(luta(("combate_desfazer", {})))) for _ in range(3)]
+    assert "saída de Vulto" in ditos[0] and "em Vulto" in ditos[1] and jogador(luta)["pv"] == [38, 38]
 
 
 # --- 6, 13, 15: o resultado se explica

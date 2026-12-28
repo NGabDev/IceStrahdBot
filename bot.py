@@ -829,7 +829,8 @@ async def iniciativa_do_combate(it: discord.Interaction, vantagem: int) -> None:
 def escolher_jogadores(chaves: list[str]) -> None:
     combate.abrir([])
     antes = ordem_do_combate()
-    combate.escolher(chaves)
+    sairam = [f.nome for k, f in no_combate().items() if k not in chaves]
+    combate.escolher(chaves, " e ".join(sairam) if len(sairam) < 3 else f"{len(sairam)} jogadores")
     combate.acertar_a_vez(antes, ordem_do_combate())
 
 
