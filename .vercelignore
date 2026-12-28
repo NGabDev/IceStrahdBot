@@ -1,0 +1,10 @@
+.env
+.venv
+fichas
+dados/vinculos*
+dados/links*
+dados/historico*
+dados/combate*
+testes
+banco
+docs

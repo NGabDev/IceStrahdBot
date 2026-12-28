@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm ci --prefix web",
+  "buildCommand": "npm run build --prefix web",
+  "outputDirectory": "web/dist",
+  "regions": ["iad1"],
+  "functions": {
+    "api/index.py": {
+      "excludeFiles": "{web/**,testes/**,docs/**,banco/**,ferramentas/**,fichas/**,.venv/**}"
+    }
+  }
+}
