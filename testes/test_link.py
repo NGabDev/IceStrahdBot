@@ -55,6 +55,16 @@ def test_baixa_a_ficha():
     assert baixar_de(ok).nome == "Ana"
 
 
+def test_o_bot_diz_quem_e():
+    visto = []
+
+    async def ok(r):
+        visto.append(r.headers["User-Agent"])
+        return web.json_response(dados_ficha("Ana"))
+    baixar_de(ok)
+    assert visto[0].startswith("IceStrahdBot/") and "Mozilla" not in visto[0]
+
+
 @pytest.mark.parametrize("status, trecho", [(404, "desligado"), (410, "desligado"), (401, "recusou"), (403, "recusou"), (429, "minuto"), (500, "não respondeu"), (503, "não respondeu")])
 def test_erro_do_site_vira_aviso_claro(status, trecho):
     async def erro(r):

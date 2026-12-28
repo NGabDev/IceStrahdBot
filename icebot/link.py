@@ -15,6 +15,7 @@ from .fichas import MAX_BYTES, Arquivo, ErroDeFicha, Ficha, ler_textos
 
 ENDERECO = re.compile(r"https://sheet\.ice5e\.com/([A-Za-z0-9_-]{8,64})\.json", re.I)
 ESPERA = 10  # segundos
+QUEM = {"User-Agent": "IceStrahdBot/1.0 (Discord bot; Ice5e Data link)", "Accept": "application/json"}
 POR_MINUTO = 8  # o Ice5e aceita 10; sobra uma folga
 _consultas: dict[str, deque] = {}
 
@@ -45,7 +46,7 @@ async def baixar(url: str) -> Ficha:
     _contar(url)
     corpo = b""
     try:
-        async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=ESPERA)) as sessao:
+        async with aiohttp.ClientSession(headers=QUEM, timeout=aiohttp.ClientTimeout(total=ESPERA)) as sessao:
             async with sessao.get(url, allow_redirects=False) as r:
                 status, protecao = r.status, r.headers.get("cf-mitigated")
                 if status == 200:
