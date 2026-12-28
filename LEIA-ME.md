@@ -43,7 +43,7 @@ Com o bot ligado, abra **http://127.0.0.1:47116** no navegador deste PC. Com **F
   - **Ataques:** um botão para cada golpe da ficha. A mesa vê o nome público, o acerto e o dano; o nome do golpe, o bônus e os dados ficam só com o Mestre.
   - **Rolar iniciativa:** rola só a daquele monstro. Se a ordem já foi mostrada, a nova vai para o canal escolhido.
   - **Dano:** escreva quanto (`8` ou `2d6+3`), o tipo e de onde veio (arma comum, de prata, de adamante, mágica, magia). Resistência, imunidade e vulnerabilidade entram na conta.
-  - **Ataques Múltiplos:** a frase da ficha aparece em cima dos ataques, e o botão "(2 vezes)" rola todos juntos. Combinação de golpes diferentes, como mordida e garras, sai um botão por golpe.
+  - **Ataques Múltiplos:** a frase da ficha aparece em cima dos ataques. Em "Ataque do turno" (1º, 2º...), a tela passa sozinha para o próximo a cada rolagem e recomeça quando muda a vez.
   - **Condições:** o efeito aparece na hora e entra nos ataques e na iniciativa. Se o monstro for imune, o painel avisa e não marca.
 - Teclas: `r` para rolar dados, `/` para consultar.
 - Só abre neste PC e recusa pedidos de outros sites. Não tem senha: quem usa este computador consegue abrir.
