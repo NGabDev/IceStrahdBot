@@ -10,6 +10,7 @@ dados/*.tmp
 dados/historico.jsonl
 dados/links.json
 dados/combate.json
+dados/monstros_da_mesa.json
 testes/test_mesa_local.py
 banco/traducao/errata_oficial.txt
 node_modules/

@@ -37,6 +37,7 @@ Cada item diz o que aconteceu, por quê, e o que impede de voltar. Acrescente os
 
 - **A fonte repete palavra no lugar de outra.** Em 6 monstros, a imunidade dizia "cego, cego", e o segundo era "surdo". *Guarda:* `test_imunidade_a_condicao_nao_repete`.
 - **"…, mais 3 de fogo" depois de "ou" vale nos dois casos.** O fogo do Azer só entrava com duas mãos. *Guarda:* `test_dano_que_vale_nos_dois_jeitos_de_segurar`.
+- **Lista livre não cobre a mesa.** O SRD tem só parte dos monstros, e o Mestre parava no "não achei" no meio do preparo. Agora a mesa guarda os seus, com apelidos, fora do repositório. *Guarda:* `test_monstros_da_mesa.py`, que usa só monstros inventados.
 
 ## Painel
 

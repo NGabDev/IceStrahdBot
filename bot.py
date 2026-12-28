@@ -36,7 +36,7 @@ arquivo = Arquivo(RAIZ / "fichas", RAIZ / "dados" / "vinculos.json")
 historico = Historico(RAIZ / "dados" / "historico.jsonl")
 links = link.Links(RAIZ / "dados" / "links.json")  # link de dados de cada ficha, só neste PC
 combate = Combate(RAIZ / "dados" / "combate.json")
-monstros = Monstros(RAIZ / "dados" / "monstros.json")
+monstros = Monstros(RAIZ / "dados" / "monstros.json", RAIZ / "dados" / "monstros_da_mesa.json")
 regras = Regras(*(RAIZ / "dados" / f"regras_{n}.json" for n in ("notion", "banco", "srd")))
 
 ESCOLHA_ATRIBUTO = [app_commands.Choice(name=v, value=k) for k, v in ATRIBUTOS.items()]
@@ -1086,13 +1086,14 @@ async def mestre_painel(it: discord.Interaction):
 async def mestre_monstro(it: discord.Interaction, nome: str):
     achados = monstros.buscar(nome, 6)
     if not achados:
-        raise ErroDeFicha("Não achei esse monstro. Aqui só entram os do SRD 5.1, que é uma parte do Livro dos Monstros. "
+        raise ErroDeFicha("Não achei esse monstro. Aqui só entram os do SRD 5.1, que é uma parte do Livro dos Monstros, e os que a mesa guardou. "
                           "Tente o nome em inglês ou um filtro, como `nd 1/4 morto-vivo`.")
     m, outros = achados[0], achados[1:]
     if normalizar(nome) in (normalizar(m["nome"]), normalizar(m["en"])):
         outros = []
     busca = "https://www.dndbeyond.com/monsters?filter-search=" + quote(re.split(r"[,(/]", m["en"])[0].strip())
-    textos = partes(m["texto"] + f"\n\n-# SRD 5.1 (2014), CC-BY-4.0 · [Procurar no D&D Beyond](<{busca}>): lá, escolha a versão de 2014 (Legacy)."
+    fonte = m.get("fonte") or f"SRD 5.1 (2014), CC-BY-4.0 · [Procurar no D&D Beyond](<{busca}>): lá, escolha a versão de 2014 (Legacy)."
+    textos = partes(m["texto"] + f"\n\n-# {fonte}"
                     + (f"\n-# Não era esse? Parecidos: {', '.join(o['nome'] for o in outros)}." if outros else ""))
     titulo = f"👹 {m['nome']} ({m['en']})"
     await responder(it, "consulta", painel(titulo, textos[0]), True)
