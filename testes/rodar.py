@@ -15,7 +15,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 TB = "testes/test_bot.py"
 PARTES = [[TB, "-k", "perguntas"], [TB, "-k", "toda_pagina_cabe"], *([TB, "-k", f"toda_pagina_e_achada and parte{i}"] for i in range(4)),
-          [TB, "-k", "not perguntas and not toda_pagina_cabe and not toda_pagina_e_achada"], [f"--ignore={TB}", "testes"]]
+          [TB, "-k", "not perguntas and not toda_pagina_cabe and not toda_pagina_e_achada"], *([*sorted(f"testes/{a.name}" for a in (RAIZ / "testes").glob("test_*.py") if a.name != "test_bot.py")[i::3]] for i in range(3))]
 EXTRAS = [["caos.py", "1", "5000"], ["caos.py", "2", "5000"], ["contas.py", "1"], ["quedas.py", "1"], ["privacidade.py"], ["link_caos.py", "1", "10"], ["combate_caos.py", "1", "10"], ["nuvem_caos.py", "1", "10"],
           *(["estrago.py", str(i), "8"] for i in range(8))]
 JUNTOS = max(2, min(10, (os.cpu_count() or 4) - 2))  # deixa folga para o bot e o resto do PC
@@ -31,7 +31,7 @@ def main() -> int:
     ruim = passaram = pulados = 0
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp, ThreadPoolExecutor(JUNTOS) as fila:
         pytest = ["-m", "pytest", "-q", "-p", "no:cacheprovider"]
-        comandos = [(" ".join(p), [*pytest, "--basetemp", f"{tmp}/{i}", *p]) for i, p in enumerate(PARTES)]
+        comandos = [(" ".join(p).replace("testes/test_", "").replace(".py", ""), [*pytest, "--basetemp", f"{tmp}/{i}", *p]) for i, p in enumerate(PARTES)]
         if "--tudo" in sys.argv:
             comandos += [(" ".join(e), [f"testes/extras/{e[0]}", *e[1:]]) for e in EXTRAS]
         for (nome, _), (codigo, saida) in zip(comandos, fila.map(rodar, [c for _, c in comandos])):
