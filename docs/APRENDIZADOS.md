@@ -63,3 +63,6 @@ Cada item diz o que aconteceu, por quê, e o que impede de voltar. Acrescente os
 - **Rode as partes ao mesmo tempo.** A bateria caiu de 1 minuto para 20 segundos sem tirar nenhum teste.
 - O Discord quebra a linha depois de um negrito que começa com "1." (parece título de lista). Use `1º **Nome**`. Nenhum teste no código mostra isso: mudou o visual, olhe no Discord.
 - O que se digita num comando de resposta pública pode ficar visível para a mesa. Segredo do Mestre entra por janela (modal), nunca por campo do comando.
+- **Duas rolagens no mesmo segundo saíam trocadas no histórico.** A hora só vai até o segundo. *Guarda:* `test_no_mesmo_segundo_o_ultimo_vem_primeiro`.
+- **O painel chama os comandos do Discord em vez de repetir as contas.** Um `Pedido` faz o papel da interação. Assim não existem duas versões da mesma regra. *Guarda:* `test_todo_comando_do_mestre_existe_no_painel`.
+- **Página local também precisa de tranca.** Qualquer site aberto no navegador pode tentar falar com `127.0.0.1`. *Guarda:* `test_site_de_fora_nao_le_nem_manda_no_painel`.

@@ -31,6 +31,18 @@ Use `/mestre vincular` para ligar cada jogador ao personagem. Os comandos `/mest
 | `/mestre monstro` | Ficha de um dos 334 monstros do SRD 5.1 (2014), por nome ou filtro (`nd 1/4 morto-vivo`) | só o Mestre |
 | `/mestre historico` | O que foi rolado, analisado e trocado na mesa | só o Mestre |
 
+## Painel do Mestre
+
+Com o bot ligado, abra **http://127.0.0.1:47116** no navegador deste PC. Com **F5** no VS Code ele abre sozinho; pelo terminal, use `bot.py --abrir-painel`.
+
+É a mesma coisa que os comandos do Discord, com botões: combate, rolagens de qualquer personagem, regras, monstros, fichas, quem joga com quem e histórico. Usa os mesmos arquivos: o que muda no painel vale no Discord, e o que os jogadores fazem no Discord aparece no painel em até 3 segundos.
+
+- **Rolagens vão para:** começa em "Só aqui". Escolha um canal para a mesa ver. A lista só traz canais onde o bot pode ver, escrever e mandar quadros (embeds).
+- Monstros, fichas e ajustes nunca vão para o canal. Regra só vai pelo botão "Mostrar para a mesa".
+- Teclas: `r` para rolar dados, `/` para consultar.
+- Só abre neste PC e recusa pedidos de outros sites. Não tem senha: quem usa este computador consegue abrir.
+- Código: `icebot/painel.py` (servidor) e `painel/` (página). Comando novo no Discord precisa entrar em `ONDE_FICA`; um teste cobra.
+
 ## Limites
 
 - A lista que aparece ao digitar em `/regra`, `/ataque` e `/mestre monstro` leva perto de meio segundo, por causa da ida e volta ao Discord. Não precisa esperar: digite e aperte Enter. No `/teste` a lista é fixa e abre na hora; ferramenta tem campo próprio.

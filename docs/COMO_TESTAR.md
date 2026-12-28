@@ -32,6 +32,7 @@ O comando roda as partes ao mesmo tempo, termina com erro se alguma falhar e con
 | Uma pergunta que a busca errou | uma linha em `testes/perguntas.txt`: `pergunta = trecho do nome em inglês` |
 | Comando, conta, análise, permissão | `testes/test_bot.py`, com a ficha inventada de `dados_ficha()` |
 | Link de dados do Ice5e (com um site de mentira, sem internet) | `testes/test_link.py`, `testes/test_comandos_link.py` |
+| Painel do Mestre no navegador | `testes/test_painel.py`, com um Discord de mentira; mudou o visual, olhe no navegador |
 | Histórico e vínculos | `testes/test_historico.py` |
 | Número de magia, arma ou armadura | já é comparado com o SRD em `testes/test_numeros_srd.py` |
 | Algo que só aparece com as fichas reais | `testes/test_mesa_local.py` (fica só neste PC, fora do Git) |

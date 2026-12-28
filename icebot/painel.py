@@ -1,0 +1,325 @@
+"""Painel do Mestre: uma página no navegador, servida pelo próprio bot e só para este PC.
+
+Cada botão chama o mesmo comando que existe no Discord, com um Pedido no lugar da interação. Assim as regras, os arquivos
+gravados e o histórico são os mesmos dos dois lados.
+"""
+import json
+import logging
+import re
+import time
+from pathlib import Path
+from types import SimpleNamespace
+from urllib.parse import urlsplit
+
+from aiohttp import web
+
+from .analise import ca
+from .condicoes import CONDICOES
+from .dados import ErroDeDado
+from .fichas import ATRIBUTOS, MAX_BYTES, ErroDeFicha, Ficha, inteiro, normalizar
+from .historico import TIPOS
+from .traducao import item
+
+PORTA = 47116
+ARQUIVOS = {"/": "index.html", "/painel.css": "painel.css", "/painel.js": "painel.js"}
+PASTA = Path(__file__).resolve().parent.parent / "painel"
+SEGURANCA = {"Content-Security-Policy": "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; "
+                                        "base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+             "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer", "Cache-Control": "no-store"}
+log = logging.getLogger("icestrahdbot")
+
+
+class Pedido:
+    """Faz o papel da interação do Discord. O que seria público vai para o canal escolhido; sem canal, só o Mestre vê."""
+    guild_id = message = command = None
+
+    def __init__(self, canal=None, ficha: Ficha | None = None):
+        self.canal, self.ficha = canal, ficha
+        self.user = SimpleNamespace(id=0, display_name="Mestre (painel)")
+        self.permissions = SimpleNamespace(manage_guild=True)
+        self.response = SimpleNamespace(send_message=self._mandar, defer=self._esperar, is_done=lambda: False)
+        self.followup = SimpleNamespace(send=self._mandar)
+        self.mensagens, self.enviado, self.aviso = [], False, ""
+
+    async def _esperar(self, **_) -> None:
+        pass
+
+    async def _mandar(self, texto: str = "", *, embed=None, ephemeral: bool = False) -> None:
+        if texto:
+            self.mensagens.append({"titulo": "", "texto": texto, "campos": [], "rodape": ""})
+        if embed:
+            self.mensagens.append(quadro(embed))
+        if ephemeral or not self.canal:
+            return
+        try:
+            await self.canal.send(texto or None, embed=embed)
+            self.enviado = True
+        except Exception as erro:  # os dados já rolaram: o resultado tem de aparecer no painel de qualquer jeito
+            log.warning("O painel não conseguiu escrever no canal: %s", type(erro).__name__)
+            self.aviso = "Está feito, mas não consegui mandar para o canal do Discord."
+
+
+def quadro(e) -> dict:
+    return {"titulo": e.title or "", "texto": e.description or "", "campos": [[c.name, c.value] for c in e.fields],
+            "rodape": e.footer.text or ""}
+
+
+# --- comandos ------------------------------------------------------------------
+def texto(limite=200, obrigatorio=False):
+    return lambda v: isinstance(v, str) and len(v) <= limite and (bool(v.strip()) or not obrigatorio), obrigatorio
+
+
+def um_de(valores, obrigatorio=False):
+    return lambda v: type(v) in (str, int) and v in valores, obrigatorio
+
+
+LIGA = (lambda v: isinstance(v, bool), False)
+VANTAGEM = um_de((-1, 0, 1))
+NOME = texto(100, True)
+ROLAGEM = {"personagem": NOME, "vantagem": VANTAGEM, "extra": texto(), "secreto": LIGA}
+
+
+def do_personagem(comando: str):
+    async def ir(b, it, _, personagem, **k):
+        it.ficha = b.achar(personagem)
+        await getattr(b, comando).callback(it, **k)
+    return ir
+
+
+def direto(comando: str):
+    async def ir(b, it, _, **k):
+        await getattr(b, comando).callback(it, **k)
+    return ir
+
+
+async def combate_montar(b, it, _):
+    b.combate.abrir(list(b.fichas_da_mesa()))
+
+
+async def combate_jogadores(b, it, _, quais):
+    b.combate.abrir([])
+    b.combate.escolher([k for k in b.fichas_da_mesa() if k in quais])
+
+
+async def combate_rolar(b, it, _):
+    await b.iniciativa_do_combate(it, 0)
+
+
+async def combate_encerrar(b, it, _):
+    b.combate.encerrar()
+
+
+async def monstro_adicionar(b, it, _, quais):
+    await b.entrar_monstros(it, quais)
+
+
+async def link(b, it, _, personagem, endereco):
+    await b.cadastrar_link(it, b.achar(personagem), endereco)
+
+
+async def enviar(b, it, _, arquivo):
+    bruto = arquivo.encode("utf-8", "replace")
+
+    async def read():
+        return bruto
+    await b.mestre_enviar.callback(it, SimpleNamespace(size=len(bruto), read=read))
+
+
+async def vincular(b, it, cliente, personagem, jogador):
+    servidor = servidor_de(cliente)
+    try:
+        pessoa = await servidor.fetch_member(int(jogador))
+    except Exception:
+        raise ErroDeFicha("Não achei essa pessoa no servidor. O bot está conectado ao Discord?") from None
+    await b.mestre_vincular.callback(it, pessoa, personagem)
+
+
+COMANDOS = {  # nome: (o que faz, {campo: (confere, obrigatório)})
+    "rolar": (direto("cmd_rolar"), {"dados": texto(200, True), "secreto": LIGA}),
+    "teste": (do_personagem("cmd_teste"), ROLAGEM | {"qual": NOME, "atributo": um_de(ATRIBUTOS), "ferramenta": texto(100)}),
+    "salvaguarda": (do_personagem("cmd_salvaguarda"), ROLAGEM | {"atributo": um_de(ATRIBUTOS, True)}),
+    "morte": (do_personagem("cmd_morte"), ROLAGEM),
+    "ataque": (do_personagem("cmd_ataque"), {
+        "personagem": NOME, "arma": NOME, "vantagem": VANTAGEM, "duas_maos": LIGA, "outra_mao": LIGA, "secreto": LIGA,
+        "dano_extra": texto(), "acerto_extra": texto(), "vezes": (lambda v: type(v) is int and 1 <= v <= 5, False)}),
+    "iniciativa": (direto("cmd_iniciativa"), {"quem": NOME, "vantagem": VANTAGEM}),
+    "combate_montar": (combate_montar, {}),
+    "combate_jogadores": (combate_jogadores, {"quais": (lambda v: isinstance(v, list) and len(v) <= 100 and all(isinstance(q, str) for q in v), True)}),
+    "combate_rolar": (combate_rolar, {}),
+    "combate_encerrar": (combate_encerrar, {}),
+    "monstro_adicionar": (monstro_adicionar, {"quais": texto(1000, True)}),
+    "monstro_remover": (direto("monstro_remover"), {"qual": NOME}),
+    "atualizar": (do_personagem("ficha_atualizar"), {"personagem": NOME}),
+    "link": (link, {"personagem": NOME, "endereco": texto(300, True)}),
+    "enviar": (enviar, {"arquivo": texto(MAX_BYTES, True)}),
+    "vincular": (vincular, {"personagem": NOME, "jogador": (lambda v: isinstance(v, str) and re.fullmatch(r"\d{1,20}", v, re.ASCII), True)}),
+    "regra": (direto("cmd_regra"), {"busca": texto(200, True), "publico": LIGA}),
+    "monstro": (direto("mestre_monstro"), {"nome": texto(100, True)}),
+}
+
+# onde cada comando do Discord aparece no painel: um teste confere que nenhum ficou de fora
+ONDE_FICA = {
+    "rolar": "Dados", "teste": "Personagem", "salvaguarda": "Personagem", "ataque": "Personagem", "morte": "Personagem",
+    "iniciativa": "Personagem e Combate", "combate": "Combate", "monstro adicionar": "Combate", "monstro remover": "Combate",
+    "ficha ver": "Ficha", "ficha analisar": "Conferência", "ficha atualizar": "Ajustes", "ficha link": "Ajustes", "inventario": "Itens",
+    "mestre ver": "Ficha", "mestre analisar": "Conferência", "mestre fichas": "lista de personagens", "mestre link": "Ajustes",
+    "mestre enviar": "Ajustes", "mestre vincular": "Ajustes", "mestre monstro": "Consulta", "mestre historico": "Histórico",
+    "regra": "Consulta", "regras": "Consulta", "historico": "Histórico", "ajuda": "a própria tela",
+}
+
+
+# --- servidor --------------------------------------------------------------------
+def servidor_de(cliente):
+    return cliente.get_guild(cliente.guild_id_da_mesa)
+
+
+def canais_de(cliente) -> list:
+    servidor = servidor_de(cliente)
+    if not servidor:
+        return []
+    pode = ((c, c.permissions_for(servidor.me)) for c in servidor.text_channels)
+    return [c for c, p in pode if p.view_channel and p.send_messages and p.embed_links]
+
+
+class Nomes:
+    """Nome das pessoas pelo ID. Pergunta ao Discord uma vez; se falhar, tenta de novo depois de um minuto."""
+
+    def __init__(self, cliente):
+        self.cliente, self.achados, self.falhas = cliente, {}, {}
+
+    async def de(self, usuario: str) -> str:
+        if usuario not in self.achados and time.monotonic() >= self.falhas.get(usuario, 0) and (servidor := servidor_de(self.cliente)):
+            try:
+                self.achados[usuario] = (await servidor.fetch_member(int(usuario))).display_name
+            except Exception:
+                self.falhas[usuario] = time.monotonic() + 60
+        return self.achados.get(usuario, "alguém do servidor")
+
+    async def trocar(self, t: str) -> str:
+        """No Discord, <@123> vira o nome sozinho; aqui é preciso trocar."""
+        for u in set(re.findall(r"<@!?(\d+)>", t)):
+            t = re.sub(rf"<@!?{u}>", lambda _, n=await self.de(u): f"**{n}**", t)
+        return t
+
+
+@web.middleware
+async def porteiro(pedido: web.Request, handler):  # o aiohttp exige o nome handler
+    """Um site aberto no mesmo navegador não pode ler nem mandar nada aqui."""
+    if urlsplit(f"//{pedido.host}").hostname not in ("127.0.0.1", "localhost"):
+        return web.json_response({"erro": "Endereço recusado."}, status=403)
+    if pedido.method != "GET" and (pedido.headers.get("X-Painel") != "1"
+                                   or pedido.headers.get("Origin", f"http://{pedido.host}") != f"http://{pedido.host}"):
+        return web.json_response({"erro": "Pedido recusado."}, status=403)
+    try:
+        return await handler(pedido)
+    except web.HTTPException:
+        raise
+    except (ErroDeFicha, ErroDeDado) as erro:
+        return web.json_response({"erro": str(erro)}, status=400)
+    except Exception:
+        log.exception("Erro no painel em %s", pedido.path)
+        return web.json_response({"erro": "Algo deu errado. O detalhe está no terminal do bot."}, status=500)
+
+
+async def _cabecalhos(_, resposta) -> None:
+    resposta.headers.update(SEGURANCA)
+
+
+def criar_app(b, cliente) -> web.Application:
+    """b é o módulo do bot, para usar os mesmos dados que ele tem na memória."""
+    nomes = Nomes(cliente)
+
+    async def pagina(pedido):
+        return web.FileResponse(PASTA / ARQUIVOS[pedido.path])
+
+    async def estado(_):
+        dono = {k: u for u, k in b.arquivo.vinculos.items()}
+        mesa, dentro = b.fichas_da_mesa(), b.no_combate()
+        fichas = [{"chave": k, "nome": f.nome, "resumo": b.resumo(f), "ca": ca(f), "exportada": b.hora(f.exportada),
+                   "pv": [inteiro((f.combate.get("hitPoints") or {}).get("current")), f.pv_maximo],
+                   "condicoes": [CONDICOES[c] for c in f.condicoes] + [f"exaustão {f.exaustao}"] * bool(f.exaustao),
+                   "jogador": await nomes.de(dono[k]) if k in dono else "", "link": bool(b.links.de(k))}
+                  for k, f in list(b.arquivo.fichas.items())]
+        rolados = b.combate.rolados
+        return web.json_response({
+            "ligado": cliente.is_ready(), "canais": [{"id": str(c.id), "nome": c.name} for c in canais_de(cliente)], "fichas": fichas,
+            "combate": {"aberto": b.combate.aberto, "rolado": b.combate.rolado, "monstros": b.combate.monstros,
+                        "jogadores": [{"chave": k, "nome": f.nome, "dentro": k in dentro, "total": rolados.get(k, [None])[0]} for k, f in mesa.items()]},
+            "testes": b.TESTES, "atributos": ATRIBUTOS, "tipos": TIPOS})
+
+    async def ficha(pedido):
+        f = b.achar(pedido.query.get("nome", ""))
+        return web.json_response({
+            "chave": normalizar(f.nome), "nome": f.nome, "ficha": quadro(b.painel_ficha(f)), "analise": quadro(b.painel_analise(f)),
+            "inventario": quadro(b.painel_inventario(f, pedido.query.get("filtro", "")[:100])),
+            "bonus": {f"s:{k}": f.salvaguarda(k) for k in ATRIBUTOS} | {"iniciativa": f.iniciativa}
+            | {t: (f.pericia if t[0] == "p" else f.teste_atributo)(t[2:]) for t in b.TESTES},
+            "armas": [{"valor": n, "nome": pt} for n, pt in b.nomes_de_ataque(f).items()],
+            "ferramentas": [{"valor": t, "nome": item(t)} for t in f.ferramentas]})
+
+    async def sugestoes(pedido):
+        tipo, q = pedido.query.get("tipo"), pedido.query.get("q", "")[:100]
+        if tipo == "pessoa":
+            servidor = servidor_de(cliente)
+            if not servidor or not q.strip():
+                return web.json_response([])
+            pessoas = await servidor.query_members(q.strip(), limit=10)
+            return web.json_response([{"nome": p.display_name, "valor": str(p.id)} for p in pessoas if not p.bot])
+        completar = {"regra": b.completar_regra, "monstro": b.completar_monstro}.get(tipo)
+        if not completar:
+            raise ErroDeFicha("Não sei sugerir isso.")
+        return web.json_response([{"nome": c.name, "valor": c.value} for c in await completar(Pedido(), q)])
+
+    async def historico(pedido):
+        quantos, tipo = pedido.query.get("quantos", "30"), pedido.query.get("tipo", "")
+        if not re.fullmatch(r"\d{1,3}", quantos, re.ASCII) or tipo and tipo not in TIPOS:
+            raise ErroDeFicha("Não entendi esse filtro do histórico.")
+        achados = b.historico.ler(int(quantos), ficha=normalizar(pedido.query.get("ficha", "")), tipo=tipo)
+        return web.json_response([{k: e.get(k) for k in ("quando", "tipo", "nome", "titulo", "secreto")}
+                                  | {"texto": await nomes.trocar(str(e["texto"]))} for e in achados])
+
+    async def comando(pedido):
+        try:
+            corpo = json.loads(await pedido.text())
+            fazer, aceita = COMANDOS[corpo["comando"]]
+            campos = corpo["campos"]
+            certo = campos.keys() <= aceita.keys() and all(c in campos or not precisa for c, (_, precisa) in aceita.items())
+        except (ValueError, KeyError, TypeError, AttributeError):
+            raise ErroDeFicha("Não entendi esse pedido.") from None
+        if not certo or not all(aceita[c][0](v) for c, v in campos.items()):
+            raise ErroDeFicha("Confira os campos: falta algum, ou um deles tem um valor que não aceito.")
+        canal = None
+        if corpo.get("canal"):
+            canal = next((c for c in canais_de(cliente) if str(c.id) == corpo["canal"]), None)
+            if not canal:
+                raise ErroDeFicha("O bot não consegue escrever nesse canal agora. Escolha outro, ou **Só aqui**. Nada foi feito.")
+        it = Pedido(canal)
+        await fazer(b, it, cliente, **campos)
+        for m in it.mensagens:
+            m["texto"] = await nomes.trocar(m["texto"])
+        return web.json_response({"mensagens": it.mensagens, "enviado": it.enviado, "aviso": it.aviso})
+
+    app = web.Application(middlewares=[porteiro], client_max_size=2 * MAX_BYTES + 100_000)
+    app.on_response_prepare.append(_cabecalhos)
+    for caminho in ARQUIVOS:
+        app.router.add_get(caminho, pagina)
+    app.router.add_get("/api/estado", estado)
+    app.router.add_get("/api/ficha", ficha)
+    app.router.add_get("/api/sugestoes", sugestoes)
+    app.router.add_get("/api/historico", historico)
+    app.router.add_post("/api/comando", comando)
+    return app
+
+
+async def ligar(b, cliente, porta: int = PORTA) -> web.AppRunner | None:
+    """Sem o painel o bot continua valendo: porta ocupada só vira aviso."""
+    corredor = web.AppRunner(criar_app(b, cliente), access_log=None)
+    await corredor.setup()
+    try:
+        await web.TCPSite(corredor, "127.0.0.1", porta).start()
+    except OSError:
+        await corredor.cleanup()
+        log.warning("O painel não abriu: a porta %d está ocupada. O resto do bot funciona.", porta)
+        return None
+    log.info("Painel do Mestre: http://127.0.0.1:%d", porta)
+    return corredor

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mesa do Mestre</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/painel.css">
+</head>
+<body>
+<header>
+  <h1>Mesa do Mestre</h1>
+  <p id="situacao" role="status">Conectando…</p>
+  <label for="canal">Rolagens vão para</label>
+  <select id="canal"><option value="">Só aqui (ninguém mais vê)</option></select>
+</header>
+
+<main>
+  <section id="combate" aria-labelledby="t-combate">
+    <h2 id="t-combate">Combate</h2>
+    <div id="c-corpo"></div>
+    <form id="f-monstros" autocomplete="off">
+      <label for="monstros">Adicionar monstros</label>
+      <div class="junto"><input id="monstros" maxlength="1000" placeholder="3 lobos, Capanga +2"><button>Adicionar</button></div>
+      <p class="dica">Para esconder o que ele é: <b>Vulto = vampiro</b>. A mesa vê só “Vulto”.</p>
+    </form>
+  </section>
+
+  <section id="personagem" aria-labelledby="t-personagem">
+    <h2 id="t-personagem" class="some">Personagens</h2>
+    <div id="fichas" role="group" aria-label="Escolher personagem"></div>
+    <div id="p-topo"></div>
+    <nav id="abas" aria-label="Partes da ficha"></nav>
+    <div id="p-corpo"></div>
+  </section>
+
+  <section id="lado" aria-labelledby="t-lado">
+    <h2 id="t-lado" class="some">Dados, consulta e resultados</h2>
+    <form id="f-dados" autocomplete="off">
+      <label for="dados">Rolar dados <kbd>r</kbd></label>
+      <div class="junto"><input id="dados" maxlength="200" placeholder="2d6+3"><button>Rolar</button></div>
+      <div id="rapidos"></div>
+    </form>
+    <form id="f-busca" autocomplete="off">
+      <div class="linha"><label for="busca">Consultar <kbd>/</kbd></label>
+        <div class="grupo" role="group" aria-label="Onde procurar">
+          <button type="button" id="b-regra" aria-pressed="true">Regras</button><button type="button" id="b-monstro" aria-pressed="false">Monstros</button>
+        </div></div>
+      <input id="busca" maxlength="100" placeholder="agarrar, caído, bola de fogo">
+      <div id="sugestoes"></div>
+    </form>
+    <div class="linha">
+      <div class="grupo" role="group" aria-label="O que mostrar">
+        <button type="button" id="b-agora" aria-pressed="true">Resultados</button><button type="button" id="b-antes" aria-pressed="false">Histórico</button>
+      </div>
+      <button type="button" id="limpar" class="leve">Limpar</button>
+    </div>
+    <div id="filtros" hidden>
+      <label for="h-tipo" class="some">Tipo</label><select id="h-tipo"><option value="">Tudo</option></select>
+      <label for="h-ficha" class="some">Personagem</label><select id="h-ficha"><option value="">Todos</option></select>
+    </div>
+    <div id="resultados" aria-live="polite"><p class="vazio">O que você rolar ou consultar aparece aqui.</p></div>
+    <div id="historico" hidden></div>
+  </section>
+</main>
+<button id="aviso" type="button" hidden></button>
+<script src="/painel.js"></script>
+</body>
+</html>

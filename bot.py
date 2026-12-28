@@ -6,6 +6,7 @@ import random
 import re
 import socket
 import sys
+import webbrowser
 from collections import Counter
 from urllib.parse import quote
 from datetime import datetime
@@ -15,7 +16,7 @@ import discord
 from discord import app_commands
 from dotenv import load_dotenv
 
-from icebot import link, traducao
+from icebot import link, painel as painel_web, traducao
 from icebot.analise import NAO_CONFERIDO, analisar, ca
 from icebot.combate import Combate
 from icebot.condicoes import CONDICOES, Situacao, situacao
@@ -73,6 +74,7 @@ class Bot(discord.Client):
     def __init__(self, guild_id: int):
         super().__init__(intents=discord.Intents(guilds=True), allowed_mentions=discord.AllowedMentions.none())
         self.guild_id_da_mesa = guild_id
+        self.painel = None
         self.tree = Arvore(self)
         registrar(self.tree)
 
@@ -80,6 +82,14 @@ class Bot(discord.Client):
         servidor = discord.Object(self.guild_id_da_mesa)
         self.tree.copy_global_to(guild=servidor)
         await self.tree.sync(guild=servidor)
+        self.painel = await painel_web.ligar(sys.modules[__name__], self)
+        if self.painel and "--abrir-painel" in sys.argv:
+            webbrowser.open(f"http://127.0.0.1:{painel_web.PORTA}")
+
+    async def close(self) -> None:
+        if self.painel:
+            await self.painel.cleanup()
+        await super().close()
 
     async def on_ready(self) -> None:
         log.info("Ligado como %s, com %d fichas.", self.user, len(arquivo.fichas))
@@ -93,6 +103,9 @@ def anotar_troca(f: Ficha, como: str, it: discord.Interaction) -> None:
 
 def anotar(it, tipo: str, titulo: str, texto: str, ficha: Ficha | None = None, secreto: bool = False) -> None:
     usuario = it.user.id
+    if isinstance(it, painel_web.Pedido):
+        ficha = ficha or it.ficha
+        secreto = secreto or tipo == "rolagem" and not it.canal  # só o Mestre viu
     ficha = ficha or arquivo.do_jogador(usuario)
     historico.registrar(tipo, titulo, texto, usuario=usuario, nome=getattr(it.user, "display_name", ""),
                         ficha=normalizar(ficha.nome) if ficha else "", secreto=secreto)
@@ -113,7 +126,7 @@ def hora(iso: str) -> str:
 
 
 def minha_ficha(it: discord.Interaction) -> Ficha:
-    ficha = arquivo.do_jogador(it.user.id)
+    ficha = it.ficha if isinstance(it, painel_web.Pedido) else arquivo.do_jogador(it.user.id)
     if not ficha:
         raise ErroDeFicha("Você ainda não tem ficha ligada a você. Peça ao Mestre para usar `/mestre vincular`.")
     return ficha
