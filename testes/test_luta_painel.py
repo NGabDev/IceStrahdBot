@@ -26,7 +26,8 @@ def test_ficha_traz_botoes_defesas_e_condicoes(luta):
     assert ok(luta(ABRIR + "Capanga"))["golpes"] == []
 
 
-def test_ataca_e_a_mesa_ve_so_o_resultado(luta):
+def test_ataca_e_a_mesa_ve_so_o_resultado(luta, monkeypatch):
+    monkeypatch.setattr("random.randint", lambda a, b: max(a, b - 1))  # 1 natural não dá dano
     r = ok(luta(("monstro_atacar", {"qual": "Vulto", "golpe": 0}, MESA)))
     dito = texto(r)
     assert "Ataque:" in dito and "d20" in dito and "Dano:" in dito and r["enviado"]
