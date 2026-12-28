@@ -33,6 +33,14 @@ CONFERE = {
 }
 
 
+# o que dizer quando um valor não serve: sem o campo e o limite, o Mestre fica tentando no escuro
+LIMITES = {
+    "nome": "O nome precisa ter de 1 a 60 letras.", "bonus": "O bônus de iniciativa vai de -20 a 50.", "total": "A iniciativa vai de -30 a 99.",
+    "ca": "A CA vai de 0 a 99.", "pv_maximo": "O PV máximo vai de 1 a 9999.", "pv": "Os PV vão de 0 a 9999.",
+    "notas": "As anotações podem ter até 2000 letras.", "texto": f"A ficha pode ter até {MAX_TEXTO} letras.",
+}
+
+
 def _condicoes_certas(v, quantos: int) -> bool:
     return isinstance(v, list) and len(v) == quantos and all(
         isinstance(c, dict) and all(_nivel_certo(k, n) for k, n in c.items()) for c in v)
@@ -273,7 +281,8 @@ class Combate:
         m = self.monstro(nome)
         antes = self.ficha(m, livro)
         if not mudancas or not all(k in CONFERE and (CONFERE[k](v) or k == "texto" and v is None) for k, v in mudancas.items()):
-            raise ErroDeFicha("Esse valor não serve aqui. Confira o número e tente de novo.")
+            ruim = next((k for k, v in mudancas.items() if k in CONFERE and not CONFERE[k](v)), "")
+            raise ErroDeFicha(LIMITES.get(ruim, "Não entendi o que mudar neste monstro.") + " O valor de antes continua.")
         novo, troca = m | mudancas, {}
         if "nome" in mudancas:
             novo["nome"] = mudancas["nome"].strip()

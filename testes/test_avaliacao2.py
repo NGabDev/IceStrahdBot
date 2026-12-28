@@ -33,3 +33,13 @@ def test_se_acertar_chega_ao_mestre_e_nunca_a_mesa(luta, monkeypatch):  # noqa: 
     assert r["golpes"][0]["efeito"]
     visto = " ".join(str(c.kwargs["embed"].to_dict()) for c in luta.discord.canal.send.call_args_list)
     assert r["golpes"][0]["efeito"][:25] not in visto and "Se acertar" not in visto
+
+
+@pytest.mark.parametrize("campo, valor, diz", [("ca", 999, "0 a 99"), ("pv_maximo", 0, "1 a 9999"), ("bonus", 90, "-20 a 50"), ("nome", " ", "60 letras")])
+def test_erro_diz_o_campo_e_o_limite(luta, campo, valor, diz):  # noqa: F811
+    assert diz in erro(luta(("monstro_editar", {"qual": "Vulto", campo: valor})))
+
+
+def test_dano_sem_resistencia_nao_repete_o_numero(luta):  # noqa: F811
+    t = texto(do(luta, "monstro_dano", qual="2 lobos", quem=0, partes=[{"quanto": "3", "tipo": "corte"}], origem="comum"))
+    assert "3 de corte" in t and "3 de corte →" not in t

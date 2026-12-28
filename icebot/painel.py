@@ -219,7 +219,7 @@ async def monstro_dano(b, it, _, qual, partes, origem, quem=0):
     for r, tipo in contas:
         entra, por_que = luta.sofrer(f["texto"], r.total, tipo, origem, f["condicoes"][quem])
         soma += entra
-        linhas.append(f"{r.total} de {tipo or 'dano sem tipo'} → **{entra}**" + (f" ({por_que})" if por_que else "")
+        linhas.append(f"{r.total} de {tipo or 'dano sem tipo'}" + (f" → **{entra}**" if por_que or entra != r.total else "") + (f" ({por_que})" if por_que else "")
                       + (f"\n-# {r.detalhe}" if "d" in r.detalhe else ""))
     antes = f["pv"][quem]
     depois = max(0, antes - soma)
