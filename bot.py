@@ -790,16 +790,20 @@ async def tirar_monstro(it: discord.Interaction, qual: str) -> None:
     await mostrar_mudanca(it, f"**{nome}** saiu do combate.", combate.rolado and bool(no_combate() or combate.monstros))
 
 
+async def entrar_monstros(it: discord.Interaction, quais: str) -> None:
+    novos = ler_inimigos(quais, disfarce=True)
+    combate.abrir(list(fichas_da_mesa()))
+    nomes = combate.adicionar(novos)
+    usei = "; ".join(f"**{m['nome']}** {com_sinal(m['bonus'])} ({m['de']})" for m in combate.monstros if m["nome"] in nomes)
+    await mostrar_mudanca(it, f"Entraram: {usei}."[:1900], combate.rolado)
+
+
 class JanelaMonstros(discord.ui.Modal, title="Adicionar monstros"):
     quais = discord.ui.TextInput(label="Monstros, separados por vírgula", style=discord.TextStyle.paragraph, max_length=1000,
                                  placeholder="3 lobos, Capanga +2, Vulto = vampiro (todos veem só o nome antes do =)")
 
     async def on_submit(self, it: discord.Interaction) -> None:
-        novos = ler_inimigos(self.quais.value, disfarce=True)
-        combate.abrir(list(fichas_da_mesa()))
-        nomes = combate.adicionar(novos)
-        usei = "; ".join(f"**{m['nome']}** {com_sinal(m['bonus'])} ({m['de']})" for m in combate.monstros if m["nome"] in nomes)
-        await mostrar_mudanca(it, f"Entraram: {usei}."[:1900], combate.rolado)
+        await entrar_monstros(it, self.quais.value)
 
     async def on_error(self, it: discord.Interaction, erro: Exception) -> None:
         await explicar_erro(it, erro)
