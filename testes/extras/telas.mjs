@@ -56,7 +56,7 @@ try {
     await clicar("Ataques", ".abas button");
   }
   await clicar("Luz baixa");
-  await js(`document.querySelector(".golpes button").click()`);
+  await js(`document.querySelector(".golpes button")?.click()`);
   await fotografar("noite", 1366, 768);
 } finally { chrome.kill(); }
 process.exit(ruim ? 1 : 0);
