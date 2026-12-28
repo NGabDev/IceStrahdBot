@@ -27,6 +27,7 @@
 | Combate montado: entrar e sair no meio, cliques em qualquer ordem, queda do bot | ✅ | `test_combate.py`, `extras/combate_caos.py` |
 | Painel no navegador: comandos, gravação, segredo, canal, site de fora, porta ocupada | ✅ | `test_painel.py` |
 | Ficha do monstro do combate: abrir, editar, valor errado, queda do bot, segredo | ✅ | `test_ficha_monstro.py` |
+| Ficha do monstro: atacar, iniciativa, dano com resistência, condições e imunidade | ✅ | `test_luta.py` (os 334 monstros), `test_luta_painel.py`; cliques à mão numa cópia, 27/12 |
 | Condição marcada de verdade no Ice5e | ✅ | formato visto no Data link, em `test_condicoes.py` |
 | Jogador comum tentando usar `/mestre` | ✅ | `test_bot.py` |
 | Trocar o dono de um personagem | ✅ | `test_bot.py` |

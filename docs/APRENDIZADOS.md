@@ -35,6 +35,13 @@ Cada item diz o que aconteceu, por quê, e o que impede de voltar. Acrescente os
 - **Digite no Discord como o Mestre digita.** `vampiro` + Enter abria a Cria de Vampiro (ND 5), e todos os testes passavam, porque só usavam o nome completo. *Guarda:* `test_nome_sem_a_forma_abre_o_proprio_monstro`.
 - **Leia amostras difíceis, não só o resultado do teste.** Esse erro só apareceu lendo a ficha do enxame.
 
+- **A fonte repete palavra no lugar de outra.** Em 6 monstros, a imunidade dizia "cego, cego", e o segundo era "surdo". *Guarda:* `test_imunidade_a_condicao_nao_repete`.
+- **"…, mais 3 de fogo" depois de "ou" vale nos dois casos.** O fogo do Azer só entrava com duas mãos. *Guarda:* `test_dano_que_vale_nos_dois_jeitos_de_segurar`.
+
+## Painel
+
+- **Os testes do servidor não abrem a página.** Todos passavam, e a ficha do monstro não abria, porque o código usava algo definido mais abaixo. *Hoje:* defeito da página vira aviso vermelho. *Falta:* teste automático que abra a página; por enquanto, clique numa cópia antes de cada commit.
+
 ## Quedas e arquivos
 
 - **Uma queda no meio da gravação deixa meia linha,** e a próxima emendava nela. *Hoje:* o histórico começa linha nova, e os vínculos têm cópia `.bak`. *Guarda:* `testes/extras/quedas.py`.

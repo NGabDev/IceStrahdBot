@@ -271,6 +271,21 @@ async function abrirMonstro(nome) {
     t.focus();
   };
   const defesas = h("div", { className: "md" }), desenharDefesas = () => defesas.replaceChildren(...Object.entries(f.defesas).map(([t, v]) => h("p", {}, h("b", {}, `${t}: `), v)));
+  // ataques lidos do texto da ficha
+  let quem = 0, modo = 0;
+  const ataques = h("div", {});
+  const desenharAtaques = () => {
+    const alguem = f.pv.findIndex(p => p !== 0);
+    if (f.pv[quem] === 0 && alguem >= 0) quem = alguem; // o que atacava caiu: passa para o próximo
+    const grupo = (rotulo, itens, atual, trocar) => h("div", { className: "grupo", role: "group", "aria-label": rotulo }, itens.map(([v, n, fora]) => h("button", { type: "button", disabled: !!fora, "aria-pressed": String(v === atual), onclick: () => { trocar(v); desenharAtaques(); } }, n)));
+    const golpe = (g, i, opcao, nome) => h("button", { type: "button", onclick: async e => {
+      if (await usar("monstro_atacar", { golpe: i, quem, vantagem: modo, opcao }, e.currentTarget, $("canal").value)) { modo = 0; desenharAtaques(); }
+    } }, h("span", {}, nome), h("i", {}, `${sinal(g.acerto)}${(opcao ? g.outros[opcao - 1].danos : g.danos).map(([d, t]) => ` · ${d} ${t}`).join("")}`));
+    ataques.replaceChildren(...(f.golpes.length ? [h("div", { className: "opcoes" }, f.pv.length > 1 && h("div", {}, h("label", {}, "Quem ataca"), grupo("Quem ataca", f.pv.map((p, n) => [n, `${n + 1}º`, p === 0]), quem, v => { quem = v; })),
+        h("div", {}, h("label", {}, "Próximo ataque"), grupo("Vantagem", [[0, "Normal"], [1, "Vantagem"], [-1, "Desvantagem"]], modo, v => { modo = v; }))),
+      h("div", { className: "botoes golpes" }, f.golpes.flatMap((g, i) => [golpe(g, i, 0, g.nome), ...g.outros.map((o, k) => golpe(g, i, k + 1, `${g.nome} (${o.quando || "outro dano"})`))]))]
+      : [h("p", { className: "dica" }, "Não achei ataque no texto. Escreva assim, na ficha: **Clava:** +4 para acertar. Acerto: 1d6+2 de concussão.")]));
+  };
   const topo = h("strong", {}), livro = h("span", {});
   const preencher = (novo, tudo) => {
     const mudou = novo.texto !== f.texto || novo.texto_mudado !== f.texto_mudado;
@@ -283,7 +298,7 @@ async function abrirMonstro(nome) {
       for (const c of [v.atual, v.quanto, ...v.botoes]) c.disabled = !f.pv_maximo;
     });
     topo.textContent = f.nome; livro.textContent = f.de;
-    desenharMarcas(); desenharDefesas();
+    desenharMarcas(); desenharDefesas(); desenharAtaques();
     if (mudou && !editando) verTexto();
   };
   const meu = monstro = { nome: f.nome, preencher };
@@ -294,7 +309,7 @@ async function abrirMonstro(nome) {
   $("p-corpo").replaceChildren(h("div", { className: "opcoes" }, campo("nome", "Nome que a mesa vê", { maxLength: 60, className: "largo" }, i => i.value), campo("ca", "CA", numero, inteiro), campo("pv_maximo", "PV máximo", numero, inteiro),
       campo("bonus", "Bônus de iniciativa", numero, inteiro), campo("total", "Iniciativa rolada", { ...numero, placeholder: "ainda não" }, inteiro),
       h("button", { type: "button", onclick: e => usar("monstro_iniciativa", {}, e.currentTarget, $("canal").value) }, "Rolar iniciativa")),
-    h("h3", {}, "Vida, dano e condições"), defesas, ...vivos.map(v => v.linha), h("h3", {}, h("label", { htmlFor: "m-notas" }, "Anotações (só você vê)")), notas,
+    h("h3", {}, "Ataques"), ataques, h("h3", {}, "Vida, dano e condições"), defesas, ...vivos.map(v => v.linha), h("h3", {}, h("label", { htmlFor: "m-notas" }, "Anotações (só você vê)")), notas,
     h("h3", {}, "Ficha"), ficha, h("p", { className: "dica" }, "Cada campo é gravado quando você sai dele. As mudanças valem só neste combate: o monstro original não muda."));
   verTexto(); preencher(f, true);
   $("personagem").scrollTop = 0;

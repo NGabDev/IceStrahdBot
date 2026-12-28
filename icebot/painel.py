@@ -52,7 +52,11 @@ class Pedido:
             self.mensagens.append({"titulo": "", "texto": texto, "campos": [], "rodape": ""})
         if embed:
             self.mensagens.append(quadro(embed))
-        if ephemeral or not self.canal:
+        if not ephemeral:
+            await self.publicar(texto, embed)
+
+    async def publicar(self, texto: str = "", embed=None) -> None:
+        if not self.canal:
             return
         try:
             await self.canal.send(texto or None, embed=embed)
@@ -144,6 +148,34 @@ def aberto(b, qual: str, quem: int = 0) -> tuple[dict, str]:
     return b.combate.ficha(m, livro_de(b, m)), m["nome"] + (f" ({quem + 1}º)" if m["quantos"] > 1 else "")
 
 
+async def monstro_atacar(b, it, _, qual, golpe, quem=0, vantagem=0, opcao=0):
+    f, nome = aberto(b, qual, quem)
+    lista = luta.golpes(f["texto"])
+    if golpe >= len(lista) or opcao > len(lista[golpe]["outros"]):
+        raise ErroDeFicha("Esse ataque não está mais na ficha. Abra o monstro de novo.")
+    g = lista[golpe]
+    danos = g["outros"][opcao - 1]["danos"] if opcao else g["danos"]
+    s = situacao_de(f["condicoes"][quem], "ataque")
+    if f["pv"][quem] == 0:
+        s.avisos.append("está com 0 PV")
+    r = rolar_d20(g["acerto"], b.somar_vantagem(vantagem, *s.desvantagens, vantagens=s.vantagens))
+    acerto = f"**Acerto: {r.total}**" + (" 💥 CRÍTICO" if r.critico else " 💀 1 natural, erra" if r.falha_critica else "")
+    linhas, mesa = [acerto, f"-# {r.detalhe}"], [acerto]
+    if danos and not r.falha_critica:
+        rolados = [(rolar(dados, critico=r.critico), tipo) for dados, tipo in danos]
+        dano = "**Dano: " + " + ".join(f"{max(0, d.total)} de {tipo}" for d, tipo in rolados) + "**"
+        linhas += [dano, *(f"-# {d.detalhe}" for d, _ in rolados)]
+        mesa.append(dano)
+    nota = b.notas_da(s, vantagem)
+    linhas += [f"-# {nota}"] * bool(nota)
+    if g["efeito"] and not r.falha_critica:
+        linhas.append(f"**Se acertar:** {g['efeito']}")
+    await it.publicar(embed=b.painel(f"⚔️ {nome} ataca", "\n".join(mesa)))  # nome do golpe e bônus entregariam o que ele é
+    e = b.painel(f"⚔️ {nome}: {g['nome']}", "\n".join(linhas))
+    await it.followup.send(embed=e, ephemeral=True)
+    b.anotar(it, "rolagem", e.title, e.description, secreto=True)
+
+
 async def monstro_iniciativa(b, it, _, qual, vantagem=0):
     m = b.combate.monstro(qual)
     todos = b.combate.ficha(m, livro_de(b, m))["condicoes"]
@@ -229,6 +261,7 @@ COMANDOS = {  # nome: (o que faz, {campo: (confere, obrigatório)})
     "monstro_adicionar": (monstro_adicionar, {"quais": texto(1000, True)}),
     "monstro_remover": (direto("monstro_remover"), {"qual": NOME}),
     "monstro_editar": (monstro_editar, {"qual": NOME} | dict.fromkeys(CONFERE, (lambda v: True, False))),  # quem confere é o combate
+    "monstro_atacar": (monstro_atacar, {"qual": NOME, "golpe": (ate(99), True), "quem": (ate(19), False), "vantagem": VANTAGEM, "opcao": (ate(9), False)}),
     "monstro_iniciativa": (monstro_iniciativa, {"qual": NOME, "vantagem": VANTAGEM}),
     "monstro_dano": (monstro_dano, {"qual": NOME, "quem": (ate(19), False), "origem": um_de(luta.ORIGENS, True), "partes": (partes_certas, True)}),
     "monstro_condicao": (monstro_condicao, {"qual": NOME, "quem": (ate(19), False), "condicao": um_de(luta.NOMES, True), "nivel": (ate(6), True)}),
@@ -356,7 +389,7 @@ def criar_app(b, cliente) -> web.Application:
         titulos = {t: luta.campo(f["texto"], t) for t in ("Vulnerável a", "Resistente a", "Imune a", "Imune às condições")}
         imune = luta.imune_a(f["texto"])
         return web.json_response(f | {
-            "defesas": {t: v for t, v in titulos.items() if v}, "tipos": luta.TIPOS, "origens": luta.ORIGENS,
+            "golpes": luta.golpes(f["texto"]), "defesas": {t: v for t, v in titulos.items() if v}, "tipos": luta.TIPOS, "origens": luta.ORIGENS,
             "lista_condicoes": [{"chave": k, "nome": n, "efeito": luta.EFEITOS[k], "imune": k in imune} for k, n in luta.NOMES.items()]})
 
     async def sugestoes(pedido):

@@ -86,6 +86,7 @@ textarea{width:100%;font:inherit;color:inherit;background:var(--campo);border:1p
 .vida select{width:auto;max-width:170px}
 .marcas p{background:var(--caixa);border-radius:7px;padding:7px 11px;margin:0 0 6px;max-width:80ch}
 .marcas button{min-height:28px;padding:0 9px;margin-left:5px}
+.golpes{margin-top:11px}.golpes button{display:flex;flex-wrap:wrap;gap:2px 9px;text-align:left}.golpes i{font-style:normal;color:var(--claro)}
 .folha{margin-top:12px;max-width:70ch}
 #p-topo .foi{color:var(--bom);font-weight:600}
 
