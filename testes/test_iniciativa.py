@@ -99,7 +99,7 @@ def test_condicao_e_exaustao_de_cada_um_contam(grupo):
     grupo.fichas["ana"].c["activeConditions"] = ["poisoned"]
     grupo.fichas["bia"].combate["exhaustion"] = 1
     texto, *_ = ordem()
-    assert len(re.findall(r"d20 \[\d+, \d+\]", texto)) == 2 and "envenenad" in texto.lower() and "exaustão" in texto
+    assert len(re.findall(r"d20 com desvantagem \[\d+, \d+\]", texto)) == 2 and "envenenad" in texto.lower() and "exaustão" in texto
 
 
 def test_mesa_cheia_cabe_no_discord(grupo):

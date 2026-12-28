@@ -84,4 +84,4 @@ def rolar_d20(bonus: int, vantagem: int = 0, sortudo: bool = False, rng=random) 
         nota = f" (Sortudo: 1 → {dados[i]})"
     natural = min(dados) if vantagem < 0 else max(dados)
     sinal = "−" if bonus < 0 else "+"
-    return D20(natural, natural + bonus, f"d20 [{', '.join(map(str, dados))}]{nota} {sinal} {abs(bonus)}")
+    return D20(natural, natural + bonus, f"d20{' com vantagem' if vantagem > 0 else ' com desvantagem' if vantagem < 0 else ''} [{', '.join(map(str, dados))}]{nota} {sinal} {abs(bonus)}")

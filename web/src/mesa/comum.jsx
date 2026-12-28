@@ -40,7 +40,7 @@ function trecho(t) {
 
 function linha(l) {
   if (l.startsWith("-# ")) return <p className="miudo">{trecho(l.slice(3))}</p>;
-  if (l.startsWith("**Acerto: ")) return <p className="acerto">{trecho(l)}</p>;
+  if (l.startsWith("**Ataque: ")) return <p className="acerto">{trecho(l)}</p>;
   if (l.startsWith("# ")) return <p className="grande">{trecho(l.slice(2))}</p>;
   if (/^#+ /.test(l)) return <p><b>{trecho(l.replace(/^#+ /, ""))}</b></p>;
   if (l.startsWith("> ")) return <blockquote>{trecho(l.slice(2))}</blockquote>;

@@ -24,7 +24,7 @@ def quadro(comando, *a, **k):
 
 def dois(texto):
     """Dois d20 na mesa: vantagem ou desvantagem."""
-    return bool(re.search(r"d20 \[\d+, \d+\]", texto))
+    return bool(re.search(r"d20 com (?:des)?vantagem \[\d+, \d+\]", texto))
 
 
 @pytest.mark.parametrize("formato", ["poisoned", "Poisoned", {"name": "Poisoned"}, {"id": "poisoned"}, {"condition": "Poisoned"}, {"id": "x1", "name": "Poisoned"}])

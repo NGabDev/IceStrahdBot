@@ -18,7 +18,7 @@ from dotenv import load_dotenv
 
 from icebot import link, painel as painel_web, traducao
 from icebot.analise import NAO_CONFERIDO, analisar, ca
-from icebot.combate import Combate
+from icebot.combate import MAX_IGUAIS, Combate
 from icebot.condicoes import CONDICOES, Situacao, situacao
 from icebot.dados import ErroDeDado, rolar, rolar_d20
 from icebot.fichas import ATRIBUTOS, MAX_BYTES, PERICIAS, Arquivo, ErroDeFicha, Ficha, com_sinal, inteiro, normalizar
@@ -333,15 +333,19 @@ def ler_inimigos(texto: str, disfarce: bool = False) -> list[tuple[str, int, str
     achados = []
     for parte in filter(None, map(str.strip, texto.split(","))):
         nome, igual, monstro = (p.strip() for p in parte.partition("="))
+        if len(nome) > 64:  # 60 letras e o bônus
+            raise ErroDeFicha("O nome de um inimigo pode ter até 60 letras.")
+        if (n := re.match(r"(\d+)\s*x?\s+\S", nome)) and int(n[1]) > MAX_IGUAIS:
+            raise ErroDeFicha(f"Um grupo pode ter até {MAX_IGUAIS} iguais. Para mais, faça dois grupos: `{MAX_IGUAIS} lobos, 10 lobos`.")
         if igual and not disfarce:
             raise ErroDeFicha("Para esconder o que o monstro é, use `/combate` ou `/monstro adicionar`: o Discord pode mostrar a todos o que você digita aqui.")
         if fixo := re.fullmatch(r"(.*\S)\s*([+-])\s*(\d{1,2})", monstro if igual else nome):
-            nome, bonus, de = nome if igual else fixo[1], int(fixo[2] + fixo[3]), "bônus que você deu"
+            nome, bonus, de = nome if igual else fixo[1], int(fixo[2] + fixo[3]), "sem ficha"
         else:
             procurado = re.sub(r"^\d+\s*x?\s+", "", monstro if igual else nome)
             m = next(iter(monstros.buscar(procurado, 1)), None) if procurado and len(procurado) <= 60 else None
             if not m or not nome:
-                raise ErroDeFicha(f"Não achei **{parte[:60]}** nos monstros. Escreva o bônus, como `Capanga +2`" + (", ou a ficha a usar, como `Vulto = lobo`." if disfarce else "."))
+                raise ErroDeFicha(f"Não achei **{parte[:60]}** nos monstros. Escreva o bônus de iniciativa, como `Capanga +2`" + (", ou a ficha a usar, como `Vulto = lobo`." if disfarce else "."))
             bonus, de = int(re.search(r"DES \d+ \(([+-]\d+)\)", m["texto"])[1]), m["nome"]
         achados.append((nome[:60], bonus, de))
     if not 1 <= len(achados) <= 15:
@@ -456,7 +460,7 @@ async def cmd_ataque(it: discord.Interaction, arma: str, vantagem: int = 0, duas
         mais = rolar(acerto_extra) if acerto_extra else None
         r = rolar_d20(bonus, somar_vantagem(vantagem, *s.desvantagens, vantagens=s.vantagens), ficha.sortudo)
         linhas += [f"**{n}º ataque**"] * (vezes > 1)
-        linhas += [f"**Acerto: {r.total + (mais.total if mais else 0)}**" + (" 💥 CRÍTICO" if r.critico else " 💀 1 natural, erra" if r.falha_critica else ""),
+        linhas += [f"**Ataque: {r.total + (mais.total if mais else 0)}**" + (" 💥 CRÍTICO" if r.critico else " 💀 1 natural, erra" if r.falha_critica else ""),
                    f"-# {r.detalhe}" + (f" · extra: {mais.detalhe}" if mais else "")]
         if dano and not r.falha_critica:
             d = rolar(dano, critico=r.critico)

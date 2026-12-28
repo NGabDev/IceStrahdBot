@@ -338,7 +338,7 @@ def test_duelismo_soma_2_so_com_arma_em_uma_mao(ficha):
 def test_dano_extra_so_com_espacos_e_ignorado(mesa):
     it = interacao()
     asyncio.run(bot.cmd_ataque.callback(it, "Rapier", 0, False, "   "))
-    assert "Acerto" in texto_de(it)
+    assert "Ataque" in texto_de(it)
 
 
 def test_toda_pagina_cabe_no_discord():
@@ -647,7 +647,7 @@ def test_ataque_varias_vezes(mesa):
     it = interacao()
     asyncio.run(bot.cmd_ataque.callback(it, "Rapier", vezes=3))
     texto = it.response.send_message.call_args.kwargs["embed"].description
-    assert texto.count("Acerto") == 3 and "**3º ataque**" in texto and it.response.send_message.await_count == 1
+    assert texto.count("**Ataque: ") == 3 and "**3º ataque**" in texto and it.response.send_message.await_count == 1
     it = interacao()
     asyncio.run(bot.cmd_ataque.callback(it, "Rapier", vezes=2, dano_extra="1d6"))
     assert "em cada" in it.response.send_message.call_args.kwargs["embed"].description

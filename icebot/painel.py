@@ -174,11 +174,12 @@ async def monstro_atacar(b, it, _, qual, golpe, quem=0, vantagem=0, opcao=0):
     if f["pv"][quem] == 0:
         s.avisos.append("está com 0 PV")
     r = rolar_d20(g["acerto"], b.somar_vantagem(vantagem, *s.desvantagens, vantagens=s.vantagens))
-    acerto = f"**Acerto: {r.total}**" + (" 💥 CRÍTICO" if r.critico else " 💀 1 natural, erra" if r.falha_critica else "")
+    acerto = f"**Ataque: {r.total}**" + (" 💥 CRÍTICO" if r.critico else " 💀 1 natural, erra" if r.falha_critica else "")
     linhas, mesa = [acerto, f"-# {r.detalhe}"], [acerto]
     if danos and not r.falha_critica:
         rolados = [(rolar(dados, critico=r.critico), tipo) for dados, tipo in danos]
-        dano = "**Dano: " + " + ".join(f"{max(0, d.total)} de {tipo}" for d, tipo in rolados) + "**"
+        dano = "**Dano: " + " + ".join(f"{max(0, d.total)} de {tipo}" for d, tipo in rolados)
+        dano += (f" = {sum(max(0, d.total) for d, _ in rolados)}" if len(rolados) > 1 else "") + "**"
         linhas += [dano, *(f"-# {d.detalhe}" for d, _ in rolados)]
         mesa.append(dano)
     nota = b.notas_da(s, vantagem)
@@ -221,7 +222,7 @@ async def monstro_dano(b, it, _, qual, partes, origem, quem=0):
     antes = f["pv"][quem]
     depois = max(0, antes - soma)
     b.combate.editar(qual, {"pv": [depois if i == quem else pv for i, pv in enumerate(f["pv"])]}, livro_de(b, b.combate.monstro(qual)))
-    linhas.append(f"PV: {antes} → **{depois} PV**" + (" 💀 caiu" if not depois else ""))
+    linhas.append(f"PV: {antes} → **{depois} PV**" + (" 💀 fora de combate" if not depois else ""))
     e = b.painel(f"🩸 {nome} sofre {soma}", "\n".join(linhas))
     await it.followup.send(embed=e, ephemeral=True)  # a resistência é segredo do Mestre
     b.anotar(it, "mestre", e.title, e.description)

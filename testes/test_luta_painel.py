@@ -29,10 +29,10 @@ def test_ficha_traz_botoes_defesas_e_condicoes(luta):
 def test_ataca_e_a_mesa_ve_so_o_resultado(luta):
     r = ok(luta(("monstro_atacar", {"qual": "Vulto", "golpe": 0}, MESA)))
     dito = texto(r)
-    assert "Acerto:" in dito and "d20" in dito and "Dano:" in dito and r["enviado"]
+    assert "Ataque:" in dito and "d20" in dito and "Dano:" in dito and r["enviado"]
     e = luta.discord.canal.send.call_args.kwargs["embed"]
     visto = e.title + e.description
-    assert "Vulto" in visto and "Acerto" in visto
+    assert "Vulto" in visto and "Ataque" in visto
     assert "spectro" not in visto and "d20" not in visto and ok(luta(ABRIR + "Vulto"))["golpes"][0]["nome"] not in visto
     ultimo = bot.historico.ler(1)[0]
     assert ultimo["secreto"] and "Vulto" in ultimo["titulo"]
