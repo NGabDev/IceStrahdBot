@@ -292,7 +292,8 @@ async function abrirMonstro(nome) {
   $("abas").replaceChildren(h("button", { type: "button", onclick: () => abrirFicha(escolhido) }, "← Voltar aos personagens"));
   const numero = { type: "number" };
   $("p-corpo").replaceChildren(h("div", { className: "opcoes" }, campo("nome", "Nome que a mesa vê", { maxLength: 60, className: "largo" }, i => i.value), campo("ca", "CA", numero, inteiro), campo("pv_maximo", "PV máximo", numero, inteiro),
-      campo("bonus", "Bônus de iniciativa", numero, inteiro), campo("total", "Iniciativa rolada", { ...numero, placeholder: "ainda não" }, inteiro)),
+      campo("bonus", "Bônus de iniciativa", numero, inteiro), campo("total", "Iniciativa rolada", { ...numero, placeholder: "ainda não" }, inteiro),
+      h("button", { type: "button", onclick: e => usar("monstro_iniciativa", {}, e.currentTarget, $("canal").value) }, "Rolar iniciativa")),
     h("h3", {}, "Vida, dano e condições"), defesas, ...vivos.map(v => v.linha), h("h3", {}, h("label", { htmlFor: "m-notas" }, "Anotações (só você vê)")), notas,
     h("h3", {}, "Ficha"), ficha, h("p", { className: "dica" }, "Cada campo é gravado quando você sai dele. As mudanças valem só neste combate: o monstro original não muda."));
   verTexto(); preencher(f, true);

@@ -17,8 +17,8 @@ from aiohttp import web
 from . import luta
 from .analise import ca
 from .combate import CONFERE
-from .condicoes import CONDICOES
-from .dados import ErroDeDado, rolar
+from .condicoes import CONDICOES, situacao
+from .dados import ErroDeDado, rolar, rolar_d20
 from .fichas import ATRIBUTOS, MAX_BYTES, ErroDeFicha, Ficha, inteiro, normalizar
 from .historico import TIPOS
 from .traducao import item
@@ -133,10 +133,29 @@ async def monstro_editar(b, it, _, qual, **mudancas):
     b.combate.editar(qual, mudancas, livro_de(b, b.combate.monstro(qual)))
 
 
+def situacao_de(condicoes: dict, acao: str):
+    """O mesmo cálculo das fichas dos jogadores, com as condições do monstro."""
+    return situacao(SimpleNamespace(condicoes=[c for c in condicoes if c != "exhaustion"], exaustao=condicoes.get("exhaustion", 0)), acao)
+
+
 def aberto(b, qual: str, quem: int = 0) -> tuple[dict, str]:
     """A ficha do monstro e o nome de quem age, como "3 bandidos (2º)"."""
     m = b.combate.individuo(qual, quem)
     return b.combate.ficha(m, livro_de(b, m)), m["nome"] + (f" ({quem + 1}º)" if m["quantos"] > 1 else "")
+
+
+async def monstro_iniciativa(b, it, _, qual, vantagem=0):
+    m = b.combate.monstro(qual)
+    todos = b.combate.ficha(m, livro_de(b, m))["condicoes"]
+    comuns = {c: min(t[c] for t in todos) for c in todos[0] if all(c in t for t in todos)}  # o grupo rola um dado só
+    s = situacao_de(comuns, "teste")
+    r, nota = rolar_d20(m["bonus"], b.somar_vantagem(vantagem, *s.desvantagens)), b.notas_da(s, vantagem)
+    b.combate.editar(qual, {"total": r.total}, livro_de(b, m))
+    e = b.painel(f"🎲 {m['nome']}: Iniciativa", f"# {r.total}\n{r.detalhe}" + (f"\n-# {nota}" if nota else ""))
+    await it.followup.send(embed=e, ephemeral=True)
+    b.anotar(it, "rolagem", e.title, e.description, secreto=True)
+    if b.combate.rolado:  # a mesa já viu uma ordem: manda a nova
+        await b.mostrar_mudanca(it, "A ordem mudou.", True)
 
 
 async def monstro_dano(b, it, _, qual, partes, origem, quem=0):
@@ -210,6 +229,7 @@ COMANDOS = {  # nome: (o que faz, {campo: (confere, obrigatório)})
     "monstro_adicionar": (monstro_adicionar, {"quais": texto(1000, True)}),
     "monstro_remover": (direto("monstro_remover"), {"qual": NOME}),
     "monstro_editar": (monstro_editar, {"qual": NOME} | dict.fromkeys(CONFERE, (lambda v: True, False))),  # quem confere é o combate
+    "monstro_iniciativa": (monstro_iniciativa, {"qual": NOME, "vantagem": VANTAGEM}),
     "monstro_dano": (monstro_dano, {"qual": NOME, "quem": (ate(19), False), "origem": um_de(luta.ORIGENS, True), "partes": (partes_certas, True)}),
     "monstro_condicao": (monstro_condicao, {"qual": NOME, "quem": (ate(19), False), "condicao": um_de(luta.NOMES, True), "nivel": (ate(6), True)}),
     "atualizar": (do_personagem("ficha_atualizar"), {"personagem": NOME}),

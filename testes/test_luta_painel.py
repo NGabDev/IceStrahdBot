@@ -45,6 +45,17 @@ def test_dano_so_em_um_do_grupo(luta):
     assert ok(luta(ABRIR + "3 bandidos"))["pv"] == [11, 7, 11]
 
 
+def test_iniciativa_de_um_monstro(luta):
+    r = ok(luta(("monstro_iniciativa", {"qual": "Vulto"}, MESA)))
+    assert "Vulto" in texto(r) and not luta.discord.canal.send.called  # a ordem ainda não foi mostrada
+    total = bot.combate.monstro("Vulto")["total"]
+    assert total is not None and bot.combate.monstro("Capanga")["total"] is None
+    ok(luta(("combate_rolar", {}, MESA)))
+    assert bot.combate.monstro("Vulto")["total"] == total  # rolar a de todos mantém
+    ok(luta(("monstro_iniciativa", {"qual": "Vulto"}, MESA)))
+    assert luta.discord.canal.send.call_count == 2 and "Ordem" in luta.discord.canal.send.call_args.kwargs["embed"].title
+
+
 def test_condicao_estragada_no_arquivo_nao_trava(luta):
     d = json.loads(bot.combate.arq.read_text("utf-8"))
     for i, ruim in enumerate(([{"x": 1}], "nada", [{"prone": "sim"}])):
