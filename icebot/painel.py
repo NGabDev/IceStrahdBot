@@ -18,7 +18,7 @@ from aiohttp import web
 from . import luta
 from .analise import ca
 from .combate import CONFERE, _morte_certa
-from .condicoes import CONDICOES, situacao
+from .condicoes import CONDICOES, contra, situacao
 from .dados import ErroDeDado, rolar, rolar_d20
 from .fichas import ATRIBUTOS, MAX_BYTES, PERICIAS, ErroDeFicha, Ficha, inteiro, normalizar
 from .historico import TIPOS
@@ -269,6 +269,13 @@ def golpes_de(texto: str) -> list[dict]:
     return golpes
 
 
+def pesa(condicoes: dict, exaustao: int = 0) -> dict:
+    """O que as condições mudam: em quem ataca (o bot já soma) e em quem apanha (o Mestre escolhe)."""
+    s = situacao_de(condicoes | ({"exhaustion": exaustao} if exaustao else {}), "ataque")
+    ataca = [f"{', '.join(quais)}: {o_que}, que já entra na conta" for quais, o_que in ((s.desvantagens, "desvantagem"), (s.vantagens, "vantagem")) if quais]
+    return {"ataca": "; ".join(ataca + s.avisos), "apanha": contra(condicoes)}
+
+
 def pv_de(b, f: Ficha) -> list[int]:
     """[agora, máximo] neste combate. Começa com o que está na ficha."""
     ferido = b.combate.feridos.get(normalizar(f.nome), {}).get("pv") if b.combate.aberto else None
@@ -471,7 +478,7 @@ def criar_app(b, cliente) -> web.Application:
                   for k, f in list(b.arquivo.fichas.items())]
         rolados = b.combate.rolados
         monstros = [{k: v for k, v in b.combate.ficha(m, livro_de(b, m)).items() if k not in ("texto", "texto_mudado", "notas", "condicoes")}
-                    | {"tipo": tipo_de(b.combate.ficha(m, livro_de(b, m))["texto"]), "defende": tem_defesa(b.combate.ficha(m, livro_de(b, m))["texto"]), "lembrete": (re.search(r"\*\*Regeneração:\*\*\s*(.+)", b.combate.ficha(m, livro_de(b, m))["texto"]) or ["", ""])[1], "marcas": [", ".join(luta.NOMES[c] + (f" {n}" if c == "exhaustion" else "") for c, n in quem.items()) for quem in m.get("condicoes", [])]}
+                    | {"pesa": [pesa(c) for c in b.combate.ficha(m, livro_de(b, m))["condicoes"]], "tipo": tipo_de(b.combate.ficha(m, livro_de(b, m))["texto"]), "defende": tem_defesa(b.combate.ficha(m, livro_de(b, m))["texto"]), "lembrete": (re.search(r"\*\*Regeneração:\*\*\s*(.+)", b.combate.ficha(m, livro_de(b, m))["texto"]) or ["", ""])[1], "marcas": [", ".join(luta.NOMES[c] + (f" {n}" if c == "exhaustion" else "") for c, n in quem.items()) for quem in m.get("condicoes", [])]}
                     for m in b.combate.monstros]
         return web.json_response({
             "ligado": cliente.is_ready(), "canais": nomes_dos_canais(cliente), "fichas": fichas,
@@ -479,7 +486,8 @@ def criar_app(b, cliente) -> web.Application:
                         "ordem": [o["quem"] for o in b.ordem_do_combate()], "empates": b.empates_abertos(),
                         "desfazer": b.combate.desfazer[-1][0] if b.combate.desfazer else "", "monstros": monstros,
                         "jogadores": [{"chave": k, "nome": f.nome, "dentro": k in dentro, "total": rolados.get(k, [None])[0],
-                                         "pv": pv_de(b, f), "condicoes": b.combate.condicoes_de(k), "morte": b.combate.morte_de(k)} for k, f in mesa.items()]},
+                                         "pv": pv_de(b, f), "condicoes": b.combate.condicoes_de(k), "morte": b.combate.morte_de(k),
+                                         "pesa": pesa(dict.fromkeys(f.condicoes, 1) | b.combate.condicoes_de(k), f.exaustao)} for k, f in mesa.items()]},
             "testes": b.TESTES, "atributos": ATRIBUTOS, "pericias": {f"p:{k}": a for k, (_, a) in PERICIAS.items()}, "tipos": TIPOS, "danos": luta.TIPOS, "origens": luta.ORIGENS,
             "condicoes": [{"chave": k, "nome": n, "efeito": luta.EFEITOS[k]} for k, n in luta.NOMES.items()]})
 

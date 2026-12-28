@@ -2,6 +2,7 @@
 import pytest
 
 import bot
+from icebot.condicoes import contra
 from test_bot import mesa  # noqa: F401 (mesa é fixture)
 from test_ficha_monstro import ABRIR
 from test_painel import NA_MESA, cli, ok, texto  # noqa: F401 (cli é fixture)
@@ -111,6 +112,21 @@ def test_se_acertar_chega_ao_mestre_e_nunca_a_mesa(luta, monkeypatch):  # noqa: 
     assert r["golpes"][0]["efeito"]
     visto = " ".join(str(c.kwargs["embed"].to_dict()) for c in luta.discord.canal.send.call_args_list)
     assert r["golpes"][0]["efeito"][:25] not in visto and "Se acertar" not in visto
+
+
+def test_condicoes_dizem_o_que_muda_no_ataque(luta):  # noqa: F811
+    do(luta, "monstro_condicao", qual="2 lobos", quem=1, condicao="prone", nivel=1)
+    m = next(m for m in ok(luta("/api/estado"))["combate"]["monstros"] if m["nome"] == "2 lobos")
+    assert m["pesa"][0] == {"ataca": "", "apanha": ""}
+    assert "desvantagem" in m["pesa"][1]["ataca"] and "5 pés" in m["pesa"][1]["apanha"]
+    do(luta, "jogador_condicao", **ANA, condicao="restrained", nivel=1)
+    assert "vantagem" in jogador(luta)["pesa"]["apanha"]
+
+
+def test_contra_segue_os_efeitos_do_livro():
+    from icebot.luta import EFEITOS
+    for c, efeito in EFEITOS.items():
+        assert bool(contra([c])) == ("quem o ataca" in efeito.lower() and c != "exhaustion"), c
 
 
 @pytest.mark.parametrize("campo, valor, diz", [("ca", 999, "0 a 99"), ("pv_maximo", 0, "1 a 9999"), ("bonus", 90, "-20 a 50"), ("nome", " ", "60 letras")])

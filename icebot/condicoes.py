@@ -50,3 +50,18 @@ def situacao(ficha, acao: str, atributo: str = "") -> Situacao:
     if atributo in ("strength", "dexterity") and acao == "salvaguarda" and tem & _FALHA_CORPO:
         s.avisos.append(f"{CONDICOES[min(tem & _FALHA_CORPO)]}: falha automaticamente nesta salvaguarda")
     return s
+
+
+_CONTRA_MELHOR = {"blinded", "paralyzed", "petrified", "restrained", "stunned", "unconscious"}
+
+
+def contra(condicoes) -> str:
+    """O que as condições do alvo mudam para quem o ataca. (PDF 291 a 293)"""
+    tem, partes = set(condicoes), []
+    if bons := sorted(CONDICOES[c] for c in tem & _CONTRA_MELHOR):
+        partes.append(f"{', '.join(bons)}: ataque com vantagem")
+    if "prone" in tem:
+        partes.append(f"{CONDICOES['prone']}: vantagem a até 5 pés (1,5 m); de mais longe, desvantagem")
+    if "invisible" in tem:
+        partes.append(f"{CONDICOES['invisible']}: ataque com desvantagem")
+    return "; ".join(partes)
