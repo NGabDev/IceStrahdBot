@@ -8,12 +8,13 @@ async function chamar(caminho, opcoes) {
   return { ...dados, ms: Math.round(performance.now() - inicio) };
 }
 
-// **negrito** e __sublinhado__ do Discord; o resto é texto puro, nunca HTML
+// **negrito**, *itálico* e __sublinhado__ do Discord; o resto é texto puro, nunca HTML
+const MARCAS = [["**", "strong"], ["__", "u"], ["*", "em"]];
 function Texto({ children }) {
-  return children.split(/(\*\*.+?\*\*|__.+?__)/g).map((t, i) => {
+  return children.split(/(\*\*.+?\*\*|__.+?__|\*[^*\n]+\*)/g).map((t, i) => {
     if (i % 2 === 0) return t;
-    const dentro = t.slice(2, -2);
-    return t[0] === "*" ? <strong key={i}>{dentro}</strong> : <u key={i}>{dentro}</u>;
+    const [marca, Tag] = MARCAS.find(([m]) => t.startsWith(m));
+    return <Tag key={i}>{t.slice(marca.length, -marca.length)}</Tag>;
   });
 }
 
