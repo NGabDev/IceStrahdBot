@@ -55,7 +55,7 @@ def test_baixa_a_ficha():
     assert baixar_de(ok).nome == "Ana"
 
 
-@pytest.mark.parametrize("status, trecho", [(404, "desligado"), (410, "desligado"), (403, "desligado"), (429, "minuto"), (500, "não respondeu"), (503, "não respondeu")])
+@pytest.mark.parametrize("status, trecho", [(404, "desligado"), (410, "desligado"), (401, "recusou"), (403, "recusou"), (429, "minuto"), (500, "não respondeu"), (503, "não respondeu")])
 def test_erro_do_site_vira_aviso_claro(status, trecho):
     async def erro(r):
         return web.json_response({"error": "x"}, status=status)

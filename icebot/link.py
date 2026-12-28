@@ -47,7 +47,7 @@ async def baixar(url: str) -> Ficha:
     try:
         async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=ESPERA)) as sessao:
             async with sessao.get(url, allow_redirects=False) as r:
-                status = r.status
+                status, protecao = r.status, r.headers.get("cf-mitigated")
                 if status == 200:
                     async for pedaco in r.content.iter_chunked(65536):
                         corpo += pedaco
@@ -55,7 +55,9 @@ async def baixar(url: str) -> Ficha:
                             break  # Ficha.de_bytes recusa pelo tamanho
     except (aiohttp.ClientError, asyncio.TimeoutError, OSError):
         raise ErroDeLink("O Ice5e não respondeu agora.") from None  # o erro original traz o endereço
-    if status in (401, 403, 404, 410):
+    if status in (401, 403):  # o link pode estar certo: quem foi barrado é o servidor do bot
+        raise ErroDeLink(f"O Ice5e recusou o servidor do bot (código {status}{', proteção do site' if protecao else ''}). O link pode estar certo, e a sua ficha não tem culpa: avise o Mestre.")
+    if status in (404, 410):
         raise ErroDeLink("O link de dados foi desligado ou trocado no Ice5e. Copie o novo e use `/ficha link`.")
     if status == 429:
         raise ErroDeLink("O Ice5e pediu para esperar um minuto.")
