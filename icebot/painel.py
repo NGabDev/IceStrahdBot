@@ -7,6 +7,7 @@ import json
 import logging
 import re
 import time
+from collections import Counter
 from pathlib import Path
 from types import SimpleNamespace
 from urllib.parse import urlsplit
@@ -181,6 +182,13 @@ def canais_de(cliente) -> list:
     return [c for c, p in pode if p.view_channel and p.send_messages and p.embed_links]
 
 
+def nomes_dos_canais(cliente) -> list[dict]:
+    """Nome repetido leva a categoria junto: mandar para o canal errado não tem volta."""
+    canais = canais_de(cliente)
+    vezes = Counter(c.name for c in canais)
+    return [{"id": str(c.id), "nome": c.name + (f" ({c.category.name if c.category else 'sem categoria'})" if vezes[c.name] > 1 else "")} for c in canais]
+
+
 class Nomes:
     """Nome das pessoas pelo ID. Pergunta ao Discord uma vez; se falhar, tenta de novo depois de um minuto."""
 
@@ -242,7 +250,7 @@ def criar_app(b, cliente) -> web.Application:
                   for k, f in list(b.arquivo.fichas.items())]
         rolados = b.combate.rolados
         return web.json_response({
-            "ligado": cliente.is_ready(), "canais": [{"id": str(c.id), "nome": c.name} for c in canais_de(cliente)], "fichas": fichas,
+            "ligado": cliente.is_ready(), "canais": nomes_dos_canais(cliente), "fichas": fichas,
             "combate": {"aberto": b.combate.aberto, "rolado": b.combate.rolado, "monstros": b.combate.monstros,
                         "jogadores": [{"chave": k, "nome": f.nome, "dentro": k in dentro, "total": rolados.get(k, [None])[0]} for k, f in mesa.items()]},
             "testes": b.TESTES, "atributos": ATRIBUTOS, "tipos": TIPOS})

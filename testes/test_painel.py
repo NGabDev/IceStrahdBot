@@ -219,6 +219,14 @@ def test_estado_e_ficha_trazem_o_que_a_tela_mostra(cli):
     assert bot.historico.ler(5) == []  # abrir uma ficha não enche o histórico
 
 
+def test_canais_de_nome_igual_mostram_a_categoria(cli):
+    c = cli.discord.canal
+    c.category = SimpleNamespace(name="Campanha")
+    cli.discord.guild.text_channels.append(SimpleNamespace(**vars(c) | {"id": 79, "category": SimpleNamespace(name="Outra mesa")}))
+    cli.discord.guild.text_channels.append(SimpleNamespace(**vars(c) | {"id": 80, "name": "solto", "category": None}))
+    assert [c["nome"] for c in ok(cli("/api/estado"))["canais"]] == ["mesa (Campanha)", "mesa (Outra mesa)", "solto"]
+
+
 def test_vincular_grava_e_avisa_quem_ficou_sem_ficha(cli):
     r = ok(cli(("vincular", {"personagem": "Ana", "jogador": "2"})))
     assert Arquivo(bot.arquivo.pasta, bot.arquivo.arq).vinculos == {"2": "ana"}
