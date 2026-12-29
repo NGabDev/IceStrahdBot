@@ -706,7 +706,7 @@ class Tela:
     def tela_pau(self, *_) -> list:
         return [*self.cabeca("⏸️ Pedir uma pausa", "Precisa parar um pouco, ou a cena passou do ponto para você? Eu aviso a mesa **sem dizer quem pediu**, e ninguém precisa explicar.\n"
                              "-# O aviso sai neste canal. Se este canal é só seu, abra a `/ficha` no canal da mesa."),
-                ui.ActionRow(self.botao("Avisar a mesa", "pau", "", AZUL, "⏸️"), self.voltar())]
+                ui.ActionRow(self.botao("Avisar a mesa", "pau", "", AZUL, "⏸️", quem="", ultima=""), self.voltar())]
 
     def tela_r(self, qual="", pagina="0", *_) -> list:
         entradas = self.b.regras.entradas

@@ -32,3 +32,9 @@ def test_quem_ja_tem_tres_falhas_nao_testa_mais(cel, mesa):  # noqa: F811
     assert "três falhas" in dito and "Mestre" in dito
     assert bot.combate.morte_de("primeira", f.versao) == [1, 3]
     assert tela
+
+
+def test_o_botao_da_pausa_nao_carrega_a_ultima_jogada(cel, mesa):  # noqa: F811
+    cel.abrir().tocar("Testar").escolher("Furtividade").tocar("Voltar").tocar("Pausa")
+    nome = cel.botao("Avisar a mesa")["custom_id"]
+    assert nome.endswith(".:"), nome
