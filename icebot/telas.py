@@ -33,7 +33,7 @@ SEM_LINK = ("É uma vez só:\n1. No Ice5e, abra a sua ficha > **Compartilhar** >
             "2. Copie o endereço e toque em **Colar o link**.\n\nDepois disso, o botão **Atualizar** busca a sua ficha na hora.\n"
             "-# Não poste o link no canal: quem tem o endereço lê a sua ficha.")
 NINGUEM = discord.AllowedMentions.none()  # num texto da tela, uma menção escrita na ficha avisaria a pessoa
-recentes: dict[tuple, float] = {}  # (mensagem, pessoa, botão): quando. Só para o dedo que bate duas vezes
+recentes: dict[tuple, float] = {}  # (pessoa, toque): quando. Só para o dedo que bate duas vezes nesta cópia; entre cópias, é o banco
 
 
 def codigo(nome: str) -> str:
@@ -52,6 +52,10 @@ class Estado:
 
     def __str__(self) -> str:
         return f"{self.vantagem}{int(self.secreto)}.{self.soma}.{self.quem}.{self.jogada or ''}.{self.ultima}"
+
+    def depois(self, jogada: int) -> "Estado":
+        """O estado dos botões que vêm depois desta jogada."""
+        return replace(self, jogada=(jogada + 1) % 1000)
 
     @classmethod
     def ler(cls, texto: str) -> "Estado":
@@ -591,7 +595,7 @@ def _rolou(t: Tela, j: Jogada, tela: str, ultima: str) -> tuple[str, list]:
     secreto = t.e.secreto
     t.resultado = "\n".join([f"**{q.title}**\n{q.description}" for q in j.quadros] + j.recados)
     # vantagem esquecida ligada estraga o turno seguinte
-    t.e = replace(t.e, vantagem="n", soma="", jogada=(t.e.jogada + 1) % 1000, ultima=ultima if len(ultima) <= 40 else "")
+    t.e = replace(t.e, vantagem="n", soma="", ultima=ultima if len(ultima) <= 40 else "")
     return tela, [] if secreto else j.quadros  # secreto: já está na tela, e o Mestre vê no histórico
 
 
@@ -689,7 +693,7 @@ async def publicar(t: Tela, alvo: str, _) -> tuple[str, list]:
     e = t.b.painel_regra(f"#{alvo}") if re.fullmatch(r"\d{1,5}", alvo, re.ASCII) and int(alvo) < len(t.b.regras.entradas) else None
     if not e:
         raise ErroDeFicha("Não achei essa página. Procure de novo.")
-    t.aviso, t.e = "📢 Mostrei esta regra para a mesa.", replace(t.e, jogada=(t.e.jogada + 1) % 1000)
+    t.aviso = "📢 Mostrei esta regra para a mesa."
     return f"r.{alvo}.0", [e]
 
 
@@ -765,7 +769,7 @@ async def somei(t: Tela, alvo: str, _) -> tuple[str, list]:
 
 
 async def personagem(t: Tela, _, valores: list) -> tuple[str, list]:
-    novo = Tela(t.b, t.it, Estado(quem=(valores or [""])[0]))
+    novo = Tela(t.b, t.it, Estado(quem=(valores or [""])[0], jogada=t.e.jogada))
     t.e, t.f = novo.e, novo.f
     return "ini", []
 
@@ -806,8 +810,20 @@ SEM_FICHA = {"ir", "sel", "pub", "per", "jr"}
 DEPOIS_DO_ERRO = {"atk": "atk.0", "tes": "tes", "sal": "res", "mor": "res", "cas": "mag", "esp": "esp", "pub": "reg", "jr": "reg", "jl": "lin"}
 
 
-def _repetido(chave: tuple) -> bool:
-    agora = time.monotonic()
+def toque(pedido: dict) -> str | None:
+    """O nome deste toque, se ele for uma jogada: a mensagem, o botão e a opção do menu. A cada jogada os botões mudam de nome."""
+    dados = pedido.get("data") or {}
+    nome = str(dados.get("custom_id"))
+    if not nome.startswith(PREFIXO) or nome.split(":")[1] not in JOGADAS:
+        return None
+    return ":".join([str((pedido.get("message") or {}).get("id")), nome, *map(str, dados.get("values") or [])])
+
+
+def repetido(it) -> bool:
+    nome = toque({"data": it.data, "message": {"id": getattr(it.message, "id", None)}})
+    if not nome:
+        return False
+    agora, chave = time.monotonic(), (it.user.id, nome)
     for k in [k for k, quando in recentes.items() if agora - quando > 3]:
         del recentes[k]
     if chave in recentes:
@@ -833,13 +849,12 @@ async def _mostrar(it, view: ui.LayoutView) -> None:
     await mostrar(view=view, allowed_mentions=NINGUEM)
 
 
-async def clique(b, it) -> None:
-    """Qualquer toque ou janela da /ficha."""
+async def clique(b, it, faltam: int = 0) -> None:
+    """Qualquer toque ou janela da /ficha. faltam: quantas vezes ainda dá para tentar, se outra cópia gravar no mesmo instante."""
     dados, nome = it.data, it.data["custom_id"]
     if j := janela(dados):
         return await it.response.send_modal(j)
     partes, t, quadros = nome.split(":", 3), Tela(b, it, Estado()), []
-    vez = getattr(it.message, "id", None), it.user.id, nome
     try:
         if len(partes) != 4 or partes[1] not in ACOES:
             raise ErroDeFicha(TELA_ANTIGA)
@@ -847,20 +862,18 @@ async def clique(b, it) -> None:
         t = Tela(b, it, Estado.ler(estado))
         if t.mestre and Estado.ler(estado).quem != t.e.quem:  # senão a jogada sairia pela ficha do próprio Mestre
             raise ErroDeFicha("Esse personagem não está mais na mesa. Escolha outro.")
-        if acao in JOGADAS and _repetido(vez):
-            return await it.response.defer()
-        tela = "ini"
+        tela, desta = "ini", t.e.jogada
         if t.f or acao in SEM_FICHA:
             tela, quadros = await ACOES[acao](t, alvo, dados.get("values") or [])
+        if acao in JOGADAS:
+            t.e = t.e.depois(desta)
         await _mostrar(it, t.montar(tela))  # grava antes de mostrar
-    except Conflito:
-        recentes.pop(vez, None)  # quem chamou vai tentar de novo
-        raise
     except (ErroDeFicha, ErroDeDado) as erro:
-        recentes.pop(vez, None)  # nada foi rolado: tocar de novo vale
+        if isinstance(erro, Conflito) and faltam and not it.response.is_done():
+            raise  # quem chamou relê e tenta de novo
         lote.descartar()
         t.f = Tela(b, it, t.e).f  # a ficha que está mesmo gravada
-        t.aviso, t.resultado, quadros = f"⚠️ {erro}", "", []
+        t.aviso, t.resultado, quadros, t.e = f"⚠️ {erro}", "", [], t.e.depois(t.e.jogada)  # nada foi rolado: tocar de novo vale
         await _mostrar(it, _depois_do_erro(t, partes))
     try:
         for q in quadros:

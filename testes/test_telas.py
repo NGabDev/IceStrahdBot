@@ -234,7 +234,8 @@ def test_clique_duplo_na_magia_gasta_um_espaco_so(cel, mesa, monkeypatch):  # no
     nome = cel.botao("1º")["custom_id"]
     cel.clicar(nome).clicar(nome)
     assert len(cel.publicos) == 1
-    telas.recentes.clear()  # como se o segundo clique caísse em outra cópia do bot, ou viesse amanhã
+    telas.recentes.clear()
+    mesa.banco.toques.clear()  # como se o segundo clique viesse amanhã
     cel.clicar(nome)
     assert len(cel.publicos) == 1 and bot.painel_web.espacos_de(bot, f)[1] == (1, 2) and "mudaram" in cel.texto
 

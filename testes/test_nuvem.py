@@ -1,6 +1,7 @@
 """O bot no Vercel: o Discord chama um endereço nosso, e o mesmo código do bot.py responde, com um banco no lugar dos arquivos."""
 import http.client
 import json
+import secrets
 import threading
 import time
 from http.server import ThreadingHTTPServer
@@ -22,11 +23,23 @@ TOKEN = "segredo-de-teste"
 class BancoFalso:
     """As mesmas regras do banco de verdade, na memória."""
     def __init__(self):
-        self.arquivos, self.linhas, self.leituras = {}, [], 0
+        self.arquivos, self.linhas, self.leituras, self.toques, self.trava = {}, [], 0, {}, threading.Lock()
 
     def mudancas(self, versoes):
         self.leituras += 1
         return [(c, v, t) for c, (v, t) in self.arquivos.items() if versoes.get(c) != v and not c.startswith("fichas/versoes/")]
+
+    def tomar(self, chave, dono, versoes):
+        with self.trava:
+            de, quando = self.toques.get(chave, (dono, 0))
+            meu = de == dono or time.time() - quando > nuvem.TRAVA
+            if meu:
+                self.toques[chave] = dono, time.time()
+        return meu, self.mudancas(versoes)
+
+    def largar(self, chave, dono):
+        if self.toques.get(chave, ("",))[0] == dono:
+            del self.toques[chave]
 
     def gravar(self, arquivos, linhas=()):
         """Tudo ou nada, como no banco de verdade."""
@@ -84,7 +97,7 @@ def mesa(monkeypatch, tmp_path):
 
 
 def pedido(tipo, dados, quem=JOGADORA, servidor=MESA, **extra):
-    return {"type": tipo, "id": str(int(time.time() * 1000 - 1420070400000) << 22), "token": "t", "version": 1, "application_id": "8",
+    return {"type": tipo, "id": str((int(time.time() * 1000 - 1420070400000) << 22) + secrets.randbelow(1 << 22)), "token": "t", "version": 1, "application_id": "8",
             "guild_id": str(servidor), "attachment_size_limit": 1, "channel": {"id": "5", "type": 0, "name": "x", "position": 0},
             "member": {"user": {"id": str(quem), "username": "p", "discriminator": "0", "avatar": None}, "roles": [],
                        "joined_at": "2026-01-01T00:00:00+00:00", "deaf": False, "mute": False, "flags": 0,

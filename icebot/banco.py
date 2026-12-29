@@ -13,7 +13,12 @@ CREATE TABLE IF NOT EXISTS arquivos (
     caminho text PRIMARY KEY, versao bigint NOT NULL DEFAULT 1, conteudo text NOT NULL, quando timestamptz NOT NULL DEFAULT now());
 CREATE TABLE IF NOT EXISTS historico (id bigserial PRIMARY KEY, linha jsonb NOT NULL);
 """
+# quem pegou cada toque da /ficha: o dedo que bate duas vezes pode cair em duas cópias do bot
+TOQUES = "CREATE TABLE IF NOT EXISTS toques (chave text PRIMARY KEY, dono text NOT NULL, quando timestamptz NOT NULL DEFAULT now())"
+TRAVA = 30  # segundos. Depois disso o botão volta a valer: a resposta pode ter se perdido
 HISTORICO = "INSERT INTO historico (linha) SELECT l FROM jsonb_array_elements(%s::jsonb) WITH ORDINALITY AS t(l, n) {se} ORDER BY n"
+MUDANCAS = ("SELECT caminho, versao, conteudo FROM arquivos WHERE caminho NOT LIKE %s "
+            "AND versao IS DISTINCT FROM (%s::jsonb ->> caminho)::bigint")
 VERSOES = "fichas/versoes/%"  # cópias antigas das fichas: guardadas, mas não são lidas a cada comando
 
 
@@ -43,8 +48,29 @@ class Banco:
 
     def mudancas(self, versoes: dict[str, int]) -> list[tuple[str, int, str]]:
         """O que mudou desde as versões que esta cópia já tem."""
-        return self._usar("SELECT caminho, versao, conteudo FROM arquivos WHERE caminho NOT LIKE %s "
-                          "AND versao IS DISTINCT FROM (%s::jsonb ->> caminho)::bigint", (VERSOES, json.dumps(versoes)), repetir=True)
+        return self._usar(MUDANCAS, (VERSOES, json.dumps(versoes)), repetir=True)
+
+    def tomar(self, chave: str, dono: str, versoes: dict[str, int]) -> tuple[bool, list[tuple[str, int, str]]]:
+        """Lê o que mudou e, na mesma ida, reserva o toque. False: outro pedido já ficou com ele. Só um dono consegue, em qualquer cópia."""
+        sql = ("WITH meu AS (INSERT INTO toques (chave, dono) VALUES (%s, %s) ON CONFLICT (chave) DO UPDATE SET dono = excluded.dono, quando = now() "
+               "WHERE toques.dono = excluded.dono OR toques.quando < now() - make_interval(secs => %s) RETURNING 1), "
+               "velhos AS (DELETE FROM toques WHERE quando < now() - interval '1 day' AND chave <> %s) "
+               f"SELECT '', (SELECT count(*) FROM meu), '' UNION ALL ({MUDANCAS})")
+        dados = chave, dono, TRAVA, chave, VERSOES, json.dumps(versoes)
+        for _ in range(3):
+            try:
+                (_, meu, _), *lidos = self._usar(sql, dados, repetir=True)
+                return bool(meu), lidos
+            except psycopg.errors.UndefinedTable:  # a primeira vez neste banco
+                try:
+                    self._usar(TOQUES)
+                except (psycopg.errors.UniqueViolation, psycopg.errors.DuplicateTable):
+                    pass  # outra cópia criou agora mesmo
+        raise RuntimeError("a tabela dos toques não abriu")
+
+    def largar(self, chave: str, dono: str) -> None:
+        """O pedido não chegou a fazer nada: tocar de novo vale."""
+        self._usar("DELETE FROM toques WHERE chave = %s AND dono = %s", (chave, dono))
 
     def gravar(self, arquivos: list[tuple[str, str, int | None]], linhas: list[dict] = ()) -> list[int] | None:
         """Tudo o que um pedido mudou, ou nada. arquivos: (caminho, texto, versão de onde partiu). Devolve as versões novas.

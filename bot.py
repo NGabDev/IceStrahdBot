@@ -23,7 +23,7 @@ from icebot.analise import NAO_CONFERIDO, analisar, ca
 from icebot.combate import MAX_IGUAIS, Combate
 from icebot import condicoes as regras_de_condicao
 from icebot.condicoes import CONDICOES, Situacao
-from icebot.dados import ErroDeDado, rolar, rolar_d20
+from icebot.dados import ErroDeDado, Fita, rolar, rolar_d20
 from icebot.fichas import ATRIBUTOS, MAX_BYTES, PERICIAS, Arquivo, Conflito, ErroDeFicha, Ficha, com_sinal, inteiro, normalizar
 from icebot.historico import BRASILIA, TIPOS, Historico
 from icebot.monstros import Monstros, partes
@@ -78,27 +78,27 @@ async def explicar_erro(it: discord.Interaction, erro: Exception) -> None:
 async def clique(it: discord.Interaction, reler=None) -> None:
     """Todo botão, menu e janela, no PC e na nuvem. Nada depende da memória: o painel de ontem continua valendo.
 
-    reler: na nuvem, busca de novo o que outra cópia do bot acabou de gravar, para tentar mais uma vez.
+    reler: na nuvem, busca de novo o que outra cópia do bot acabou de gravar, para tentar mais duas vezes.
     """
-    nome = it.data["custom_id"]
+    nome, fita = it.data["custom_id"], Fita().usar()
     try:
         if it.guild_id != it.client.guild_id_da_mesa:
             raise app_commands.CheckFailure
-        fazer = _clique_da_ficha if nome.startswith(telas.PREFIXO) else _clique_do_combate
-        try:
-            await fazer(it)
-        except Conflito:
-            lote.descartar()
-            if not reler or it.response.is_done():  # se algo já apareceu, repetir faria em dobro
-                raise
-            await reler()
-            await fazer(it)
+        if telas.repetido(it):
+            return await it.response.defer()
+        for faltam in range(2 if reler else 0, -1, -1):
+            fita.de_novo()  # os dados que já caíram são os que valem
+            try:
+                if nome.startswith(telas.PREFIXO):
+                    return await telas.clique(sys.modules[__name__], it, faltam)
+                return await _clique_do_combate(it)
+            except Conflito:
+                lote.descartar()
+                if not faltam or it.response.is_done():  # se algo já apareceu, repetir faria em dobro
+                    raise
+                await reler()
     except Exception as erro:
         await explicar_erro(it, erro)
-
-
-async def _clique_da_ficha(it: discord.Interaction) -> None:
-    await telas.clique(sys.modules[__name__], it)
 
 
 async def _clique_do_combate(it: discord.Interaction) -> None:

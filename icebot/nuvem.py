@@ -26,6 +26,7 @@ from nacl.exceptions import BadSignatureError
 from nacl.signing import VerifyKey
 
 import bot
+from icebot.banco import TRAVA  # noqa: F401 (os testes imitam o banco com o mesmo prazo)
 from icebot.combate import Combate
 from icebot.fichas import Arquivo, Conflito, ErroDeFicha, NaoGravou
 from icebot.historico import BRASILIA, Historico
@@ -100,6 +101,10 @@ class Saida(AsyncWebhookAdapter):
                 await self.entregar(resposta)
             elif not self.recusada:
                 self.guardada, self.respondeu = resposta, True
+
+    async def viva(self) -> bool:
+        async with self._vez:
+            return not self.recusada
 
     async def adiar(self, pedido: dict, sessao) -> None:
         """O prazo do Discord está acabando: manda o que já está pronto ou mostra "pensando…" só para quem pediu."""
@@ -297,9 +302,11 @@ class Mesa:
             return  # o histórico não pode estragar a rolagem
         self._gravado(arquivos, novas)
 
-    async def sincronizar(self) -> None:
+    async def sincronizar(self, toque: tuple[str, str] | None = None) -> bool:
+        """Lê o que mudou no banco. toque: (nome, pedido) a reservar na mesma ida; False se outra cópia já ficou com ele."""
         # em outra linha de execução, para o Discord poder ser avisado enquanto o banco acorda
-        lidos = await asyncio.to_thread(self.banco.mudancas, dict(self.versoes))
+        meu, lidos = (await asyncio.to_thread(self.banco.tomar, *toque, dict(self.versoes)) if toque
+                      else (True, await asyncio.to_thread(self.banco.mudancas, dict(self.versoes))))
         novos = [n for n in lidos if n[1] > self.versoes.get(n[0], 0)]  # outro pedido pode ter gravado durante a leitura
         for caminho, versao, texto in novos:
             alvo = self.pasta / caminho
@@ -311,6 +318,7 @@ class Mesa:
                 self.cliente.guild_id_da_mesa = int(json.loads(texto)["guild_id"])
         if novos:
             self._usar_esta([n[0] for n in novos])
+        return meu
 
     # --- pedidos ---------------------------------------------------------------
     def atender(self, pedido: dict) -> dict | None:
@@ -345,13 +353,18 @@ class Mesa:
     async def _responder(self, it: discord.Interaction, pedido: dict, saida: Saida, lote: Lote, tempo: dict) -> None:
         dados = pedido.get("data", {})
         so_regras = pedido["type"] == 4 and dados.get("name") in ("regra", "regras") and self.cliente.guild_id_da_mesa
+        toque = (nome, str(pedido["id"])) if (nome := bot.telas.toque(pedido)) else None
         try:
-            if not so_regras:
-                await self.sincronizar()
+            if not so_regras and not await self.sincronizar(toque):  # antes de qualquer dado
+                return await saida.dizer({"type": 6})
         except Exception as erro:  # a mensagem do erro pode trazer o endereço do banco
             print("banco não abriu:", type(erro).__name__, flush=True)
             return await saida.dizer({"type": 8, "data": {"choices": []}} if pedido["type"] == 4 else SEM_BANCO)
         tempo["leu"] = time.perf_counter()
+        if not await saida.viva():  # o Discord desistiu antes de começar: rolar agora seria uma jogada que ninguém vê
+            if toque:
+                await asyncio.to_thread(self.banco.largar, *toque)
+            return
         antiga = next((o for o in dados.get("options", []) if o.get("type") == 1), None) if pedido["type"] == 2 and dados.get("name") == "ficha" else None
         if antiga:
             await bot.ficha_antiga(it, antiga)
