@@ -39,6 +39,7 @@ try {
     await pausa(700);
   };
   const escrever = (id, valor) => js(`(() => { const i = document.getElementById("${id}"); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(i, "${valor}"); i.dispatchEvent(new Event("input", { bubbles: true })); })()`);
+  await clicar("Combate", ".menu button");
   if (await js(`!!document.querySelector(".convite")`)) {
     await clicar("Montar combate");
     await escrever("monstros", "3 lobos, Vulto = espectro, Capanga Zeca +2");

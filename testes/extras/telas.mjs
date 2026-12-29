@@ -39,6 +39,8 @@ try {
     await pausa(700);
   };
   const escrever = (id, valor) => js(`(() => { const i = document.getElementById("${id}"); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(i, "${valor}"); i.dispatchEvent(new Event("input", { bubbles: true })); })()`);
+  await fotografar("geral", 1366, 768);
+  await clicar("Combate", ".menu button");
   if (await js(`!!document.querySelector(".convite")`)) {
     await clicar("Montar combate");
     await escrever("monstros", "3 lobos, Vulto = espectro, Capanga Zeca +2");
@@ -55,6 +57,10 @@ try {
     await fotografar("testes", largura, altura);
     await clicar("Ataques", ".abas button");
   }
+  await clicar("Visão geral", ".menu button");
+  for (const [largura, altura] of [[390, 844], [768, 1024], [1024, 768], [1920, 1080]]) await fotografar("geral_em_luta", largura, altura);
+  await fotografar("geral_em_luta", 1366, 768);
+  await clicar("Combate", ".menu button");
   await clicar("Luz baixa");
   await js(`document.querySelector(".golpes button")?.click()`);
   await fotografar("noite", 1366, 768);

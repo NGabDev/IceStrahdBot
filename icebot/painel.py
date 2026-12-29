@@ -16,7 +16,7 @@ from urllib.parse import urlsplit
 from aiohttp import web
 
 from . import magias, luta
-from .analise import ca
+from .analise import analisar, ca
 from .combate import CONFERE, _morte_certa
 from .condicoes import CONDICOES, contra, situacao
 from .dados import ErroDeDado, rolar, rolar_d20
@@ -244,6 +244,19 @@ async def monstro_condicao(b, it, _, qual, condicao, nivel, quem=0):
     if nivel:
         titulo = f"{nome}: {dita}" + (f" {nivel}" if condicao == "exhaustion" else "")
         await it.followup.send(embed=b.painel(titulo, luta.EFEITOS[condicao]), ephemeral=True)
+
+
+def geral_de(f: Ficha) -> dict:
+    """O que o Mestre compara entre os personagens, e o que a conferência apontou."""
+    observador = 5 * f.tem_traco("Observant", "feats")  # talento Observador, Livro do Jogador, 2014
+    corrigir, confirmar = analisar(f)
+    andar = f.combate.get("speed")
+    return {"chave": normalizar(f.nome), "nome": f.nome, "nivel": f.nivel, "iniciativa": f.iniciativa, "cd": f.conjuracao[1] if f.conjuracao else None,
+            "passivas": {k: 10 + f.pericia(k) + (observador if k != "insight" else 0) for k in ("perception", "insight", "investigation")},
+            "pericias": {k: f.pericia(k) for k in PERICIAS}, "salvas": {k: f.salvaguarda(k) for k in ATRIBUTOS},
+            "escuro": any(isinstance(t, dict) and "Darkvision" in str(t.get("name")) for lista in (f.c.get("traits") or {}).values() if isinstance(lista, list) for t in lista),
+            "desloca": {k: n for k, v in andar.items() if (n := inteiro(v)) > 0} if isinstance(andar, dict) else {},
+            "corrigir": corrigir, "confirmar": confirmar}
 
 
 def espacos_de(b, f: Ficha) -> dict[int, tuple[int, int]]:
@@ -591,6 +604,9 @@ def criar_app(b, cliente) -> web.Application:
             "testes": b.TESTES, "atributos": ATRIBUTOS, "pericias": {f"p:{k}": a for k, (_, a) in PERICIAS.items()}, "tipos": TIPOS, "danos": luta.TIPOS, "origens": luta.ORIGENS,
             "condicoes": [{"chave": k, "nome": n, "efeito": luta.EFEITOS[k]} for k, n in luta.NOMES.items()]})
 
+    async def geral(_):
+        return web.json_response({"personagens": [geral_de(f) for f in list(b.arquivo.fichas.values())]})
+
     async def ficha(pedido):
         f = b.achar(pedido.query.get("nome", ""))
         analise, numeros = quadro(b.painel_analise(f)), b.numeros_de_ataque(f)
@@ -663,6 +679,7 @@ def criar_app(b, cliente) -> web.Application:
     for caminho in ARQUIVOS:
         app.router.add_get(caminho, pagina)
     app.router.add_get("/api/estado", estado)
+    app.router.add_get("/api/geral", geral)
     app.router.add_get("/api/ficha", ficha)
     app.router.add_get("/api/monstro", monstro)
     app.router.add_get("/api/sugestoes", sugestoes)

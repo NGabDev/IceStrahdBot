@@ -208,3 +208,26 @@ dialog::backdrop{background:#000b}dialog h2{font-size:46px}dialog ol{padding-lef
 .espacos ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px 28px}.espacos li{display:flex;align-items:center;gap:8px}.espacos button{min-width:38px;padding:4px 8px}
 .casas{display:flex;gap:4px}.casas i{width:16px;height:16px;border:2px solid var(--tinta);transform:rotate(45deg) scale(.8)}.casas .cheia{background:var(--tinta)}
 select.gasta{width:auto;max-width:100%}.alerta{font-weight:700}
+
+/* menu e as áreas fora do combate */
+.menu{display:flex;flex-wrap:wrap;gap:0 4px;margin-left:10px}.menu button{font:400 21px/1 var(--titulo)}.menu button[aria-current]{background:var(--cru);color:var(--preto)}
+.meio{flex:1;min-height:0;position:relative;display:grid;grid-template-columns:minmax(0,1fr)}
+.meio>.area{display:block}
+.area{--papel:var(--cru);--tinta:var(--preto);background:var(--papel);color:var(--tinta);overflow:auto;padding:22px 28px 40px;scrollbar-color:var(--tinta) transparent}
+.noite .area{--papel:#1f1713;--tinta:var(--cru)}
+.area h2{font-size:40px;margin:26px 0 10px}.area article{padding:9px 0}.area article ul{list-style:none}.area article li{margin:3px 0;max-width:68ch}
+.chamada{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;font-size:21px;background:var(--mostarda);color:var(--preto);--tinta:var(--preto);--papel:var(--mostarda);padding:12px 20px;clip-path:var(--goiva)}
+.rolavel{overflow-x:auto;scrollbar-color:var(--tinta) transparent}
+.grupo-todo{border-collapse:collapse;width:100%}.grupo-todo th,.grupo-todo td{text-align:left;padding:6px 12px 6px 0;border-bottom:1.5px solid var(--tinta);vertical-align:middle}
+.grupo-todo thead th{font:400 18px/1.1 var(--titulo);border-bottom-width:4px;white-space:nowrap}.grupo-todo abbr{text-decoration:none}
+.grupo-todo td>b{font:900 27px/1 var(--titulo)}.grupo-todo small{display:block;font:400 15px/1.2 var(--texto)}.grupo-todo small.cond{font-weight:700;display:table}
+.grupo-todo th button{border:0;padding:4px 8px 4px 0;display:flex;gap:10px;align-items:center;text-align:left;font:400 21px/1.05 var(--titulo);width:100%;min-width:210px}
+.grupo-todo .retrato{width:46px;height:46px;flex:none;background:var(--tinta);color:var(--papel);padding:3px}
+.vida{min-width:150px}.nivel{display:block;white-space:nowrap}
+.colunas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:0 44px}
+.melhores{list-style:none}.melhores li{display:grid;grid-template-columns:150px 44px 1fr;gap:8px;align-items:baseline;border-bottom:1.5px solid var(--tinta);padding:4px 0}.melhores small{font-size:16px}
+@media(min-width:1280px){.meio.com-livro{grid-template-columns:minmax(0,1fr) 400px}}
+@media(max-width:900px){.area{padding:16px 16px 40px}.grupo-todo,.grupo-todo tbody{display:block}.grupo-todo thead{display:none}
+.grupo-todo tr{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 12px;border-bottom:4px solid var(--tinta);padding:10px 0}.grupo-todo th,.grupo-todo td{border:0;padding:0}
+.grupo-todo th,.grupo-todo .vida{grid-column:1/-1}.grupo-todo td:empty{display:none}.grupo-todo td[data-nome]::before{content:attr(data-nome);display:block;font-size:15px}}
+.area li.md p{display:inline}

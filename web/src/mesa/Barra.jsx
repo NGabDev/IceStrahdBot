@@ -20,7 +20,7 @@ function Placar({ c, abrir }) {
 }
 
 /** A beirada da mesa: dados, último resultado e o próximo turno. */
-export default function Barra({ ultimo, abrirLivro, passar }) {
+export default function Barra({ comTurno, ultimo, abrirLivro, passar }) {
   const { estado, canal, fazer } = useMesa(), c = estado.combate;
   const [dados, setDados] = useState(""), [velho, setVelho] = useState(null);
   useEffect(() => { pedir("historico", { filtros: { quantos: 1 } }).then(([e]) => e && setVelho({ id: 0, r: { mensagens: [e] } }), () => {}); }, []); // página recarregada: a última rolagem continua à vista
@@ -43,7 +43,7 @@ export default function Barra({ ultimo, abrirLivro, passar }) {
         <div className="junto"><input id="dados" aria-label="Rolar dados" maxLength={200} placeholder="2d6+3" value={dados} onChange={(e) => setDados(e.target.value)} /><button>Rolar <kbd>r</kbd></button></div>
       </form>
       <Placar c={ultimo ?? velho} abrir={() => abrirLivro()} />
-      {c.rolado && ordem.length > 0 && (
+      {comTurno && c.rolado && ordem.length > 0 && (
         <div className="turno">
           <div className="botoes">
             {c.desfazer && <Botao title={`Desfazer: ${c.desfazer}`} acao={() => fazer("combate_desfazer")}>Desfazer <small>{c.desfazer}</small></Botao>}

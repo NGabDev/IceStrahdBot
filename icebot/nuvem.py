@@ -344,7 +344,7 @@ def regra(numero: str) -> dict | None:
 
 
 # --- entrada do Mestre -------------------------------------------------------------
-LEITURAS, SESSAO = {"estado", "ficha", "monstro", "sugestoes", "historico"}, 30 * 86400
+LEITURAS, SESSAO = {"estado", "geral", "ficha", "monstro", "sugestoes", "historico"}, 30 * 86400
 
 
 def _selo(tipo: str, ate: str) -> str:

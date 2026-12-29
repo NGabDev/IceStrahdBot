@@ -3,6 +3,7 @@ import { guardar, lembrar, Mesa, pedir } from "./comum.jsx";
 import Alvo from "./Alvo.jsx";
 import Ator from "./Ator.jsx";
 import Barra from "./Barra.jsx";
+import Geral from "./Geral.jsx";
 import Faixa, { participantes } from "./Faixa.jsx";
 import Preparar from "./Preparar.jsx";
 import Registro from "./Registro.jsx";
@@ -18,6 +19,8 @@ async function entrarPeloLink() {
   const r = await fetch("/api?entrar", { method: "POST", headers: { "X-Painel": "1", "Content-Type": "application/json" }, body: JSON.stringify({ chave }) });
   if (!r.ok) throw Object.assign(new Error((await r.json()).erro), { codigo: r.status });
 }
+const AREAS = [["geral", "Visão geral"], ["combate", "Combate"]];
+const doEndereco = () => { const a = location.hash.slice(1); return AREAS.some(([k]) => k === a) ? a : ""; };
 const LONGOS = new Set(["regra", "monstro", "atualizar", "link", "enviar"]); // resposta comprida: abre o livro sozinha
 let entrada; // uma vez só, mesmo que o React monte a tela de novo
 
@@ -33,6 +36,7 @@ export default function App() {
   const [golpes, setGolpes] = useState(null); // o que saiu no último ataque, à espera de aplicar
   const [mudando, setMudando] = useState(false);
   const [livro, setLivro] = useState(false);
+  const [escolhida, setArea] = useState(doEndereco); // vazio: ninguém escolheu, abre onde faz sentido
   const [antes, setAntes] = useState(false);
   const [resultados, setResultados] = useState([]);
   const [noite, setNoite] = useState(() => lembrar("folha") === "noite");
@@ -125,6 +129,12 @@ export default function App() {
     setEscolhido(troca);
     setAlvo(troca);
   }, []);
+  const irPara = useCallback((a) => { if (doEndereco() !== a) location.hash = a; setArea(a); }, []); // o botão Voltar do navegador troca de área
+  useEffect(() => {
+    const mudou = () => setArea(doEndereco());
+    addEventListener("hashchange", mudou);
+    return () => removeEventListener("hashchange", mudou);
+  }, []);
   const abrirLivro = useCallback((buscar) => { setLivro(true); if (buscar) requestAnimationFrame(() => document.getElementById("busca")?.focus()); }, []);
   useEffect(() => {
     const sair = (e) => { if (e.key === "Escape" && !document.querySelector("dialog[open]")) setLivro(false); };
@@ -143,6 +153,7 @@ export default function App() {
 
   const publico = estado.canais.some((c) => c.id === canal);
   publicoRef.current = publico ? canal : "";
+  const area = escolhida || (estado.combate.aberto ? "combate" : "geral");
   const c = estado.combate, todos = c.aberto ? participantes(estado) : [];
   const existe = (q) => todos.some((p) => p.quem === q) || estado.fichas.some((f) => `j:${f.chave}` === q);
   const ator = [escolhido, c.vez, estado.fichas[0] && `j:${estado.fichas[0].chave}`].find((q) => q && existe(q)) ?? "";
@@ -153,11 +164,14 @@ export default function App() {
     setFora("Você saiu.");
   };
 
+  const gaveta = <Registro resultados={resultados} limpar={() => setResultados([])} antes={antes} setAntes={setAntes} fechar={() => setLivro(false)} />;
+
   return (
     <Mesa value={{ estado, canal: publico ? canal : "", fazer, erro, ator, alvo: mirado, alvoN, setAlvoN, mirar, agirCom, renomear, preparando, preparar: () => setMudando(!mudando) }}>
       <header>
         <h1>Mesa do Mestre</h1>
-        <p role="status" className={`situacao ${estado.ligado && !situacao ? "ligado" : ""}`}>{situacao || (estado.ligado ? "Ligado ao Discord" : "O Discord não respondeu")}</p>
+        <nav className="menu" aria-label="Áreas do painel">{AREAS.map(([k, nome]) => <button key={k} type="button" aria-current={area === k ? "page" : undefined} onClick={() => irPara(k)}>{nome}</button>)}</nav>
+        <p role="status" className={`situacao ${estado.ligado && !situacao ? "ligado" : ""}`} title={estado.ligado ? "Ligado ao Discord" : undefined}>{situacao || (estado.ligado ? <span className="some">Ligado ao Discord</span> : "O Discord não respondeu")}</p>
         <label htmlFor="canal">Rolagens vão para</label>
         <select id="canal" className={publico ? "publico" : ""} value={publico ? canal : ""} onChange={(e) => { setCanal(e.target.value); guardar("canal", e.target.value); }}>
           <option value="">Só aqui (ninguém mais vê)</option>
@@ -167,15 +181,15 @@ export default function App() {
         <button type="button" onClick={() => ajuda.current.showModal()}>Ajuda</button>
         <button type="button" onClick={sair}>Sair</button>
       </header>
-      <Faixa />
-      <main className={`${noite ? "noite" : ""} ${livro ? "com-livro" : ""}`}>
+      {area === "combate" && <Faixa />}
+      {area === "geral" ? <div className={`meio ${noite ? "noite" : ""} ${livro ? "com-livro" : ""}`}><Geral irPara={irPara} />{livro && gaveta}</div> : <main className={`${noite ? "noite" : ""} ${livro ? "com-livro" : ""}`}>
         <section className={`palco lado-ator ${lado(ator)}`} aria-label="Quem age"><Ator key={ator + abaInicial} abaInicial={abaInicial} /></section>
         <section className={`palco lado-alvo ${preparando ? "neutro" : lado(mirado)}`} aria-label={preparando ? "Preparar o combate" : "Alvo"}>
           {preparando ? <Preparar fechar={c.rolado ? () => setMudando(false) : null} /> : <Alvo golpes={golpes} dispensar={() => setGolpes(null)} />}
         </section>
-        {livro && <Registro resultados={resultados} limpar={() => setResultados([])} antes={antes} setAntes={setAntes} fechar={() => setLivro(false)} />}
-      </main>
-      <Barra ultimo={resultados[0]} abrirLivro={abrirLivro} passar={passar} />
+        {livro && gaveta}
+      </main>}
+      <Barra comTurno={area === "combate"} ultimo={resultados[0]} abrirLivro={abrirLivro} passar={passar} />
       <dialog ref={ajuda} aria-labelledby="t-ajuda">
         <h2 id="t-ajuda">Como usar</h2>
         <h3>Um combate do começo ao fim</h3>
