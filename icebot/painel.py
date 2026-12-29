@@ -9,6 +9,7 @@ import json
 import logging
 import re
 import time
+from contextlib import nullcontext
 from datetime import date
 from collections import Counter
 from pathlib import Path
@@ -435,13 +436,13 @@ async def atacar(b, it, _, personagem, magia="", espaco=0, **k):
     f = it.ficha = b.achar(personagem)
     nivel = conferir_espaco(b, f, magia, espaco) if espaco else 0
     m = next((m for m in magias_de(b, f)["lista"] if m["valor"] == magia), None)
-    if m:
-        k["magia"] = lancada(m, espaco) | {"nota": concentrar(b, f, m)}
-    # na nuvem, antes de falar: a mesa só vê o que ficou guardado, e um ataque recusado descarta tudo. No PC nada descarta: só depois de valer
-    antes = descontar(b, f, nivel, espaco, m["falta"]) if espaco and lote.atual() else ""
-    await b.atacar_com(it, **k)
-    if espaco:
-        await it.followup.send(antes or descontar(b, f, nivel, espaco, m["falta"]), ephemeral=True)
+    with nullcontext() if lote.atual() else b.combate.tudo_ou_nada():
+        if m:
+            k["magia"] = lancada(m, espaco) | {"nota": concentrar(b, f, m)}
+        gasto = descontar(b, f, nivel, espaco, m["falta"]) if espaco else ""  # antes de falar: a mesa só vê o que ficou guardado
+        await b.atacar_com(it, **k)
+    if gasto:
+        await it.followup.send(gasto, ephemeral=True)
 
 
 async def espacos(b, it, _, personagem, nivel, restam):

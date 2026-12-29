@@ -144,8 +144,8 @@ def trocar_ficha(nova: Ficha) -> bool:
     existia = arquivo.salvar(nova)
     if antes and combate.aberto and chave in combate.jogadores:
         links.acompanhar(chave, antes.versao, nova)
-    elif antes and combate.aberto and antes.versao != nova.versao and combate.feridos.pop(chave, None):
-        combate.gravar()  # fora da luta vale a ficha nova, como quando não há combate
+    elif antes and combate.aberto and antes.versao != nova.versao:
+        combate.esquecer(chave)  # fora da luta vale a ficha nova, como quando não há combate
     return existia
 
 

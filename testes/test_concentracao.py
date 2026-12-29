@@ -203,3 +203,12 @@ def test_a_mesa_so_ve_o_teste_com_o_resultado_ja_guardado(sabia):
     sabia.discord.canal.send = send
     ok(sabia(("concentracao", {"personagem": "Ana", "como": "rolar"}, {"canal": "77"})))
     assert faltava == [0]
+
+
+@pytest.mark.parametrize("erro", [{"dano_extra": "xx"}, {"acerto_extra": "zz"}, {"arma": "Nada"}])
+def test_ataque_recusado_nao_troca_a_concentracao(sabia, erro):
+    bot.achar("ana").c["magic"]["spells"].append({"name": "Witch Bolt", "level": 1, "prepared": True, "concentration": True})
+    conjura(sabia, "Bless")
+    antes = [str(bot.combate.feridos), str(bot.combate.gastos), str(bot.combate.desfazer)]
+    [(status, _)] = sabia(("ataque", {"personagem": "Ana", "arma": "Ataque mágico", "magia": "Witch Bolt", "espaco": 1} | erro))
+    assert status == 400 and [str(bot.combate.feridos), str(bot.combate.gastos), str(bot.combate.desfazer)] == antes
