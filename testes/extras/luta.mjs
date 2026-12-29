@@ -304,7 +304,7 @@ const PARTES = {
     await sair("Combate");
     await confere("quem ia entrar na luta", { monstros: "4 goblins" });
     await clicar("Monstros e jogadores", ".faixa button");
-    await clicar("Nada rolado", ".placar").catch(() => clicar("", ".placar"));
+    await clicar("Regras", "header button");
     await encher({ busca: "agar" });
     await sair("Combate");
     await confere("a busca do livro", { busca: "agar" });
@@ -392,6 +392,70 @@ const PARTES = {
     certo("no turno seguinte, volta para sem tipo", await t.valor("d-tipo") === "", await t.valor("d-tipo"));
   },
 
+  async descricao() { // o mouse em cima do ataque mostra a frase da ficha, sem rolar nada
+    const cabe = () => t.js(`(() => { const r = document.querySelector(".descricao").getBoundingClientRect(); return r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight; })()`);
+    const tapa = () => t.js(`(() => { const d = document.querySelector(".descricao").getBoundingClientRect(), b = document.querySelector(".golpes button").getBoundingClientRect(); return d.left < b.right && d.right > b.left && d.top < b.bottom && d.bottom > b.top; })()`);
+    for (const [largura, altura] of [[1366, 768], [1024, 768], [1920, 1080]]) {
+      await t.tela(largura, altura); await t.passar(); await comecar(LOBOS, "3 lobos, dragão vermelho jovem");
+      const antes = JSON.stringify((await t.estado()).combate);
+      certo("sem o mouse, nada aparece", !await texto(".descricao"));
+      await t.passar(".golpes button");
+      const dito = await texto(".descricao");
+      certo("lobo: alcance, dano e o que acontece se acertar", /alcance/.test(dito) && /2d4/.test(dito) && /CD 11/.test(dito), dito);
+      certo("cabe na tela e não tapa o ataque", await cabe() && !await tapa());
+      certo("não rolou nada", JSON.stringify((await t.estado()).combate) === antes);
+      await t.fotografar("descricao");
+      await t.tecla("Escape"); certo("Esc esconde", !await texto(".descricao"));
+      await t.passar(); await t.passar(".golpes button"); certo("volta ao passar de novo", !!await texto(".descricao"));
+      await t.passar(); certo("some quando o mouse sai", !await texto(".descricao"));
+    }
+    await t.tela(1366, 768);
+    await clicar("Todos", ".lado-ator .grupo button"); await t.js(`document.querySelector(".golpes button").scrollIntoView({ block: "center" })`); await pausa(300); await t.passar(".golpes button");
+    certo("aparece também com o ataque travado, sem alvo marcado", /alcance/.test(await texto(".descricao")), await texto(".descricao"));
+    await t.passar(); await clicar("1º", '[aria-label="Quem ataca"] button'); await t.passar(".golpes button");
+    await clicar("Mordida", ".golpes button"); certo("ao atacar ela sai da frente do resultado", !await texto(".descricao"));
+    await t.passar(); await mandar("combate_vez", { para: "m:dragão vermelho jovem" }); await t.recarregar(); await t.passar(".golpes.acoes button");
+    certo("sopro também", /CD \d+/.test(await texto(".descricao")) && await cabe(), await texto(".descricao")); await t.fotografar("descricao_sopro");
+    await t.passar(); await mandar("combate_vez", { para: BARDA }); await t.recarregar();
+    await t.passar(".golpes button", 1); certo("arma do jogador explica a propriedade", /Versátil/.test(await texto(".descricao")) && await cabe(), await texto(".descricao")); await t.fotografar("descricao_jogador");
+    await t.passar(); await t.js(`document.querySelector(".abas button").focus()`);
+    for (let i = 0; i < 25 && !await t.js(`document.activeElement.matches(".explicado button")`); i++) await t.tecla("Tab");
+    certo("pelo teclado também", !!await texto(".descricao"));
+  },
+  async livro() { // a consulta tem o lugar dela, e as rolagens o delas
+    const abas = '.registro [aria-label="Partes do livro"] button', aberta = () => t.js(`[...document.querySelectorAll('${abas}')].find((b) => b.ariaCurrent === "true")?.innerText`);
+    const consultar = async (q) => { await t.por("busca", q); await t.js(`document.getElementById("busca").form.requestSubmit()`); await pausa(900); };
+    for (const [largura, altura] of [[1366, 768], [1024, 768], [390, 844]]) {
+      await t.tela(largura, altura); await comecar(LOBOS);
+      await clicar("Mordida", ".golpes button");
+      const rolou = await texto(".placar");
+      await clicar("Regras", "header button");
+      certo("o botão Regras abre na consulta, pronto para digitar", await aberta() === "Consulta" && await t.js(`document.activeElement.id === "busca"`), await aberta());
+      certo("a rolagem não aparece na consulta", !(await texto(".registro")).includes("Mordida"), await texto(".registro"));
+      await consultar("agarrar");
+      certo("a regra aparece", /agarr/i.test(await texto("#resultados")), await texto("#resultados"));
+      certo("e não toma o lugar da última rolagem embaixo", await texto(".placar") === rolou, await texto(".placar"));
+      await t.fotografar("livro_consulta");
+      await clicar("Rolagens", abas);
+      const rolagens = await texto(".registro");
+      certo("em Rolagens só há rolagens", rolagens.includes("Mordida") && !/agarrar/i.test(rolagens), rolagens);
+      await t.fotografar("livro_rolagens");
+      await clicar("Histórico", ".registro button"); await pausa(500);
+      certo("o histórico também fica sem consultas", (await texto(".registro")).includes("Mordida") && !/agarrar/i.test(await texto(".registro")), await texto(".registro"));
+      await clicar("Consulta", abas);
+      certo("a regra continua lá ao voltar", /agarr/i.test(await texto("#resultados")));
+      await mandar("combate_vez", { para: LOBOS });
+      await t.js(`[...document.querySelectorAll(".golpes button")].at(0).click()`); await pausa(800);
+      certo("rolar com a regra aberta não a troca", await aberta() === "Consulta" && /agarr/i.test(await texto("#resultados")), await aberta());
+      await clicar("Limpar", ".registro button"); await clicar("Rolagens", abas); await clicar("Desta vez", ".registro button");
+      certo("limpar a consulta não apaga as rolagens", (await texto("#resultados")).includes("Mordida"), await texto("#resultados"));
+      await clicar("Fechar", ".registro button"); await t.js(`document.querySelector(".placar").click()`); await pausa(400);
+      certo("o placar abre nas rolagens", await aberta() === "Rolagens", await aberta());
+      await clicar("Regras", "header button"); await consultar("zzqqxx");
+      certo("consulta sem resultado avisa ali mesmo", !!await texto("#resultados") && await aberta() === "Consulta", await texto("#resultados"));
+      await clicar("Fechar", ".registro button");
+    }
+  },
   async cena() { // quem joga de um lado, os monstros do outro, e dá para mirar um só do grupo
     await comecar(UM, "3 lobos, Vulto = espectro, 6 goblins");
     const meio = (cor) => t.js(`[...document.querySelectorAll(".gente .carta.${cor}")].map((c) => c.getBoundingClientRect().left)`);

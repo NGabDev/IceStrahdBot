@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import Magias, { useEscolhas } from "./Magias.jsx";
 import { participantes } from "./Faixa.jsx";
+import Explicado from "./Descricao.jsx";
 import Pesa from "./Pesa.jsx";
 import { Abas, AtaqueDoTurno, Botao, Campos, ComCerteza, Grupo, pedir, sinal, Texto, turnoDe, useBusca, useMesa, useRascunho, VANTAGENS } from "./comum.jsx";
 
@@ -50,7 +51,7 @@ function Rolar({ ficha, aba }) {
       </div>
       {aba === "Ataques" ? <>
       <Pesa ataca={estado.combate.jogadores.find((j) => j.chave === ficha.chave && j.dentro)?.pesa.ataca} />
-      {armas.length ? <div className="golpes">{armas.map((a) => <Botao key={a.valor} acao={() => atacar(a.valor)}><b>{a.nome}</b><span className="conta"><span>{sinal(a.acerto)}{comSinal(extra)}</span>{(a.dano || dano.trim()) && <span>{a.dano}{comSinal(dano)}</span>}</span></Botao>)}</div> : <p className="dica">Nenhuma arma na ficha.</p>}
+      {armas.length ? <div className="golpes">{armas.map((a) => <Explicado key={a.valor} titulo={a.nome} texto={a.texto} acao={() => atacar(a.valor)}><b>{a.nome}</b><span className="conta"><span>{sinal(a.acerto)}{comSinal(extra)}</span>{(a.dano || dano.trim()) && <span>{a.dano}{comSinal(dano)}</span>}</span></Explicado>)}</div> : <p className="dica">Nenhuma arma na ficha.</p>}
       <div className="opcoes">
         {somar}
         <div><label htmlFor="dano-extra">Somar no dano</label><input id="dano-extra" maxLength={200} placeholder="1d6" value={dano} onChange={(e) => setDano(e.target.value)} /></div>

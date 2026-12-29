@@ -222,6 +222,21 @@ def test_estado_e_ficha_trazem_o_que_a_tela_mostra(cli):
     assert bot.historico.ler(5) == []  # abrir uma ficha não enche o histórico
 
 
+def test_cada_arma_do_jogador_vem_explicada(cli):
+    f = bot.arquivo.fichas["ana"]
+    f.c["combat"]["weapons"] += [
+        {"name": "Dagger", "damage": "1d4", "properties": "Finesse, Light, Thrown", "range": "20/60", "isRanged": False, "isFinesse": True, "damageType": "Piercing"},
+        {"name": "Longbow", "damage": "1d8", "properties": "Ammunition, Heavy, Two-Handed", "range": "150/600", "isRanged": True},
+        {"name": "Whip", "damage": "1d4", "properties": ["Finesse", "Reach"], "isRanged": False},
+        {"name": "Torta", "damage": "1", "properties": "Gostosa", "range": "longe", "isRanged": True}]
+    armas = {a["valor"]: a["texto"] for a in ok(cli("/api/ficha?nome=ana"))["armas"]}
+    assert "20/60 pés (6/18 m)" in armas["Dagger"] and "**Acuidade:**" in armas["Dagger"] and "**Leve:**" in armas["Dagger"]
+    assert "À distância: 150/600 pés (45/180 m)" in armas["Longbow"] and "**Duas Mãos:**" in armas["Longbow"] and "Corpo a corpo" not in armas["Longbow"]
+    assert "10 pés (3 m)" in armas["Whip"]
+    assert "Com as duas mãos: 1d8" in armas["Quarterstaff"]
+    assert armas["Torta"] == ""  # o que não se entende não vira regra inventada
+
+
 def test_canais_de_nome_igual_mostram_a_categoria(cli):
     c = cli.discord.canal
     c.category = SimpleNamespace(name="Campanha")

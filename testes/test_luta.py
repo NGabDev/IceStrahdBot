@@ -22,6 +22,22 @@ def test_le_os_ataques_do_bandido():
     assert (b["nome"], b["acerto"], b["danos"]) == ("Besta Leve", 3, [["1d8+1", "perfuração"]])
 
 
+def test_cada_ataque_traz_a_frase_inteira_da_ficha():
+    """É o que a Mesa mostra com o mouse em cima, antes de rolar."""
+    quantos = 0
+    for nome, texto in LIVRO.items():
+        limpo = texto.replace("−", "-")
+        for g in luta.golpes(texto):
+            assert "para acertar" in g["texto"] and g["texto"] in limpo and not g["texto"].startswith("*"), (nome, g)
+            assert all(dado.split("+")[0].split("-")[0] in g["texto"] for dado, _ in g["danos"]), (nome, g)
+            quantos += 1
+        for a in luta.acoes_com_teste(texto):
+            assert f"CD {a['cd']}" in a["texto"] and a["texto"] in texto, (nome, a)
+    assert quantos > 250
+    [mordida] = luta.golpes(LIVRO["Lobo"])
+    assert "alcance" in mordida["texto"] and mordida["efeito"] in mordida["texto"]
+
+
 def media(dados):
     total = 0
     for sinal, n, lados, fixo in re.findall(r"([+-]?)(?:(\d+)d(\d+)|(\d+))", dados):

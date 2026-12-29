@@ -28,6 +28,12 @@ export async function abrir(link, pasta) {
     if (!achou) throw new Error(`não achei o botão ${parte} em ${onde}`);
     await pausa(600);
   };
+  /** Põe o mouse de verdade em cima do que casar com o seletor; sem ele, tira o mouse dali. */
+  const passar = async (onde, n = 0) => {
+    const [x, y] = onde ? await js(`(() => { const r = document.querySelectorAll(${J(onde)})[${n}].getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; })()`) : [1, 1];
+    await cdp("Input.dispatchMouseEvent", { type: "mouseMoved", x, y }); await pausa(400);
+  };
+  const tecla = async (key) => { for (const type of ["keyDown", "keyUp"]) await cdp("Input.dispatchKeyEvent", { type, key, code: key, windowsVirtualKeyCode: { Tab: 9, Escape: 27 }[key] }); await pausa(300); };
   const por = async (id, valor) => {
     await js(`(() => { const i = document.getElementById(${J(id)}); Object.getOwnPropertyDescriptor(Object.getPrototypeOf(i), "value").set.call(i, ${J(valor)}); i.dispatchEvent(new Event(i.tagName === "SELECT" ? "change" : "input", { bubbles: true })); })()`);
     await pausa(200);
@@ -52,5 +58,5 @@ export async function abrir(link, pasta) {
   const recarregar = async () => { await cdp("Page.reload"); await pausa(1500); };
   await cdp("Page.navigate", { url: link });
   await pausa(2000);
-  return { js, certo, tela, texto, clicar, por, valor, aVista, fotografar, mandar, estado, recarregar, falhas: () => ruim, fechar: () => chrome.kill() };
+  return { js, certo, tela, texto, clicar, passar, tecla, por, valor, aVista, fotografar, mandar, estado, recarregar, falhas: () => ruim, fechar: () => chrome.kill() };
 }

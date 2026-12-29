@@ -191,3 +191,12 @@ O Mestre esperava um visual novo, e a noite só tinha trazido funções. Funçã
 - **Nome de classe genérico bate com outro.** `.campo` já era da ficha. *Guarda:* a parte `numeros` de `luta.mjs`.
 
 Letras: Grenze, Grenze Gotisch e Cabin (licença OFL).
+
+## Descrição do ataque e Livro em duas abas (29/12, à tarde)
+
+- A frase do ataque já estava na ficha do monstro, mas a tela só recebia o "Se acertar", e depois de rolar. Agora `luta.golpes` e `luta.acoes_com_teste` mandam a frase inteira em `texto`.
+- Armas de jogador não têm descrição no Ice5e. O texto sai das propriedades (Acuidade, Leve, Pesada) com a primeira linha da página da base. Sem nada a dizer, não aparece quadro.
+- `container-type` prende elementos `position:fixed` dentro do painel. Por isso o quadro da descrição é desenhado direto no `body`.
+- O foco do teclado rola a tela até o botão. Fechar a descrição ao rolar escondia o texto de quem usa Tab: ela precisa acompanhar o botão.
+- Botão travado não avisa que o mouse passou por ele. Quem escuta é a caixa em volta.
+- No Livro, consulta e rolagens dividiam a mesma lista, e a regra se perdia no meio dos dados. Cada uma tem a sua aba, e rolar com uma regra aberta não a tira da tela.

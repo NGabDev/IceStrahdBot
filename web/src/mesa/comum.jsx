@@ -119,8 +119,8 @@ export const Vida = ({ pv, max, numero, curta, so }) => (
 const FORMAS = { 4: "20,4 37,35 3,35", 6: "6,6 34,6 34,34 6,34", 8: "20,2 36,20 20,38 4,20", 10: "20,3 37,17 31,31 20,37 9,31 3,17", 12: "20,3 36,14 30,34 10,34 4,14", 20: "20,2 36,11 36,29 20,38 4,29 4,11", 100: "20,2 32,7 38,20 32,33 20,38 8,33 2,20 8,7" };
 export const Dado = ({ lados }) => <svg className="dado" viewBox="0 0 40 40" aria-hidden="true"><polygon points={FORMAS[lados]} /><text x="20" y={lados === 4 ? 30 : 26}>{lados}</text></svg>;
 
-export const Abas = ({ nomes, atual, mudar }) => (
-  <nav className="abas" aria-label="Partes da ficha">{nomes.map((n) => <button key={n} type="button" aria-current={n === atual} onClick={() => mudar(n)}>{n}</button>)}</nav>
+export const Abas = ({ nomes, atual, mudar, rotulo = "Partes da ficha" }) => (
+  <nav className="abas" aria-label={rotulo}>{nomes.map((n) => <button key={n} type="button" aria-current={n === atual} onClick={() => mudar(n)}>{n}</button>)}</nav>
 );
 
 /** Um de vários: opcoes é [[valor, nome, bloqueado]]. */
