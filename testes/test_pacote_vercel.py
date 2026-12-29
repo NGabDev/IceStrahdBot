@@ -8,6 +8,7 @@ import sys
 from fnmatch import fnmatch
 
 from test_bot import RAIZ
+from test_nuvem import assinado, mesa, servidor  # noqa: F401
 
 
 # --- acordar -------------------------------------------------------------------
@@ -58,3 +59,36 @@ def test_so_vai_o_necessario_e_ele_basta_para_responder(tmp_path):
     saida = ligar(tmp_path, "from icebot import nuvem\nachado = nuvem.buscar('agarrar')['achados'][0]\n"
                             "print('serviu', achado['nome'], bool(nuvem.regra(achado['id'])['texto']), len(nuvem.buscar('')['achados']))", VERCEL="1")
     assert "serviu Agarrar" in saida and saida.rstrip().endswith("True 10")
+
+
+# --- o que o navegador guarda ----------------------------------------------------
+def cabecalhos(caminho: str) -> dict[str, str]:
+    """O que o vercel.json põe neste endereço, juntando todas as regras que servem para ele."""
+    regras = json.loads((RAIZ / "vercel.json").read_text("utf-8"))["headers"]
+    pares = [(c["key"], c["value"]) for r in regras if re.fullmatch(r["source"], caminho) for c in r["headers"]]
+    assert len(pares) == len(dict(pares)), "duas regras para o mesmo cabeçalho"
+    return dict(pares)
+
+
+SEGURANCA = {"Content-Security-Policy": "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; "
+                                        "font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+             "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer"}
+
+
+def test_so_os_arquivos_com_nome_unico_ficam_guardados():
+    """O nome dos arquivos de /assets/ muda quando o conteúdo muda. As páginas e a API têm sempre o mesmo nome: guardadas, ficariam velhas."""
+    assert cabecalhos("/assets/index-B968F16u.js") == SEGURANCA | {"Cache-Control": "public, max-age=31536000, immutable"}
+    for caminho in ("/", "/index.html", "/mesa.html", "/api", "/api/index", "/outra/assets/x.js", "/assetsx.js"):
+        assert cabecalhos(caminho) == SEGURANCA, caminho
+
+
+def test_nome_dos_arquivos_da_pagina_continua_unico():
+    """Nome fixo em /assets/ prenderia a versão velha no navegador por um ano."""
+    assert "FileNames" not in (RAIZ / "web/vite.config.js").read_text("utf-8") and not (RAIZ / "web/public/assets").exists()
+
+
+def test_a_api_nunca_fica_guardada(servidor):  # noqa: F811 (o pytest pede o nome do fixture)
+    corpo = b'{"type": 1}'
+    for metodo, caminho, manda, extra in (("GET", "/api?busca=agarrar", None, {}), ("GET", "/api?regra=abc", None, {}), ("GET", "/api?rota=estado", None, {}),
+                                          ("POST", "/api", corpo, {}), ("POST", "/api", corpo, assinado(corpo)), ("POST", "/api?sair", b"", {"X-Painel": "1"})):
+        assert servidor(metodo, caminho, manda, **extra)[2]["Cache-Control"] == "no-store", caminho
