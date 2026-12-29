@@ -7,7 +7,7 @@ import pytest
 import bot
 from icebot import nuvem
 from icebot.banco import Banco
-from test_nuvem import JOGADORA, MESTRE, clicar, janela, mesa, servidor, usar  # noqa: F401 (mesa e servidor são fixtures)
+from test_nuvem import JOGADORA, MESTRE, clicar, toque_de, janela, mesa, servidor, usar  # noqa: F401 (mesa e servidor são fixtures)
 
 NAO_ACHEI = {"erro": "Sala não encontrada."}
 
@@ -27,14 +27,14 @@ def ver(servidor, mesa):  # noqa: F811
 
 def test_do_discord_ate_a_janelinha(ver, mesa):  # noqa: F811
     assert ver()[:2] == (200, {"aberto": False})  # montado, mas sem iniciativa: não conta quem vai entrar
-    clicar(mesa, "rolar")
+    clicar(mesa, toque_de("rol"))
     codigo, r, _ = ver()
     assert codigo == 200 and set(r["ordem"]) == {"Vulto", "Capanga", mesa.f.nome, mesa.g.nome} and r["vez"] is None
-    clicar(mesa, "vez")
+    clicar(mesa, toque_de("vez"))
     r = ver()[1]
     assert (r["vez"], r["depois"], r["rodada"]) == (0, 1, 1)
     assert "spectro" in mesa.banco.arquivos["dados/combate.json"][1] and "spectro" not in json.dumps(r)
-    clicar(mesa, "encerrar")
+    clicar(mesa, toque_de("enc"))
     assert ver()[1] == {"aberto": False}
 
 
@@ -45,7 +45,7 @@ def test_cache_de_quatro_segundos_so_no_vercel(ver):
 
 
 def test_diz_ha_quanto_tempo_o_combate_mudou(ver, mesa):  # noqa: F811
-    clicar(mesa, "rolar")
+    clicar(mesa, toque_de("rol"))
     assert ver()[1]["mudou_ha"] <= 5
     mesa.banco.quando["dados/combate.json"] -= 700
     assert 700 <= ver()[1]["mudou_ha"] <= 705
@@ -76,7 +76,7 @@ def test_sem_codigo_guardado_nenhum_vale(servidor, mesa):  # noqa: F811
 
 
 def test_banco_fora_do_ar_nao_fica_no_cache(ver, mesa, monkeypatch):  # noqa: F811
-    clicar(mesa, "rolar")
+    clicar(mesa, toque_de("rol"))
 
     def cai(*_):
         raise OSError("senha-do-banco")
@@ -89,7 +89,7 @@ def test_banco_fora_do_ar_nao_fica_no_cache(ver, mesa, monkeypatch):  # noqa: F8
 
 
 def test_ler_nao_grava_nada(ver, mesa, servidor):  # noqa: F811
-    clicar(mesa, "rolar")
+    clicar(mesa, toque_de("rol"))
     antes, linhas = dict(mesa.banco.arquivos), len(mesa.banco.linhas)
     for _ in range(3):
         ver()
