@@ -159,9 +159,9 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.12fr) min
 .convite .botoes,.convite>button{margin-right:8px}
 .titulo h2{font-size:40px}
 .elenco{border:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:8px;margin:12px 0 20px}.elenco legend{font-weight:700;margin-bottom:6px}
-.elenco label{display:flex;align-items:center;gap:9px;border:2px dashed var(--tinta);padding:5px 9px;cursor:pointer;font:400 20px/1.05 var(--titulo)}
+.elenco>div{display:flex;align-items:center;gap:6px;border:2px dashed var(--tinta);padding:5px 9px}.elenco label{flex:1;display:flex;align-items:center;gap:9px;cursor:pointer;font:400 20px/1.05 var(--titulo)}.elenco .dica{grid-column:1/-1;margin:2px 0 0}
 .elenco .retrato{width:44px;height:44px;flex:none}.elenco .sim{background:var(--tinta);color:var(--papel);border-style:solid}
-.elenco input{position:absolute;opacity:0}.elenco label:focus-within{outline:3px solid var(--tinta);outline-offset:3px}
+.elenco input[type=checkbox]{position:absolute;opacity:0}.elenco>div:has(input[type=checkbox]:focus-visible){outline:3px solid var(--tinta);outline-offset:3px}input.iniciativa{width:58px;min-height:38px;padding:3px 5px;text-align:center;font-weight:700}.elenco .sim .iniciativa{background:var(--papel);color:var(--tinta)}.bando .iniciativa{flex:none}
 .bando{list-style:none;margin:14px 0}.bando li{display:flex;align-items:center;gap:11px;border-top:2px solid var(--tinta);padding:6px 0}.bando .retrato{width:44px;height:44px;flex:none}.bando span{flex:1}
 
 .pesa{border-left:7px solid var(--tinta);padding:2px 0 2px 12px;margin-bottom:12px;max-width:62ch}

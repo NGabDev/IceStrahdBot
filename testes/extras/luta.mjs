@@ -24,6 +24,19 @@ const daMagia = async (nome, botao) => { await t.js(`[...document.querySelectorA
 const pvDosLobos = async () => (await t.estado()).combate.monstros.find((m) => m.nome === "3 lobos").pv.join();
 
 const PARTES = {
+  async iniciativa() { // dado de verdade: o Mestre escreve o total de quem rolou, e a Mesa rola o resto
+    await t.tela(1366, 768);
+    await mandar("combate_encerrar").catch(() => {}); await mandar("combate_montar"); await mandar("monstro_adicionar", { quais: "3 lobos, Vulto = espectro" });
+    await t.js(`location.hash = "combate"`); await t.recarregar();
+    const escrever = async (rotulo, v) => { await t.js(`(() => { const i = document.querySelector('[aria-label="Iniciativa de ${rotulo}"]'); i.focus(); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(i, "${v}"); i.dispatchEvent(new Event("input", { bubbles: true })); })()`); await t.js(`document.querySelector('[aria-label="Iniciativa de ${rotulo}"]').dispatchEvent(new FocusEvent("focusout", { bubbles: true }))`); await pausa(700); };
+    await escrever("Zé", 27); await escrever("Vulto", -5);
+    await t.fotografar("iniciativa");
+    await clicar("Rolar iniciativa", ".preparar button");
+    const c = (await t.estado()).combate;
+    certo("quem escreveu 27 abre a ordem e quem tem -5 fecha", c.ordem[0] === "j:ze" && c.ordem.at(-1) === "m:Vulto" && c.jogadores.every((j) => j.total !== null), c.ordem.join());
+    await t.tela(390, 844); await clicar("Monstros e jogadores", ".mais").catch(() => t.js(`document.querySelector(".mais").click()`)); await pausa(400);
+    await t.fotografar("iniciativa_celular");
+  },
   async concentra() { // conjurou, apanhou, faltou o teste: a Mesa lembra
     await t.tela(1366, 768);
     await comecar(BARDA);

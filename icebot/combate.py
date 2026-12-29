@@ -254,6 +254,18 @@ class Combate:
         abalar(self.feridos[chave], 0, 1)
         self.gravar()
 
+    def escrever_iniciativa(self, chave: str, total: int | None) -> None:
+        """O dado foi rolado na mesa de verdade. None, antes da ordem sair: a Mesa volta a rolar."""
+        if not self.aberto or chave not in self.jogadores:
+            raise ErroDeFicha("Esse personagem não está no combate. Marque-o em **Jogadores no combate**.")
+        if total is None and self.rolado:
+            raise ErroDeFicha("A ordem já saiu: escreva o número da iniciativa.")
+        if total is None:
+            self.rolados.pop(chave, None)
+        else:
+            self.rolados[chave] = [total, "digitado"]
+        self.gravar()
+
     def concentra_de(self, chave: str, versao: str) -> dict | None:
         """{"magia", "cds" dos testes que faltam}, ou None."""
         return None if self.aberto and chave not in self.jogadores else self.estado_de(chave, versao).get("concentra")

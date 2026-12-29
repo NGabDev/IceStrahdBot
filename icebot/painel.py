@@ -615,8 +615,11 @@ async def dano_area(b, it, _, alvos, partes, origem, metade=False, condicao=""):
     b.anotar(it, "mestre", e.title, e.description)
 
 
-async def jogador_editar(b, it, _, personagem, pv=None, morte=None):
+async def jogador_editar(b, it, _, personagem, pv=None, morte=None, **k):
     f = b.achar(personagem)
+    if "iniciativa" in k:
+        b.combate.escrever_iniciativa(normalizar(f.nome), k["iniciativa"])
+        return
     b.combate.ferido(normalizar(f.nome), f.versao)
     b.combate.lembrar(f"{'PV' if morte is None else 'marcas da morte'} de {f.nome}", f"j:{normalizar(f.nome)}")
     if morte is not None:
@@ -746,7 +749,7 @@ COMANDOS = {  # nome: (o que faz, {campo: (confere, obrigatório)})
     "monstro_dano": (monstro_dano, {"qual": NOME, "quem": (ate(19), False), "origem": um_de(luta.ORIGENS, True), "partes": (partes_certas, True)}),
     "monstro_condicao": (monstro_condicao, {"qual": NOME, "quem": (ate(19), False), "condicao": um_de(luta.NOMES, True), "nivel": (ate(6), True)}),
     "jogador_dano": (jogador_dano, {"personagem": NOME, "partes": (partes_certas, True)}),
-    "jogador_editar": (jogador_editar, {"personagem": NOME, "pv": (ate(9999), False), "morte": (_morte_certa, False)}),
+    "jogador_editar": (jogador_editar, {"personagem": NOME, "pv": (ate(9999), False), "morte": (_morte_certa, False), "iniciativa": (CONFERE["total"], False)}),
     "jogador_condicao": (jogador_condicao, {"personagem": NOME, "condicao": um_de(luta.NOMES, True), "nivel": (ate(6), True)}),
     "combate_desfazer": (combate_desfazer, {}),
     "atualizar": (do_personagem("ficha_atualizar"), {"personagem": NOME}),

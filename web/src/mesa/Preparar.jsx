@@ -1,6 +1,8 @@
 import { useState } from "react";
-import { Botao, ComCerteza, useMesa, useRascunho } from "./comum.jsx";
+import { Botao, ComCerteza, Gravavel, useMesa, useRascunho } from "./comum.jsx";
 import Retrato from "./Retrato.jsx";
+
+const Iniciativa = ({ nome, valor, gravar }) => <Gravavel numero className="iniciativa" min={-30} max={99} aria-label={`Iniciativa de ${nome}`} title="Iniciativa" placeholder="d20" valor={valor} gravar={gravar} />;
 
 /** Montar o combate: quem entra, quais monstros, e rolar. Também serve no meio da luta. */
 export default function Preparar({ fechar }) {
@@ -37,8 +39,12 @@ export default function Preparar({ fechar }) {
         <legend>Jogadores: {dentro.length} de {c.jogadores.length}</legend>
         {c.jogadores.map((j) => {
           const entra = indo === j.chave ? !j.dentro : j.dentro;
-          return <label key={j.chave} className={entra ? "sim" : ""}><input type="checkbox" checked={entra} disabled={!!indo} onChange={(e) => trocar(j.chave, e.target.checked)} /><Retrato de={estado.fichas.find((f) => f.chave === j.chave) ?? {}} /><span>{j.nome}</span></label>;
+          return <div key={j.chave} className={entra ? "sim" : ""}>
+            <label><input type="checkbox" checked={entra} disabled={!!indo} onChange={(e) => trocar(j.chave, e.target.checked)} /><Retrato de={estado.fichas.find((f) => f.chave === j.chave) ?? {}} /><span>{j.nome}</span></label>
+            {j.dentro && <Iniciativa nome={j.nome} valor={j.total} gravar={(n, falhou) => fazer("jogador_editar", { personagem: j.nome, iniciativa: n }, { quieto: true, para: "", falhou })} />}
+          </div>;
         })}
+        {dentro.length > 0 && <p className="dica">Alguém rolou o dado de verdade? Escreva o total. Quem ficar em branco, a Mesa rola.</p>}
       </fieldset>
       <form autoComplete="off" onSubmit={adicionar}>
         <label htmlFor="monstros">Adicionar monstros</label>
@@ -52,6 +58,7 @@ export default function Preparar({ fechar }) {
       {c.monstros.length > 0 && (
         <ul className="bando">{c.monstros.map((m) => (
           <li key={m.nome}><Retrato de={{ monstro: m, nome: m.nome }} /><span><b>{m.nome}</b> {m.pv_maximo ? `${m.de} · CA ${m.ca} · ${m.pv_maximo} PV` : "sem ficha"}</span>
+            <Iniciativa nome={m.nome} valor={m.total} gravar={(n, falhou) => fazer("monstro_editar", { qual: m.nome, total: n }, { quieto: true, para: "", falhou })} />
             <ComCerteza className="firme" pergunta="Tirar?" rotulo={`Tirar ${m.nome} do combate`} acao={() => fazer("monstro_remover", { qual: m.nome })}>Tirar</ComCerteza></li>
         ))}</ul>
       )}
