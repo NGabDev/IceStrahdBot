@@ -589,7 +589,7 @@ def painel_ficha(f: Ficha) -> discord.Embed:
     e = painel(f"📜 {f.nome}", resumo(f))
     pv = f.combate.get("hitPoints") or {}
     maximo = f.pv_maximo // 2 if f.exaustao >= 4 else f.pv_maximo
-    estado = [f"+{pv['temporary']} PV temporários"] if pv.get("temporary") else []
+    estado = [f"+{pv['temporary']} PV temporários"] if inteiro(pv.get("temporary")) > 0 else []
     if f.exaustao:
         estado.append(f"exaustão {f.exaustao}" + (" (PV máximo pela metade)" if f.exaustao >= 4 else ""))
     if f.condicoes:

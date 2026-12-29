@@ -423,11 +423,8 @@ class Tela:
             return self._sem_ficha()
         agora, maximo = painel.pv_de(b, f)
         esta = b.como_esta(f)
-        if esta.exaustao >= 4:
-            maximo //= 2
-            agora = min(agora, maximo)
         cheias = 0 if agora <= 0 or maximo <= 0 else max(1, min(8, round(8 * agora / maximo)))
-        temporarios = inteiro((f.combate.get("hitPoints") or {}).get("temporary"))
+        temporarios = painel.temporarios_de(b, f)
         linhas = ["▶️ **É a sua vez!**"] * (b.combate.aberto and b.combate.rolado and b.combate.vez == f"j:{self.chave}")
         linhas += [b.resumo(f), f"❤️ {'▰' * cheias}{'▱' * (8 - cheias)} **{agora}/{maximo}** PV" + (f" (+{temporarios} temporários)" if temporarios > 0 else ""),
                    f"🛡️ CA {ca(f)} · ⚡ Iniciativa {com_sinal(f.iniciativa)} · 👁️ Percepção passiva {painel.passiva(f)}"]

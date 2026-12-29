@@ -564,34 +564,53 @@ def pesa(condicoes: dict, exaustao: int = 0) -> dict:
 
 
 def pv_de(b, f: Ficha) -> list[int]:
-    """[agora, máximo]. Começa com o que está na ficha e continua de uma luta para a outra."""
+    """[agora, máximo]. Começa com o que está na ficha e continua de uma luta para a outra. Exaustão 4 corta o máximo pela metade (PDF 292)."""
     ferido = b.combate.estado_de(normalizar(f.nome), f.versao).get("pv")
-    return [inteiro((f.combate.get("hitPoints") or {}).get("current")) if ferido is None else ferido, f.pv_maximo]
+    agora = inteiro((f.combate.get("hitPoints") or {}).get("current")) if ferido is None else ferido
+    if b.como_esta(f).exaustao < 4 or not f.pv_maximo:
+        return [agora, f.pv_maximo]
+    return [min(agora, f.pv_maximo // 2), f.pv_maximo // 2]
+
+
+def temporarios_de(b, f: Ficha) -> int:
+    """Os da ficha, até um golpe gastar: aí vale o que restou aqui."""
+    resta = b.combate.estado_de(normalizar(f.nome), f.versao).get("temp")
+    return max(0, min(9999, inteiro((f.combate.get("hitPoints") or {}).get("temporary")))) if resta is None else resta
+
+
+def golpe_em(b, f: Ficha, soma: int) -> tuple[int, int, int, int]:
+    """(PV antes, PV depois, temporários que restam, dano que passou deles). Os temporários caem primeiro (PDF 199)."""
+    antes, temp = pv_de(b, f)[0], temporarios_de(b, f)
+    passou = max(0, soma - temp)
+    return antes, max(0, antes - passou), max(0, temp - soma), passou
 
 
 def mata_na_hora(b, f: Ficha, antes: int, soma: int) -> str:
-    """PDF 198: chegar a 0 PV e ainda sobrar dano igual ou maior que o PV máximo."""
-    maximo = f.pv_maximo // 2 if b.como_esta(f).exaustao >= 4 else f.pv_maximo
+    """PDF 198: chegar a 0 PV e ainda sobrar dano igual ou maior que o PV máximo. soma: sem o que os temporários seguraram."""
+    maximo = pv_de(b, f)[1]
     return f"Sobram {soma - antes} de dano, e o PV máximo é {maximo}: pela regra, morre na hora (PDF 198)." if maximo and soma - antes >= maximo else ""
 
 
 async def jogador_dano(b, it, _, personagem, partes):
     f = b.achar(personagem)
-    chave, antes = normalizar(f.nome), pv_de(b, f)[0]
+    chave, tinha = normalizar(f.nome), temporarios_de(b, f)
     contas = [(rolar(p["quanto"]), p["tipo"]) for p in partes]
     if any(r.total < 0 for r, _ in contas):
         raise ErroDeFicha("O dano não pode ser negativo.")
     b.combate.ferido(chave, f.versao)  # recusa quem não está no combate
     soma = sum(r.total for r, _ in contas)
-    depois = max(0, antes - soma)
+    antes, depois, temp, passou = golpe_em(b, f, soma)
+    morte = mata_na_hora(b, f, antes, passou)
     b.combate.lembrar(f"{soma} de dano em {f.nome}", f"j:{chave}")
     concentra = abalar(b.combate.feridos[chave], soma, depois)
-    b.combate.mudar_pv(chave, depois)
-    if caido := antes == 0 and soma > 0:  # PDF 198: dano com 0 PV é uma falha
+    b.combate.mudar_pv(chave, depois, temp if tinha else None)
+    if morte:
+        b.combate.marcar_morte(chave, [0, 3])  # senão a /ficha manda fazer o teste
+    if caido := antes == 0 and passou > 0 and not morte:  # PDF 198: dano com 0 PV é uma falha
         bons, ruins = b.combate.morte_de(chave, f.versao)
         b.combate.marcar_morte(chave, [bons, min(3, ruins + 1)])
     linhas = [f"{r.total} de {tipo or 'dano sem tipo'}" + (f"\n-# {r.detalhe}" if "d" in r.detalhe else "") for r, tipo in contas]
-    morte = mata_na_hora(b, f, antes, soma)
+    linhas += [f"PV temporários: {tinha} → **{temp}**"] * bool(tinha)
     linhas.append(f"PV: {antes} → **{depois} PV**" + (". Na próxima vez, faz o teste contra a morte." if not depois and not morte else ""))
     linhas += [f"💀 {morte}"] * bool(morte)
     if caido:
@@ -627,17 +646,22 @@ async def dano_area(b, it, _, alvos, partes, origem, metade=False, condicao="", 
             if not f or a["quem"][2:] not in b.combate.jogadores:
                 raise ErroDeFicha("Um dos alvos não está mais no combate. Confira a lista.")
             nome, chave, notas = f.nome, a["quem"][2:], []
-            tem, antes = dict(b.combate.condicoes_de(chave, f.versao)), pv_de(b, f)[0]
+            tem, tinha = dict(b.combate.condicoes_de(chave, f.versao)), temporarios_de(b, f)
             soma = sum(n for n, _ in contas)
-            depois = max(0, antes - soma)
+            antes, depois, temp, passou = golpe_em(b, f, soma)
             novo = novos[a["quem"]] = {"pv": depois, "condicoes": tem, "versao": f.versao}
+            if tinha:
+                novo["temp"] = temp
+                notas += [f"PV temporários: {tinha} → {temp}"] * bool(soma)
             if concentra := copy.deepcopy(b.combate.concentra_de(chave, f.versao)):
                 novo["concentra"] = concentra
             bons, ruins = b.combate.morte_de(chave, f.versao)
-            if antes == 0 and soma:  # PDF 198: dano com 0 PV é uma falha
+            morte = mata_na_hora(b, f, antes, passou)
+            if antes == 0 and passou and not morte:  # PDF 198: dano com 0 PV é uma falha
                 ruins = min(3, ruins + 1)
                 notas.append(f"já estava com 0 PV: marquei 1 falha contra a morte ({ruins} de 3)")
-            if morte := mata_na_hora(b, f, antes, soma):
+            if morte:
+                ruins = 3  # senão a /ficha manda fazer o teste
                 notas.append(morte)
             if not depois and (bons or ruins):
                 novo["morte"] = [bons, ruins]
@@ -925,7 +949,7 @@ def criar_app(b, cliente) -> web.Application:
                         "ordem": ordem, "vencidas": vencidas, "empates": b.empates_abertos(),
                         "desfazer": b.combate.desfazer[-1][0] if b.combate.desfazer else "", "monstros": monstros,
                         "jogadores": [{"chave": k, "nome": f.nome, "dentro": k in dentro, "total": rolados.get(k, [None])[0],
-                                         "pv": pv_de(b, f), "condicoes": b.combate.condicoes_de(k, f.versao), "morte": b.combate.morte_de(k, f.versao), "concentra": b.combate.concentra_de(k, f.versao), "prazos": prazos[f"j:{k}"][0],
+                                         "pv": pv_de(b, f), "temp": temporarios_de(b, f), "condicoes": b.combate.condicoes_de(k, f.versao), "morte": b.combate.morte_de(k, f.versao), "concentra": b.combate.concentra_de(k, f.versao), "prazos": prazos[f"j:{k}"][0],
                                          "pesa": pesa(dict.fromkeys(f.condicoes, 1) | b.combate.condicoes_de(k, f.versao), f.exaustao)} for k, f in mesa.items()]},
             "testes": b.TESTES, "atributos": ATRIBUTOS, "pericias": {f"p:{k}": a for k, (_, a) in PERICIAS.items()}, "tipos": TIPOS, "danos": luta.TIPOS, "origens": luta.ORIGENS,
             "condicoes": [{"chave": k, "nome": n, "efeito": luta.EFEITOS[k]} for k, n in luta.NOMES.items()]})

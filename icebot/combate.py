@@ -102,7 +102,7 @@ class Combate:
         self.arq = Path(arq)
         # os dois não acabam com o combate: valem até o Ice5e mandar outra versão da ficha
         self.gastos: dict[str, dict] = {}  # personagem: {"versao" da ficha, "restam": {nível: espaços}, "usos": {habilidade: restam}}
-        self.feridos: dict[str, dict] = {}  # personagem: {"versao", "pv", "condicoes", "morte"}
+        self.feridos: dict[str, dict] = {}  # personagem: {"versao", "pv", "condicoes", "morte", "temp": PV temporários que restam}
         self._zerar()
         try:
             d = json.loads(self.arq.read_text(encoding="utf-8"))
@@ -142,6 +142,8 @@ class Combate:
                 del v["morte"]
             if not isinstance(v.get("versao", ""), str):
                 del v["versao"]
+            if "temp" in v and not _de_ate(v["temp"], 0, 9999):
+                del v["temp"]
             if not _concentra_certa(v.get("concentra")):
                 v.pop("concentra", None)
         self.desfazer = [u for u in lista("desfazer") if isinstance(u, list) and len(u) == 3 and isinstance(u[0], str) and isinstance(u[1], str)
@@ -236,10 +238,12 @@ class Combate:
     def condicoes_de(self, chave: str, versao: str) -> dict:
         return {} if self.aberto and chave not in self.jogadores else self.estado_de(chave, versao).get("condicoes", {})
 
-    def mudar_pv(self, chave: str, pv: int) -> None:
+    def mudar_pv(self, chave: str, pv: int, temp: int | None = None) -> None:
         if not _de_ate(pv, 0, 9999):
             raise ErroDeFicha("Os PV vão de 0 a 9999.")
         self.ferido(chave)["pv"] = pv
+        if temp is not None:
+            self.feridos[chave]["temp"] = temp
         abalar(self.feridos[chave], 0, pv)
         if pv:  # recuperou PV: as marcas do teste contra a morte zeram
             self.feridos[chave].pop("morte", None)
@@ -346,7 +350,7 @@ class Combate:
             condicoes = dict(self.estado_de(k, d["versao"]).get("condicoes", {}))
             if (exaustao := condicoes.pop("exhaustion", 0)) > 1:
                 condicoes["exhaustion"] = exaustao - 1
-            self.feridos[k] = {"pv": d["pv"], "condicoes": condicoes, "versao": d["versao"]}
+            self.feridos[k] = {"pv": d["pv"], "condicoes": condicoes, "versao": d["versao"], "temp": 0}  # os temporários acabam no descanso longo (PDF 199)
             if d["espacos"] or d["usos"]:
                 self.gastos[k] = {"versao": d["versao"], "restam": {str(n): total for n, total in d["espacos"].items()},
                                   "usos": self.usos_de(k, d["versao"]) | d["usos"]}
