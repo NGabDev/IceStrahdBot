@@ -55,6 +55,16 @@ def situacao(ficha, acao: str, atributo: str = "") -> Situacao:
 _CONTRA_MELHOR = {"blinded", "paralyzed", "petrified", "restrained", "stunned", "unconscious"}
 
 
+def no_alvo(condicoes, perto: bool) -> Situacao:
+    """O mesmo que contra(), já separado para a conta. perto: golpe que só alcança 5 pés (1,5 m)."""
+    s = Situacao([f"alvo {CONDICOES[c]}" for c in sorted(_CONTRA_MELHOR & set(condicoes))], ["alvo invisível"] if "invisible" in condicoes else [])
+    if "prone" in condicoes and perto:
+        s.vantagens.append("alvo caído")
+    elif "prone" in condicoes:
+        s.avisos.append("está caído, e a vantagem depende da distância: não apliquei")
+    return s
+
+
 def contra(condicoes) -> str:
     """O que as condições do alvo mudam para quem o ataca. (PDF 291 a 293)"""
     tem, partes = set(condicoes), []

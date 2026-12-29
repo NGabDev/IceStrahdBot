@@ -46,6 +46,11 @@ Com o bot ligado, abra **http://127.0.0.1:47116** no navegador deste PC. Com **F
   - "Mais leve que fácil" é nome nosso: a regra não dá nome ao que fica abaixo de fácil.
 - **Ficha do monstro:** clique no nome dele no combate. Dá para mudar nome, CA, PV de cada um, iniciativa, anotações e o texto. Vale só naquele combate; o original não muda.
   - **Ataques:** um botão para cada golpe da ficha. A mesa vê o nome público, o acerto e o dano; o nome do golpe, o bônus e os dados ficam só com o Mestre.
+  - **Turno rápido (só no site):** num grupo, como `3 lobos`, escolha **Todos** em "Quem ataca", marque os alvos e toque no ataque. Cada monstro ataca uma vez, em um alvo sorteado entre os marcados. A Mesa compara com a CA, tira os PV e diz, por alvo, quantos acertaram e o dano. **Desfazer** volta tudo de uma vez.
+    - Dá para tirar da vez um monstro que não alcança ninguém, e usar o dano médio da ficha no lugar dos dados (as [Regras Básicas de 2014](https://media.wizards.com/2016/downloads/DND/DMBasicRulesV05.pdf), em "Hit", deixam o Mestre escolher).
+    - As condições dos dois lados e as defesas dos monstros entram na conta. Quem chega a 0 PV sai do sorteio. O efeito do golpe, como cair ou ser envenenado, aparece escrito para você resolver.
+    - Com Ataques Múltiplos, toque uma vez para cada ataque do turno; cada toque tem o seu Desfazer.
+    - Ainda é com você: resistência de personagem (como a da Fúria), reações (como a magia Escudo) e a distância, quando o golpe serve de perto e de longe.
   - **Rolar iniciativa:** rola só a daquele monstro. Se a ordem já foi mostrada, a nova vai para o canal escolhido.
   - **Dano:** escreva quanto (`8` ou `2d6+3`), o tipo e de onde veio (arma comum, de prata, de adamante, mágica, magia). Resistência, imunidade e vulnerabilidade entram na conta.
   - **Ataques Múltiplos:** a frase da ficha aparece em cima dos ataques. Em "Ataque do turno" (1º, 2º...), a tela passa sozinha para o próximo a cada rolagem e recomeça quando muda a vez.

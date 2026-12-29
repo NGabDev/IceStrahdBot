@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { esquecerLuta, guardar, lembrar, Mesa, pedir, porRascunho, renomearRascunhos, turnoDe } from "./comum.jsx";
+import { esquecerLuta, guardar, largarRascunho, lembrar, Mesa, pedir, porRascunho, renomearRascunhos, turnoDe } from "./comum.jsx";
 import Alvo from "./Alvo.jsx";
 import Ator from "./Ator.jsx";
 import Barra from "./Barra.jsx";
@@ -83,6 +83,8 @@ export default function App() {
       if (r.golpes.some((g) => g.cura != null)) setAlvo((a) => (a?.startsWith(campos.personagem ? "m:" : "j:") ? null : a)); // o inimigo do último ataque não recebe a cura
       const desfeito = comando === "combate_desfazer" && /^Desfeito: (.+)\.$/.exec(r.mensagens[0].texto)?.[1];
       if (desfeito) setGolpes((g) => { const i = g ? g.feitos.findLastIndex((f) => f.rotulo === desfeito) : -1; return i < 0 ? g : { ...g, feitos: g.feitos.toSpliced(i, 1) }; }); // volta a oferecer o Aplicar
+      const grupo = desfeito && /^ataque de (.+)$/.exec(desfeito)?.[1];
+      if (grupo) largarRascunho(`luta|saiu|${turnoDe(JSON.parse(bruto.current).combate)}|m:${grupo}`); // o resultado do turno rápido não vale mais
       if (LONGOS.has(comando)) setLivro(true);
       depois?.(); // antes de reler o estado
       if (r.aviso) erro(new Error(r.aviso));
