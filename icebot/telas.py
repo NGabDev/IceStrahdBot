@@ -115,6 +115,12 @@ def janela(dados: dict) -> ui.Modal | None:
         return _janela("Somar outro valor", f"f:jx:{e}:{alvo}", *campos)
     return None
 
+def _nome(acao: str, e: Estado, alvo: str) -> str:
+    """O Discord recusa a tela inteira por um nome acima de 100. Antes disso, este botão esquece qual foi a última jogada."""
+    nome = f"f:{acao}:{e}:{alvo}"
+    return nome if len(nome) <= 100 else f"f:{acao}:{replace(e, ultima='')}:{alvo}"
+
+
 
 def _de_ataque(tela: str) -> bool:
     return tela.split(".")[0] in ("atk", "m")
@@ -205,11 +211,11 @@ class Tela:
     # --- peças
     def botao(self, texto: str, acao: str, alvo: str = "", cor=CINZA, emoji: str | None = None, apagado: bool = False, **muda) -> ui.Button:
         curto = texto if len(texto) <= CABE_NO_CELULAR else texto[:CABE_NO_CELULAR - 1].rstrip() + "…"
-        return ui.Button(label=curto, style=cor, emoji=emoji, disabled=apagado, custom_id=f"f:{acao}:{replace(self.e, **muda)}:{alvo}")
+        return ui.Button(label=curto, style=cor, emoji=emoji, disabled=apagado, custom_id=_nome(acao, replace(self.e, **muda), alvo))
 
     def menu(self, acao: str, alvo: str, texto: str, opcoes: list[tuple], minimo: int = 1, maximo: int = 1) -> ui.ActionRow:
         """opcoes: (valor, rótulo, descrição, já escolhida)."""
-        return ui.ActionRow(ui.Select(custom_id=f"f:{acao}:{self.e}:{alvo}", placeholder=texto[:150], min_values=minimo, max_values=maximo, options=[
+        return ui.ActionRow(ui.Select(custom_id=_nome(acao, self.e, alvo), placeholder=texto[:150], min_values=minimo, max_values=maximo, options=[
             discord.SelectOption(value=v, label=n[:100], description=d[:100] or None, default=marcada) for v, n, d, marcada in opcoes[:25]]))
 
     @staticmethod

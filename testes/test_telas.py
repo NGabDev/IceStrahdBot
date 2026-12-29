@@ -896,3 +896,12 @@ def test_magia_sem_dado_nao_chega_vazia_na_mesa(cel, mesa):  # noqa: F811
     assert "Lançou a magia" in so_resultado(cel.publicos[-1])[1] and "Abjuração" in so_resultado(cel.publicos[-1])[1]
     cel.abrir().tocar("Magias").escolher("Magia Inventada").tocar("Usar 1º")
     assert so_resultado(cel.publicos[-1])[1] == "Lançou a magia."
+
+
+def test_nome_de_botao_cabe_sempre(cel, mesa):  # noqa: F811
+    trocar(mesa, maga_forte)
+    cheio = "v1.bifrmo1d4+1d4_2d8+1d10.abcdef.999.cas~abcdef.0.9.a~vbrmxxxxxxxxxxxxxxxxxxx"
+    assert telas._ESTADO.fullmatch(cheio)
+    for alvo in ("m.%s.3.9" % telas.codigo("Magic Missile"), "atk.0", "tes", "res", "ini", "mag"):
+        cel.abrir().clicar(f"f:ir:{cheio}:{alvo}")  # o celular de teste recusa nome acima de 100
+        assert "Algo deu errado" not in cel.dito()
