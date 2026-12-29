@@ -112,3 +112,7 @@ Referências (só ideias, nenhum código copiado): dnd-battle-tracker, dnd-chara
 - **O mesmo pedido pode passar no PC e ser recusado na nuvem.** A proteção do Ice5e barrou o nome genérico do aiohttp vindo do Vercel; com o nome do bot, passou. Aviso de erro deve dizer o código, não adivinhar a causa.
 - **Arquivo estragado não pode ser gravado por cima.** Monstros e caderno abrem vazios quando o arquivo não dá para ler. Se o próximo clique gravasse, apagaria o que ainda dava para salvar: agora a gravação é recusada com aviso.
 - **Texto longo grava sozinho.** Anotação gravada só ao sair do campo se perde ao fechar a aba. Agora grava após 1,5 s sem digitar, um pedido por vez, e o texto continua na tela se falhar.
+
+- **O que está pendente é da luta, não do alvo.** Clicar em outra pessoa apagava o dano por aplicar. Agora ele só some ao aplicar, dispensar ou mudar o turno. *Guarda:* `luta.mjs pendente`.
+- **Rascunho mora fora do componente, com o turno na chave.** Trocar de área desmonta a tela e leva o que estava digitado; com `turnoDe` na chave, o que vale por um turno recomeça sozinho. *Guarda:* `luta.mjs digitado`.
+- **Teste de tela que depende de dado repete até sair o que precisa, ou fixa PV e CA.** Um lobo que morria por sorte escondia o defeito.
