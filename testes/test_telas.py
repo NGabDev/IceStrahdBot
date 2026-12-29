@@ -964,3 +964,11 @@ def test_nome_de_botao_cabe_sempre(cel, mesa):  # noqa: F811
     for alvo in ("m.%s.3.9" % telas.codigo("Magic Missile"), "atk.0", "tes", "res", "ini", "mag"):
         cel.abrir().clicar(f"f:ir:{cheio}:{alvo}")  # o celular de teste recusa nome acima de 100
         assert "Algo deu errado" not in cel.dito()
+
+
+@pytest.mark.parametrize("nivel", [0, -1, 21, 999, 10 ** 9])
+def test_nivel_absurdo_e_recusado_no_ensaio(mesa, nivel):  # noqa: F811
+    d = copy.deepcopy(mesa.f.dados)
+    d["character"]["details"]["classes"][0]["level"] = nivel
+    with pytest.raises(bot.ErroDeFicha):
+        bot.ensaiar(Ficha(d))

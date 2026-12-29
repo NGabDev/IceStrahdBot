@@ -804,6 +804,9 @@ def ensaiar(f: Ficha) -> None:
     except Exception as erro:
         log.warning("Ficha recusada no ensaio: %s", f.nome, exc_info=erro)
         raise ErroDeFicha(f"A ficha de {f.nome} veio num formato que não sei ler. Continuo com a anterior.") from None
+    niveis = [inteiro(k["level"]) for k in f.classes if k.get("level") is not None]
+    if any(not 1 <= n <= 20 for n in niveis) or f.nivel > 20:  # bônus e dados sairiam sem sentido
+        raise ErroDeFicha(f"A ficha de {f.nome} diz um nível que não existe: ele vai de 1 a 20. Corrija no Ice5e. Continuo com a anterior.")
 
 
 # --- regras ---------------------------------------------------------------
