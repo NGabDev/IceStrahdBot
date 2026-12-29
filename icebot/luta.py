@@ -55,7 +55,7 @@ def quantos_ataques(texto: str) -> int:
 
 
 def golpes(texto: str) -> list[dict]:
-    """Os ataques da ficha: {nome, acerto, danos: [[dados, tipo]], outros: [{danos, quando}], efeito}."""
+    """Os ataques da ficha: {nome, acerto, danos: [[dados, tipo]], outros: [{danos, quando}], efeito, perto (só alcança 5 pés)}."""
     achados = []
     for linha in texto.replace("−", "-").split("\n"):
         m = _GOLPE.match(linha.strip())
@@ -77,8 +77,15 @@ def golpes(texto: str) -> list[dict]:
             efeito = f"{frase}. {efeito}".strip()
         if not opcoes:
             efeito = f"{frase}. {efeito}" if efeito else frase
-        achados.append({"nome": m[1].rstrip(":"), "acerto": int(m[3]), "danos": opcoes[0]["danos"] if opcoes else [], "outros": opcoes[1:], "efeito": efeito.strip()})
+        achados.append({"nome": m[1].rstrip(":"), "acerto": int(m[3]), "danos": opcoes[0]["danos"] if opcoes else [], "outros": opcoes[1:], "efeito": efeito.strip(),
+                        "perto": "corpo a corpo" in m[2] and "à distância" not in m[2] and "alcance 5 pés" in m[4]})
     return achados
+
+
+def media(dados: str, critico: bool = False) -> int:
+    """O dano médio da ficha, sem rolar: "2d4+2" é 7. No crítico, a média do dobro de dados. Regras Básicas de 2014: o Mestre escolhe rolar ou usar a média."""
+    m = re.fullmatch(r"(?:(\d+)d(\d+))?([+-]?\d+)?", dados)
+    return max(0, int(m[1] or 0) * (1 + critico) * (int(m[2] or 0) + 1) // 2 + int(m[3] or 0))
 
 
 def campo(texto: str, titulo: str) -> str:
