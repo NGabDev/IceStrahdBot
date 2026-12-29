@@ -19,6 +19,7 @@ from .condicoes import CONDICOES
 from .dados import ErroDeDado, rolar
 from .fichas import ATRIBUTOS, PERICIAS, Conflito, ErroDeFicha, Ficha, com_sinal, inteiro, normalizar, numero
 from .link import ErroDeLink, limpar
+from .regras import limpo
 
 log = logging.getLogger("icestrahdbot")
 PREFIXO, ROXO = "f:", 0x8A12FF
@@ -608,7 +609,7 @@ class Tela:
         i = int(qual) if qual.isascii() and qual.isdigit() else -1
         if not 0 <= i < len(entradas):
             raise ErroDeFicha("Não achei essa página. Procure de novo.")
-        folhas = _paginas(entradas[i]["texto"], 2600)
+        folhas = _paginas(limpo(entradas[i]["texto"]), 2600)
         n = _pagina(pagina, len(folhas))
         pecas = self.cabeca(f"📖 {self.b.regras.rotulo(entradas[i])}" + (f" ({n + 1} de {len(folhas)})" if len(folhas) > 1 else ""))
         pecas += [ui.TextDisplay(folhas[n]), ui.TextDisplay(f"-# {self.b.painel_regra(f'#{i}').footer.text}")]

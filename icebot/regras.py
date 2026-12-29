@@ -107,6 +107,12 @@ def _ler(arquivo, vazio):
     return json.loads(Path(arquivo).read_text("utf-8")) if arquivo and Path(arquivo).exists() else vazio
 
 
+def limpo(texto: str) -> str:
+    """O texto como se mostra: sem os nomes de coluna das tabelas de onde ele veio. A página do livro já está no pé."""
+    texto = re.sub(r"(?<=:\*\* )PDF: [\d–, -]+; ", "", texto.replace("Em uma linha: ", ""))
+    return re.sub(r"; PDF: [\d–, -]+(?=;|\.?$)", "", texto, flags=re.M)
+
+
 class Regras:
     """Junta as páginas do Notion, do banco e da tradução do SRD, nessa ordem de preferência."""
 

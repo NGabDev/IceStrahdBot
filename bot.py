@@ -28,7 +28,7 @@ from icebot.fichas import ATRIBUTOS, MAX_BYTES, PERICIAS, Arquivo, Conflito, Err
 from icebot.historico import BRASILIA, TIPOS, Historico
 from icebot.monstros import Monstros, partes
 from icebot.sessoes import Sessoes
-from icebot.regras import Regras
+from icebot.regras import Regras, limpo
 
 RAIZ = Path(__file__).resolve().parent
 ROXO = 0x8A12FF
@@ -835,7 +835,7 @@ def painel_regra(busca: str) -> discord.Embed | None:
     if not achados:
         return None
     e = regras.entradas[achados[0]]
-    p = painel(f"📖 {regras.rotulo(e)}", e["texto"])
+    p = painel(f"📖 {regras.rotulo(e)}", limpo(e["texto"]))
     if len(achados) > 1:
         p.add_field(name="Veja também", value="\n".join(regras.rotulo(regras.entradas[i]) for i in achados[1:]))
     livro = f"Livro do Jogador: PDF {', '.join(map(str, e['pdf']))} · " if e["pdf"] else ""

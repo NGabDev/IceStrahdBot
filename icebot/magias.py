@@ -54,6 +54,14 @@ def _crescer(frase: str, rolagens: list[dict]) -> tuple[dict | None, str]:
     return sobe, ""
 
 
+def sobre(texto: str, dados: str, usados: str) -> str:
+    """A frase da base que diz para que serve este dado. usados: os do espaço gasto, que tomam o lugar dos da frase."""
+    dado, usado = dados.split("+")[0].split("-")[0], usados.split("+")[0].split("-")[0]
+    frase = next((f for f in re.split(r"(?<=[.;])\s|\n", texto) if re.search(rf"(?<!\d){dado}(?!\d)", f)), "").strip(" -")
+    frase = re.sub(rf"^Role \**{dado}\**: ", "", frase).replace(dado, usado)
+    return frase[:1].upper() + frase[1:400]
+
+
 def no_espaco(lida: dict, espaco: int) -> dict:
     """As rolagens e quantos dardos ou raios saem com um espaço desse nível. Abaixo do nível da magia, é como no dela."""
     sobe, vezes = lida["sobe"], lida["vezes"]

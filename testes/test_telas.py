@@ -2,6 +2,7 @@
 import copy
 import json
 import random
+import re
 import time
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
@@ -13,7 +14,7 @@ from discord import app_commands
 
 import bot
 from celular import V2, Celular
-from icebot import nuvem, telas, traducao
+from icebot import nuvem, regras, telas, traducao
 from icebot.fichas import Ficha, normalizar
 from test_cliques import intrometer, no_pc, pc  # noqa: F401 (pc é fixture)
 from test_nuvem import JOGADORA, MESA, MESTRE, OUTRO, clicar, mesa, usar  # noqa: F401 (mesa é fixture)
@@ -862,3 +863,36 @@ def test_depois_de_usar_a_magia_o_botao_fica_cinza(cel, mesa):  # noqa: F811
     assert "0 de 2" in cel.texto and cel.botao("Usar de novo 1º")["disabled"]
     cel.tocar("Ler a magia")
     assert "Usar 1º (0 de 2)" in cel.botoes
+
+
+# --- o texto que a pessoa lê -------------------------------------------------------------
+def test_regra_sem_sobras_da_tabela(cel):
+    """A base foi feita de tabelas: "Em uma linha:" e "PDF:" eram colunas. A página do livro continua no pé."""
+    i = next(i for i, e in enumerate(bot.regras.entradas) if "Em uma linha:" in e["texto"])
+    for texto in (cel.abrir().clicar(f"f:ir:n0....:r.{i}.0").texto, bot.painel_regra(f"#{i}").description):
+        assert "Em uma linha" not in texto and "; PDF:" not in texto and "**Esquivar:** ataques contra você" in texto
+    assert "Livro do Jogador: PDF" in cel.texto
+
+
+def test_nenhuma_pagina_mostra_sobra_nem_perde_texto():
+    for i, e in enumerate(bot.regras.entradas):
+        limpo = regras.limpo(e["texto"])
+        assert not re.search(r"Em uma linha:|\bPDF: ?\d", limpo), e["nome"]
+        assert ";;" not in limpo and ":** ;" not in limpo and len(limpo) > 0.5 * len(e["texto"]), e["nome"]
+        if "Em uma linha:" not in e["texto"] and "PDF: " not in e["texto"]:
+            assert limpo == e["texto"], e["nome"]
+
+
+def test_sono_diz_o_que_o_numero_e(cel, mesa):  # noqa: F811
+    trocar(mesa, maga_forte)
+    cel.abrir().tocar("Magias").escolher(bot.nome_da_magia("Sleep")).tocar("Usar 2º")
+    _, texto = so_resultado(cel.publicos[-1])
+    assert "O total é quantos PV de criaturas a magia afeta" in texto and "7d8 [" in texto and "5d8" not in texto
+
+
+def test_magia_sem_dado_nao_chega_vazia_na_mesa(cel, mesa):  # noqa: F811
+    trocar(mesa, lambda c: (maga(c), c["magic"]["spells"].extend([{"name": "Shield", "level": 1, "prepared": True}, {"name": "Magia Inventada", "level": 1, "prepared": True}])))
+    cel.abrir().tocar("Magias").escolher(bot.nome_da_magia("Shield")).tocar("Usar 1º")
+    assert "Lançou a magia" in so_resultado(cel.publicos[-1])[1] and "Abjuração" in so_resultado(cel.publicos[-1])[1]
+    cel.abrir().tocar("Magias").escolher("Magia Inventada").tocar("Usar 1º")
+    assert so_resultado(cel.publicos[-1])[1] == "Lançou a magia."

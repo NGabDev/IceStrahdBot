@@ -476,7 +476,11 @@ async def conjurar(b, it, _, personagem, magia, rolagem=0, secreto=False, espaco
         else:
             linhas.append({"dano": f"**Dano: {total}** de {r['tipo']}", "cura": f"**Cura: {total} PV**",
                            "temporarios": f"**PV temporários: {total}**"}.get(r["para"], f"# {total}"))
+        if r["para"] == "outro" and (frase := magias.sobre(m["texto"], m["rolagens"][rolagem]["dados"], r["dados"])):
+            linhas.append(frase)  # um número sozinho não diz nada a quem está lendo
         linhas.append(f"-# {vezes} {m['cada']}s: {' + '.join(str(x.total) for x in d)} = {total}" if vezes > 1 else f"-# {d[0].detalhe}")
+    if not linhas:
+        linhas = ["Lançou a magia."] + [f"-# {m['texto'].split(chr(10))[0].strip('* ')}"] * bool(m["texto"])
     await b.responder(it, "rolagem", b.painel(f"✨ {f.nome}: {como['titulo']}", "\n".join(linhas)), secreto)
     if espaco:
         await gastar(b, it, f, nivel, espaco, m["falta"])
