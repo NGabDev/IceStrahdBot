@@ -33,3 +33,8 @@
 ## Rodada 6 · 02:09
 - Item 14 pronto, com teste antes: a conferência avisa quando a classe já conjura e não há nenhuma magia na ficha. Conferido, só lendo, nas sete fichas: aviso em uma, a que tinha o problema. Bateria: 1109 de 1109. Está no ramo `motor`, ainda não publicado.
 - `/ficha`: código e testes em andamento. Mesa: o dano pendente (A3) já está resolvido no ramo `mesa-tela`.
+
+## Rodada 7 · 02:30
+- `/ficha` entregue pelo Dev em cinco commits: bateria completa com 1242 de 1242, e 900 jogadas iguais às dos comandos antigos. Publicação só depois do QA.
+- Revisão do Gerente: o código não guarda nada na memória e as telas couberam em 393 pontos de largura (imitação do Discord). Um defeito confirmado na leitura: "Todos (descanso)" grava uma vez por nível de magia e pode parar no meio.
+- Em andamento: QA tentando quebrar; avaliador sem contexto jogando como iniciante; Infra com as cinco mudanças de velocidade; Dev da Mesa nos itens só de tela.
