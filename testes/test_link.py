@@ -125,3 +125,11 @@ def test_link_alterado_a_mao_no_arquivo_nao_e_usado(tmp_path):
     p = tmp_path / "links.json"
     p.write_text(json.dumps({"ana": "https://golpe.com/a.json", "bia": BOM}), "utf-8")
     assert Links(p).de("ana") is None and Links(p).de("bia") == BOM
+
+
+def test_o_passo_a_passo_usa_o_nome_de_hoje_da_aba():
+    """Visto no Ice5e em 29/12/2026: Compartilhar > Ferramentas. Antes era Avançado."""
+    from pathlib import Path
+    raiz = Path(__file__).parent.parent
+    for p in [raiz / "bot.py", raiz / "LEIA-ME.md", *(raiz / "icebot").glob("*.py"), *(raiz / "web" / "src").rglob("*.jsx")]:
+        assert "Avançado" not in p.read_text("utf8"), p.name

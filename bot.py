@@ -759,7 +759,7 @@ def guardar_escrita(it: discord.Interaction, f: Ficha, endereco: str) -> None:
 
 
 @grupo_ficha.command(name="link", description="Cadastra o link de dados do Ice5e, para eu buscar a sua ficha sozinho")
-@app_commands.describe(endereco="No Ice5e: Compartilhar > Avançado > Link de dados. Só você vê")
+@app_commands.describe(endereco="No Ice5e: Compartilhar > Ferramentas > Link de dados. Só você vê")
 async def ficha_link(it: discord.Interaction, endereco: str):
     await cadastrar_link(it, minha_ficha(it), endereco)
 
@@ -772,7 +772,7 @@ async def ficha_atualizar(it: discord.Interaction):
     if not url:
         await it.response.send_message(
             f"Ainda não tenho o link de dados de **{f.nome}**. É uma vez só:\n"
-            "1. No Ice5e, abra a sua ficha > **Compartilhar** > **Avançado** e ligue o **Link de dados** (Data link).\n"
+            "1. No Ice5e, abra a sua ficha > **Compartilhar** > **Ferramentas** e ligue o **Link de dados** (Data link).\n"
             "2. Copie o endereço e cole em `/ficha` > **Ficha** > **Link do Ice5e**. Não poste no canal: quem tem o link lê a sua ficha.\n"
             f"-# A versão que tenho é de {hora(f.exportada)}.", ephemeral=True)
         return

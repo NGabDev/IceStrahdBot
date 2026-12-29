@@ -169,7 +169,7 @@ def test_sem_link_ensina_a_cadastrar_so_para_quem_pediu(mesa, site):
     it = interacao()
     asyncio.run(bot.ficha_atualizar.callback(it))
     c = it.response.send_message.call_args
-    assert "**Link do Ice5e**" in c.args[0] and "Avançado" in c.args[0] and c.kwargs["ephemeral"] and site["pedidos"] == []
+    assert "**Link do Ice5e**" in c.args[0] and "Ferramentas" in c.args[0] and c.kwargs["ephemeral"] and site["pedidos"] == []
 
 
 def test_caminho_antigo_foi_embora(mesa):

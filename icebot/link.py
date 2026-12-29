@@ -1,7 +1,7 @@
 """Link de dados (Data link) do Ice5e: a ficha atual em JSON, só leitura.
 
 O Ice5e autorizou este uso em 27/12/2026, com até 10 consultas por minuto em cada link. Quem é dono da ficha liga o link
-em Compartilhar > Avançado. Quem tem o endereço lê a ficha: ele nunca vai para mensagem, histórico, log nem para o Git.
+em Compartilhar > Ferramentas. Quem tem o endereço lê a ficha: ele nunca vai para mensagem, histórico, log nem para o Git.
 
 Link de escrita (Write link, aberto pelo Ice5e em 29/12/2026 a nosso pedido): o bot sugere PV, PV temporários, condições e
 exaustão, e o dono da ficha aceita ou ignora. Ele tem o mesmo formato de endereço e é tão secreto quanto o outro.
@@ -33,7 +33,7 @@ def limpar(texto: str) -> str:
     """Só aceita o endereço exato do Ice5e: o bot não pode ser usado para abrir outros sites."""
     achado = ENDERECO.fullmatch(str(texto).strip().strip("<>"))
     if not achado:
-        raise ErroDeFicha("Esse não é o link de dados. No Ice5e, abra a sua ficha > **Compartilhar** > **Avançado** > ligue "
+        raise ErroDeFicha("Esse não é o link de dados. No Ice5e, abra a sua ficha > **Compartilhar** > **Ferramentas** > ligue "
                           "**Link de dados** (Data link) e copie o endereço, que começa com `https://sheet.ice5e.com/` e termina em `.json`.")
     return f"https://sheet.ice5e.com/{achado[1]}.json"
 

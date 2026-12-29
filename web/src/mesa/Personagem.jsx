@@ -143,7 +143,7 @@ function Ajustes({ f }) {
       </div>
       <div className="ajuste">
         <label htmlFor="endereco">{f.link ? "Trocar" : "Guardar"} o link de dados</label>
-        <p>No Ice5e, quem é dono da ficha abre Compartilhar &gt; Avançado &gt; Link de dados.</p>
+        <p>No Ice5e, quem é dono da ficha abre Compartilhar &gt; Ferramentas &gt; Link de dados.</p>
         <div className="junto">
           <input id="endereco" maxLength={300} autoComplete="off" placeholder="https://sheet.ice5e.com/….json" value={endereco} onChange={(e) => setEndereco(e.target.value)} />
           <Botao acao={guardarLink}>Guardar</Botao>
