@@ -556,10 +556,10 @@ async def atacar_com(it, arma: str, vantagem: int = 0, duas_maos: bool = False, 
         rolar(dano, rng=random.Random())  # se o texto estiver errado, avisa antes de rolar o ataque
     if acerto_extra:
         rolar(acerto_extra, rng=random.Random())
-    if pesada:
-        s.desvantagens.append("arma pesada para quem é Pequeno")
     if concentra:  # só depois de tudo conferido: um ataque recusado não acaba com a concentração de antes
         nota_da_magia = painel_web.concentrar(sys.modules[__name__], ficha, concentra)
+    if pesada:
+        s.desvantagens.append("arma pesada para quem é Pequeno")
     nota = nota_de(s.desvantagens, vantagem, s.vantagens)
     avisos = [nota] * bool(nota) + s.avisos + avisos
     linhas = []
