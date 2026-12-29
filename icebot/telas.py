@@ -13,7 +13,7 @@ import aiohttp
 import discord
 from discord import ui
 
-from . import lote, painel, recursos, traducao, turno
+from . import conta, lote, painel, recursos, traducao, turno
 from .analise import analisar, ca
 from .condicoes import CONDICOES
 from .dados import ErroDeDado, rolar
@@ -747,7 +747,9 @@ async def atacar(t: Tela, alvo: str, _) -> tuple[str, list]:
     # Rajada Mística: todos os feixes do nível saem no mesmo toque
     if magia := next((m for m in t.magias() if not lista[n][1].get("item") and m["valor"] == lista[n][1]["arma"] and m["ataque"]), None):
         lista[n][1]["magia"] = painel.lancada(magia)
-    return await _rolar(t, t.b.atacar_com, "atk", alvo, f"atk.{n // ATAQUES_POR_PAGINA}", **lista[n][1], **_modo(t), acerto_extra=acerto, dano_extra=dano)
+    saida = await _rolar(t, t.b.atacar_com, "atk", alvo, f"atk.{n // ATAQUES_POR_PAGINA}", **lista[n][1], **_modo(t), acerto_extra=acerto, dano_extra=dano)
+    t.resultado += conta.dizer(conta.arma(t.f, a) if (a := lista[n][1].get("item")) else conta.magia(t.f), " do ataque")
+    return saida
 
 
 async def testar(t: Tela, alvo: str, valores: list) -> tuple[str, list]:
@@ -762,18 +764,22 @@ async def testar(t: Tela, alvo: str, valores: list) -> tuple[str, list]:
             raise ErroDeFicha("Essa ferramenta não está mais na sua ficha.")
         if ferramenta != LADRAO and i not in tuple("012345"):
             return f"fer.{cod}", []
-        campos = {"qual": "ferramenta", "ferramenta": ferramenta, "atributo": list(ATRIBUTOS)[int(i)] if i in tuple("012345") else ""}
+        campos, partes = {"qual": "ferramenta", "ferramenta": ferramenta, "atributo": list(ATRIBUTOS)[int(i)] if i in tuple("012345") else ""}, []
     elif f"{tipo}:{resto}" in t.b.TESTES:
-        campos = {"qual": f"{tipo}:{resto}"}
+        campos, partes = {"qual": f"{tipo}:{resto}"}, conta.pericia(t.f, resto) if resto in PERICIAS else conta.atributo(t.f, resto) if resto in ATRIBUTOS else []
     else:
         raise ErroDeFicha("Não achei esse teste. Escolha de novo.")
-    return await _rolar(t, t.b.cmd_teste.callback, "tes", qual, "tes", extra=t.extras()[0], **campos, **_modo(t))
+    saida = await _rolar(t, t.b.cmd_teste.callback, "tes", qual, "tes", extra=t.extras()[0], **campos, **_modo(t))
+    t.resultado += conta.dizer(partes)
+    return saida
 
 
 async def resistir(t: Tela, alvo: str, _) -> tuple[str, list]:
     if alvo not in ATRIBUTOS:
         raise ErroDeFicha("Escolha um dos seis atributos.")
-    return await _rolar(t, t.b.cmd_salvaguarda.callback, "sal", alvo, "res", atributo=alvo, extra=t.extras()[0], **_modo(t))
+    saida = await _rolar(t, t.b.cmd_salvaguarda.callback, "sal", alvo, "res", atributo=alvo, extra=t.extras()[0], **_modo(t))
+    t.resultado += conta.dizer(conta.salvaguarda(t.f, alvo))
+    return saida
 
 
 async def morte(t: Tela, alvo: str, _) -> tuple[str, list]:
