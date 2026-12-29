@@ -106,8 +106,8 @@ Desenhos: game-icons.net (CC BY 3.0, com crédito na Ajuda). Letra: Londrina Sol
 
 Referências (só ideias, nenhum código copiado): dnd-battle-tracker, dnd-character-sheet e dm-dashboard-oss, no GitHub; reclamações do rastreador no fórum do D&D Beyond; heurísticas do Nielsen Norman Group.
 
-- **Magias saem do texto da base** (`icebot/magias.py`): os dados e o teste são lidos da página da regra. "Vantagem em testes de resistência de Força" não é um teste pedido, e espaço de nível maior varia demais para somar sozinho.
-- **Um clique não é uma conjuração.** Mísseis Mágicos rola um dardo por clique, e outras magias atacam e depois rolam o dano. O gasto do espaço vai no primeiro clique; os seguintes do mesmo turno passam para "Não gasta", à vista de quem usa.
+- **Magias saem do texto da base** (`icebot/magias.py`): os dados e o teste são lidos da página da regra. "Vantagem em testes de resistência de Força" não é um teste pedido, e espaço de nível maior varia: ver "Espaço de nível maior", abaixo.
+- **Um clique não é uma conjuração.** Algumas magias atacam e depois rolam o dano. O gasto do espaço vai no primeiro clique; os seguintes do mesmo turno passam para "Não gasta", à vista de quem usa.
 - **O gasto de espaços guarda a versão da ficha** (`exportedAt`). Chegou uma versão nova, o gasto antigo deixa de valer sozinho, sem ninguém precisar limpar.
 
 - **O mesmo pedido pode passar no PC e ser recusado na nuvem.** A proteção do Ice5e barrou o nome genérico do aiohttp vindo do Vercel; com o nome do bot, passou. Aviso de erro deve dizer o código, não adivinhar a causa.
@@ -126,7 +126,21 @@ Referências (só ideias, nenhum código copiado): dnd-battle-tracker, dnd-chara
 - **Janela não abre depois do "pensando…".** Ela é montada só com o que está no botão, antes de falar com o banco. *Guarda:* `test_janelas_abrem_sem_esperar_o_banco`.
 - **Tela nova (Components V2) precisa do sinal 32768 também ao editar o "pensando…"**, e não aceita quadro nem texto solto junto. *Guarda:* `test_banco_dormindo_a_tela_troca_sozinha`.
 - **Bênção e Orientação não são a mesma coisa.** Bênção vale em ataque e resistência; Orientação, em teste de atributo; Ataque Furtivo e Fúria, no dano. *Guarda:* `test_cada_tela_so_oferece_o_que_a_regra_permite`.
-- **Limite conhecido:** quem marca "Outro valor" e fecha a janela sem enviar vê o menu marcado, mas a tela não mudou: o Discord não avisa que a janela foi fechada. A conta impressa na jogada é a que valeu.
+- **O Discord não avisa que uma janela foi fechada.** "Outro valor" era uma opção de menu: quem fechava a janela via a opção marcada sem valer, e não conseguia abrir de novo. Virou botão. *Guarda:* `test_outro_valor_reabre_quantas_vezes_quiser_e_guarda_a_bencao`.
+- **Segredo esquecido é pior que segredo repetido.** Ele vale para uma jogada, como a vantagem. O aviso de que a iniciativa é sempre pública vem antes de rolar: depois, chega tarde. *Guarda:* `test_segredo_vale_para_uma_jogada_so`, `test_iniciativa_avisa_antes_que_todos_veem`.
+- **Repetir não pode levar o que se gastou.** Vão a vantagem, a Bênção, a Fúria e a marca; não vão o Furtivo, o dado do Bardo nem o valor digitado. A linha acima do botão diz o que vai. *Guarda:* `test_repetir_leva_vantagem_e_bencao_e_diz_isso_antes`.
+- **Regra que o bot sabe conferir, ele confere.** Furtivo pede arma de acuidade ou à distância; Fúria, corpo a corpo com Força. Não somar calado confunde: a tela diz por quê. *Guarda:* `test_furia_e_furtivo_so_entram_na_arma_certa`.
+- **Espaço de nível maior é lido da frase "Em níveis superiores".** O leitor só aceita o que está escrito com todas as letras; na dúvida, a tela avisa para somar à mão. O teste refaz a conta de todas as magias por outro caminho e mostra as que ficaram de fora: `pytest testes/test_magias.py -k todos_os_espacos -s`.
+- **Um número sozinho não diz nada.** Sono mostrava só "20". Agora vem a frase da regra que explica o dado. *Guarda:* `test_sono_diz_o_que_o_numero_e`.
+- **Nome igual não quer dizer coisa igual.** Uma arma chamada como uma magia rolava a magia, e a segunda espada, com outro bônus, sumia da lista. O botão leva a arma, não o nome.
+
+### Gravar na nuvem
+
+- **O que não gravou não pode ficar na memória.** A cópia do bot continuava achando que o espaço foi gasto. Agora as mudanças de um pedido ficam num lote (`icebot/lote.py`), vão numa ida só, e a memória só muda depois que o banco confirma. *Guarda:* `test_gravar.py`.
+- **Trava em memória não segura duas cópias.** O toque é reservado no banco, na mesma ida que lê as novidades, e solto se nada foi rolado. *Guarda:* `test_toque_duplo.py`.
+- **Tentar de novo não pode dar outro número.** Se outra cópia gravou no meio, a segunda tentativa usa os mesmos dados (`dados.Fita`).
+- **O Discord pode recusar até a primeira resposta.** A jogada vai direto ao canal e, se nem isso der, fica no histórico com um aviso.
+- **O que a tela mostra depois de um erro tem de voltar inteiro.** Com a gravação recusada, o botão dizia "Usar de novo" sem nada ter sido usado. Quem pegou foi um teste antigo, da gravação.
 
 ## Aprendido na noite de 29/12/2026
 

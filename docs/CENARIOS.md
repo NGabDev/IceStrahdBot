@@ -20,6 +20,9 @@
 | Tela da `/ficha`: cada jogada dá o mesmo resultado do comando antigo, com vantagem e bônus | ✅ | `test_telas.py` |
 | Tela da `/ficha`: toque duplo, tela antiga, banco dormindo, outra cópia gravando junto | ✅ | `test_telas.py`, `test_cliques.py` |
 | Tela da `/ficha`: toques ao acaso com fichas esquisitas, dentro dos limites do Discord | ✅ | `extras/ficha_caos.py` |
+| Tela da `/ficha`: banco fora do ar, gravação recusada, duas cópias no mesmo toque, resposta recusada pelo Discord | ✅ | `test_gravar.py`, `test_toque_duplo.py`, `test_telas.py` |
+| Tela da `/ficha`: condição e exaustão do Mestre, 0 PV fora do combate, segredo por uma jogada, Repetir | ✅ | `test_telas.py` |
+| Magia num espaço maior: todas as magias com dado, em todos os espaços | ✅ | `test_magias.py`; três o texto não deixa calcular e saem com aviso |
 | Tela da `/ficha` vista num celular de verdade | ⬜ | os testes usam um Discord de mentira; falta abrir no aplicativo |
 | Colar o link e atualizar pela `/ficha`, por um jogador no Discord | ⬜ | falta alguém da mesa usar |
 
