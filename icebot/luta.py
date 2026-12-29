@@ -55,7 +55,7 @@ def quantos_ataques(texto: str) -> int:
 
 
 def golpes(texto: str) -> list[dict]:
-    """Os ataques da ficha: {nome, acerto, danos: [[dados, tipo]], outros: [{danos, quando}], efeito, perto (só alcança 5 pés)}."""
+    """Os ataques da ficha: {nome, acerto, danos: [[dados, tipo]], outros: [{danos, quando}], efeito, texto (a frase inteira), perto (só alcança 5 pés)}."""
     achados = []
     for linha in texto.replace("−", "-").split("\n"):
         m = _GOLPE.match(linha.strip())
@@ -77,7 +77,7 @@ def golpes(texto: str) -> list[dict]:
             efeito = f"{frase}. {efeito}".strip()
         if not opcoes:
             efeito = f"{frase}. {efeito}" if efeito else frase
-        achados.append({"nome": m[1].rstrip(":"), "acerto": int(m[3]), "danos": opcoes[0]["danos"] if opcoes else [], "outros": opcoes[1:], "efeito": efeito.strip(),
+        achados.append({"nome": m[1].rstrip(":"), "acerto": int(m[3]), "danos": opcoes[0]["danos"] if opcoes else [], "outros": opcoes[1:], "efeito": efeito.strip(), "texto": f"{m[2]}{m[3]} para acertar{m[4]}",
                         "perto": "corpo a corpo" in m[2] and "à distância" not in m[2] and "alcance 5 pés" in m[4]})
     return achados
 
@@ -172,7 +172,7 @@ def condicao_em(efeito: str) -> str:
 
 
 def acoes_com_teste(texto: str) -> list[dict]:
-    """Sopro, olhar, presença: o que não rola ataque e faz o alvo testar. {"nome", "quando", "atributo", "cd", "danos", "metade", "efeito", "condicao"}"""
+    """Sopro, olhar, presença: o que não rola ataque e faz o alvo testar. {"nome", "quando", "atributo", "cd", "danos", "metade", "efeito", "condicao", "texto"}"""
     achadas = []
     for linha in texto.split("\n"):
         titulo = _ACAO.match(linha)
@@ -195,5 +195,5 @@ def acoes_com_teste(texto: str) -> list[dict]:
             if not danos and not efeito:
                 continue  # não há o que aplicar: fica só no texto da ficha
             achadas.append({"nome": sopro[-1] if sopro else titulo[1], "quando": titulo[2] or "", "atributo": _ATRIBUTO[m[1].lower()], "cd": int(m[2]),
-                            "danos": danos, "metade": metade, "efeito": efeito, "condicao": condicao_em(efeito)})
+                            "danos": danos, "metade": metade, "efeito": efeito, "condicao": condicao_em(efeito), "texto": linha[titulo.end():].strip()})
     return achadas

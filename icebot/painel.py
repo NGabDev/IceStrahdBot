@@ -452,6 +452,28 @@ async def espacos(b, it, _, personagem, nivel, restam):
     b.combate.mudar_espaco(normalizar(f.nome), f.versao, nivel, restam, f"espaços de {f.nome}")
 
 
+def _pes(n: str) -> str:
+    return f"{int(n) * 0.3:.1f}".rstrip("0").rstrip(".").replace(".", ",")
+
+
+def texto_dos_ataques(b, f: Ficha, todas: dict) -> dict[str, str]:
+    """O que cada ataque faz, para ler antes de rolar: alcance, duas mãos e a regra de cada propriedade, tirada da base."""
+    regra = {normalizar(m[2]): (m[1], e["texto"]) for e in b.regras.entradas if (m := re.match(r"Propriedade ([^:(]+?)(?::[^(]*)? \((.+)\)$", e["nome"]))}
+    saida = {m["ataque"]: m["texto"].split("\n__")[0] for m in todas["lista"] if m["ataque"] == m["valor"]}
+    for a in f.armas:
+        tem = [p for p in regra if re.search(rf"\b{p}\b", normalizar(a.get("properties")))]
+        longe = re.fullmatch(r"(\d{1,4})/(\d{1,4})", str(a.get("range") or "").strip())
+        linhas = [] if a.get("isRanged") is not False else ["Corpo a corpo: 10 pés (3 m)" if "reach" in tem else "Corpo a corpo: 5 pés (1,5 m)"]
+        if longe:
+            n, l = longe.groups()
+            linhas.append(f"{'À distância' if a.get('isRanged') else 'Arremessada'}: {n}/{l} pés ({_pes(n)}/{_pes(l)} m). Depois do primeiro número, desvantagem.")
+        if "versatile" in tem:
+            linhas.append(f"Com as duas mãos: {f.ataque(a, True)[1]}")
+        linhas += [f"**{regra[p][0]}:** {regra[p][1].splitlines()[0]}" for p in tem]
+        saida[a["name"]] = "\n".join(linhas)
+    return saida
+
+
 def magias_de(b, f: Ficha) -> dict:
     """As magias da ficha, com o texto da base de regras e o que cada uma rola."""
     paginas = {e["nome"].rsplit("(", 1)[-1].rstrip(")"): e for e in b.regras.entradas if e["tipo"] == "Magia"}
@@ -1173,7 +1195,8 @@ def criar_app(b, cliente) -> web.Application:
 
     async def ficha(pedido):
         f = b.achar(pedido.query.get("nome", ""))
-        analise, numeros = quadro(b.painel_analise(f)), b.numeros_de_ataque(f)
+        analise, numeros, todas = quadro(b.painel_analise(f)), b.numeros_de_ataque(f), magias_de(b, f)
+        textos = texto_dos_ataques(b, f, todas)
         analise["texto"] = analise["texto"].replace(" Se algo estiver certo do jeito que está, explique ao Mestre.", "")  # aqui quem lê é o Mestre
         return web.json_response({
             "chave": normalizar(f.nome), "nome": f.nome, "ficha": quadro(b.painel_ficha(f)), "analise": analise,
@@ -1181,7 +1204,7 @@ def criar_app(b, cliente) -> web.Application:
             "atributos": {k: {"valor": inteiro(f.c["attributes"][k]["score"], 10), "mod": f.mod(k)} for k in ATRIBUTOS},
             "bonus": {f"s:{k}": f.salvaguarda(k) for k in ATRIBUTOS} | {"iniciativa": f.iniciativa}
             | {t: (f.pericia if t[0] == "p" else f.teste_atributo)(t[2:]) for t in b.TESTES},
-            "magias": magias_de(b, f), "ataques": f.ataques, "armas": [{"valor": n, "nome": pt, "acerto": numeros[n][0], "dano": numeros[n][1]} for n, pt in b.nomes_de_ataque(f).items()],
+            "magias": todas, "ataques": f.ataques, "armas": [{"valor": n, "nome": pt, "acerto": numeros[n][0], "dano": numeros[n][1], "texto": textos.get(n, "")} for n, pt in b.nomes_de_ataque(f).items()],
             "ferramentas": [{"valor": t, "nome": item(t)} for t in f.ferramentas]})
 
     async def monstro(pedido):

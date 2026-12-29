@@ -392,6 +392,36 @@ const PARTES = {
     certo("no turno seguinte, volta para sem tipo", await t.valor("d-tipo") === "", await t.valor("d-tipo"));
   },
 
+  async descricao() { // o mouse em cima do ataque mostra a frase da ficha, sem rolar nada
+    const cabe = () => t.js(`(() => { const r = document.querySelector(".descricao").getBoundingClientRect(); return r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight; })()`);
+    const tapa = () => t.js(`(() => { const d = document.querySelector(".descricao").getBoundingClientRect(), b = document.querySelector(".golpes button").getBoundingClientRect(); return d.left < b.right && d.right > b.left && d.top < b.bottom && d.bottom > b.top; })()`);
+    for (const [largura, altura] of [[1366, 768], [1024, 768], [1920, 1080]]) {
+      await t.tela(largura, altura); await t.passar(); await comecar(LOBOS, "3 lobos, dragão vermelho jovem");
+      const antes = JSON.stringify((await t.estado()).combate);
+      certo("sem o mouse, nada aparece", !await texto(".descricao"));
+      await t.passar(".golpes button");
+      const dito = await texto(".descricao");
+      certo("lobo: alcance, dano e o que acontece se acertar", /alcance/.test(dito) && /2d4/.test(dito) && /CD 11/.test(dito), dito);
+      certo("cabe na tela e não tapa o ataque", await cabe() && !await tapa());
+      certo("não rolou nada", JSON.stringify((await t.estado()).combate) === antes);
+      await t.fotografar("descricao");
+      await t.tecla("Escape"); certo("Esc esconde", !await texto(".descricao"));
+      await t.passar(); await t.passar(".golpes button"); certo("volta ao passar de novo", !!await texto(".descricao"));
+      await t.passar(); certo("some quando o mouse sai", !await texto(".descricao"));
+    }
+    await t.tela(1366, 768);
+    await clicar("Todos", ".lado-ator .grupo button"); await t.js(`document.querySelector(".golpes button").scrollIntoView({ block: "center" })`); await pausa(300); await t.passar(".golpes button");
+    certo("aparece também com o ataque travado, sem alvo marcado", /alcance/.test(await texto(".descricao")), await texto(".descricao"));
+    await t.passar(); await clicar("1º", '[aria-label="Quem ataca"] button'); await t.passar(".golpes button");
+    await clicar("Mordida", ".golpes button"); certo("ao atacar ela sai da frente do resultado", !await texto(".descricao"));
+    await t.passar(); await mandar("combate_vez", { para: "m:dragão vermelho jovem" }); await t.recarregar(); await t.passar(".golpes.acoes button");
+    certo("sopro também", /CD \d+/.test(await texto(".descricao")) && await cabe(), await texto(".descricao")); await t.fotografar("descricao_sopro");
+    await t.passar(); await mandar("combate_vez", { para: BARDA }); await t.recarregar();
+    await t.passar(".golpes button", 1); certo("arma do jogador explica a propriedade", /Versátil/.test(await texto(".descricao")) && await cabe(), await texto(".descricao")); await t.fotografar("descricao_jogador");
+    await t.passar(); await t.js(`document.querySelector(".abas button").focus()`);
+    for (let i = 0; i < 25 && !await t.js(`document.activeElement.matches(".explicado button")`); i++) await t.tecla("Tab");
+    certo("pelo teclado também", !!await texto(".descricao"));
+  },
   async cena() { // quem joga de um lado, os monstros do outro, e dá para mirar um só do grupo
     await comecar(UM, "3 lobos, Vulto = espectro, 6 goblins");
     const meio = (cor) => t.js(`[...document.querySelectorAll(".gente .carta.${cor}")].map((c) => c.getBoundingClientRect().left)`);

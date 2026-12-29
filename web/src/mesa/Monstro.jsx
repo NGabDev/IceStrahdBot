@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { participantes } from "./Faixa.jsx";
+import Explicado from "./Descricao.jsx";
 import Pesa from "./Pesa.jsx";
 import { Abas, AtaqueDoTurno, Botao, ComCerteza, Gravavel, Grupo, sinal, Texto, turnoDe, useMesa, useMonstro, useRascunho, VANTAGENS } from "./comum.jsx";
 
@@ -52,9 +53,9 @@ function Ataques({ f, usar }) {
   };
   if (!f.golpes.length && !f.acoes.length) return <p className="dica">Não achei ataque no texto. Na aba <b>Ficha</b>, escreva assim: <b>Clava:</b> +4 para acertar. Acerto: 1d6+2 de concussão.</p>;
   const golpe = (g, i, opcao, nome) => (
-    <Botao key={`${i}-${opcao}`} disabled={todos && !(r.alvos.length && r.quais.length)} acao={async () => { if (todos) await atacarTodos(i, opcao); else if (await usar("monstro_atacar", { golpe: i, quem: n, vantagem: modo, opcao }, canal)) feito(); }}>
+    <Explicado key={`${i}-${opcao}`} titulo={g.nome} texto={g.texto} disabled={todos && !(r.alvos.length && r.quais.length)} acao={async () => { if (todos) await atacarTodos(i, opcao); else if (await usar("monstro_atacar", { golpe: i, quem: n, vantagem: modo, opcao }, canal)) feito(); }}>
       <b>{nome}</b><span className="conta"><span>{sinal(g.acerto)}</span><span>{(opcao ? g.outros[opcao - 1].danos : g.danos).map(([d, t]) => `${d} ${t}`).join(" · ")}</span></span>
-    </Botao>
+    </Explicado>
   );
   return (
     <>
@@ -67,9 +68,9 @@ function Ataques({ f, usar }) {
       <div className="golpes" ref={botoes}>{f.golpes.flatMap((g, i) => [golpe(g, i, 0, g.nome), ...g.outros.map((o, k) => golpe(g, i, k + 1, `${g.nome} (${o.quando || "outro dano"})`))])}</div>
       {todos && saiu && <Saiu texto={saiu} />}
       {!todos && f.acoes.length > 0 && <><h3>Pedem teste de quem foi atingido</h3><div className="golpes acoes">{f.acoes.map((a, i) => (
-        <Botao key={i} acao={() => usar("monstro_acao", { acao: i, quem: n }, canal)}>
+        <Explicado key={i} titulo={a.nome} texto={a.texto} acao={() => usar("monstro_acao", { acao: i, quem: n }, canal)}>
           <b>{a.nome}</b><span>{SIGLAS[a.atributo]} CD {a.cd}{a.danos.map(([d, t]) => ` · ${d} ${t}`).join("")}{a.quando && ` · ${a.quando}`}</span>
-        </Botao>))}</div></>}
+        </Explicado>))}</div></>}
       {f.multiplos && <p className="multiplos"><b>Ataques Múltiplos:</b> {f.multiplos.replace(/\*/g, "")}</p>}
     </>
   );
