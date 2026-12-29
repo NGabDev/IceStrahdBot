@@ -944,7 +944,7 @@ async def clique(b, it, faltam: int = 0) -> None:
             raise  # quem chamou relê e tenta de novo
         lote.descartar()
         t.f = Tela(b, it, t.e).f  # a ficha que está mesmo gravada
-        t.aviso, t.resultado, quadros, t.e = f"⚠️ {erro}", "", [], t.e.depois(t.e.jogada)  # nada foi rolado: tocar de novo vale
+        t.aviso, t.resultado, t.gastou, quadros, t.e = f"⚠️ {erro}", "", 0, [], t.e.depois(t.e.jogada)  # nada foi rolado: tocar de novo vale
         await _mostrar(it, _depois_do_erro(t, partes))
     if quadros:
         await _mandar_para_a_mesa(t, tela, quadros, partes[1])
