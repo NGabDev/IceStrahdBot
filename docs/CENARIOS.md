@@ -53,6 +53,12 @@
 | Enviar arquivo errado, cortado, vazio ou antigo | ✅ | `test_bot.py` |
 | Ficha com engano de digitação | ✅ | `test_bot.py` |
 
+### Depois da luta, para o Ice5e
+
+- Tocar em **Mandar para o Ice5e** leva só o que a Mesa mudou. PV que o jogador mexeu lá, sem a Mesa mexer, ficam como estão.
+- Condição mandada e depois tirada na Mesa também é tirada lá.
+- Uma ficha com erro não impede as outras, e o endereço do link nunca aparece.
+
 ## Ficha e níveis
 
 | Cenário | Situação | Onde |

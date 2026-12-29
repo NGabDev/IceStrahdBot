@@ -148,3 +148,15 @@ Limites oficiais do plano grátis: Vercel, 4 h de processador, 360 GB-h de memó
 
 - Vercel: [Python](https://vercel.com/docs/functions/runtimes/python), [Fluid compute](https://vercel.com/docs/fluid-compute), [cobrança](https://vercel.com/docs/functions/usage-and-pricing), [plano Hobby](https://vercel.com/docs/plans/hobby), [limites do Schedules](https://vercel.com/docs/schedules/limits), [cache](https://vercel.com/docs/caching/cdn-cache), [chave do cache](https://vercel.com/docs/caching/cdn-cache/purge), [scale to one](https://vercel.com/blog/scale-to-one-how-fluid-solves-cold-starts)
 - Neon: [demora para conectar](https://neon.com/docs/connect/connection-latency), [limites do grátis](https://neon.com/faqs/free-plan-limits-and-quotas), [driver HTTP](https://neon.com/docs/serverless/serverless-driver)
+
+## No ar, depois de publicar (29/12/2026)
+
+Medido deste PC com `curl`, na busca de regras, que não usa o banco. O total inclui a viagem pela internet.
+
+| Quando | Total | No nosso código |
+|---|---|---|
+| Depois de muito tempo parado (09:54) | 1,98 s | 9 ms |
+| Acordado, na madrugada | 0,28 a 0,30 s | 0 a 9 ms |
+| Acordado, às 10:20 e 10:29 | 0,41 a 0,46 s | 0 a 9 ms |
+
+Quando o bot acorda, quase toda a espera é do Vercel ligando o servidor, e não da busca.

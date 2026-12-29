@@ -79,3 +79,12 @@ Do maior para o menor valor. A regra de todas: **Owlbear é lugar, Discord é jo
 8. **Ordem só de leitura para os jogadores.** Link com ordem, vez e rodada, sem vida nem CA de monstro.
    *Com o Owlbear:* primeiro o link preso a uma peça; se a mesa gostar, vira a extensão do backlog 6. Monstro ainda escondido no mapa não pode aparecer nessa lista.
 
+
+## Tela de quem joga e link de escrita (29/12/2026)
+
+- [Fifth Edition Character Sheet](https://apps.apple.com/app/id967650851) e [Fight Club 5](https://apps.apple.com/app/id901057473): só a página da loja foi lida. PV, CA e ataques ficam no alto; a proposta faz igual.
+- [Pathbuilder 2e](https://apps.apple.com/app/id6740821064): só a página da loja foi lida. Abas curtas em vez de uma ficha comprida.
+- [EN World, melhor aplicativo de ficha](https://www.enworld.org/threads/best-character-sheet-app.612209/): opiniões de quem joga; serviu para decidir que a tela seria só de leitura.
+- [MDN, Screen Wake Lock](https://developer.mozilla.org/en-US/docs/Web/API/Screen_Wake_Lock_API): o navegador pode manter a tela do celular acesa durante a sessão.
+- [W3C, tamanho do alvo](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html): botão de toque com 44 pontos.
+- [Ice5e, link de escrita](https://ice5e.com/help/sharing#write-link-for-your-tools): o formato que `icebot/link.py` usa. O site avisa que ele pode mudar sem aviso.
