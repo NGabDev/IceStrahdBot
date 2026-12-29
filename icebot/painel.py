@@ -634,17 +634,28 @@ async def dano_area(b, it, _, alvos, partes, origem, metade=False, condicao="", 
     for a in alvos:  # nada muda até todos os alvos estarem certos
         contas = [(p["quanto"] // (2 if a["passou"] else 1), p["tipo"]) for p in partes if metade or not a["passou"]]
         pega = condicao if not a["passou"] else ""
-        x = alvo_de(b, novos, a["quem"], a["n"])
-        nome, f, novo, tem, antes = x.nome, x.ficha, x.novo, x.tem, x.antes
-        if not f:
-            entra = [luta.sofrer(x.texto, n, tipo, origem, tem) for n, tipo in contas]
+        if a["quem"][0] == "m":
+            f, nome = aberto(b, a["quem"][2:], a["n"])
+            if not f["pv_maximo"]:
+                raise ErroDeFicha(f"Preencha antes o **PV máximo** de **{f['nome']}**.")
+            novo = novos.setdefault(a["quem"], {"pv": list(f["pv"]), "condicoes": [dict(c) for c in f["condicoes"]]})
+            tem, antes = novo["condicoes"][a["n"]], novo["pv"][a["n"]]
+            entra = [luta.sofrer(f["texto"], n, tipo, origem, tem) for n, tipo in contas]
             soma, notas = sum(n for n, _ in entra), [por_que for _, por_que in entra if por_que]
             novo["pv"][a["n"]] = depois = max(0, antes - soma)
-            if pega and pega in luta.imune_a(x.texto, tem):
+            if pega and pega in luta.imune_a(f["texto"], tem):
                 pega = notas.append(f"imune a {luta.NOMES[pega]}") or ""
         else:
-            chave, notas, soma = a["quem"][2:], [], sum(n for n, _ in contas)
-            novo["pv"] = depois = max(0, antes - soma)
+            f = next((f for k, f in b.arquivo.fichas.items() if k == a["quem"][2:]), None)
+            if not f or a["quem"][2:] not in b.combate.jogadores:
+                raise ErroDeFicha("Um dos alvos não está mais no combate. Confira a lista.")
+            nome, chave, notas = f.nome, a["quem"][2:], []
+            tem, antes = dict(b.combate.condicoes_de(chave, f.versao)), pv_de(b, f)[0]
+            soma = sum(n for n, _ in contas)
+            depois = max(0, antes - soma)
+            novo = novos[a["quem"]] = {"pv": depois, "condicoes": tem, "versao": f.versao}
+            if concentra := copy.deepcopy(b.combate.concentra_de(chave, f.versao)):
+                novo["concentra"] = concentra
             bons, ruins = b.combate.morte_de(chave, f.versao)
             if antes == 0 and soma:  # PDF 198: dano com 0 PV é uma falha
                 ruins = min(3, ruins + 1)
