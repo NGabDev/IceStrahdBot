@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Abas, Botao, ComCerteza, Gravavel, largarRascunho, lerRascunho, pedir, porRascunho, useMesa, useRascunho } from "./comum.jsx";
+import Owlbear from "./Owlbear.jsx";
 import { Historico } from "./Registro.jsx";
 
 const diaBonito = (d) => (d ? d.split("-").reverse().join("/") : "sem data");
@@ -112,7 +113,7 @@ export default function Sessao() {
         <Lembretes lembretes={dados.lembretes} mandar={mandar} />
       </section>
       <section className="detalhe" aria-label={aba}>
-        <Abas nomes={["Anotações", "Itens", "Histórico"]} atual={aba} mudar={setAba} />
+        <Abas nomes={["Anotações", "Itens", "Histórico", "Owlbear"]} atual={aba} mudar={setAba} />
         {aba === "Anotações" && (s ? <div key={s.id}>
           <div className="opcoes">
             <div><label htmlFor="s-nome">Nome</label><Gravavel id="s-nome" className="largo" maxLength={80} valor={s.nome} gravar={(nome, falhou) => mandar("sessao_guardar", { id: s.id, nome }, falhou)} /></div>
@@ -123,6 +124,7 @@ export default function Sessao() {
         </div> : <p className="vazio">Nenhuma sessão ainda. Use <b>Nova sessão</b> para começar a anotar.</p>)}
         {aba === "Itens" && <Itens {...{ itens: dados.itens, sessoes: dados.sessoes, sessao: s, mandar }} />}
         {aba === "Histórico" && <Historico />}
+        {aba === "Owlbear" && <Owlbear />}
       </section>
     </main>
   );

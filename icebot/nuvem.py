@@ -150,7 +150,7 @@ class Mesa:
         self.cliente.guild_id_da_mesa = guild_id
         self.arvore = bot.Arvore(self.cliente)
         bot.registrar(self.arvore)
-        bot.endereco_do_painel, bot.codigo_da_sala = link_da_mesa, codigo_da_sala
+        bot.endereco_do_painel, bot.codigo_da_sala, bot.codigo_vale = link_da_mesa, codigo_da_sala, lambda codigo: vale("sala", codigo)
         # um laço só, como no bot do PC: dois pedidos na mesma cópia não se atropelam
         self.laco = asyncio.new_event_loop()
         threading.Thread(target=self.laco.run_forever, daemon=True).start()
@@ -363,7 +363,7 @@ def ordem_da_sala(codigo: str) -> tuple[int, dict] | tuple[int, dict, dict]:
 
 
 # --- entrada do Mestre -------------------------------------------------------------
-LEITURAS, SESSAO = {"sessoes", "estado", "geral", "monstros", "monstro_guardado", "ficha", "monstro", "sugestoes", "historico"}, 30 * 86400
+LEITURAS, SESSAO = {"sessoes", "estado", "geral", "monstros", "monstro_guardado", "ficha", "monstro", "sugestoes", "historico", "owlbear"}, 30 * 86400
 SALA = 180 * 86400
 
 

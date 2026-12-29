@@ -84,6 +84,26 @@ def test_nenhum_passe_vale_pelo_outro():
     assert [(a, b) for a in tipos for b in tipos if nuvem.vale(a, nuvem.assinar(b, 300))] == [(t, t) for t in tipos]
 
 
+# --- na Mesa ----------------------------------------------------------------------
+def test_a_mesa_mostra_e_troca(web, mesa):  # noqa: F811
+    assert web("owlbear")[0] == 401
+    entrar(web)
+    assert web("owlbear") == (200, {"codigo": "", "ate": ""})  # abrir a tela não cria nada
+    assert "dados/sala.json" not in mesa.banco.arquivos
+    assert web("comando", comando_="owlbear")[0] == 200
+    codigo, r = web("owlbear")
+    assert FORMATO.fullmatch(r["codigo"]) and re.fullmatch(r"\d\d/\d\d/\d{4}", r["ate"]) and r["codigo"] == pedir_codigo(mesa)
+    assert web("comando", {"trocar": True}, "owlbear")[0] == 200
+    assert web("owlbear")[1]["codigo"] == pedir_codigo(mesa) != r["codigo"]
+
+
+def test_a_mesa_nao_mostra_codigo_vencido(web, mesa):  # noqa: F811
+    entrar(web)
+    web("estado")
+    bot.sala.guardar(nuvem.assinar("sala", -5))
+    assert web("owlbear")[1] == {"codigo": "", "ate": ""}
+
+
 # --- guardado e copiado -------------------------------------------------------------
 def test_vai_na_copia_de_seguranca_e_nunca_para_o_github(tmp_path):
     from ferramentas.copiar_mesa import juntar

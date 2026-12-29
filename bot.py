@@ -1170,6 +1170,10 @@ def codigo_da_sala(novo: bool = False) -> str:
     raise ErroDeFicha("O Owlbear conversa com o bot da internet. Este, ligado no computador, não tem código de sala.")
 
 
+def codigo_vale(codigo: str) -> bool:
+    return False  # quem faz e confere os códigos é icebot/nuvem.py
+
+
 def validade(codigo: str) -> str:
     return datetime.fromtimestamp(int(codigo.split(".")[0]), BRASILIA).strftime("%d/%m/%Y")
 
