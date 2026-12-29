@@ -125,6 +125,25 @@ Limites oficiais do plano grátis: Vercel, 4 h de processador, 360 GB-h de memó
 - **Mais memória ou processador:** não dá para mudar no plano grátis.
 - **Otimizar os comandos:** já gastam menos de 1 ms.
 
+## Depois
+
+29/12/2026, no PC, commits `557c287` (antes) e `00c321e` (depois). Foram 12 programas novos de cada, intercalados. Mediana, com o menor e o maior entre parênteses.
+
+| O quê | Antes | Depois |
+|---|---|---|
+| Lista ao abrir o `/regra`, primeira vez | 174 ms (164 a 350) | **1 ms** (1,0 a 1,7) |
+| Texto novo no `/regra` (40 perguntas) | 16,8 ms (16 a 31) | **6,1 ms** (5 a 12) |
+| Começo de palavra novo (40) | 17,0 ms (17 a 34) | **6,9 ms** (5 a 12) |
+| Carregar o servidor | 718 ms (641 a 994) | 686 ms (603 a 1.567) |
+| Carregar e abrir o primeiro `/regra` | 891 ms (804 a 1.240) | **687 ms** (604 a 1.569) |
+| Arquivos do projeto enviados | 2,70 MB | 2,00 MB |
+
+- O PC estava dividido com outros trabalhos, por isso os máximos altos. O ganho em "carregar o servidor" cabe na oscilação: não conte com ele.
+- O servidor deixa de instalar o `pytest`: 7 MB, ou cerca de 13 MB com os arquivos que o Python cria.
+- A busca dá os mesmos resultados: 18.067 consultas comparadas, zero diferença.
+
+**Só dá para medir depois de publicar:** quanto o jogador ganha quando o bot acorda (no Vercel, a lista custava 266 ms), quanto da demora é do Vercel e quanto é nosso (a linha `acordou:` do registro diz), e o ganho de guardar `/assets/`.
+
 ## Fontes
 
 - Vercel: [Python](https://vercel.com/docs/functions/runtimes/python), [Fluid compute](https://vercel.com/docs/fluid-compute), [cobrança](https://vercel.com/docs/functions/usage-and-pricing), [plano Hobby](https://vercel.com/docs/plans/hobby), [limites do Schedules](https://vercel.com/docs/schedules/limits), [cache](https://vercel.com/docs/caching/cdn-cache), [chave do cache](https://vercel.com/docs/caching/cdn-cache/purge), [scale to one](https://vercel.com/blog/scale-to-one-how-fluid-solves-cold-starts)
