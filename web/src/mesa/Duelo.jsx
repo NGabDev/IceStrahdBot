@@ -32,7 +32,7 @@ export default function Duelo({ golpes, feito, fechar }) {
       <div className="alvos">{todos.filter((x) => (c ? !x.monstro : !x.monstro === deMonstro && !x.caiu)).map((x) => (
         <Botao key={x.quem} disabled={!!c && jaFoi(c, cura, x.quem)} acao={() => (c ? curar(c, cura, x) : mirar(x.quem))}>{x.nome}{x.vidas.length === 1 && <Vida pv={x.vidas[0][0]} max={x.vidas[0][1]} />}{c && jaFoi(c, cura, x.quem) && <small>curado</small>}</Botao>
       ))}</div>
-      <p className="dica">{c ? "Um clique já cura. Para curar um monstro, clique nele na faixa de cima." : "Escolha para ver se acertou e aplicar o dano. Os outros estão na faixa de cima."}</p>
+      <p className="dica">{c ? "Um clique já cura. Para curar um monstro, clique nele na cena." : "Escolha para ver se acertou e aplicar o dano. Os outros estão na cena."}</p>
       <button type="button" className="leve" onClick={fechar}>Dispensar</button>
     </div>
   );

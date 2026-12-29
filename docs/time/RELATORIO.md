@@ -17,7 +17,7 @@
 
 ## Testes
 
-- 1.884 testes automáticos: todos passaram. Sorteios de uso (jogador, nuvem e combate): sem erro.
+- 1.889 testes automáticos: todos passaram. Sorteios de uso (jogador, nuvem e combate): sem erro.
 - **Ice5e de verdade, com o personagem de teste:** PV, condição e exaustão chegaram, foram aceitos e depois desfeitos. O link de escrita dele foi desligado no fim.
 - Roteiros de clique da Mesa no Chrome, em tamanho de notebook e de celular: sem erro.
 - No Discord de verdade, só abrimos as telas de `/ficha` e `/combate` no canal de teste. Nada foi rolado.
@@ -26,8 +26,8 @@
 ## No ar
 
 - Mesa: https://ice-strahd-bot.vercel.app/mesa.html (entre por `/mestre painel`).
-- Versão publicada: 7e8b08f. Tempo de resposta: perto de 0,45 s; quase 2 s quando o bot estava parado.
-- Para voltar: `git revert -m 1 7e8b08f` no ramo `teste-vercel` e enviar. A versão de antes desta noite é `ce3a66c`.
+- Versão publicada: c240355. Tempo de resposta: perto de 0,45 s; quase 2 s quando o bot estava parado.
+- Para voltar: `git revert -m 1 c240355` no ramo `teste-vercel` e enviar. A versão de antes desta noite é `ce3a66c`.
 
 ## Para conferir em 10 minutos
 

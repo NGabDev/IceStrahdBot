@@ -4,7 +4,6 @@ import Concentra, { EtiquetaDeConcentracao } from "./Concentra.jsx";
 import Morte from "./Morte.jsx";
 import Monstro from "./Monstro.jsx";
 import Personagem, { Enviar } from "./Personagem.jsx";
-import Retrato from "./Retrato.jsx";
 import Vencidas from "./Vencidas.jsx";
 
 /** O lado esquerdo do palco: quem age. */
@@ -20,9 +19,7 @@ export default function Ator() {
   const regenerar = () => fazer("monstro_editar", { qual: m.nome, pv: m.pv.map((x) => (x > 0 ? Math.min(m.pv_maximo, x + cura) : 0)) }, { quieto: true });
   return (
     <>
-      <div className="fundo" aria-hidden="true"><Retrato de={de} /></div>
       <div className="topo">
-        <Retrato de={de} className="talha" />
         <div className="quem">
           <small aria-live="polite">{vez ? "É a vez de" : c.vez ? "Agindo fora da vez" : m ? "Monstro" : "Ficha de"}</small>
           <h2>{de.nome}</h2>

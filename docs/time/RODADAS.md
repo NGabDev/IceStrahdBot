@@ -108,3 +108,7 @@
 - Às 11h20, última conferência do QA: 1.000 sequências sorteadas do envio, sem repetir cartão nem tirar condição que valia. Dois consertos dali: Desfazer não traz de volta a ficha antiga de quem saiu e atualizou, e um ataque recusado no PC não troca mais a concentração.
 
 **Ficou para depois:** repetir de propósito um cartão que o jogador ignorou. Se o jogador marca sozinho a mesma exaustão que a Mesa já mandou, o bot acha que é a da Mesa (raro).
+
+## Rodada 19 (29/12, à tarde): visual novo da Mesa, escolhido pelo Mestre
+
+A Mesa virou uma cena: a ordem é uma estrada no alto, os personagens ficam à esquerda e os monstros à direita, e a mesa escura embaixo tem quem age, o alvo e o turno. Num grupo de até quatro, dá para clicar em um deles direto na cena. Nenhuma função saiu. **Luz baixa** agora vira noite.

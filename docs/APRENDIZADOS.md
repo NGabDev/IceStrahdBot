@@ -180,3 +180,13 @@ Referências (só ideias, nenhum código copiado): dnd-battle-tracker, dnd-chara
 - **Há duas `mesa` nos testes:** a de `test_nuvem` e a de `test_bot`. No mesmo arquivo, uma esconde a outra.
 
 - **"Código 0" não prova que o teste rodou.** Em 29/12, as partes de `luta.mjs` foram passadas juntas, entre aspas: nenhuma existia com aquele nome, nada foi testado, e a saída foi "sem erro". Agora parte desconhecida é falha. Confira sempre quantas verificações saíram.
+
+### Terceira rodada: a cena (29/12/2026)
+
+O Mestre esperava um visual novo, e a noite só tinha trazido funções. Função nova dentro do mesmo desenho parece "nada mudou". Três desenhos da mesma luta, lado a lado, resolveram a escolha em uma resposta: ele quis a cena, com névoa, castelo, jogadores de um lado e monstros do outro.
+
+- **A letra do desenho pode não servir na tela.** A gótica trocava "Ilda" por "Nlda", então ficou só no título. Outra não tinha o "º", que sumia de "1º lobo" sem aviso nenhum. Veja nomes e números de verdade antes de decidir.
+- **Quem mede contraste não vê o desenho atrás do texto.** Dê ao fundo uma cor parecida com a do desenho, e olhe a foto nos dois modos: à noite, a lua escondia um nome.
+- **Nome de classe genérico bate com outro.** `.campo` já era da ficha. *Guarda:* a parte `numeros` de `luta.mjs`.
+
+Letras: Grenze, Grenze Gotisch e Cabin (licença OFL).
