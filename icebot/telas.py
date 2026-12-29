@@ -349,7 +349,7 @@ class Tela:
         parte, _, resto = nome.partition(".")
         if parte not in TELAS or not self.f and parte not in ("ini", "reg", "r"):
             parte, resto = "ini", ""
-        pecas = getattr(self, f"tela_{parte}")(*resto.split(".")[:2] if resto else ())
+        pecas = getattr(self, f"tela_{parte}")(*resto.split(".")[:3] if resto else ())
         textos = [p for p in pecas if isinstance(p, ui.TextDisplay)]
         sobra = 3950 - sum(len(p.content) for p in textos) - sum(len(t.content) for p in pecas if isinstance(p, ui.Section) for t in p.children)
         if sobra < 0:  # o Discord recusa a tela inteira por uma letra a mais
@@ -463,11 +463,13 @@ class Tela:
         gastos = [self.botao("Recuperar espaços", "ir", "esp", emoji="🌙")] * any(r < t for r, t in espacos.values())
         return [*pecas, *menus[:14], self.pe("mag", *gastos)]
 
-    def tela_m(self, cod="", pagina="0", *_) -> list:
+    def tela_m(self, cod="", pagina="0", usado="", *_) -> list:
         m, f, espacos = self.magia(cod), self.f, self.espacos()
         nivel, folhas = m["nivel"], _paginas(m["texto"] or "Não tenho o texto desta magia. Os botões funcionam; confira a regra com o Mestre.", 2000)
         n = _pagina(pagina, len(folhas))
-        aqui = f"m.{cod}.{n}"
+        usado = usado if usado in [str(i) for i in range(nivel + 1, 10)] and nivel else ""  # lançada num espaço maior: o resto dela sai nesse nível
+        fim = f".{usado}" * bool(usado)
+        aqui = f"m.{cod}.{n}{fim}"
         # o texto da base já começa com nível, alcance e concentração
         topo = [] if m["texto"] else [f"{nivel}º nível" if nivel else "Truque"] + ["concentração"] * m["concentracao"] + ["ritual"] * m["ritual"]
         topo += [f"ataque {com_sinal(f.conjuracao[0])}"] if m["ataque"] else []  # quem não conjura não tem esse número
@@ -481,9 +483,9 @@ class Tela:
             pecas.append(ui.TextDisplay(folhas[n]))
         usar = [self.botao(f"Usar {i}º ({restam} de {total})", "cas", f"{cod}.{i}.{restam}.a", VERDE, apagado=not restam)
                 for i, (restam, total) in espacos.items() if i >= nivel] if nivel else []
-        usar.append(self.botao("Sem gastar espaço", "cas", f"{cod}.0.0.a") if nivel else self.botao("Usar", "cas", f"{cod}.0.0.a", VERDE))
-        dados = [self.botao(f"{NOMES_DE_ROLAGEM.get(r['para'], 'Rolar')} {r['dados']}" + (f" {r['tipo']}" if r["tipo"] else ""), "cas", f"{cod}.0.0.{i}", emoji="🎲")
-                 for i, r in enumerate(m["rolagens"]) if m["ataque"] or i]
+        usar.append(self.botao(f"Sem gastar ({usado}º nível)" if usado else "Sem gastar espaço", "cas", f"{cod}.0.{usado or 0}.a") if nivel else self.botao("Usar", "cas", f"{cod}.0.0.a", VERDE))
+        dados = [self.botao(f"{NOMES_DE_ROLAGEM.get(r['para'], 'Rolar')} {r['dados']}" + (f" {r['tipo']}" if r["tipo"] else ""), "cas", f"{cod}.0.{usado or 0}.{i}", emoji="🎲")
+                 for i, r in enumerate(painel.lancada(m, inteiro(usado))["rolagens"]) if m["ataque"] or i]
         pecas += [*(self.barra(aqui) if m["ataque"] else []), *self.linhas(usar), *self.linhas(dados)]
         pe = [self.voltar("mag", "Magias"), self.voltar("ini", "Início"), *self.repetir(aqui)]
         if not m["ataque"]:  # nas de ataque, ele já está na barra
@@ -611,7 +613,10 @@ async def atacar(t: Tela, alvo: str, _) -> tuple[str, list]:
     if n is None:
         raise ErroDeFicha("Esse ataque não está mais na sua ficha. Escolha de novo.")
     acerto, dano = t.extras()
-    return await _rolar(t, t.b.cmd_ataque.callback, "atk", alvo, f"atk.{n // ATAQUES_POR_PAGINA}", **lista[n][1], **_modo(t), acerto_extra=acerto, dano_extra=dano)
+    # Rajada Mística: todos os feixes do nível saem no mesmo toque
+    if magia := next((m for m in t.magias() if m["valor"] == lista[n][1]["arma"] and m["ataque"]), None):
+        lista[n][1]["magia"] = painel.lancada(magia)
+    return await _rolar(t, t.b.atacar_com, "atk", alvo, f"atk.{n // ATAQUES_POR_PAGINA}", **lista[n][1], **_modo(t), acerto_extra=acerto, dano_extra=dano)
 
 
 async def testar(t: Tela, alvo: str, valores: list) -> tuple[str, list]:
@@ -661,30 +666,30 @@ async def conjurar(t: Tela, alvo: str, _) -> tuple[str, list]:
     indice = 0 if qual == "a" else inteiro(qual, -1)
     if indice < 0 or qual != "a" and indice >= len(m["rolagens"]):
         raise ErroDeFicha("Essa magia mudou na sua ficha. Escolha de novo.")
-    dito = ""
+    dito, usado = "", espaco or min(9, inteiro(restavam))  # sem gastar, o segundo número é o nível em que ela foi lançada
     if espaco:
         nivel = painel.conferir_espaco(b, f, m["valor"], espaco)
         restam = t.espacos()[espaco][0]
         if not restam or str(restam) != restavam:
             raise ErroDeFicha("Os seus espaços de magia mudaram desde que esta tela abriu. Nada foi gasto agora: confira e toque de novo.")
-        dito = painel.descontar(b, f, nivel, espaco)  # antes dos dados: se não der para gravar, nada foi rolado
+        dito = painel.descontar(b, f, nivel, espaco, m["falta"])  # antes dos dados: se não der para gravar, nada foi rolado
     j = Jogada(t.it, f)
     if qual == "a" and m["ataque"]:
         acerto, dano = t.extras()
-        await b.cmd_ataque.callback(j, arma=m["ataque"], **_modo(t), acerto_extra=acerto, dano_extra=dano)
+        await b.atacar_com(j, arma=m["ataque"], magia=painel.lancada(m, usado), **_modo(t), acerto_extra=acerto, dano_extra=dano)
     else:
-        await painel.conjurar(b, j, None, f.nome, m["valor"], rolagem=indice, secreto=t.e.secreto)
-    saida = _rolou(t, j, f"m.{cod}.0", "" if espaco else f"cas~{alvo}~{t.e.vantagem}{t.e.soma}")
+        await painel.conjurar(b, j, None, f.nome, m["valor"], rolagem=indice, secreto=t.e.secreto, no_nivel=usado)
+    saida = _rolou(t, j, f"m.{cod}.0.{usado}", "" if espaco else f"cas~{alvo}~{t.e.vantagem}{t.e.soma}")
     if dito:
         t.resultado += f"\n✨ {dito}"
-        if m["ataque"] or m["rolagens"]:  # Mísseis Mágicos rola um dardo por toque, por exemplo
-            t.resultado += "\n-# Falta rolar mais algum dado desta mesma magia? Use os botões que não gastam espaço."
+        if len(m["rolagens"]) > (not m["ataque"]):
+            t.resultado += "\n-# Os outros dados desta magia estão nos botões 🎲, sem gastar outro espaço."
     return saida
 
 
 async def repetir(t: Tela, alvo: str, _) -> tuple[str, list]:
     acao, destino, modo = (t.e.ultima.split("~") + ["", ""])[:3]
-    if acao not in ("atk", "tes", "sal", "mor", "cas") or not re.fullmatch(rf"[nvd]{_SOMA}", modo) or acao == "cas" and ".0.0." not in destino:
+    if acao not in ("atk", "tes", "sal", "mor", "cas") or not re.fullmatch(rf"[nvd]{_SOMA}", modo) or acao == "cas" and not re.fullmatch(r"\w+\.0\.\d\.\w+", destino):
         raise ErroDeFicha("Não sei mais qual foi a última jogada. Escolha de novo.")
     t.e = replace(t.e, vantagem=modo[0], soma=modo[1:])
     _, quadros = await ACOES[acao](t, destino, [])

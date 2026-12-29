@@ -507,6 +507,13 @@ async def cmd_iniciativa(it: discord.Interaction, vantagem: int = 0, quem: str =
 async def cmd_ataque(it: discord.Interaction, arma: str, vantagem: int = 0, duas_maos: bool = False,
                      dano_extra: str = "", secreto: bool = False, outra_mao: bool = False, acerto_extra: str = "",
                      vezes: app_commands.Range[int, 1, 5] = 1):
+    await atacar_com(it, arma, vantagem, duas_maos, dano_extra, secreto, outra_mao, acerto_extra, vezes)
+
+
+async def atacar_com(it, arma: str, vantagem: int = 0, duas_maos: bool = False, dano_extra: str = "", secreto: bool = False,
+                     outra_mao: bool = False, acerto_extra: str = "", vezes: int = 1, magia: dict | None = None) -> None:
+    """magia: o que painel.lancada devolve, para a magia que gasta espaço sair com os dados e os raios do nível usado."""
+    lancada = magia
     ficha = minha_ficha(it)
     s = situacao(ficha, "ataque")
     pesada = False
@@ -519,6 +526,8 @@ async def cmd_ataque(it: discord.Interaction, arma: str, vantagem: int = 0, duas
         bonus = ficha.conjuracao[0]
         dano, tipo = ficha.magias_de_ataque[magia]
         arma, tipo = nome_da_magia(magia), traducao.dano(tipo)
+        if lancada and lancada["dano"]:
+            dano = lancada["dano"]
     elif normalizar(arma) == "ataque magico" and ficha.conjuracao:
         bonus = ficha.conjuracao[0]
     else:
@@ -534,6 +543,9 @@ async def cmd_ataque(it: discord.Interaction, arma: str, vantagem: int = 0, duas
         if ficha.quantidade(dados_arma) == 0:
             avisos.append("a quantidade desta arma na ficha é 0")
         arma, tipo = traducao.item(dados_arma["name"]), traducao.dano(dados_arma.get("damageType"))
+    cada = "ataque"
+    if lancada:
+        arma, vezes, cada = lancada["titulo"], max(vezes, lancada["vezes"]), lancada["cada"] or cada
     if dano_extra:
         dano = dano + ("" if dano_extra[:1] in "+-" else "+") + dano_extra if dano else dano_extra
         rolar(dano, rng=random.Random())  # se o texto estiver errado, avisa antes de rolar o ataque
@@ -547,7 +559,7 @@ async def cmd_ataque(it: discord.Interaction, arma: str, vantagem: int = 0, duas
     for n in range(1, vezes + 1):
         mais = rolar(acerto_extra) if acerto_extra else None
         r = rolar_d20(bonus, somar_vantagem(vantagem, *s.desvantagens, vantagens=s.vantagens), ficha.sortudo)
-        linhas += [f"**{n}º ataque**"] * (vezes > 1)
+        linhas += [f"**{n}º {cada}**"] * (vezes > 1)
         linhas += [f"**Ataque: {r.total + (mais.total if mais else 0)}**" + (" 💥 CRÍTICO" if r.critico else " 💀 1 natural, erra" if r.falha_critica else ""),
                    f"-# {r.detalhe}" + (f" · extra: {mais.detalhe}" if mais else "")]
         if dano and not r.falha_critica:

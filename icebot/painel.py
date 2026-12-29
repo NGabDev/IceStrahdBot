@@ -391,29 +391,39 @@ def conferir_espaco(b, f: Ficha, magia: str, espaco: int) -> int:
     return nivel
 
 
-def descontar(b, f: Ficha, nivel: int, espaco: int) -> str:
-    """Gasta o espaço e diz como ficou. Sem espaço, avisa e deixa: quem decide é o Mestre."""
+def descontar(b, f: Ficha, nivel: int, espaco: int, falta: str = "") -> str:
+    """Gasta o espaço e diz como ficou. Sem espaço, avisa e deixa: quem decide é o Mestre. falta: o que magias.ler não soube calcular."""
     restam, total = espacos_de(b, f)[espaco]
     if restam:
         b.combate.mudar_espaco(normalizar(f.nome), f.versao, espaco, restam - 1, f"magia de {f.nome}")
         dito = f"Gastou um espaço de {espaco}º nível: resta {restam - 1} de {total}."
     else:
         dito = f"⚠️ Sem espaço de {espaco}º nível. A magia saiu mesmo assim, e nada foi descontado."
-    if espaco > nivel:
-        dito += f"\nA magia é de {nivel}º nível: some o que a regra dela diz para níveis superiores."
+    if espaco > nivel and falta:
+        dito += f"\nA magia é de {nivel}º nível: " + ("some o que a regra dela diz para níveis superiores." if falta == "dados" else "veja na regra dela o que muda num nível maior.")
     return dito
 
 
-async def gastar(b, it, f: Ficha, nivel: int, espaco: int) -> None:
-    await it.followup.send(descontar(b, f, nivel, espaco), ephemeral=True)
+async def gastar(b, it, f: Ficha, nivel: int, espaco: int, falta: str = "") -> None:
+    await it.followup.send(descontar(b, f, nivel, espaco, falta), ephemeral=True)
+
+
+def lancada(m: dict, espaco: int = 0) -> dict:
+    """A magia no espaço usado: {titulo, rolagens, vezes, cada, dano (do ataque)}. m vem de magias_de."""
+    nivel = max(m["nivel"], espaco) if m["nivel"] else 0
+    como, do_ataque = magias.no_espaco(m, nivel), magias.no_espaco(m | {"rolagens": m.get("do_ataque", [])}, nivel)["rolagens"]
+    return como | {"dano": do_ataque[0]["dados"] if nivel > m["nivel"] and m["sobe"] and do_ataque else "","titulo": m["nome"] + (f" ({nivel}º nível)" if nivel else ""), "cada": m["cada"]}
 
 
 async def atacar(b, it, _, personagem, magia="", espaco=0, **k):
     f = it.ficha = b.achar(personagem)
     nivel = conferir_espaco(b, f, magia, espaco) if espaco else 0
-    await b.cmd_ataque.callback(it, **k)
+    m = next((m for m in magias_de(b, f)["lista"] if m["valor"] == magia), None)
+    if m:
+        k["magia"] = lancada(m, espaco)
+    await b.atacar_com(it, **k)
     if espaco:
-        await gastar(b, it, f, nivel, espaco)
+        await gastar(b, it, f, nivel, espaco, m["falta"])
 
 
 async def espacos(b, it, _, personagem, nivel, restam):
@@ -437,7 +447,7 @@ def magias_de(b, f: Ficha) -> dict:
         pede_ataque = f.conjuracao and re.search(r"ataque (?:de magia|mágico)", texto_, re.I)
         ataque = nome if nome in de_ataque else "Ataque mágico" if pede_ataque else ""
         if ataque == nome:
-            lida["rolagens"] = []  # o botão de atacar já rola o dano
+            lida |= {"rolagens": [], "do_ataque": lida["rolagens"]}  # o botão de atacar já rola o dano
         lista.append(lida | {"valor": nome, "nome": b.nome_da_magia(nome), "nivel": nivel, "texto": texto_, "ataque": ataque,
                              "preparada": not nivel or bool(m.get("prepared") or m.get("alwaysPrepared")), "ritual": m.get("ritual") is True,
                              "concentracao": m.get("concentration") is True})
@@ -446,25 +456,27 @@ def magias_de(b, f: Ficha) -> dict:
     return {"ataque": ataque, "cd": cd, "espacos": [[n, *v] for n, v in espacos_de(b, f).items()], "lista": lista}
 
 
-async def conjurar(b, it, _, personagem, magia, rolagem=0, secreto=False, espaco=0):
+async def conjurar(b, it, _, personagem, magia, rolagem=0, secreto=False, espaco=0, no_nivel=0):
+    """no_nivel: mais um dado de uma magia já lançada nesse nível, sem gastar outro espaço."""
     f = b.achar(personagem)
     todas = magias_de(b, f)
     m = next((m for m in todas["lista"] if m["valor"] == magia), None)
     if not m or rolagem and rolagem >= len(m["rolagens"]):
         raise ErroDeFicha("Essa magia não está mais na ficha. Abra o personagem de novo.")
     nivel = conferir_espaco(b, f, magia, espaco) if espaco else 0
-    linhas = []
+    como, linhas = lancada(m, espaco or no_nivel), []
     if m["salva"]:
         linhas.append(f"**Teste de resistência: {m['salva']}" + (f", CD {todas['cd']}" if todas["cd"] else "") + "**" + (" · passou: metade" if m["metade"] else ""))
-    if m["rolagens"]:
-        r = m["rolagens"][rolagem]
-        d = rolar(r["dados"])
-        total = max(0, d.total)
-        linhas += [{"dano": f"**Dano: {total}** de {r['tipo']}", "cura": f"**Cura: {total} PV**", "temporarios": f"**PV temporários: {total}**"}.get(r["para"], f"# {total}"),
-                   f"-# {d.detalhe}"]
-    await b.responder(it, "rolagem", b.painel(f"✨ {f.nome}: {m['nome']}", "\n".join(linhas)), secreto)
+    if como["rolagens"]:
+        r, vezes = como["rolagens"][rolagem], 1 if m["ataque"] else como["vezes"]  # cada raio que ataca acerta ou erra por si
+        d = [rolar(r["dados"]) for _ in range(vezes)]
+        total = max(0, sum(x.total for x in d))
+        linhas.append({"dano": f"**Dano: {total}** de {r['tipo']}", "cura": f"**Cura: {total} PV**",
+                       "temporarios": f"**PV temporários: {total}**"}.get(r["para"], f"# {total}"))
+        linhas.append(f"-# {vezes} {m['cada']}s: {' + '.join(str(x.total) for x in d)} = {total}" if vezes > 1 else f"-# {d[0].detalhe}")
+    await b.responder(it, "rolagem", b.painel(f"✨ {f.nome}: {como['titulo']}", "\n".join(linhas)), secreto)
     if espaco:
-        await gastar(b, it, f, nivel, espaco)
+        await gastar(b, it, f, nivel, espaco, m["falta"])
 
 
 def tipo_de(texto: str) -> str:

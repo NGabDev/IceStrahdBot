@@ -646,3 +646,50 @@ def test_personagem_que_saiu_da_mesa_nao_vira_o_do_mestre(mesa):  # noqa: F811
     cel = Celular(mesa, MESTRE).abrir()
     cel.clicar("f:sal:n0..abcdef..:strength")
     assert not cel.publicos and "não está mais na mesa" in cel.texto
+
+
+# --- magia num espaço maior ------------------------------------------------------
+def maga_forte(c):
+    """Conjuradora de 5º nível, com espaços de 1º a 3º."""
+    maga(c)
+    c["details"]["classes"][0] |= {"name": "Warlock", "level": 5}
+    c["magic"]["spellSlots"] = {f"level{n}": {"max": 2, "remaining": 2} for n in (1, 2, 3)}
+    c["magic"]["spells"] += [{"name": n, "level": nivel, "prepared": True} for n, nivel in
+                             (("Eldritch Blast", 0), ("Scorching Ray", 2), ("Melf's Acid Arrow", 2), ("Bless", 1), ("Guiding Bolt", 1), ("Flame Strike", 1))]
+
+
+def test_missil_num_espaco_maior_rola_todos_os_dardos(cel, mesa):  # noqa: F811
+    trocar(mesa, maga_forte)
+    cel.abrir().tocar("Magias").escolher("Mísseis Mágicos").tocar("Usar 3º")
+    titulo, texto = so_resultado(cel.publicos[-1])
+    assert "(3º nível)" in titulo and "5 dardos: " in texto and texto.count(" + ") == 4
+    assert "some o que" not in cel.texto and "Falta rolar" not in cel.texto and "1 de 2" in cel.texto
+    cel.abrir().tocar("Magias").escolher("Mísseis Mágicos").tocar("Sem gastar")
+    assert "3 dardos: " in so_resultado(cel.publicos[-1])[1]
+
+
+def test_o_outro_dado_da_magia_sai_no_nivel_que_foi_usado(cel, mesa):  # noqa: F811
+    trocar(mesa, maga_forte)
+    nome = bot.nome_da_magia("Melf's Acid Arrow")
+    cel.abrir().tocar("Magias").escolher(nome).tocar("Usar 3º")
+    assert any("3d4" in b for b in cel.botoes), list(cel.botoes)
+    gastos = cel.texto.count("○")
+    cel.tocar(next(b for b in cel.botoes if "3d4" in b))
+    titulo, texto = so_resultado(cel.publicos[-1])
+    assert "(3º nível)" in titulo and "3d4" in texto and cel.texto.count("○") == gastos
+
+
+def test_raios_e_feixes_saem_todos_num_toque(cel, mesa):  # noqa: F811
+    trocar(mesa, maga_forte)
+    cel.abrir().tocar("Magias").escolher(bot.nome_da_magia("Scorching Ray")).tocar("Usar 3º")
+    assert so_resultado(cel.publicos[-1])[1].count("**Ataque:") == 4
+    cel.abrir().tocar("Magias").escolher(bot.nome_da_magia("Eldritch Blast")).tocar("Usar")
+    texto = so_resultado(cel.publicos[-1])[1]
+    assert texto.count("**Ataque:") == 2 and "2º feixe" in texto and "Ataque de novo" not in texto
+
+
+@pytest.mark.parametrize("nome, dito", [("Flame Strike", "some o que a regra"), ("Bless", "veja na regra")])
+def test_o_que_o_leitor_nao_sabe_continua_com_aviso(cel, mesa, nome, dito):  # noqa: F811
+    trocar(mesa, maga_forte)
+    cel.abrir().tocar("Magias").escolher(bot.nome_da_magia(nome)).tocar("Usar 2º")
+    assert dito in cel.texto
