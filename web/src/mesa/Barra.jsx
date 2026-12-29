@@ -2,6 +2,14 @@ import { useEffect, useState } from "react";
 import { Botao, Dado, pedir, semEmoji, Texto, useMesa } from "./comum.jsx";
 import { participantes } from "./Faixa.jsx";
 
+/** "8 de corte → **4** (metade: resistente a…)" vira "8 de corte, metade por resistência". O texto inteiro fica no livro. */
+const MOTIVOS = [["imune", "imune"], ["metade: petrificado", "metade por estar petrificado"], ["metade", "metade por resistência"], ["dobro", "dobro por vulnerabilidade"], ["confira", "há defesa a conferir no livro"]];
+const porQue = (l) => {
+  if (l.startsWith("⚠️ Sem tipo de dano")) return "sem tipo, a defesa não contou";
+  const m = /^(\d+ de .+?) → \*\*\d+\*\* \((.+)\)$/.exec(l);
+  return m && [m[1], ...m[2].split("; ").map((p) => MOTIVOS.find(([c]) => p.startsWith(c))?.[1]).filter(Boolean)].join(", ");
+};
+
 /** O número que importa do último resultado, grande, como no dado em cima da mesa. */
 function Placar({ c, abrir }) {
   if (!c) return <button type="button" className="placar" onClick={abrir}><span>Nada rolado ainda</span><small>Abrir o livro de regras <kbd>/</kbd></small></button>;
@@ -10,7 +18,7 @@ function Placar({ c, abrir }) {
   const linhas = texto.split("\n").filter((l) => l.trim() && !l.startsWith("# "));
   const conta = ataques.length > 1 // vários de uma vez: nenhum número sozinho resume
     ? ataques.map((a) => `${/-?\d+/.exec(a)[0]}${a.includes("CRÍTICO") ? " crítico" : ""} (${/\*\*Dano: (.+?)\*\*/.exec(a)?.[1] ?? "sem dano"})`).join(" · ")
-    : (linhas.find((l) => /^(\*\*Dano|PV): /.test(l)) ?? linhas[0])?.replace(/^-# /, "").slice(0, 110);
+    : [...linhas.map(porQue).filter(Boolean), (linhas.find((l) => /^(\*\*Dano|PV): /.test(l)) ?? linhas[0])?.replace(/^-# /, "").slice(0, 110)].join(" · ");
   return (
     <button type="button" className={`placar ${c.erro ? "ruim" : ""}`} aria-live="polite" onClick={abrir} title="Ver tudo">
       {total && <b key={c.id}>{total}</b>}

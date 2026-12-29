@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from "react";
-import { Botao, Grupo, sinal, Texto, useMesa, VANTAGENS } from "./comum.jsx";
+import { useEffect } from "react";
+import { Botao, Grupo, porRascunho, sinal, Texto, turnoDe, useMesa, useRascunho, VANTAGENS } from "./comum.jsx";
 
 const rotulo = (r) => ({ dano: `Rolar ${r.dados} (${r.tipo})`, cura: `Curar ${r.dados}`, temporarios: `${r.dados} PV temporários` })[r.para] ?? `Rolar ${r.dados}`;
 
@@ -30,22 +30,23 @@ function Magia({ m, cd, ataque, espacos, espaco, escolher, saiu, atacar, conjura
   );
 }
 
-/** escolhas: {magia: espaço a gastar}. Mora no personagem, para trocar de aba não gastar de novo. */
-export function useEscolhas(chave, espacos, rodada, vez) {
-  const [escolhas, setEscolhas] = useState({});
-  const soma = espacos.reduce((s, [, restam]) => s + restam, 0), antes = useRef(soma);
-  useEffect(() => { setEscolhas({}); }, [chave, rodada, vez]);
+/** escolhas: {magia: espaço a gastar}. Mora no personagem e vale pelo turno: trocar de aba, de área ou abrir outra ficha não faz gastar de novo. */
+export function useEscolhas(chave, espacos) {
+  const { estado: { combate: c } } = useMesa(), onde = `luta|escolhas|${turnoDe(c)}|${chave}`;
+  const [escolhas, setEscolhas] = useRascunho(onde, {});
+  const soma = espacos.reduce((s, [, restam]) => s + restam, 0), [antes, setAntes] = useRascunho(`luta|soma|${chave}`, soma);
   useEffect(() => {
-    if (soma > antes.current) setEscolhas({}); // devolveu ou desfez: a próxima conjuração volta a gastar
-    antes.current = soma;
+    if (soma > antes) setEscolhas({}); // devolveu ou desfez: a próxima conjuração volta a gastar
+    setAntes(soma);
   }, [soma]);
+  useEffect(() => (c.vez ? undefined : () => porRascunho(onde, {})), [onde, c.vez]); // fora da luta não há turno: sair da ficha recomeça
   return [escolhas, setEscolhas];
 }
 
 export default function Magias({ ficha, espacos, escolhas, setEscolhas }) {
-  const { fazer } = useMesa(), { lista, cd, ataque } = ficha.magias;
-  const [vantagem, setVantagem] = useState(0);
-  if (!lista.length) return <p className="dica">Nenhuma magia nesta ficha. Se deveria ter, confira no Ice5e e atualize em <b>Ajustes</b>.</p>;
+  const { estado, fazer } = useMesa(), { lista, cd, ataque } = ficha.magias;
+  const [vantagem, setVantagem] = useRascunho(`luta|vantagem-magia|${turnoDe(estado.combate)}|${ficha.chave}`, 0);
+  if (!lista.length) return <p className="dica">Nenhuma magia nesta ficha. Se deveria ter, confira no Ice5e e atualize em <b>Mais</b>, <b>Ajustes</b>.</p>;
   const espacoDe = (m) => !m.nivel ? 0 : escolhas[m.valor]?.espaco ?? (m.ritual && !m.preparada ? 0 : espacos.find(([n]) => n >= m.nivel)?.[0] ?? 0);
   const escolher = (m, espaco, saiu = false) => setEscolhas((e) => ({ ...e, [m.valor]: { espaco, saiu } }));
   // vários dados da mesma conjuração (raios, dardos, ataque e depois dano) gastam um espaço só

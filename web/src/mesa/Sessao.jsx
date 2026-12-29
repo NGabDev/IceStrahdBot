@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Abas, Botao, ComCerteza, Gravavel, pedir, useMesa } from "./comum.jsx";
+import { Abas, Botao, ComCerteza, Gravavel, largarRascunho, lerRascunho, pedir, porRascunho, useMesa, useRascunho } from "./comum.jsx";
 import { Historico } from "./Registro.jsx";
 
 const diaBonito = (d) => (d ? d.split("-").reverse().join("/") : "sem data");
@@ -7,8 +7,8 @@ const hoje = () => { const d = new Date(); return [d.getFullYear(), d.getMonth()
 
 /** Grava sozinho quando você para de digitar, um pedido de cada vez, e nunca joga fora o que não gravou. */
 function Notas({ s, mandar }) {
-  const [texto, setTexto] = useState(s.notas), [estado, setEstado] = useState("");
-  const atual = useRef(s.notas), gravado = useRef(s.notas), indo = useRef(false), relogio = useRef(0);
+  const guarda = `notas|${s.id}`, [texto, setTexto] = useState(() => lerRascunho(guarda) ?? s.notas), [estado, setEstado] = useState("");
+  const atual = useRef(texto), gravado = useRef(s.notas), indo = useRef(false), relogio = useRef(0);
   const gravar = useCallback(async () => {
     clearTimeout(relogio.current);
     if (indo.current) return;
@@ -17,7 +17,7 @@ function Notas({ s, mandar }) {
     while (!falha && atual.current !== gravado.current) {
       const vai = atual.current;
       setEstado("Gravando…");
-      if (await mandar("sessao_guardar", { id: s.id, notas: vai }, (m) => { falha = m || "Sem resposta."; })) gravado.current = vai;
+      if (await mandar("sessao_guardar", { id: s.id, notas: vai }, (m) => { falha = m || "Sem resposta."; })) { gravado.current = vai; if (lerRascunho(guarda) === vai) largarRascunho(guarda); }
       else falha ||= "Sem resposta.";
     }
     indo.current = false;
@@ -28,9 +28,10 @@ function Notas({ s, mandar }) {
   useEffect(() => {
     const segurar = (e) => { if (atual.current !== gravado.current) e.preventDefault(); };
     addEventListener("beforeunload", segurar);
+    if (atual.current !== gravado.current) ultimo.current(); // saiu da área antes de gravar: continua daqui
     return () => { removeEventListener("beforeunload", segurar); ultimo.current(); };
   }, []);
-  const mudar = (e) => { setTexto(e.target.value); atual.current = e.target.value; setEstado("Escrevendo…"); clearTimeout(relogio.current); relogio.current = setTimeout(gravar, 1500); };
+  const mudar = (e) => { setTexto(e.target.value); atual.current = e.target.value; porRascunho(guarda, e.target.value); setEstado("Escrevendo…"); clearTimeout(relogio.current); relogio.current = setTimeout(gravar, 1500); };
   return (
     <>
       <label htmlFor="s-notas">Anotações (só você vê)</label>
@@ -41,7 +42,7 @@ function Notas({ s, mandar }) {
 }
 
 function Itens({ itens, sessoes, sessao, mandar }) {
-  const { estado } = useMesa(), [novo, setNovo] = useState(""), [com, setCom] = useState(""), [falha, setFalha] = useState("");
+  const { estado } = useMesa(), [novo, setNovo] = useRascunho("sessao|item", ""), [com, setCom] = useRascunho("sessao|com", ""), [falha, setFalha] = useState("");
   const nomes = estado.fichas.map((f) => f.nome);
   const donos = (atual) => [...new Set([...nomes, "O grupo", ...(atual ? [atual] : [])])].map((n) => <option key={n} value={n}>{n}</option>);
   const guardar = async (e) => {
@@ -71,7 +72,7 @@ function Itens({ itens, sessoes, sessao, mandar }) {
 }
 
 function Lembretes({ lembretes, mandar }) {
-  const [novo, setNovo] = useState(""), [falha, setFalha] = useState("");
+  const [novo, setNovo] = useRascunho("sessao|lembrete", ""), [falha, setFalha] = useState("");
   const guardar = async (e) => { e.preventDefault(); setFalha(""); if (await mandar("lembrete_guardar", { o_que: novo }, setFalha)) setNovo(""); };
   return (
     <>
@@ -90,7 +91,7 @@ function Lembretes({ lembretes, mandar }) {
 
 /** O caderno do Mestre: anotações, itens entregues, lembretes e tudo o que já foi rolado. */
 export default function Sessao() {
-  const { fazer, erro } = useMesa(), [dados, setDados] = useState(null), [qual, setQual] = useState(0), [aba, setAba] = useState("Anotações");
+  const { fazer, erro } = useMesa(), [dados, setDados] = useState(null), [qual, setQual] = useRascunho("sessao|qual", 0), [aba, setAba] = useRascunho("sessao|aba", "Anotações");
   const reler = useCallback(() => pedir("sessoes").then(setDados, erro), [erro]);
   useEffect(() => { reler(); }, [reler]);
   const mandar = useCallback(async (comando, campos, falhou) => {

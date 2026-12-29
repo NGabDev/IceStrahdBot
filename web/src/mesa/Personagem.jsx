@@ -1,23 +1,28 @@
 import { useEffect, useState } from "react";
 import Magias, { useEscolhas } from "./Magias.jsx";
+import { participantes } from "./Faixa.jsx";
 import Pesa from "./Pesa.jsx";
-import { Abas, AtaqueDoTurno, Botao, Campos, ComCerteza, Grupo, pedir, sinal, Texto, useBusca, useMesa, VANTAGENS } from "./comum.jsx";
+import { Abas, AtaqueDoTurno, Botao, Campos, ComCerteza, Grupo, pedir, sinal, Texto, turnoDe, useBusca, useMesa, useRascunho, VANTAGENS } from "./comum.jsx";
 
 export const DE_FICHA = ["Conferência", "Ficha", "Itens", "Ajustes"]; // na área Fichas, longe da luta
-const ABAS = ["Ataques", "Magias", "Testes", "Ficha", "Itens", "Conferência", "Ajustes"];
+const ABAS = ["Ataques", "Magias", "Testes", "Ficha", "Mais"], MAIS = ["Itens", "Conferência", "Ajustes"]; // na luta, o que quase não se usa fica atrás de Mais
+
+const comSinal = (x) => x.trim() && (/^[+-]/.test(x.trim()) ? ` ${x.trim()}` : ` + ${x.trim()}`);
 
 function Rolar({ ficha, aba }) {
-  const { estado, fazer } = useMesa();
-  const [vantagem, setVantagem] = useState(0);
-  const [extra, setExtra] = useState("");
-  const [qual, setQual] = useState(0);
-  const [mais, setMais] = useState(0); // ataques além dos da ficha, só neste turno
-  const [dano, setDano] = useState("");
-  const [duas, setDuas] = useState(false);
-  const [outra, setOutra] = useState(false);
-  const [atributo, setAtributo] = useState("dexterity");
-  const total = ficha.ataques + mais, { rodada, vez } = estado.combate;
-  useEffect(() => { setQual(0); setMais(0); }, [ficha.chave, rodada, vez]);
+  const { estado, fazer, alvo } = useMesa(), { vez } = estado.combate;
+  const noTurno = (o_que) => `luta|${o_que}|${turnoDe(estado.combate)}|${ficha.chave}`; // tudo isto recomeça a cada turno
+  const [vantagem, setVantagem] = useRascunho(noTurno("vantagem"), 0);
+  const [extra, setExtra] = useRascunho(noTurno("extra"), "");
+  const [qual, setQual] = useRascunho(noTurno("qual"), 0);
+  const [mais, setMais] = useRascunho(noTurno("mais"), 0); // ataques além dos da ficha
+  const [solto, setSolto] = useRascunho(noTurno("dano"), ""), [fixo, setFixo] = useRascunho(`luta|fixo|${ficha.chave}`, null); // com Manter, o que se soma no dano atravessa os turnos
+  const dano = fixo ?? solto, setDano = fixo === null ? setSolto : setFixo;
+  const manter = (sim) => { setSolto(sim ? "" : dano); setFixo(sim ? dano : null); };
+  const [duas, setDuas] = useRascunho(noTurno("duas"), false);
+  const [outra, setOutra] = useRascunho(noTurno("outra"), false);
+  const [atributo, setAtributo] = useRascunho(noTurno("atributo"), "dexterity");
+  const total = ficha.ataques + mais;
   // vantagem e extra valem para uma rolagem só: esquecer ligado estraga a próxima
   const rolar = async (comando, campos) => {
     const saiu = await fazer(comando, { vantagem, ...campos });
@@ -27,32 +32,34 @@ function Rolar({ ficha, aba }) {
   const doPersonagem = (comando, campos) => rolar(comando, { personagem: ficha.nome, extra, ...campos });
   const atacar = async (arma) => {
     const saiu = await rolar("ataque", { personagem: ficha.nome, arma, dano_extra: dano, acerto_extra: extra, duas_maos: duas, outra_mao: outra });
-    if (saiu) { setOutra(false); setQual((q) => Math.min(q + 1, total)); }
+    const g = saiu?.golpes[0], ca = participantes(estado).find((p) => p.quem === alvo)?.ca;
+    if (g && !g.falha && (g.critico || ca == null || g.total >= ca)) setSolto(""); // acertou: Ataque Furtivo e Destruição Divina não repetem sozinhos
+    if (saiu) { setOutra(false); if (vez) setQual((q) => Math.min(q + 1, total)); }
   };
   const gastam = new Set(ficha.magias.lista.filter((m) => m.nivel && m.ataque === m.valor).map((m) => m.valor)); // estas pedem um espaço: só na aba Magias
   const armas = ficha.armas.filter((a) => !gastam.has(a.valor));
   const sigla = (a) => estado.atributos[a].slice(0, 3).toUpperCase();
   const pericias = Object.entries(estado.testes).filter(([k]) => k.startsWith("p:"));
+  const somar = <div><label htmlFor="extra">Somar no d20</label><input id="extra" maxLength={200} placeholder="1d4 ou 2" value={extra} onChange={(e) => setExtra(e.target.value)} /></div>;
   return (
     <>
       <div className="opcoes">
         {aba === "Ataques" && <AtaqueDoTurno total={total} qual={qual} mudar={setQual} mais={() => setMais(mais + 1)} />}
         <div><label>Próxima rolagem</label><Grupo rotulo="Vantagem" opcoes={VANTAGENS} valor={vantagem} mudar={setVantagem} /></div>
-        <div><label htmlFor="extra">Somar no d20</label><input id="extra" maxLength={200} placeholder="1d4 ou 2" value={extra} onChange={(e) => setExtra(e.target.value)} /></div>
+        {aba !== "Ataques" && somar}
       </div>
       {aba === "Ataques" ? <>
       <Pesa ataca={estado.combate.jogadores.find((j) => j.chave === ficha.chave && j.dentro)?.pesa.ataca} />
-      {armas.length ? <div className="golpes">{armas.map((a) => <Botao key={a.valor} acao={() => atacar(a.valor)}><b>{a.nome}</b><span>{sinal(a.acerto)}{a.dano && ` · ${a.dano}`}</span></Botao>)}</div> : <p className="dica">Nenhuma arma na ficha.</p>}
+      {armas.length ? <div className="golpes">{armas.map((a) => <Botao key={a.valor} acao={() => atacar(a.valor)}><b>{a.nome}</b><span>{sinal(a.acerto)}{comSinal(extra)}{(a.dano || dano.trim()) && ` · ${a.dano}`}{comSinal(dano)}</span></Botao>)}</div> : <p className="dica">Nenhuma arma na ficha.</p>}
+      <div className="opcoes">
+        {somar}
+        <div><label htmlFor="dano-extra">Somar no dano</label><input id="dano-extra" maxLength={200} placeholder="1d6" value={dano} onChange={(e) => setDano(e.target.value)} /></div>
+        <label className="marca" title="Para o que vale em todo ataque, como a Fúria. Sem marcar, o campo se esvazia depois de um acerto."><input type="checkbox" checked={fixo !== null} onChange={(e) => manter(e.target.checked)} />Manter no dano</label>
+        <label className="marca"><input type="checkbox" checked={duas} onChange={(e) => setDuas(e.target.checked)} />Duas mãos</label>
+        <label className="marca"><input type="checkbox" checked={outra} onChange={(e) => setOutra(e.target.checked)} />Segunda arma leve</label>
+      </div>
       {gastam.size > 0 && <p className="dica">Ataques de magia que gastam espaço ficam na aba <b>Magias</b>.</p>}
-      <details>
-        <summary>Opções do ataque</summary>
-        <div className="opcoes">
-          <div><label htmlFor="dano-extra">Somar no dano</label><input id="dano-extra" maxLength={200} placeholder="1d6" value={dano} onChange={(e) => setDano(e.target.value)} /></div>
-          <label className="marca"><input type="checkbox" checked={duas} onChange={(e) => setDuas(e.target.checked)} />Duas mãos</label>
-          <label className="marca"><input type="checkbox" checked={outra} onChange={(e) => setOutra(e.target.checked)} />Segunda arma leve</label>
-        </div>
-      </details>
-        <div className="botoes"><Botao acao={() => doPersonagem("morte")}>Teste contra a morte</Botao></div>
+      <div className="botoes"><Botao acao={() => doPersonagem("morte")}>Teste contra a morte</Botao></div>
       </> : <>
       <div className="atributos">
         {Object.entries(estado.atributos).map(([k, nome]) => (
@@ -90,7 +97,7 @@ function Rolar({ ficha, aba }) {
 }
 
 function Itens({ ficha }) {
-  const [filtro, setFiltro] = useState("");
+  const [filtro, setFiltro] = useRascunho(`itens|${ficha.chave}`, "");
   const [achado] = useBusca(filtro, (q) => pedir("ficha", { filtros: { nome: ficha.chave, filtro: q } }));
   return (
     <>
@@ -119,7 +126,7 @@ export function Enviar() {
 
 function Ajustes({ f }) {
   const { fazer } = useMesa();
-  const [endereco, setEndereco] = useState("");
+  const [endereco, setEndereco] = useRascunho(`link|${f.chave}`, "");
   const [pessoa, setPessoa] = useState("");
   const [achadas] = useBusca(pessoa, (q) => pedir("sugestoes", { filtros: { tipo: "pessoa", q } }), 300);
   const guardarLink = async () => { if (endereco.trim() && await fazer("link", { personagem: f.nome, endereco })) setEndereco(""); };
@@ -168,25 +175,37 @@ function Copiar({ ficha }) {
   return <div className="botoes"><Botao acao={copiar}>Copiar mensagem para quem joga</Botao><span role="status">{feito}</span></div>;
 }
 
-export default function Personagem({ f, aba, setAba, abas = ABAS }) {
-  const { erro, estado } = useMesa(), { rodada, vez } = estado.combate;
-  const [escolhas, setEscolhas] = useEscolhas(f.chave, f.espacos, rodada, vez);
-  const [ficha, setFicha] = useState(null);
-  const versao = JSON.stringify(f);
+/** A ficha inteira, relida quando chega versão nova. Ao voltar para alguém já aberto, aparece na hora. */
+export function useFicha(f) {
+  const { erro } = useMesa(), [ficha, setFicha] = useRascunho(`ficha|${f.chave}`, null), versao = JSON.stringify(f);
   useEffect(() => {
     let vale = true;
     pedir("ficha", { filtros: { nome: f.chave } }).then((r) => vale && setFicha(r), (e) => vale && erro(e));
     return () => { vale = false; };
   }, [versao, erro]);
-  const atual = abas.includes(aba) ? aba : abas[0];
+  return ficha;
+}
+
+/** A ficha como o jogador a vê no Ice5e, mas com os PV e os espaços que valem agora na Mesa. */
+export function Folha({ f, ficha }) {
+  const { estado: { combate: c } } = useMesa(), [pv, max] = c.aberto && c.jogadores.find((j) => j.chave === f.chave && j.dentro)?.pv || f.pv;
+  const espacos = f.espacos.map(([n, restam, total]) => `${n}º: ${restam} de ${total}`).join(", ");
+  const campos = ficha.ficha.campos.map(([nome, valor]) => [nome, valor.replace(/^PV \S+\/\d+/, `PV ${pv}/${max}`).replace(/^(Espaços de magia: ).*$/m, (_, t) => t + espacos)]);
+  return <><div className="md campos"><Campos de={{ campos }} /></div><p className="dica">{ficha.ficha.rodape}. Os PV e os espaços de magia são os da Mesa, agora.</p></>;
+}
+
+export default function Personagem({ f, aba, setAba, abas = ABAS }) {
+  const [escolhas, setEscolhas] = useEscolhas(f.chave, f.espacos), ficha = useFicha(f);
+  const naLuta = abas === ABAS, atual = (naLuta ? [...ABAS, ...MAIS] : abas).includes(aba) ? aba : abas[0];
   return (
     <>
-      <Abas nomes={abas} atual={atual} mudar={setAba} />
-      {ficha?.chave !== f.chave ? <p className="dica" role="status">Abrindo a ficha…</p> : (
+      <Abas nomes={abas} atual={naLuta && MAIS.includes(atual) ? "Mais" : atual} mudar={(a) => setAba(a === "Mais" ? MAIS[0] : a)} />
+      {naLuta && MAIS.includes(atual) && <Abas nomes={MAIS} atual={atual} mudar={setAba} />}
+      {!ficha ? <p className="dica" role="status">Abrindo a ficha…</p> : (
         <>
           {(atual === "Ataques" || atual === "Testes") && <Rolar ficha={ficha} aba={atual} />}
           {atual === "Magias" && <Magias ficha={ficha} espacos={f.espacos} {...{ escolhas, setEscolhas }} />}
-          {atual === "Ficha" && <><div className="md campos"><Campos de={ficha.ficha} /></div><p className="dica">{ficha.ficha.rodape}</p></>}
+          {atual === "Ficha" && <Folha f={f} ficha={ficha} />}
           {atual === "Conferência" && <><div className="md"><Texto>{ficha.analise.texto}</Texto></div><Copiar ficha={ficha} /></>}
           {atual === "Itens" && <Itens ficha={ficha} />}
           {atual === "Ajustes" && <Ajustes f={f} />}

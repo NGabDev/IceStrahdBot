@@ -132,3 +132,9 @@ Referências (só ideias, nenhum código copiado): dnd-battle-tracker, dnd-chara
 - **Encerrar não pode curar.** Os PV e as condições sumiam com o combate, e a luta seguinte começava com todos cheios. Agora ficam guardados até a ficha mudar no Ice5e, como os espaços de magia. *Guarda:* `test_entre_lutas.py`.
 - **Apagar muita coisa num clique pede volta.** Encerrar guarda uma cópia do combate, e Desfazer traz tudo de volta: ordem, rodada, monstros.
 - **Teste que trava pode ser o PC, não o código.** Cada `asyncio.run` prende uma porta do Windows por dois minutos. Com vários conjuntos ao mesmo tempo, as 16 mil acabaram, e tudo parou em `socket.accept`. `testes/portas.py` solta a porta na hora: de 101 presas para 3 em cem voltas.
+
+## A revisão da tela de combate (29/12/2026)
+
+- **O que está pendente é da luta, não do alvo.** Clicar em outra pessoa apagava o dano por aplicar. Agora ele só some ao aplicar, dispensar ou mudar o turno. *Guarda:* `luta.mjs pendente`.
+- **Rascunho mora fora do componente, com o turno na chave.** Trocar de área desmonta a tela e leva o que estava digitado; com `turnoDe` na chave, o que vale por um turno recomeça sozinho. *Guarda:* `luta.mjs digitado`.
+- **Teste de tela que depende de dado repete até sair o que precisa, ou fixa PV e CA.** Um lobo que morria por sorte escondia o defeito.

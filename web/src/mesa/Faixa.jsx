@@ -22,6 +22,7 @@ export function participantes(estado) {
 
 function Carta({ p, anterior }) {
   const { estado: { combate: c }, fazer, ator, alvo, mirar } = useMesa();
+  const cabem = p.vidas.map(([pv]) => pv).join(" ").length <= 11; // no grupo grande, só as barrinhas
   const vez = c.vez === p.quem, empate = !c.vez && anterior && p.total !== null && anterior.total === p.total, ref = useRef(null);
   useEffect(() => { if (vez) ref.current.scrollIntoView({ block: "nearest", inline: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }, [vez]);
   return (
@@ -30,7 +31,7 @@ function Carta({ p, anterior }) {
         <span className="quadro"><Retrato de={p} />{c.rolado && <b className="ini" title="Iniciativa">{p.total ?? "?"}</b>}{alvo === p.quem && <span className="selo">alvo</span>}</span>
         <span className="nome">{p.nome}</span>
         {p.vidas.length === 1 && <Vida pv={p.vidas[0][0]} max={p.vidas[0][1]} />}
-        {p.vidas.length > 1 && <span className="grupinho" title="Vida de cada um">{p.vidas.map(([pv, max], n) => <Vida key={n} pv={pv} max={max} curta />)}</span>}
+        {p.vidas.length > 1 && <span className="grupinho" title="Vida de cada um">{p.vidas.map(([pv, max], n) => <Vida key={n} pv={pv} max={max} curta={!cabem} so={cabem} />)}</span>}
         {!p.vidas.length && <small>pôr PV e CA</small>}
         {p.caiu ? <small className="cond">fora de combate</small> : p.marcas.length > 0 && <small className="cond">{p.marcas.length > 2 ? `${p.marcas.length} condições` : p.marcas.join(", ")}</small>}
         {p.total === null && c.rolado && <small className="cond">falta rolar</small>}
@@ -62,7 +63,7 @@ export default function Faixa() {
     <nav className="faixa" aria-label="Ordem do combate">
       {c.vez && <p className="rodada"><span>Rodada</span><b>{c.rodada}</b></p>}
       <Lista>{todos.map((p, i) => <Carta key={p.quem} p={p} anterior={c.rolado ? todos[i - 1] : null} />)}</Lista>
-      <div className="pilha"><button type="button" className="mais" aria-label="Monstros e jogadores" aria-pressed={preparando} onClick={preparar}><b aria-hidden="true">+</b><span>Monstros e jogadores</span></button>
+      <div className="pilha"><button type="button" className="mais" title="Monstros e jogadores" aria-label="Monstros e jogadores" aria-pressed={preparando} onClick={preparar}><b aria-hidden="true">+</b><span>Monstros e jogadores</span></button>
         <ComCerteza className="fim" pergunta="Acabou mesmo?" rotulo="Encerrar combate" acao={() => fazer("combate_encerrar")}>Encerrar</ComCerteza></div>
     </nav>
   );

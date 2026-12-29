@@ -1,0 +1,296 @@
+// Joga pedaços de uma luta clicando na tela e confere o que o Mestre não pode perder. Precisa do Chrome e da mesa inventada:
+//   npm run build --prefix web; python testes/extras/nuvem_local.py     (mostra o link)
+//   node testes/extras/luta.mjs "<link>" <pasta das fotos> [só estas partes: pendente ...]
+import { abrir, pausa } from "./navegador.mjs";
+
+const [link, pasta, ...so] = process.argv.slice(2);
+const t = await abrir(link, pasta);
+const { certo, clicar, texto, mandar } = t;
+const LOBOS = "m:3 lobos", BARDA = "j:barda de nome comprido", UM = "j:aventureira um";
+/** Uma luta nova, já na vez de quem se pede. A CA dos lobos é 0: só o 1 natural erra. */
+const comecar = async (vez, monstros = "3 lobos, Vulto = espectro") => {
+  await mandar("combate_encerrar").catch(() => {});
+  await mandar("combate_montar");
+  await mandar("monstro_adicionar", { quais: monstros });
+  await mandar("combate_rolar");
+  if (monstros.includes("3 lobos")) await mandar("monstro_editar", { qual: "3 lobos", ca: 0 });
+  await mandar("combate_vez", { passo: 1 });
+  await mandar("combate_vez", { para: vez });
+  await t.js(`location.hash = "combate"`);
+  await t.recarregar();
+};
+const mirar = (nome) => clicar(nome, ".faixa .abre");
+const daMagia = async (nome, botao) => { await t.js(`[...document.querySelectorAll(".magia")].find((a) => a.querySelector("h4").textContent === "${nome}").querySelector("${botao}").click()`); await pausa(800); };
+const pvDosLobos = async () => (await t.estado()).combate.monstros.find((m) => m.nome === "3 lobos").pv.join();
+
+const PARTES = {
+  async pendente() { // abrir a ficha do alvo e voltar não perde o dano que falta aplicar
+    await t.tela(1366, 768);
+    await comecar(BARDA);
+    await mandar("monstro_editar", { qual: "3 lobos", pv: [1, 11, 11] }); // o 1º cai no golpe, e a tela não pode pular para o 2º
+    await clicar("Magias", ".abas button");
+    await daMagia("Mãos Flamejantes", ".botoes button");
+    await mirar("3 lobos");
+    const antes = await texto(".golpe");
+    await clicar("Ver ficha", ".lado-alvo button");
+    certo("a ficha do alvo abre sem trocar quem age", (await texto(".lado-alvo")).includes("DES 15") && (await texto(".lado-ator h2")).startsWith("Barda"), await texto(".lado-alvo"));
+    certo("com o dano ainda à mão", await texto(".golpe") === antes && await t.aVista(".golpe button"), await texto(".golpe"));
+    await t.fotografar("ficha_do_alvo");
+    await clicar("Fechar ficha", ".lado-alvo button");
+    await clicar("Abrir ficha e agir", ".lado-alvo button");
+    await mirar("Barda");
+    await clicar("Abrir ficha e agir", ".lado-alvo button");
+    certo("volta na aba em que estava", await texto(".lado-ator .abas [aria-current=true]") === "Magias");
+    await mirar("3 lobos");
+    certo("e o dano continua lá", await texto(".golpe") === antes, await texto(".golpe"));
+    await clicar("Falhou", ".golpe button");
+    certo("dá para aplicar", await pvDosLobos() === "0,11,11", await pvDosLobos());
+    await clicar("Visão geral", ".menu button");
+    await clicar("Combate", ".menu button");
+    certo("quem já recebeu não recebe de novo", (await texto(".golpe")).includes("dano aplicado"), await texto(".golpe"));
+    await clicar("Desfazer", ".turno button");
+    certo("desfazer devolve o botão de aplicar", (await texto(".golpe")).includes("Falhou"), await texto(".golpe"));
+    await clicar("Passou", ".golpe button");
+    await clicar("2º", ".alvos button");
+    certo("o outro lobo ainda pode receber", (await texto(".golpe")).includes("Falhou"), await texto(".golpe"));
+    await clicar("Próximo turno", ".turno button");
+    certo("no turno seguinte o quadro some", !await texto(".golpe"), await texto(".golpe"));
+    await comecar(UM);
+    await mirar("3 lobos");
+    for (let i = 0; i < 5 && !(await texto(".golpe")).includes("Aplicar"); i++) await clicar("", ".golpes button");
+    await clicar("Aplicar", ".golpe button");
+    certo("um ataque só, aplicado, sai da frente", !await texto(".golpe"));
+    await clicar("Desfazer", ".turno button");
+    certo("e volta se for desfeito", (await texto(".golpe")).includes("Aplicar") && await pvDosLobos() === "11,11,11", await texto(".golpe"));
+  },
+  async ataques() { // no notebook e no tablet deitado, o primeiro ataque aparece inteiro sem rolar
+    const DRAGAO = "m:dragão vermelho jovem";
+    for (const [vez, caso] of [[BARDA, "jogador"], [DRAGAO, "monstro"], [LOBOS, "grupo"], [BARDA, "condicoes"]]) {
+      await comecar(vez, "3 lobos, dragão vermelho jovem, Vulto = espectro, vampiro");
+      if (caso === "condicoes") { // o aviso do que pesa no ataque também ocupa lugar
+        await mandar("jogador_condicao", { personagem: "Barda de Nome Comprido", condicao: "poisoned", nivel: 1 });
+        await mandar("monstro_condicao", { qual: "3 lobos", quem: 0, condicao: "prone", nivel: 1 });
+        await t.recarregar();
+      }
+      for (const [largura, altura] of [[1366, 650], [1366, 768], [1024, 768]]) {
+        await t.tela(largura, altura);
+        certo(`${largura}x${altura}, ${caso}: o primeiro ataque aparece inteiro`, await t.aVista(".golpes button"));
+        if (caso === "condicoes") { if (await texto(".lado-alvo h2") !== "3 lobos") await mirar("3 lobos"); certo("mesmo com o aviso das condições", await t.aVista(".golpes button") && await t.aVista(".pesa")); }
+        await t.fotografar(`ataques_${caso}`);
+      }
+    }
+    await t.tela(1024, 768);
+    for (const [aba, tem] of [["Itens", "#filtro"], ["Conferência", ".md"], ["Ajustes", "#arquivo"]]) {
+      await clicar("Mais", ".abas button");
+      await clicar(aba, ".abas button");
+      certo(`${aba} continua a dois cliques`, await t.js(`!!document.querySelector(".lado-ator ${tem}")`));
+    }
+    await t.fotografar("mais");
+  },
+
+  async cura() { // a cura não mira o inimigo que sobrou do turno anterior
+    await t.tela(1366, 768);
+    await comecar(BARDA);
+    await mandar("jogador_editar", { personagem: "Aventureira Um", pv: 3 });
+    await mirar("Vulto");
+    await clicar("Magias", ".abas button");
+    await daMagia("Curar Ferimentos", ".botoes button");
+    const lado = await texto(".lado-alvo");
+    certo("nenhum botão cura o inimigo", !lado.includes("Vulto") && !await t.js(`!!document.querySelector(".golpe button")`), lado);
+    await t.fotografar("cura_em_quem");
+    await clicar("Aventureira Um", ".duelo button");
+    const pv = (await t.estado()).combate.jogadores.find((j) => j.nome === "Aventureira Um").pv[0];
+    certo("um clique no aliado cura", pv > 3 && (await texto(".duelo")).includes("curado"), `${pv} ${await texto(".duelo")}`);
+    await mirar("Vulto");
+    certo("um monstro aliado ainda pode ser curado, se for escolhido depois", (await texto(".golpe")).includes("Curar"), await texto(".golpe"));
+    await clicar("Dispensar", ".duelo button");
+    await mirar("Zé");
+    await daMagia("Curar Ferimentos", ".botoes button");
+    certo("aliado já escolhido continua escolhido", (await texto(".golpe")).includes("Em Zé"), await texto(".golpe"));
+  },
+
+  async numeros() { // na luta, nenhuma aba mostra PV ou espaços diferentes do topo
+    await t.tela(1366, 768);
+    await comecar(BARDA);
+    await mandar("jogador_editar", { personagem: "Barda de Nome Comprido", pv: 7 });
+    await mandar("espacos", { personagem: "Barda de Nome Comprido", nivel: 1, restam: 1 });
+    await t.recarregar();
+    const max = (await t.estado()).combate.jogadores.find((j) => j.nome.startsWith("Barda")).pv[1];
+    const confere = async (onde, o_que) => { const lido = await texto(onde); certo(o_que, lido.includes(`PV 7/${max}`) && !lido.includes(`PV ${max}/${max}`) && lido.includes("1º: 1 de 4") && lido.includes("2º: 2 de 2"), lido.slice(0, 400)); };
+    await clicar("Ficha", ".lado-ator .abas button");
+    await confere(".lado-ator .campos", "aba Ficha de quem age");
+    await t.fotografar("numeros");
+    await mandar("combate_vez", { para: UM }); await t.recarregar();
+    await mirar("Barda"); await clicar("Ver ficha", ".lado-alvo button");
+    await confere(".lado-alvo .campos", "ficha do alvo");
+    await clicar("Fichas", ".menu button"); await clicar("Barda", ".lista button"); await clicar("Ficha", ".detalhe .abas button");
+    await confere(".detalhe .campos", "área Fichas");
+    await clicar("Visão geral", ".menu button");
+    const linha = await t.js(`[...document.querySelectorAll(".grupo-todo tbody tr")].find((l) => l.innerText.includes("Barda")).innerText.replace(/\\s+/g, " ")`);
+    certo("Visão geral", linha.includes(`7/${max}`) && linha.includes("1º: 1 de 4"), linha);
+  },
+
+  async celular() { // depois de rolar, o resultado está na tela, e dá para desfazer
+    await t.tela(390, 844);
+    await comecar(UM);
+    await mandar("monstro_editar", { qual: "3 lobos", pv: [200, 200, 200], pv_maximo: 200 });
+    await t.recarregar();
+    const descer = (onde) => t.js(`document.querySelector("${onde}").scrollIntoView({ block: "center" })`).then(() => pausa(200));
+    await mirar("3 lobos");
+    certo("mirar não tira a faixa da tela", await t.aVista(".faixa .carta.vez .nome"));
+    await t.fotografar("celular_mirou");
+    for (let i = 0; i < 6; i++) { await descer(".golpes button"); await clicar("", ".golpes button"); if ((await texto(".golpe")).includes("Aplicar")) break; }
+    certo("Acertou ou Errou aparece sem rolar", await t.aVista(".golpe strong"));
+    certo("com o Aplicar", await t.aVista(".golpe button"));
+    await t.fotografar("celular_rolou");
+    await clicar("Aplicar", ".golpe button");
+    const ferido = await pvDosLobos();
+    certo("existe Desfazer", ferido !== "200,200,200" && await t.aVista(`.turno [title^="Desfazer"]`), ferido);
+    await t.fotografar("celular_aplicou");
+    await clicar("Desfazer", ".turno button");
+    certo("e ele desfaz", await pvDosLobos() === "200,200,200", await pvDosLobos());
+    await clicar("Próximo turno", ".turno button"); await pausa(600);
+    certo("no turno seguinte, a faixa volta à tela", await t.aVista(".faixa .carta.vez .nome"));
+    await comecar(BARDA);
+    await clicar("Magias", ".abas button");
+    await daMagia("Mãos Flamejantes", ".botoes button");
+    certo("sem alvo, os inimigos aparecem ali mesmo", await t.aVista(".duelo .alvos button"), await texto(".duelo"));
+    await t.fotografar("celular_sem_alvo");
+    await clicar("3 lobos", ".duelo button");
+    certo("um toque escolhe o alvo e mostra o resultado", await t.aVista(".golpe button"), await texto(".golpe"));
+  },
+
+  async digitado() { // o que estava digitado continua lá depois de trocar de área, de alvo ou de quem age
+    await t.tela(1366, 768);
+    await comecar(UM);
+    await mirar("Vulto");
+    const sair = async (area) => { await clicar(area === "Sessão" ? "Fichas" : "Sessão", ".menu button"); await clicar(area, ".menu button"); await pausa(500); };
+    const confere = async (o_que, campos) => { const veio = {}; for (const id of Object.keys(campos)) veio[id] = await t.valor(id); certo(o_que, JSON.stringify(veio) === JSON.stringify(campos), JSON.stringify(veio)); };
+    const encher = async (campos) => { for (const [id, v] of Object.entries(campos)) await t.por(id, v); };
+    const luta = { "d-quanto": "9", "d-tipo": "fogo", "d-cond": "blinded", extra: "1d4" };
+    await encher(luta);
+    await clicar("Vantagem", ".lado-ator .grupo button");
+    await sair("Combate");
+    await confere("dano, tipo, condição e o que somar", luta);
+    certo("a vantagem marcada", await t.js(`[...document.querySelectorAll(".lado-ator .grupo [aria-pressed=true]")].some((b) => b.innerText === "Vantagem")`));
+    await mirar("Zé");
+    await confere("outro alvo começa limpo", { "d-quanto": "", "d-tipo": "", "d-cond": "" });
+    await mirar("Vulto");
+    await confere("voltar ao alvo traz o que era dele", { "d-quanto": "9", "d-tipo": "fogo" });
+    await clicar("Monstros e jogadores", ".faixa button");
+    await encher({ monstros: "4 goblins" });
+    await sair("Combate");
+    await confere("quem ia entrar na luta", { monstros: "4 goblins" });
+    await clicar("Monstros e jogadores", ".faixa button");
+    await clicar("Nada rolado", ".placar").catch(() => clicar("", ".placar"));
+    await encher({ busca: "agar" });
+    await sair("Combate");
+    await confere("a busca do livro", { busca: "agar" });
+    await clicar("Fechar", ".registro button");
+
+    await clicar("Monstros", ".menu button"); await pausa(500);
+    await encher({ "gr-nome": "Emboscada", "gr-quais": "3 lobos" });
+    await sair("Monstros");
+    await confere("o grupo pela metade", { "gr-nome": "Emboscada", "gr-quais": "3 lobos" });
+    await clicar("Criar monstro");
+    await encher({ "g-nome": "Colher Voadora", "g-texto": "pela metade" });
+    await sair("Monstros");
+    await confere("o monstro pela metade", { "g-nome": "Colher Voadora", "g-texto": "pela metade" });
+    await clicar("Cancelar"); await clicar("Criar monstro");
+    certo("cancelar joga fora", await t.valor("g-nome") === "" && (await t.valor("g-texto")).includes("**CA:**"), await t.valor("g-nome"));
+    await clicar("Cancelar");
+
+    await clicar("Sessão", ".menu button"); await clicar("Nova sessão");
+    await encher({ "l-novo": "trazer o mapa", "s-notas": "a ponte caiu" });
+    await sair("Sessão");
+    await confere("lembrete e anotações", { "l-novo": "trazer o mapa", "s-notas": "a ponte caiu" });
+    await pausa(1500);
+    const guardado = await t.js(`fetch("/api?rota=sessoes").then((r) => r.json()).then((d) => d.sessoes.at(-1).notas)`);
+    certo("e as anotações foram gravadas", guardado === "a ponte caiu", guardado);
+    await clicar("Itens", ".detalhe .abas button");
+    await encher({ "i-novo": "corda" });
+    await sair("Sessão");
+    await confere("o item pela metade, na mesma aba", { "i-novo": "corda" });
+
+    await clicar("Combate", ".menu button");
+    await clicar("Encerrar", ".fim"); await pausa(300); await clicar("Acabou", ".fim"); await pausa(500);
+    await clicar("Montar combate"); await mandar("monstro_adicionar", { quais: "Vulto = espectro" });
+    await clicar("Rolar iniciativa", ".preparar button"); await clicar("Começar o combate"); await mandar("combate_vez", { para: UM });
+    await t.js(`dispatchEvent(new Event("visibilitychange"))`); await pausa(500);
+    await mirar("Vulto");
+    await confere("a luta seguinte não herda nada", { "d-quanto": "", "d-tipo": "" });
+
+    await mandar("combate_vez", { para: BARDA }); await t.recarregar();
+    await clicar("Magias", ".abas button"); await clicar("Vantagem", ".lado-ator .grupo button");
+    await sair("Combate");
+    certo("a vantagem da aba Magias", await t.js(`[...document.querySelectorAll(".lado-ator .grupo [aria-pressed=true]")].some((b) => b.innerText === "Vantagem")`), await texto(".lado-ator .abas"));
+  },
+
+  async somar() { // o que se soma no dano sai depois de um acerto, a não ser que se mande manter
+    await t.tela(1366, 768);
+    await comecar(UM);
+    await mandar("monstro_editar", { qual: "3 lobos", pv: [900, 900, 900], pv_maximo: 900 });
+    await t.recarregar();
+    const acertar = async () => { for (let i = 0; i < 6; i++) { await clicar("", ".golpes button"); if (!(await texto(".golpe")).includes("1 natural")) return; } };
+    await mirar("Vulto"); await mandar("monstro_editar", { qual: "Vulto", ca: 99 }); await t.recarregar(); await mirar("Vulto");
+    await t.por("dano-extra", "3d6");
+    certo("o botão diz o que vai somar", (await texto(".golpes button")).includes("+ 3d6"), await texto(".golpes button"));
+    for (let i = 0; i < 6; i++) { await clicar("", ".golpes button"); if ((await texto(".golpe")).includes("Errou")) break; }
+    certo("errou: o 3d6 continua para o próximo", await t.valor("dano-extra") === "3d6", await texto(".golpe"));
+    await mirar("3 lobos"); await acertar();
+    certo("acertou: o 3d6 sai", await t.valor("dano-extra") === "" && !(await texto(".golpes button")).includes("3d6"), await t.valor("dano-extra"));
+    await t.por("dano-extra", "2"); await clicar("Manter", ".lado-ator label"); await acertar();
+    certo("com Manter, fica", await t.valor("dano-extra") === "2", await t.valor("dano-extra"));
+    await t.fotografar("manter");
+    for (let i = 0; i < 9; i++) { await clicar("Próximo turno", ".turno button"); if ((await texto(".lado-ator h2")) === "Aventureira Um") break; }
+    certo("até no turno seguinte de quem é", await t.valor("dano-extra") === "2" && await texto(".lado-ator h2") === "Aventureira Um", await t.valor("dano-extra"));
+    await clicar("Manter", ".lado-ator label"); await acertar();
+    certo("sem Manter, sai de novo", await t.valor("dano-extra") === "", await t.valor("dano-extra"));
+  },
+
+  async tipo() { // o tipo de dano fica lembrado no turno, e a barra diz por que entrou menos
+    await t.tela(1366, 768);
+    await comecar(UM);
+    await mirar("3 lobos");
+    await t.por("d-quanto", "5"); await t.por("d-tipo", "fogo"); await clicar("Dar dano", ".lado-alvo button");
+    await clicar("2º", ".alvos button");
+    certo("o 2º lobo já vem com fogo", await t.valor("d-tipo") === "fogo", await t.valor("d-tipo"));
+    await t.por("d-quanto", "4"); await clicar("Dar dano", ".lado-alvo button");
+    certo("e apanha de fogo", (await texto(".placar")).includes("4 de fogo") || await pvDosLobos() === "6,7,11", await texto(".placar"));
+    await mirar("Vulto");
+    await t.por("d-quanto", "8"); await t.por("d-tipo", "corte"); await clicar("Dar dano", ".lado-alvo button");
+    certo("resistência na barra", (await texto(".placar")).includes("8 de corte, metade por resistência"), await texto(".placar"));
+    await t.fotografar("por_que");
+    await t.por("d-quanto", "8"); await t.por("d-tipo", "veneno"); await clicar("Dar dano", ".lado-alvo button");
+    certo("imunidade na barra", (await texto(".placar")).includes("8 de veneno, imune"), await texto(".placar"));
+    await t.por("d-quanto", "1"); await t.por("d-tipo", ""); await clicar("Dar dano", ".lado-alvo button");
+    certo("sem tipo, avisa que a defesa não contou", (await texto(".placar")).includes("sem tipo"), await texto(".placar"));
+    await clicar("Próximo turno", ".turno button");
+    if (!await t.valor("d-tipo") && await t.valor("d-tipo") !== "") await mirar("Vulto");
+    certo("no turno seguinte, volta para sem tipo", await t.valor("d-tipo") === "", await t.valor("d-tipo"));
+  },
+
+  async faixa() { // doze na ordem cabem no notebook, com nome legível e a vida de cada um do grupo
+    await comecar(BARDA, "3 lobos, Vulto = espectro, dragão vermelho jovem, vampiro, 4 goblins, esqueleto, zumbi, 2 ogros");
+    await mandar("monstro_editar", { qual: "4 goblins", pv: [7, 5, 0, 2] }); await t.recarregar();
+    const cabem = () => t.js(`(() => { const l = document.querySelector(".faixa ol").getBoundingClientRect(); return [...document.querySelectorAll(".carta")].filter((c) => { const r = c.getBoundingClientRect(); return r.left >= l.left - 1 && r.right <= l.right + 1; }).length; })()`);
+    for (const [largura, altura, quantas] of [[1366, 768, 12], [1366, 650, 12], [1920, 1080, 12], [1024, 768, 8], [390, 844, 2]]) {
+      await t.tela(largura, altura); await pausa(500);
+      const n = await cabem();
+      certo(`${largura}x${altura}: cabem ${quantas} cartas`, n >= quantas, n);
+      certo("nome inteiro e com letra de 16 ou mais", await t.js(`[...document.querySelectorAll(".carta .nome")].every((n) => n.scrollHeight <= n.clientHeight + 2 && n.scrollWidth <= n.clientWidth + 1 && parseFloat(getComputedStyle(n).fontSize) >= 16)`));
+      if (largura > 860) certo("e o primeiro ataque ainda aparece inteiro", await t.aVista(".golpes button"));
+      await t.fotografar("faixa");
+    }
+    const goblins = await t.js(`[...document.querySelectorAll(".carta")].find((c) => c.innerText.includes("goblins")).innerText.replace(/\\s+/g, " ")`);
+    certo("a vida de cada goblin em número", /7 5 0 2/.test(goblins), goblins);
+  },
+};
+
+try {
+  for (const [nome, parte] of Object.entries(PARTES)) if (!so.length || so.includes(nome)) {
+    console.log(`\n${nome}`);
+    await parte().catch((e) => certo(nome, false, e.message));
+  }
+} finally { t.fechar(); }
+process.exit(t.falhas() ? 1 : 0);

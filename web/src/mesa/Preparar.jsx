@@ -1,11 +1,11 @@
 import { useState } from "react";
-import { Botao, ComCerteza, useMesa } from "./comum.jsx";
+import { Botao, ComCerteza, useMesa, useRascunho } from "./comum.jsx";
 import Retrato from "./Retrato.jsx";
 
 /** Montar o combate: quem entra, quais monstros, e rolar. Também serve no meio da luta. */
 export default function Preparar({ fechar }) {
   const { estado, fazer } = useMesa(), c = estado.combate;
-  const [novos, setNovos] = useState("");
+  const [novos, setNovos] = useRascunho("luta|novos", "");
   const [falha, setFalha] = useState("");
   const [indo, setIndo] = useState("");
   if (!c.aberto) return (
