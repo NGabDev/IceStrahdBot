@@ -268,6 +268,18 @@ def test_truque_de_ataque_igual_ao_comando_e_repete(cel, mesa):  # noqa: F811
     assert len(cel.publicos) == 2
 
 
+def test_magia_de_quem_nao_tem_atributo_de_conjuracao_abre(cel, mesa):  # noqa: F811
+    """Magia de raça ou talento: a ficha traz a magia e não diz com que atributo ela sai."""
+    nomes = ("Fire Bolt", "Mage Hand", "Guiding Bolt", "Faerie Fire", "Magic Missile", "Burning Hands", "Cure Wounds", "Hex")
+    trocar(mesa, lambda c: c.update(magic={"spellcastingAbility": None, "spells": [{"name": n, "level": 1, "prepared": True} for n in nomes]}))
+    for n in nomes:
+        cel.abrir().tocar("Magias").escolher(bot.nome_da_magia(n))
+        assert bot.nome_da_magia(n) in cel.texto.split("\n")[0], n
+        assert ("não diz o atributo" in cel.texto) == (n not in ("Mage Hand", "Magic Missile", "Hex")), n
+        cel.tocar("Sem gastar")
+    assert not cel.particulares and len(cel.publicos) == len(nomes)
+
+
 def test_magia_nao_preparada_avisa(cel, mesa):  # noqa: F811
     trocar(mesa, maga)
     cel.abrir().tocar("Magias").escolher(bot.nome_da_magia("Sleep"))

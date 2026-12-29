@@ -464,9 +464,11 @@ class Tela:
         aqui = f"m.{cod}.{n}"
         # o texto da base já começa com nível, alcance e concentração
         topo = [] if m["texto"] else [f"{nivel}º nível" if nivel else "Truque"] + ["concentração"] * m["concentracao"] + ["ritual"] * m["ritual"]
-        topo += [f"ataque {com_sinal(f.conjuracao[0])}"] * bool(m["ataque"])
+        topo += [f"ataque {com_sinal(f.conjuracao[0])}"] if m["ataque"] else []  # quem não conjura não tem esse número
         topo += [f"o alvo resiste com {m['salva']}" + (f", CD {f.conjuracao[1]}" if f.conjuracao else "")] * bool(m["salva"])
         dito = [_frase(" · ".join(topo))] * bool(topo) + ["⚠️ Esta magia não está preparada na sua ficha."] * (not m["preparada"])
+        if not f.conjuracao and (m["salva"] or re.search(r"ataque (?:de magia|mágico)|modificador de habilidade de conjuração", m["texto"], re.I)):
+            dito.append("⚠️ A sua ficha não diz o atributo de conjuração: some à mão ou confira com o Mestre.")
         pecas = self.cabeca(f"✨ {m['nome'][:150]}", "\n".join(dito))
         lendo = not self.resultado  # depois de rolar, o que importa é o resultado: o texto volta com um toque
         if lendo:
