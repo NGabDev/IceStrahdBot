@@ -1,5 +1,4 @@
-import { useState } from "react";
-import { Escudo, marcasDe, useMesa, Vida } from "./comum.jsx";
+import { Escudo, marcasDe, turnoDe, useMesa, useRascunho, Vida } from "./comum.jsx";
 import { participantes } from "./Faixa.jsx";
 import Morte from "./Morte.jsx";
 import Monstro from "./Monstro.jsx";
@@ -7,9 +6,9 @@ import Personagem, { Enviar } from "./Personagem.jsx";
 import Retrato from "./Retrato.jsx";
 
 /** O lado esquerdo do palco: quem age. */
-export default function Ator({ abaInicial }) {
+export default function Ator() {
   const { estado, ator, fazer } = useMesa(), c = estado.combate;
-  const [aba, setAba] = useState(abaInicial || "Ataques");
+  const [aba, setAba] = useRascunho(`luta|aba|${turnoDe(c)}|${ator}`, "Ataques");
   const p = participantes(estado).find((x) => c.aberto && x.quem === ator), f = estado.fichas.find((x) => `j:${x.chave}` === ator);
   if (!p && !f) return <div className="convite"><h2>Nenhuma ficha guardada</h2><Enviar /></div>;
   const de = p ?? { ...f, vidas: [f.pv], marcas: marcasDe(f, null, estado) }, vez = c.vez === ator, m = p?.monstro;

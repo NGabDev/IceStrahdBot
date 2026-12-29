@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from "react";
-import { Botao, Grupo, sinal, Texto, useMesa, VANTAGENS } from "./comum.jsx";
+import { useEffect, useState } from "react";
+import { Botao, Grupo, porRascunho, sinal, Texto, turnoDe, useMesa, useRascunho, VANTAGENS } from "./comum.jsx";
 
 const rotulo = (r) => ({ dano: `Rolar ${r.dados} (${r.tipo})`, cura: `Curar ${r.dados}`, temporarios: `${r.dados} PV temporários` })[r.para] ?? `Rolar ${r.dados}`;
 
@@ -30,15 +30,16 @@ function Magia({ m, cd, ataque, espacos, espaco, escolher, saiu, atacar, conjura
   );
 }
 
-/** escolhas: {magia: espaço a gastar}. Mora no personagem, para trocar de aba não gastar de novo. */
-export function useEscolhas(chave, espacos, rodada, vez) {
-  const [escolhas, setEscolhas] = useState({});
-  const soma = espacos.reduce((s, [, restam]) => s + restam, 0), antes = useRef(soma);
-  useEffect(() => { setEscolhas({}); }, [chave, rodada, vez]);
+/** escolhas: {magia: espaço a gastar}. Mora no personagem e vale pelo turno: trocar de aba, de área ou abrir outra ficha não faz gastar de novo. */
+export function useEscolhas(chave, espacos) {
+  const { estado: { combate: c } } = useMesa(), onde = `luta|escolhas|${turnoDe(c)}|${chave}`;
+  const [escolhas, setEscolhas] = useRascunho(onde, {});
+  const soma = espacos.reduce((s, [, restam]) => s + restam, 0), [antes, setAntes] = useRascunho(`luta|soma|${chave}`, soma);
   useEffect(() => {
-    if (soma > antes.current) setEscolhas({}); // devolveu ou desfez: a próxima conjuração volta a gastar
-    antes.current = soma;
+    if (soma > antes) setEscolhas({}); // devolveu ou desfez: a próxima conjuração volta a gastar
+    setAntes(soma);
   }, [soma]);
+  useEffect(() => (c.vez ? undefined : () => porRascunho(onde, {})), [onde, c.vez]); // fora da luta não há turno: sair da ficha recomeça
   return [escolhas, setEscolhas];
 }
 

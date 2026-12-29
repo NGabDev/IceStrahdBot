@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { guardar, lembrar, Mesa, pedir } from "./comum.jsx";
+import { esquecerLuta, guardar, lembrar, Mesa, pedir, porRascunho, renomearRascunhos, turnoDe } from "./comum.jsx";
 import Alvo from "./Alvo.jsx";
 import Ator from "./Ator.jsx";
 import Barra from "./Barra.jsx";
@@ -33,10 +33,9 @@ export default function App() {
   const [situacao, setSituacao] = useState("Conectando…");
   const [canal, setCanal] = useState(() => lembrar("canal"));
   const [escolhido, setEscolhido] = useState(() => lembrar("personagem") && `j:${lembrar("personagem")}`); // quem age
-  const [abaInicial, setAbaInicial] = useState("");
   const [alvo, setAlvo] = useState(null);
   const [alvoN, setAlvoN] = useState(0); // qual do grupo
-  const [golpes, setGolpes] = useState(null); // o que saiu no último ataque, à espera de aplicar
+  const [golpes, setGolpes] = useState(null); // {id, lista, de, turno, feitos}: o que saiu no último ataque, à espera de aplicar
   const [mudando, setMudando] = useState(false);
   const [ficha, setFicha] = useState(""), [abaDaFicha, setAbaDaFicha] = useState("Conferência"); // a área Fichas não mexe em quem está agindo na luta
   const [livro, setLivro] = useState(false);
@@ -80,7 +79,9 @@ export default function App() {
       const r = await pedir("comando", { corpo: { comando, campos, canal: para } });
       if (!quieto && r.mensagens.length) por({ r, comando, campos });
       if (quieto) setResultados((l) => (l[0]?.erro ? l.slice(1) : l)); // deu certo: o erro de antes não fica na tela
-      if (r.golpes.length) setGolpes(r.golpes);
+      if (r.golpes.length) setGolpes({ id: ++numero.current, lista: r.golpes, de: campos.personagem ?? campos.qual, turno: turnoDe(JSON.parse(bruto.current).combate), feitos: [] });
+      const desfeito = comando === "combate_desfazer" && /^Desfeito: (.+)\.$/.exec(r.mensagens[0].texto)?.[1];
+      if (desfeito) setGolpes((g) => { const i = g ? g.feitos.findLastIndex((f) => f.rotulo === desfeito) : -1; return i < 0 ? g : { ...g, feitos: g.feitos.toSpliced(i, 1) }; }); // volta a oferecer o Aplicar
       if (LONGOS.has(comando)) setLivro(true);
       depois?.(); // antes de reler o estado
       if (r.aviso) erro(new Error(r.aviso));
@@ -105,10 +106,9 @@ export default function App() {
   }, [atualizar]);
 
   const agirCom = useCallback((quem, aba = "") => {
+    if (aba) porRascunho(`luta|aba|${turnoDe(JSON.parse(bruto.current).combate)}|${quem}`, aba);
     setEscolhido(quem);
-    setAbaInicial(aba);
-    setAlvo((a) => (a === quem ? null : a));
-    setGolpes(null);
+    setAlvo((a) => (a === quem ? null : a)); // o dano pendente fica: só some ao aplicar, dispensar ou mudar o turno
     if (quem.startsWith("j:")) guardar("personagem", quem.slice(2));
   }, []);
   /** Clique na faixa: fora do combate abre a ficha; no combate vira o alvo. */
@@ -122,6 +122,8 @@ export default function App() {
   };
   const vezAoAbrir = estado?.combate.vez;
   useEffect(() => { if (vezAoAbrir && !jaAbriu.current) agirCom(vezAoAbrir); if (estado) jaAbriu.current = true; }, [estado, vezAoAbrir, agirCom]); // página recarregada no meio da luta
+  const aberto = estado?.combate.aberto;
+  useEffect(() => { if (aberto === false) { esquecerLuta(); setGolpes(null); } }, [aberto]);
   /** Muda a vez e já põe no palco quem joga. */
   const passar = useCallback(async (passo) => {
     if (!await fazer("combate_vez", { passo }, { quieto: true })) return;
@@ -132,6 +134,8 @@ export default function App() {
     const troca = (q) => (q === `m:${de}` ? `m:${para}` : q);
     setEscolhido(troca);
     setAlvo(troca);
+    renomearRascunhos(`m:${de}`, `m:${para}`);
+    setGolpes((g) => g && { ...g, de: g.de === de ? para : g.de, turno: g.turno.split("|").map(troca).join("|") });
   }, []);
   const irPara = useCallback((a) => { if (doEndereco() !== a) location.hash = a; setArea(a); }, []); // o botão Voltar do navegador troca de área
   useEffect(() => {
@@ -164,6 +168,8 @@ export default function App() {
   const ator = [escolhido, c.vez, estado.fichas[0] && `j:${estado.fichas[0].chave}`].find((q) => q && existe(q)) ?? "";
   const mirado = todos.some((p) => p.quem === alvo) ? alvo : null;
   const preparando = !c.rolado || mudando, lado = (q) => (!q ? "neutro" : q.startsWith("m:") ? "inimigo" : "heroi");
+  // um ataque só, já aplicado, sai da frente; se for desfeito, volta
+  const pendente = golpes?.turno === turnoDe(c) && !(golpes.feitos.length && golpes.lista.length === 1 && golpes.lista[0].total !== null && !golpes.lista[0].efeito) ? golpes : null;
   const sair = async () => {
     await fetch("/api?sair", { method: "POST", headers: { "X-Painel": "1" }, body: "{}" }).catch(() => {});
     setFora("Você saiu.");
@@ -188,9 +194,9 @@ export default function App() {
       </header>
       {area === "combate" && <Faixa />}
       {area !== "combate" ? <div className={`meio ${noite ? "noite" : ""} ${livro ? "com-livro" : ""}`}>{area === "geral" ? <Geral {...{ irPara, abrirFicha }} /> : area === "monstros" ? <Monstros /> : area === "sessao" ? <Sessao /> : <Fichas aberta={ficha} abrir={setFicha} aba={abaDaFicha} setAba={setAbaDaFicha} />}{livro && gaveta}</div> : <main className={`${noite ? "noite" : ""} ${livro ? "com-livro" : ""}`}>
-        <section className={`palco lado-ator ${lado(ator)}`} aria-label="Quem age"><Ator key={ator + abaInicial} abaInicial={abaInicial} /></section>
+        <section className={`palco lado-ator ${lado(ator)}`} aria-label="Quem age"><Ator key={ator} /></section>
         <section className={`palco lado-alvo ${preparando ? "neutro" : lado(mirado)}`} aria-label={preparando ? "Preparar o combate" : "Alvo"}>
-          {preparando ? <Preparar fechar={c.rolado ? () => setMudando(false) : null} /> : <Alvo golpes={golpes} dispensar={() => setGolpes(null)} />}
+          {preparando ? <Preparar fechar={c.rolado ? () => setMudando(false) : null} /> : <Alvo golpes={pendente} feito={(onde, rotulo) => setGolpes((g) => (g?.id === golpes.id ? { ...g, feitos: [...g.feitos, { onde, rotulo }] } : g))} dispensar={() => setGolpes(null)} />}
         </section>
         {livro && gaveta}
       </main>}

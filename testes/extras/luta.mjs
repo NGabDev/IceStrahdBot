@@ -1,0 +1,73 @@
+// Joga pedaços de uma luta clicando na tela e confere o que o Mestre não pode perder. Precisa do Chrome e da mesa inventada:
+//   npm run build --prefix web; python testes/extras/nuvem_local.py     (mostra o link)
+//   node testes/extras/luta.mjs "<link>" <pasta das fotos> [só estas partes: pendente ...]
+import { abrir, pausa } from "./navegador.mjs";
+
+const [link, pasta, ...so] = process.argv.slice(2);
+const t = await abrir(link, pasta);
+const { certo, clicar, texto, mandar } = t;
+const LOBOS = "m:3 lobos", BARDA = "j:barda de nome comprido", UM = "j:aventureira um";
+/** Uma luta nova, já na vez de quem se pede. A CA dos lobos é 0: só o 1 natural erra. */
+const comecar = async (vez, monstros = "3 lobos, Vulto = espectro") => {
+  await mandar("combate_encerrar").catch(() => {});
+  await mandar("combate_montar");
+  await mandar("monstro_adicionar", { quais: monstros });
+  await mandar("combate_rolar");
+  if (monstros.includes("3 lobos")) await mandar("monstro_editar", { qual: "3 lobos", ca: 0 });
+  await mandar("combate_vez", { passo: 1 });
+  await mandar("combate_vez", { para: vez });
+  await t.js(`location.hash = "combate"`);
+  await t.recarregar();
+};
+const mirar = (nome) => clicar(nome, ".faixa .abre");
+const daMagia = async (nome, botao) => { await t.js(`[...document.querySelectorAll(".magia")].find((a) => a.querySelector("h4").textContent === "${nome}").querySelector("${botao}").click()`); await pausa(800); };
+const pvDosLobos = async () => (await t.estado()).combate.monstros.find((m) => m.nome === "3 lobos").pv.join();
+
+const PARTES = {
+  async pendente() { // abrir a ficha do alvo e voltar não perde o dano que falta aplicar
+    await t.tela(1366, 768);
+    await comecar(BARDA);
+    await clicar("Magias", ".abas button");
+    await daMagia("Mãos Flamejantes", ".botoes button");
+    await mirar("3 lobos");
+    const antes = await texto(".golpe");
+    await clicar("Ver ficha", ".lado-alvo button");
+    certo("a ficha do alvo abre sem trocar quem age", (await texto(".lado-alvo")).includes("DES 15") && (await texto(".lado-ator h2")).startsWith("Barda"), await texto(".lado-alvo"));
+    certo("com o dano ainda à mão", await texto(".golpe") === antes && await t.aVista(".golpe button"), await texto(".golpe"));
+    await t.fotografar("ficha_do_alvo");
+    await clicar("Fechar ficha", ".lado-alvo button");
+    await clicar("Abrir ficha e agir", ".lado-alvo button");
+    await mirar("Barda");
+    await clicar("Abrir ficha e agir", ".lado-alvo button");
+    certo("volta na aba em que estava", await texto(".lado-ator .abas [aria-current=true]") === "Magias");
+    await mirar("3 lobos");
+    certo("e o dano continua lá", await texto(".golpe") === antes, await texto(".golpe"));
+    await clicar("Falhou", ".golpe button");
+    certo("dá para aplicar", await pvDosLobos() !== "11,11,11", await pvDosLobos());
+    await clicar("Visão geral", ".menu button");
+    await clicar("Combate", ".menu button");
+    certo("quem já recebeu não recebe de novo", (await texto(".golpe")).includes("dano aplicado"), await texto(".golpe"));
+    await clicar("Desfazer", ".turno button");
+    certo("desfazer devolve o botão de aplicar", (await texto(".golpe")).includes("Falhou"), await texto(".golpe"));
+    await clicar("Passou", ".golpe button");
+    await clicar("2º", ".alvos button");
+    certo("o outro lobo ainda pode receber", (await texto(".golpe")).includes("Falhou"), await texto(".golpe"));
+    await clicar("Próximo turno", ".turno button");
+    certo("no turno seguinte o quadro some", !await texto(".golpe"), await texto(".golpe"));
+    await comecar(UM);
+    await mirar("3 lobos");
+    for (let i = 0; i < 5 && !(await texto(".golpe")).includes("Aplicar"); i++) await clicar("", ".golpes button");
+    await clicar("Aplicar", ".golpe button");
+    certo("um ataque só, aplicado, sai da frente", !await texto(".golpe"));
+    await clicar("Desfazer", ".turno button");
+    certo("e volta se for desfeito", (await texto(".golpe")).includes("Aplicar") && await pvDosLobos() === "11,11,11", await texto(".golpe"));
+  },
+};
+
+try {
+  for (const [nome, parte] of Object.entries(PARTES)) if (!so.length || so.includes(nome)) {
+    console.log(`\n${nome}`);
+    await parte().catch((e) => certo(nome, false, e.message));
+  }
+} finally { t.fechar(); }
+process.exit(t.falhas() ? 1 : 0);

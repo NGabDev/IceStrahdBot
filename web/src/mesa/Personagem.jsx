@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import Magias, { useEscolhas } from "./Magias.jsx";
 import Pesa from "./Pesa.jsx";
-import { Abas, AtaqueDoTurno, Botao, Campos, ComCerteza, Grupo, pedir, sinal, Texto, useBusca, useMesa, VANTAGENS } from "./comum.jsx";
+import { Abas, AtaqueDoTurno, Botao, Campos, ComCerteza, Grupo, pedir, sinal, Texto, useBusca, useMesa, useRascunho, VANTAGENS } from "./comum.jsx";
 
 export const DE_FICHA = ["Conferência", "Ficha", "Itens", "Ajustes"]; // na área Fichas, longe da luta
 const ABAS = ["Ataques", "Magias", "Testes", "Ficha", "Itens", "Conferência", "Ajustes"];
@@ -168,21 +168,24 @@ function Copiar({ ficha }) {
   return <div className="botoes"><Botao acao={copiar}>Copiar mensagem para quem joga</Botao><span role="status">{feito}</span></div>;
 }
 
-export default function Personagem({ f, aba, setAba, abas = ABAS }) {
-  const { erro, estado } = useMesa(), { rodada, vez } = estado.combate;
-  const [escolhas, setEscolhas] = useEscolhas(f.chave, f.espacos, rodada, vez);
-  const [ficha, setFicha] = useState(null);
-  const versao = JSON.stringify(f);
+/** A ficha inteira, relida quando chega versão nova. Ao voltar para alguém já aberto, aparece na hora. */
+export function useFicha(f) {
+  const { erro } = useMesa(), [ficha, setFicha] = useRascunho(`ficha|${f.chave}`, null), versao = JSON.stringify(f);
   useEffect(() => {
     let vale = true;
     pedir("ficha", { filtros: { nome: f.chave } }).then((r) => vale && setFicha(r), (e) => vale && erro(e));
     return () => { vale = false; };
   }, [versao, erro]);
+  return ficha;
+}
+
+export default function Personagem({ f, aba, setAba, abas = ABAS }) {
+  const [escolhas, setEscolhas] = useEscolhas(f.chave, f.espacos), ficha = useFicha(f);
   const atual = abas.includes(aba) ? aba : abas[0];
   return (
     <>
       <Abas nomes={abas} atual={atual} mudar={setAba} />
-      {ficha?.chave !== f.chave ? <p className="dica" role="status">Abrindo a ficha…</p> : (
+      {!ficha ? <p className="dica" role="status">Abrindo a ficha…</p> : (
         <>
           {(atual === "Ataques" || atual === "Testes") && <Rolar ficha={ficha} aba={atual} />}
           {atual === "Magias" && <Magias ficha={ficha} espacos={f.espacos} {...{ escolhas, setEscolhas }} />}

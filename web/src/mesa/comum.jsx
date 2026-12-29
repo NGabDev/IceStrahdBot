@@ -22,6 +22,21 @@ export async function pedir(rota, { filtros = {}, corpo } = {}) {
   return d;
 }
 
+// --- rascunhos --------------------------------------------------------------------
+/** O que está pela metade (texto digitado, aba, ataque do turno) espera aqui quando sai da tela, e volta junto com ela. Recarregar a página esvazia. */
+const rascunhos = new Map();
+export const turnoDe = (c) => `${c.rodada}|${c.vez}`;
+export const porRascunho = (chave, valor) => rascunhos.set(chave, valor);
+/** O combate acabou: a próxima luta não herda nada. */
+export const esquecerLuta = () => { for (const k of [...rascunhos.keys()]) if (k.startsWith("luta|")) rascunhos.delete(k); };
+export const renomearRascunhos = (de, para) => { for (const [k, v] of [...rascunhos]) { const novo = k.split("|").map((p) => (p === de ? para : p)).join("|"); if (novo !== k) { rascunhos.delete(k); rascunhos.set(novo, v); } } };
+/** Como o useState, mas guardado pela chave. Chave com o turno dentro começa de novo a cada turno. */
+export function useRascunho(chave, inicial) {
+  const [, redesenhar] = useState(0);
+  const agora = () => (rascunhos.has(chave) ? rascunhos.get(chave) : inicial);
+  return [agora(), (v) => { rascunhos.set(chave, typeof v === "function" ? v(agora()) : v); redesenhar((n) => n + 1); }];
+}
+
 // --- texto do Discord: entra sempre como texto, nunca como HTML ----------------
 /** Os emojis são do Discord. Na tela, quem desenha é a xilogravura. */
 export const semEmoji = (t) => (t || "").replace(/[\p{Extended_Pictographic}\uFE0F]+ ?/gu, "");
