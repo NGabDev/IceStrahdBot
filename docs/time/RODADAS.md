@@ -22,3 +22,7 @@
 - Achou um defeito que ainda ia acontecer: com o bot dormindo, a tela nova chegaria sem a marca que o Discord exige. O Dev foi avisado, com teste pedido.
 - Conta importante: uma aba do Owlbear esquecida o mês todo gastaria 180 CU-horas do banco, e o plano grátis dá 100. A página tem de parar sozinha.
 - Não confirmado: a documentação do Owlbear recusou leitura automática. O teste na sala de verdade depende da conta do Mestre.
+
+## Rodada 5 · 02:00
+- Avaliação da Mesa entregue: 23 achados, 7 altos. O mais grave é perda de informação: encerrar o combate apaga PV e condições sem aviso nem Desfazer.
+- Dividi em duas partes para dois Devs não mexerem no mesmo arquivo: primeiro só a tela (cópia separada, ramo `mesa-tela`), depois o motor.
