@@ -11,3 +11,8 @@
 ## Rodada 2 · 01:54
 - Pesquisa de RPG entregue (35 fontes). Entraram os itens 8 a 12 no backlog. As fontes com spoiler ficaram fora do repositório.
 - Não funcionou: nenhum vídeo com transcrição sobre o assunto, e a documentação do Owlbear recusou leitura automática. A pesquisa técnica cuida do segundo ponto.
+
+## Rodada 3 · 01:55
+- Só análise: como o jogador fica sabendo que é a vez dele. Desenho pronto (`DESENHO_VEZ.md`).
+- Descoberta: as fichas trazem os traços e os usos de cada habilidade, e a base tem a página em português de quase todas as de classe. Viraram os itens 13 e 14.
+- Esperando: Dev (`/ficha`), pesquisa técnica, experiência do jogador, velocidade e avaliação da Mesa.
