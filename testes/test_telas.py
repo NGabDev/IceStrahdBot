@@ -851,3 +851,14 @@ def test_iniciativa_avisa_antes_que_todos_veem(cel, mesa):  # noqa: F811
     assert len(cel.publicos) == 1 and "Em segredo" in cel.botoes  # não gastou o segredo
     cel.abrir().tocar("Testar").escolher("Orientação")
     assert aviso in cel.texto and "não entra nela" in cel.texto
+
+
+# --- usar de novo ----------------------------------------------------------------------
+def test_depois_de_usar_a_magia_o_botao_fica_cinza(cel, mesa):  # noqa: F811
+    trocar(mesa, maga)
+    cel.abrir().tocar("Magias").escolher("Mísseis Mágicos").tocar("Usar 1º")
+    assert "1 de 2" in cel.texto and cel.botao("Usar de novo 1º")["style"] == 2 and not any(b.startswith("Usar 1º") for b in cel.botoes)
+    cel.tocar("Usar de novo 1º")
+    assert "0 de 2" in cel.texto and cel.botao("Usar de novo 1º")["disabled"]
+    cel.tocar("Ler a magia")
+    assert "Usar 1º (0 de 2)" in cel.botoes

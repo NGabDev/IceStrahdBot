@@ -195,6 +195,7 @@ class Tela:
             self.f = b.arquivo.do_jogador(it.user.id)
         self.aviso = self.resultado = ""
         self.vejam: list[int] = []
+        self.gastou = 0  # nível do espaço que a jogada de agora gastou
 
     @property
     def chave(self) -> str:
@@ -532,7 +533,8 @@ class Tela:
         lendo = not self.resultado  # depois de rolar, o que importa é o resultado: o texto volta com um toque
         if lendo:
             pecas.append(ui.TextDisplay(folhas[n]))
-        usar = [self.botao(f"Usar {i}º ({restam} de {total})", "cas", f"{cod}.{i}.{restam}.a", VERDE, apagado=not restam)
+        usar = [self.botao(f"Usar de novo {i}º" if i == self.gastou else f"Usar {i}º ({restam} de {total})", "cas", f"{cod}.{i}.{restam}.a",
+                           CINZA if i == self.gastou else VERDE, apagado=not restam)
                 for i, (restam, total) in espacos.items() if i >= nivel] if nivel else []
         usar.append(self.botao(f"Sem gastar ({usado}º nível)" if usado else "Sem gastar espaço", "cas", f"{cod}.0.{usado or 0}.a") if nivel else self.botao("Usar", "cas", f"{cod}.0.0.a", VERDE))
         dados = [self.botao(f"{NOMES_DE_ROLAGEM.get(r['para'], 'Rolar')} {r['dados']}" + (f" {r['tipo']}" if r["tipo"] else ""), "cas", f"{cod}.0.{usado or 0}.{i}", emoji="🎲")
@@ -733,6 +735,7 @@ async def conjurar(t: Tela, alvo: str, _) -> tuple[str, list]:
     saida = _rolou(t, j, f"m.{cod}.0.{usado}", "" if espaco else f"cas~{alvo}~{t.e.vantagem}{_de_sempre(t.e.soma)}")
     if dito:
         t.resultado += f"\n✨ {dito}"
+        t.gastou = espaco
         if len(m["rolagens"]) > (not m["ataque"]):
             t.resultado += "\n-# Os outros dados desta magia estão nos botões 🎲, sem gastar outro espaço."
     return saida
