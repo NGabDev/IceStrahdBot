@@ -922,6 +922,12 @@ def test_mexer_no_menu_nao_apaga_o_valor_digitado(cel):
     assert "Outro: 50" in cel.botoes
 
 
+@pytest.mark.parametrize("atributo, botao", [("Destreza", "Repetir: Destreza"), ("Inteligência", "Repetir: INT"), ("Constituição", "Repetir: CON")])
+def test_repetir_com_nome_curto_do_atributo(cel, atributo, botao):
+    cel.abrir().tocar("Resistir").tocar(atributo)
+    assert botao in cel.botoes and f"Repetir a última: Salvaguarda de {atributo}" in cel.texto
+
+
 def test_nome_de_botao_cabe_sempre(cel, mesa):  # noqa: F811
     trocar(mesa, maga_forte)
     cheio = "v1.bifrmo1d4+1d4_2d8+1d10.abcdef.999.cas~abcdef.0.9.a~vbrmxxxxxxxxxxxxxxxxxxx"

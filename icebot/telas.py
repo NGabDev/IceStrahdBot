@@ -229,7 +229,10 @@ class Tela:
         return ui.ActionRow(self.voltar(), *mais, *self.repetir(aqui))
 
     def repetir(self, aqui: str) -> list[ui.Button]:
-        nome = self.nome_da_ultima()
+        nome, (acao, alvo) = self.nome_da_ultima(), (self.e.ultima.split("~") + [""])[:2]
+        if nome and acao == "sal":
+            atributo = ATRIBUTOS[alvo]
+            nome = atributo if len(f"Repetir: {atributo}") <= CABE_NO_CELULAR else atributo[:3].upper()
         return [self.botao(f"Repetir: {nome}", "rep", aqui, emoji="🔁")] if nome else []
 
     def o_que_repete(self) -> str:
@@ -238,7 +241,7 @@ class Tela:
         com = [{"v": "vantagem", "d": "desvantagem"}[modo[0]]] if modo[:1] in ("v", "d") else []
         nomes = {"b": "Orientação" if acao == "tes" else "Bênção", "r": "Fúria", "m": next(map(self.b.nome_da_magia, self.marcas()), "")}
         com += [nomes[x] for x in modo[1:] if nomes.get(x)]
-        if not nome or not com and len(f"Repetir: {nome}") <= CABE_NO_CELULAR:
+        if not nome or not com and acao != "sal" and len(f"Repetir: {nome}") <= CABE_NO_CELULAR:
             return ""
         return f"-# 🔁 Repetir a última: {nome}" + (f", com {' e '.join([', '.join(com[:-1])] * (len(com) > 1) + com[-1:])}" if com else "") + "."
 
