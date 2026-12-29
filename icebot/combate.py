@@ -241,12 +241,10 @@ class Combate:
     def condicoes_de(self, chave: str, versao: str) -> dict:
         return {} if self.aberto and chave not in self.jogadores else self.estado_de(chave, versao).get("condicoes", {})
 
-    def mudar_pv(self, chave: str, pv: int, temp: int | None = None) -> None:
+    def mudar_pv(self, chave: str, pv: int) -> None:
         if not _de_ate(pv, 0, 9999):
             raise ErroDeFicha("Os PV vão de 0 a 9999.")
         self.ferido(chave)["pv"] = pv
-        if temp is not None:
-            self.feridos[chave]["temp"] = temp
         abalar(self.feridos[chave], 0, pv)
         if pv:  # recuperou PV: as marcas do teste contra a morte zeram
             self.feridos[chave].pop("morte", None)

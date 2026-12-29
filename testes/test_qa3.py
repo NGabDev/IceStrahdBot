@@ -110,3 +110,46 @@ def test_morte_na_hora_nao_pede_teste_ao_jogador(luta):
     assert jogador(cli)["morte"] == [0, 0] and jogador(cli)["pv"] == [38, 38]
     area(cli, 80)
     assert jogador(cli)["morte"] == [0, 3]
+
+
+# --- o que fica guardado não se perde em outro golpe
+def test_area_nao_devolve_os_temporarios_ja_gastos(luta):
+    cli = luta(com_temporarios(10))  # noqa: F811
+    area(cli, 12)
+    assert jogador(cli)["temp"] == 0 and jogador(cli)["pv"] == [36, 38]
+    area(cli, 5)
+    assert jogador(cli)["temp"] == 0 and jogador(cli)["pv"] == [31, 38]
+
+
+def test_area_nao_libera_outro_teste_contra_a_morte(luta):
+    cli = luta(lambda c: c["combat"]["hitPoints"].update(current=0))  # noqa: F811
+    c = bot.combate
+    c.vez, c.rodada = "j:ana", 2
+    c.ferido("ana", bot.arquivo.fichas["ana"].versao)
+    c.marcar_teste("ana")
+    area(cli, 3)
+    assert c.testou_agora("ana")
+
+
+def rapido(cli, monkeypatch, dado):  # noqa: F811
+    """Os dois lobos atacam a Ana, com dano médio (7 cada um)."""
+    monkeypatch.setattr("icebot.dados.random.randint", lambda a, b: min(b, dado))
+    g = next(i for i, g in enumerate(ok(cli("/api/monstro?nome=2 lobos"))["golpes"]) if "ordida" in g["nome"])
+    return texto(ok(cli(("monstros_atacar", {"qual": "2 lobos", "golpe": g, "alvos": [{"quem": "j:ana", "n": 0}], "medio": True}))))
+
+
+def test_turno_rapido_tira_antes_os_temporarios(luta, monkeypatch):
+    cli = luta(com_temporarios(10))  # noqa: F811
+    rapido(cli, monkeypatch, 15)
+    assert jogador(cli)["temp"] == 0 and jogador(cli)["pv"] == [34, 38]
+    rapido(cli, monkeypatch, 15)
+    assert jogador(cli)["temp"] == 0 and jogador(cli)["pv"] == [20, 38]
+    ok(cli(("combate_desfazer", {}), ("combate_desfazer", {})))
+    assert jogador(cli)["temp"] == 10 and jogador(cli)["pv"] == [38, 38]
+
+
+def test_turno_rapido_que_mata_na_hora_marca_as_falhas(luta, monkeypatch):
+    def fraca(c):
+        c["combat"]["hitPoints"].update(current=1, maximum=6)
+    cli = luta(fraca)  # noqa: F811
+    assert "morre na hora" in rapido(cli, monkeypatch, 15) and jogador(cli)["morte"] == [0, 3]
