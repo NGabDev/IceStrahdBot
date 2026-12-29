@@ -11,17 +11,20 @@ Prioridade: 1 é o que mais ajuda na próxima sessão. Todo item tem evidência 
 | 4b | Mesa, com o motor: guardar PV entre lutas (A1), teste do monstro (A2), área e sopro (A4, A5), concentração (A6), iniciativa digitada (M3), descanso (M6), duração (M1) | Encerrar apaga PV sem volta; área custa 21 cliques | O de cada linha da avaliação | No ar |
 | 5 | Guia Owlbear, Discord e Mesa | O Mestre usa três ferramentas na mesma sessão | Uma página, sem passo em dobro | Pronto: `docs/OWLBEAR.md` |
 | 6 | Extensão do Owlbear: ordem e vez | A ordem some no chat do Discord durante a luta | Jogador vê a vez no Owlbear; nada do Mestre sai; só `/owlbear/` abre dentro do Owlbear | No ar; falta testar numa sala de verdade |
-| 7 | Tela web dos jogadores | Pedido para o futuro | Só a proposta desenhada, sem código | Desenhando a proposta |
+| 7 | Tela web dos jogadores | Pedido para o futuro | Só a proposta desenhada, sem código | Proposta pronta, fora do repositório; espera a decisão do Mestre |
 | 8 | Chamar quem joga e avisar o próximo | O bot escreve de quem é a vez, mas ninguém recebe aviso (`allowed_mentions` em `none()`); o Avrae menciona | Só o jogador da vez e o seguinte são mencionados; monstro nunca denuncia o nome verdadeiro | No ar |
 | 9 | "Minha vez" e "Terminei" | Novato congela sem saber o que pode fazer; com sete, o Mestre passa a vez à mão o tempo todo | Cartão com andar, ação, ação bônus e reação da própria ficha; só quem está na vez (ou o Mestre) termina o turno | No ar |
-| 10 | Aviso de combate perigoso | Primeira vez do Mestre nesta aventura, sete personagens de nível baixo | Conta das Regras Básicas de 2014, já com sete; avisa e não proíbe | Fazendo |
-| 11 | Pausa sem dizer quem pediu | Sinal escrito passa despercebido no jogo online | A mesa vê o aviso; nem o histórico guarda o nome | Pronto, falta publicar |
-| 12 | Turno rápido dos monstros | Muitos inimigos deixam a luta lenta | Dano médio e sorteio entre alvos marcados, opcionais | Fazendo |
+| 10 | Aviso de combate perigoso | Primeira vez do Mestre nesta aventura, sete personagens de nível baixo | Conta das Regras Básicas de 2014, já com sete; avisa e não proíbe | Pronto na rodada 14 |
+| 11 | Pausa sem dizer quem pediu | Sinal escrito passa despercebido no jogo online | A mesa vê o aviso; nem o histórico guarda o nome | Pronto na rodada 14 |
+| 12 | Turno rápido dos monstros | Muitos inimigos deixam a luta lenta | Dano médio e sorteio entre alvos marcados, opcionais | Pronto na rodada 14 |
 | 13 | Habilidades em português na ficha, com usos | É a maior falta apontada na pesquisa do jogador: Fúria e Forma Selvagem não têm lugar. A ficha já traz os usos (`classResources`); a base já explica quase todos os de classe | Lista de habilidades com usos restantes e a página em português; sem página, só o nome, sem inventar | No ar |
 | 14 | Avisar conjurador sem magia | Visto numa ficha de verdade: a classe devia conhecer 2 magias e não tem nenhuma. A conferência não olha magias, e um personagem que conjura pode ficar sem nenhuma escolhida sem ninguém saber | A conferência pede para confirmar; classe que ainda não conjura no nível não gera aviso | No ar |
 | 15 | Velocidade: busca, lista inicial do `/regra` pronta, servidor mais leve, arquivos guardados no navegador | `medidas_velocidade.md`: a primeira lista do `/regra` leva 164 ms de código e o bot leva 1,7 s para acordar | Zero diferença nos resultados da busca; tempo medido antes e depois | No ar |
-| 16 | Jogadas recentes, somar o dado depois, conta aberta, crítico com cor | Ideias 1, 4, 6 e 7 de `pesquisa_jogador.md` | O de cada ideia | Somar depois e crítico no ar; conta aberta pronta; jogadas recentes ficou de fora (ver rodada 12) |
-| 17 | 0 PV, descanso com prévia, subida de nível | Ideias 8 a 10 da mesma pesquisa | O de cada ideia | Descanso no ar; 0 PV e subida de nível prontos, falta publicar |
+| 16 | Jogadas recentes, somar o dado depois, conta aberta, crítico com cor | Ideias 1, 4, 6 e 7 de `pesquisa_jogador.md` | O de cada ideia | Pronto; jogadas recentes ficou de fora (ver rodada 12) |
+| 17 | 0 PV, descanso com prévia, subida de nível | Ideias 8 a 10 da mesma pesquisa | O de cada ideia | Pronto na rodada 14 |
+| 18 | Mandar PV e condições para o Ice5e | Depois da luta, cada jogador redigitava tudo na ficha. O Ice5e abriu o link de escrita em 29/12, a nosso pedido | A ficha recebe a sugestão, e o jogador aceita; o endereço nunca aparece | Pronto na rodada 14; falta um envio de verdade, com o link ligado pelo dono |
+| 19 | Sobras do QA | Sair da exaustão 4 devolve PV; "Contar para a mesa" some com toque duplo em Atualizar; quem não tem ficha não acha a Pausa; Contar reenviado depois de 30 s anuncia de novo | O de cada uma | A fazer |
+| 20 | Sobras da avaliação da Mesa | Rodapé cortado em 390 pontos; anunciar o descanso à mesa | O de cada uma | A fazer |
 
 ## Dúvidas para o Mestre (já resolvidas do jeito mais simples)
 

@@ -169,3 +169,12 @@ Referências (só ideias, nenhum código copiado): dnd-battle-tracker, dnd-chara
 - **Código trocado duas vezes no mesmo segundo ressuscitava o primeiro**, porque só o prazo muda de um para outro. Agora o prazo novo é sempre maior. *Guarda:* `test_trocar_faz_outro_mesmo_no_mesmo_segundo`.
 - **O campo de texto tira as quebras de linha do que se cola.** O código do Discord chegava grudado na frase seguinte e era recusado. *Guarda:* `owlbear_ritmo.mjs`.
 - **Parar de perguntar pede um jeito fácil de voltar.** Só o botão Atualizar deixaria todos olhando "Nenhum combate" com a luta começada. Passar o mouse também acorda, no máximo uma vez a cada 4 segundos.
+
+## Dano, estado e link de escrita (29/12/2026)
+
+- **Conta repetida em três lugares erra em dois.** Dano comum, área e turno rápido tinham cada um a sua conta, e só uma sabia dos PV temporários. Agora todos passam por `como_esta_agora` e `ferir`. *Guarda:* `test_area_nao_devolve_os_temporarios_ja_gastos`.
+- **Trocar o estado inteiro apaga o campo que ficou de fora.** Copie o que está guardado e mude só o que mudou.
+- **Conferir tudo antes de mudar qualquer coisa.** O ataque recusado já tinha trocado a concentração. *Guarda:* `test_ataque_recusado_nao_troca_a_concentracao`.
+- **Os dois links do Ice5e têm o mesmo formato de endereço.** Só dá para saber qual é pelo uso: o de dados responde 405 a um POST.
+- **Para mandar, o valor de antes tem de ser o da ficha de agora.** O bot lê o link de dados sem guardar: guardar trocaria a versão e apagaria o que a luta anotou.
+- **Há duas `mesa` nos testes:** a de `test_nuvem` e a de `test_bot`. No mesmo arquivo, uma esconde a outra.

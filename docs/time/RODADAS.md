@@ -68,3 +68,16 @@
 - Quem joga ganhou: tela de 0 PV sem nada competindo com o teste; "O +5 do ataque é +3 de Destreza e +2 de proficiência", só para quem rolou; festa ao subir de nível, contada à mesa só se a pessoa quiser; **Ajuda**; e **Pausa** sem dizer quem pediu (item 11).
 - Dúvida resolvida do jeito mais simples: "jogadas recentes" ficou de fora. **Repetir** já cobre a última, e a arma está a dois toques; guardar três exigiria mais uma ida ao banco a cada tela.
 - Em andamento, em cópias separadas: QA, terceira passagem; Dev da Mesa nos itens 10 e 12; Designer no item 7.
+
+## Rodada 13 · 06:28 às 10:05, com parada
+- O limite de uso parou tudo das 06:31 às 09:50.
+- **QA, terceira passagem:** 8 de 11 achados antigos fechados, 3 pela metade, e erros novos de regra. Consertados com teste antes: PV temporários caem primeiro, um teste contra a morte por rodada, descanso com a frase certa, Bênção que não rola ao ser conjurada.
+- **Avaliador sem contexto do projeto:** jogador, clareza 8, rapidez 9, beleza 7, segurança 5. Mesa no notebook, 8, 8, 9 e 6; no celular, 5, 5, 8 e 6.
+
+## Rodada 14 · 10:05
+- **O Ice5e abriu o link de escrita.** A Mesa sugere PV, PV temporários, condições e exaustão, e o jogador aceita na ficha dele. Testado só com um Ice5e de mentira: ligar o link é decisão do dono da ficha.
+- **QA, quarta passagem.** Consertados: temporários que voltavam no dano em área, `/ataque` recusado que trocava a concentração, teste contra a morte de quem já tem três falhas, e o botão da pausa, que levava a última jogada. O resto virou o item 19.
+- **Limite da pausa:** o registro de toques do banco guarda por um dia quem tocou, para barrar o toque duplo. Só quem abre o banco vê.
+- **Itens 10 e 12** juntos: aviso de combate perigoso e turno rápido.
+- **Mesa, achados do avaliador:** depois da luta a tela mostra os PV de agora; montar combate fica a um toque; no celular, quem entra vem antes da ficha; grupos prontos na tela de montar.
+- Bateria completa: 1856 de 1856. Roteiros de clique sem erro. Caos: sementes 51 e 52 da `/ficha` e 5 da nuvem, tudo certo.
