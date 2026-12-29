@@ -87,6 +87,27 @@ const PARTES = {
     }
     await t.fotografar("mais");
   },
+
+  async cura() { // a cura não mira o inimigo que sobrou do turno anterior
+    await t.tela(1366, 768);
+    await comecar(BARDA);
+    await mandar("jogador_editar", { personagem: "Aventureira Um", pv: 3 });
+    await mirar("Vulto");
+    await clicar("Magias", ".abas button");
+    await daMagia("Curar Ferimentos", ".botoes button");
+    const lado = await texto(".lado-alvo");
+    certo("nenhum botão cura o inimigo", !lado.includes("Vulto") && !await t.js(`!!document.querySelector(".golpe button")`), lado);
+    await t.fotografar("cura_em_quem");
+    await clicar("Aventureira Um", ".duelo button");
+    const pv = (await t.estado()).combate.jogadores.find((j) => j.nome === "Aventureira Um").pv[0];
+    certo("um clique no aliado cura", pv > 3 && (await texto(".duelo")).includes("curado"), `${pv} ${await texto(".duelo")}`);
+    await mirar("Vulto");
+    certo("um monstro aliado ainda pode ser curado, se for escolhido depois", (await texto(".golpe")).includes("Curar"), await texto(".golpe"));
+    await clicar("Dispensar", ".duelo button");
+    await mirar("Zé");
+    await daMagia("Curar Ferimentos", ".botoes button");
+    certo("aliado já escolhido continua escolhido", (await texto(".golpe")).includes("Em Zé"), await texto(".golpe"));
+  },
 };
 
 try {

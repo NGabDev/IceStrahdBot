@@ -1,4 +1,4 @@
-import { Botao, useMesa, useRascunho } from "./comum.jsx";
+import { Botao, useMesa, useRascunho, Vida } from "./comum.jsx";
 import { participantes } from "./Faixa.jsx";
 
 /** Compara o que saiu com a CA do alvo e aplica o dano com um clique. */
@@ -6,21 +6,32 @@ export default function Duelo({ golpes, feito, fechar }) {
   const { estado, fazer, ator, alvo, alvoN } = useMesa(), { id, lista, feitos } = golpes, todos = participantes(estado);
   const [origem, setOrigem] = useRascunho(`luta|origem|${id}`, lista[0].total === null ? "magia" : "comum");
   const p = todos.find((x) => x.quem === alvo);
-  if (!p) return <p className="duelo dica">Clique em alguém na faixa de cima para ver se acertou e aplicar o dano.</p>;
-  const temDefesa = p.monstro?.defende;
-  const lugar = (g, i) => (g.total === null ? `${i} ${alvo} ${alvoN}` : String(i)); // magia de área: cada alvo recebe a sua parte
-  const jaFoi = (g, i) => feitos.some((f) => f.onde === lugar(g, i));
-  const curar = async (g, i) => {
+  const temDefesa = p?.monstro?.defende;
+  const lugar = (g, i, quem = alvo) => (g.total === null ? `${i} ${quem} ${quem?.startsWith("j:") ? 0 : alvoN}` : String(i)); // magia de área: cada alvo recebe a sua parte
+  const jaFoi = (g, i, quem) => feitos.some((f) => f.onde === lugar(g, i, quem));
+  const curar = async (g, i, p) => {
     const [pv, max] = p.vidas[p.monstro ? alvoN : 0], novo = Math.min(max, (pv ?? 0) + g.cura);
     const r = p.monstro ? await fazer("monstro_editar", { qual: p.nome, pv: p.monstro.pv.map((v, k) => (k === alvoN ? novo : v)) }, { quieto: true })
       : await fazer("jogador_editar", { personagem: p.nome, pv: novo }, { para: "", quieto: true });
-    if (r) feito(lugar(g, i), `PV de ${p.nome}`);
+    if (r) feito(lugar(g, i, p.quem), `PV de ${p.nome}`);
   };
   const aplicar = async (g, i, metade) => {
     const partes = g.danos.map(([n, tipo]) => [metade ? Math.floor(n / 2) : n, tipo]).filter(([n]) => n > 0).map(([n, tipo]) => ({ quanto: String(n), tipo: estado.danos.includes(tipo) ? tipo : "" }));
     const r = p.monstro ? await fazer("monstro_dano", { qual: p.nome, quem: alvoN, partes, origem }, { para: "" }) : await fazer("jogador_dano", { personagem: p.nome, partes }, { para: "" });
     if (r) feito(lugar(g, i), r.mensagens[0].titulo.replace(/^\S+ (.+) sofre (\d+)$/, "$2 de dano em $1")); // o nome que o Desfazer usa
   };
+  const cura = lista.findIndex((g) => g.cura != null), aliados = todos.filter((x) => !x.monstro);
+  if (!p && cura >= 0 && aliados.length) return (
+    <div className="duelo" role="status">
+      <h2>Cura {lista[cura].cura}: em quem?</h2>
+      <div className="alvos">{aliados.map((x) => (
+        <Botao key={x.quem} disabled={jaFoi(lista[cura], cura, x.quem)} acao={() => curar(lista[cura], cura, x)}>{x.nome}<Vida pv={x.vidas[0][0]} max={x.vidas[0][1]} />{jaFoi(lista[cura], cura, x.quem) && <small>curado</small>}</Botao>
+      ))}</div>
+      <p className="dica">Um clique já cura. Para curar um monstro, clique nele na faixa de cima.</p>
+      <button type="button" className="leve" onClick={fechar}>Dispensar</button>
+    </div>
+  );
+  if (!p) return <p className="duelo dica">Clique em alguém na faixa de cima para ver se acertou e aplicar o dano.</p>;
   return (
     <div className="duelo" role="status">
       {todos.find((x) => x.quem === ator)?.nome !== golpes.de && <p className="dica">Rolado por <b>{golpes.de}</b></p>}
@@ -32,7 +43,7 @@ export default function Duelo({ golpes, feito, fechar }) {
               <strong>{g.cura != null ? `Cura ${g.cura}` : g.salva ? `${g.salva}${g.cd ? ` CD ${g.cd}` : ""}` : `Dano ${n}`}</strong>
               <span>{g.salva ? "Quem testa é " : "Em "}{p.nome}{p.vidas.length > 1 && ` (${alvoN + 1}º)`}</span>
               {jaFoi(g, i) ? <span>{g.cura != null ? "curado" : "dano aplicado"}</span>
-                : g.cura != null ? p.vidas.length > 0 && <Botao className="cheio" acao={() => curar(g, i)}>Curar {g.cura}</Botao>
+                : g.cura != null ? p.vidas.length > 0 && <Botao className="cheio" acao={() => curar(g, i, p)}>Curar {g.cura}</Botao>
                 : n > 0 && <><Botao className="cheio" acao={() => aplicar(g, i)}>{g.salva ? "Falhou: aplicar" : "Aplicar"} {n}{de}</Botao>
                   {g.metade && n > 1 && <Botao acao={() => aplicar(g, i, true)}>Passou: aplicar {Math.floor(n / 2)}</Botao>}</>}
             </div>
