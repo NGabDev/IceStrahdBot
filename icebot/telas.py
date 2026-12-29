@@ -114,11 +114,11 @@ def janela(dados: dict) -> ui.Modal | None:
         return _janela("Somar outro valor", _nome("jx", e, tela), *campos)
     return None
 
+
 def _nome(acao: str, e: Estado, alvo: str) -> str:
     """O Discord recusa a tela inteira por um nome acima de 100. Antes disso, este botão esquece qual foi a última jogada."""
     nome = f"f:{acao}:{e}:{alvo}"
     return nome if len(nome) <= 100 else f"f:{acao}:{replace(e, ultima='')}:{alvo}"
-
 
 
 def _de_ataque(tela: str) -> bool:
@@ -323,12 +323,13 @@ class Tela:
     # --- o que há na ficha
     def ataques(self) -> list[tuple[str, dict, str, str, str]]:
         """(alvo, campos do /ataque, nome, jeito de usar, acerto e dano)."""
-        f, lista, vistos = self.f, [], set()
+        f, lista, vistos = self.f, [], {}
 
         def por(valor, nome, texto, jeito="", letra="", **campos):
-            alvo = codigo(normalizar(valor)) + letra
-            if alvo not in vistos:  # o comando sempre usa a primeira de mesmo nome
-                vistos.add(alvo)
+            alvo, igual = codigo(normalizar(valor)) + letra, (valor, texto, jeito)
+            if vistos.setdefault(alvo, igual) != igual:  # mesmo nome e outros números, ou uma arma com nome de magia
+                alvo = codigo(f"{valor} {texto} {jeito}") + letra
+            if alvo not in {a[0] for a in lista}:
                 lista.append((alvo, {"arma": valor} | campos, nome, jeito, texto))
 
         def propriedades(a):
@@ -344,18 +345,18 @@ class Tela:
         duas = sum(1 if (q := f.quantidade(a)) is None else q for a in f.armas if leve(a)) > 1
         for a in f.armas:
             nome = traducao.item(a["name"])
-            por(a["name"], nome, conta(a))
+            por(a["name"], nome, conta(a), item=a)
             if "versatile" in propriedades(a):
-                por(a["name"], nome, conta(a, True), "com as duas mãos", "2", duas_maos=True)
+                por(a["name"], nome, conta(a, True), "com as duas mãos", "2", duas_maos=True, item=a)
             if duas and leve(a):
-                por(a["name"], nome, conta(a, False, True), "outra mão, ação bônus", "o", outra_mao=True)
+                por(a["name"], nome, conta(a, False, True), "outra mão, ação bônus", "o", outra_mao=True, item=a)
         for m, (dano, tipo) in f.magias_de_ataque.items():
             por(m, self.b.nome_da_magia(m), f"Ataque {com_sinal(f.conjuracao[0])} · Dano {dano} de {traducao.dano(tipo)}", "magia")
         return lista
 
     def ao_lado(self, alvo: str, campos: dict, com_nivel: dict[str, str]) -> ui.Button:
         """Magia que gasta espaço se usa na tela dela: um ataque daqui sairia de graça sem ninguém perceber."""
-        cod = com_nivel.get(campos["arma"])
+        cod = None if campos.get("item") else com_nivel.get(campos["arma"])
         return self.botao("Abrir magia", "ir", f"m.{cod}.0", AZUL) if cod else self.botao("Atacar", "atk", alvo, VERDE)
 
     def espacos(self) -> dict[int, tuple[int, int]]:
@@ -673,11 +674,11 @@ async def atacar(t: Tela, alvo: str, _) -> tuple[str, list]:
     n = next((i for i, a in enumerate(lista) if a[0] == alvo), None)
     if n is None:
         raise ErroDeFicha("Esse ataque não está mais na sua ficha. Escolha de novo.")
-    nao = t.nao_entra(None if lista[n][3] == "magia" else t.f.arma(lista[n][1]["arma"]))
+    nao = t.nao_entra(lista[n][1].get("item"))
     t.aviso = "\n".join(f"⚠️ {dito}" for letra, dito in nao.items() if letra in t.e.soma.split("o")[0])
     acerto, dano = t.extras(*nao)
     # Rajada Mística: todos os feixes do nível saem no mesmo toque
-    if magia := next((m for m in t.magias() if m["valor"] == lista[n][1]["arma"] and m["ataque"]), None):
+    if magia := next((m for m in t.magias() if not lista[n][1].get("item") and m["valor"] == lista[n][1]["arma"] and m["ataque"]), None):
         lista[n][1]["magia"] = painel.lancada(magia)
     return await _rolar(t, t.b.atacar_com, "atk", alvo, f"atk.{n // ATAQUES_POR_PAGINA}", **lista[n][1], **_modo(t), acerto_extra=acerto, dano_extra=dano)
 

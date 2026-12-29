@@ -928,6 +928,29 @@ def test_repetir_com_nome_curto_do_atributo(cel, atributo, botao):
     assert botao in cel.botoes and f"Repetir a última: Salvaguarda de {atributo}" in cel.texto
 
 
+def test_arma_com_nome_de_magia_e_a_arma(cel, mesa):  # noqa: F811
+    trocar(mesa, lambda c: (maga(c), c["combat"].update(weapons=[{"name": "Fire Bolt", "damage": "1d4", "damageType": "Piercing", "isProficient": True},
+                                                                 {"name": "Magic Missile", "damage": "1d6", "damageType": "Piercing"}])))
+    cel.abrir().tocar("Atacar")
+    assert cel.texto.count("Dano 1d4") == 1 and cel.texto.count("Dano 1d10") == 1  # as duas estão na lista
+    assert "Abrir magia" not in cel.botoes
+    cel.clicar(next(p["accessory"]["custom_id"] for p in tudo(cel.pecas) if p["type"] == 9 and "Dano 1d4" in p["components"][0]["content"]))
+    assert "1d4 [" in cel.texto or "erra" in cel.texto
+    cel.clicar(next(p["accessory"]["custom_id"] for p in tudo(cel.pecas) if p["type"] == 9 and "Dano 1d10" in p["components"][0]["content"]))
+    assert "1d10 [" in cel.texto or "2d10 [" in cel.texto or "erra" in cel.texto
+
+
+def test_duas_armas_de_mesmo_nome_e_bonus_diferente(cel, mesa, monkeypatch):  # noqa: F811
+    espada = {"name": "Longsword", "damage": "1d8", "isProficient": True, "damageType": "Slashing"}
+    trocar(mesa, lambda c: c["combat"].update(weapons=[espada, espada | {"magicBonus": 2}, dict(espada)]))
+    cel.abrir().tocar("Atacar")
+    linhas = [p for p in tudo(cel.pecas) if p["type"] == 9]
+    assert len(linhas) == 2  # a cópia idêntica não aparece de novo
+    dado(monkeypatch, 10)
+    totais = [int(re.search(r"Ataque: (\d+)", so_resultado(cel.clicar(p["accessory"]["custom_id"]).publicos[-1])[1])[1]) for p in linhas]
+    assert totais[1] == totais[0] + 2
+
+
 def test_nome_de_botao_cabe_sempre(cel, mesa):  # noqa: F811
     trocar(mesa, maga_forte)
     cheio = "v1.bifrmo1d4+1d4_2d8+1d10.abcdef.999.cas~abcdef.0.9.a~vbrmxxxxxxxxxxxxxxxxxxx"

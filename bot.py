@@ -515,16 +515,16 @@ async def cmd_ataque(it: discord.Interaction, arma: str, vantagem: int = 0, duas
 
 
 async def atacar_com(it, arma: str, vantagem: int = 0, duas_maos: bool = False, dano_extra: str = "", secreto: bool = False,
-                     outra_mao: bool = False, acerto_extra: str = "", vezes: int = 1, magia: dict | None = None) -> None:
-    """magia: o que painel.lancada devolve, para a magia que gasta espaço sair com os dados e os raios do nível usado."""
+                     outra_mao: bool = False, acerto_extra: str = "", vezes: int = 1, magia: dict | None = None, item: dict | None = None) -> None:
+    """item: a arma da ficha, quando o nome não basta (duas iguais, ou com nome de magia). magia: o que painel.lancada devolve, para a magia que gasta espaço sair com os dados e os raios do nível usado."""
     lancada = magia
     ficha = minha_ficha(it)
     s = situacao(ficha, "ataque")
     pesada = False
     dano, tipo, avisos = None, "", []
     dano_extra, acerto_extra = dano_extra.strip(), acerto_extra.strip()
-    arma = arma_digitada(ficha, arma)
-    magia = next((m for m in ficha.magias_de_ataque
+    arma = item["name"] if item else arma_digitada(ficha, arma)
+    magia = None if item else next((m for m in ficha.magias_de_ataque
                   if normalizar(arma) in (normalizar(m), normalizar(nome_da_magia(m)))), None)
     if magia:
         bonus = ficha.conjuracao[0]
@@ -532,10 +532,10 @@ async def atacar_com(it, arma: str, vantagem: int = 0, duas_maos: bool = False, 
         arma, tipo = nome_da_magia(magia), traducao.dano(tipo)
         if lancada and lancada["dano"]:
             dano = lancada["dano"]
-    elif normalizar(arma) == "ataque magico" and ficha.conjuracao:
+    elif not item and normalizar(arma) == "ataque magico" and ficha.conjuracao:
         bonus = ficha.conjuracao[0]
     else:
-        dados_arma = ficha.arma(arma) or next(
+        dados_arma = item or ficha.arma(arma) or next(
             (a for a in ficha.armas if normalizar(traducao.item(a["name"])) == normalizar(arma)), None)
         if not dados_arma:
             raise ErroDeFicha("Essa arma não está na sua ficha. As suas: " + ", ".join(nomes_de_ataque(ficha).values()) + ".")
