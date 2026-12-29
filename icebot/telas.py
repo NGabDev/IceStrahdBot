@@ -90,8 +90,8 @@ class Jogada(painel.Pedido):
 # --- janelas: abrem sem consultar nada, porque uma janela não abre depois do "pensando…" ---------------
 def _janela(titulo: str, nome: str, *campos: tuple) -> ui.Modal:
     j = ui.Modal(title=titulo, custom_id=nome)
-    for chave, rotulo, exemplo, obrigatorio, maximo in campos:
-        j.add_item(ui.TextInput(custom_id=chave, label=rotulo, placeholder=exemplo, required=obrigatorio, max_length=maximo))
+    for chave, rotulo, exemplo, obrigatorio, maximo, *valor in campos:
+        j.add_item(ui.TextInput(custom_id=chave, label=rotulo, placeholder=exemplo, required=obrigatorio, max_length=maximo, default=(valor or [""])[0] or None))
     j.stop()  # a resposta volta pelo nome, não pela memória
     return j
 
@@ -106,13 +106,12 @@ def janela(dados: dict) -> ui.Modal | None:
         return _janela("Procurar uma regra", f"f:jr:{estado}:", ("busca", "O que você quer saber?", "Ex.: agarrar, bola de fogo, estou caído", True, 200))
     if acao == "mod" and alvo == "lin":
         return _janela("Link de dados do Ice5e", f"f:jl:{estado}:", ("endereco", "Endereço do link", "https://sheet.ice5e.com/...", True, 300))
-    valores, e = dados.get("values") or [], Estado.ler(estado)
-    if acao == "x" and "o" in valores and "o" not in e.soma:
-        e = replace(e, soma="".join(v for v in "bifrm" if v in valores))
-        ataque = _de_ataque(alvo)
-        campos = [("acerto", "Somar no d20", "Ex.: 1d4 ou 2", not ataque, 20)]
-        campos += [("dano", "Somar no dano", "Ex.: 2d8 ou 3", False, 20)] * ataque
-        return _janela("Somar outro valor", f"f:jx:{e}:{alvo}", *campos)
+    if acao == "mod" and alvo.startswith("x-"):
+        e, tela = Estado.ler(estado), alvo[2:]
+        acerto, _, dano = e.soma.partition("o")[2].partition("_")
+        campos = [("acerto", "Somar no d20 (vazio: nada)", "Ex.: 1d4 ou 2", False, 20, acerto)]
+        campos += [("dano", "Somar no dano (vazio: nada)", "Ex.: 2d8 ou 3", False, 20, dano)] * _de_ataque(tela)
+        return _janela("Somar outro valor", _nome("jx", e, tela), *campos)
     return None
 
 def _nome(acao: str, e: Estado, alvo: str) -> str:
@@ -262,9 +261,8 @@ class Tela:
                  for v, nome in (("n", "Normal"), ("v", "Vantagem"), ("d", "Desvantagem"))]
         letras, tem_outro, digitado = e.soma.partition("o")
         opcoes = [(v, n, d, v in letras) for v, n, d in self.somas(tela)]
-        outro = "Outro valor: " + " e ".join(filter(None, digitado.split("_"))) if tem_outro else "Outro valor…"
-        opcoes.append(("o", outro, "Abre uma janela para escrever", bool(tem_outro)))
-        return [ui.ActionRow(*modos, self.segredo(tela)), self.menu("x", tela, "Somar algo só nesta jogada", opcoes, 0, len(opcoes))]
+        outro = self.botao("Outro: " + " e ".join(filter(None, digitado.split("_"))) if tem_outro else "Outro valor", "mod", f"x-{tela}", AZUL if tem_outro else CINZA, "✏️")
+        return [ui.ActionRow(*modos, self.segredo(tela), outro), self.menu("x", tela, "Somar algo só nesta jogada", opcoes, 0, len(opcoes))]
 
     def segredo(self, tela: str) -> ui.Button:
         ligado = self.e.secreto
@@ -822,7 +820,7 @@ async def procurei(t: Tela, _, __) -> tuple[str, list]:
 
 
 async def somar(t: Tela, alvo: str, valores: list) -> tuple[str, list]:
-    digitado = t.e.soma[t.e.soma.index("o"):] if "o" in t.e.soma and "o" in valores else ""
+    digitado = t.e.soma[t.e.soma.index("o"):] if "o" in t.e.soma else ""
     t.e = replace(t.e, soma="".join(v for v in "bifrm" if v in valores) + digitado)
     return alvo, []
 

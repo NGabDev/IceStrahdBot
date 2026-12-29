@@ -13,7 +13,7 @@ import pytest
 from discord import app_commands
 
 import bot
-from celular import V2, Celular
+from celular import V2, Celular, tudo
 from icebot import nuvem, regras, telas, traducao
 from icebot.fichas import Ficha, normalizar
 from test_cliques import intrometer, no_pc, pc  # noqa: F401 (pc é fixture)
@@ -157,14 +157,14 @@ def test_somar_furtivo_e_bencao_sem_digitar(cel):
 
 
 def test_outro_valor_abre_janela_e_entra_na_jogada(cel):
-    cel.abrir().tocar("Testar").escolher("Outro valor")
+    cel.abrir().tocar("Testar").tocar("Outro valor")
     assert cel.janela and len(cel.janela["components"]) == 1
     cel.escrever(acerto="1d8 + 2").escolher("Percepção")
     assert "extra: 1d8 [" in cel.publicos[-1]["embeds"][0]["description"]
 
 
 def test_outro_valor_no_ataque_soma_no_dano(cel):
-    cel.abrir().tocar("Atacar").escolher("Outro valor", "Bênção")
+    cel.abrir().tocar("Atacar").escolher("Bênção").tocar("Outro valor")
     cel.escrever(acerto="", dano="100").atacar("Rapieira")
     d = cel.publicos[-1]["embeds"][0]["description"]
     assert "1d4 [" in d and ("+ 100" in d or "erra" in d)
@@ -172,7 +172,7 @@ def test_outro_valor_no_ataque_soma_no_dano(cel):
 
 @pytest.mark.parametrize("ruim", ["abacaxi", "1d", "999d999", "1d4:x", "1d6+1d6+1d6+1d6"])
 def test_outro_valor_errado_explica_e_nao_rola(cel, ruim):
-    cel.abrir().tocar("Testar").escolher("Outro valor")
+    cel.abrir().tocar("Testar").tocar("Outro valor")
     cel.escrever(acerto=ruim)
     assert "⚠️" in cel.texto and not cel.publicos and "Voltar" in cel.botoes
 
@@ -569,9 +569,9 @@ def test_cada_tela_so_oferece_o_que_a_regra_permite(cel, mesa):  # noqa: F811
     def ofertas(tela):
         cel.abrir().tocar(tela)
         return [o["label"] for o in cel.menus[0]["options"]]
-    assert ofertas("Atacar") == ["Bênção (1d4)", "Inspiração Bárdica (1d6)", "Ataque Furtivo (2d6)", "Fúria (+2)", "Outro valor…"]
-    assert ofertas("Testar") == ["Orientação (1d4)", "Inspiração Bárdica (1d6)", "Outro valor…"]
-    assert ofertas("Resistir") == ["Bênção (1d4)", "Inspiração Bárdica (1d6)", "Outro valor…"]
+    assert ofertas("Atacar") == ["Bênção (1d4)", "Inspiração Bárdica (1d6)", "Ataque Furtivo (2d6)", "Fúria (+2)"]
+    assert ofertas("Testar") == ["Orientação (1d4)", "Inspiração Bárdica (1d6)"]
+    assert ofertas("Resistir") == ["Bênção (1d4)", "Inspiração Bárdica (1d6)"]
 
 
 def test_bencao_entra_no_acerto_e_nunca_no_dano(cel):
@@ -823,7 +823,7 @@ def test_repetir_leva_vantagem_e_bencao_e_diz_isso_antes(cel):
 
 
 def test_repetir_nao_leva_valor_digitado(cel):
-    cel.abrir().tocar("Testar").escolher("Outro valor")
+    cel.abrir().tocar("Testar").tocar("Outro valor")
     cel.escrever(acerto="100").escolher("Percepção")
     assert "extra: 100" in cel.publicos[-1]["embeds"][0]["description"]
     cel.tocar("Repetir")
@@ -896,6 +896,30 @@ def test_magia_sem_dado_nao_chega_vazia_na_mesa(cel, mesa):  # noqa: F811
     assert "Lançou a magia" in so_resultado(cel.publicos[-1])[1] and "Abjuração" in so_resultado(cel.publicos[-1])[1]
     cel.abrir().tocar("Magias").escolher("Magia Inventada").tocar("Usar 1º")
     assert so_resultado(cel.publicos[-1])[1] == "Lançou a magia."
+
+
+# --- outro valor, nomes repetidos e fichas estranhas --------------------------------------
+def test_outro_valor_reabre_quantas_vezes_quiser_e_guarda_a_bencao(cel):
+    cel.abrir().tocar("Resistir").escolher("Bênção").tocar("Outro valor")
+    assert cel.janela  # fechou sem escrever: o mesmo botão abre de novo, e a Bênção continua
+    cel.tocar("Outro valor")
+    cel.escrever(acerto="2")
+    assert cel.botao("Outro: 2")["style"] == 1
+    cel.tocar("Outro: 2")
+    assert cel.janela["components"][0]["components"][0]["value"] == "2"
+    cel.escrever(acerto="3").tocar("Destreza")
+    d = cel.publicos[-1]["embeds"][0]["description"]
+    assert "1d4 [" in d and "+ 3" in d and "Outro valor" in cel.botoes
+
+
+def test_outro_valor_vazio_tira_o_que_estava(cel):
+    cel.abrir().tocar("Resistir").tocar("Outro valor").escrever(acerto="50").tocar("Outro: 50").escrever(acerto="").tocar("Destreza")
+    assert "50" not in cel.publicos[-1]["embeds"][0]["description"]
+
+
+def test_mexer_no_menu_nao_apaga_o_valor_digitado(cel):
+    cel.abrir().tocar("Resistir").tocar("Outro valor").escrever(acerto="50").escolher("Bênção")
+    assert "Outro: 50" in cel.botoes
 
 
 def test_nome_de_botao_cabe_sempre(cel, mesa):  # noqa: F811
