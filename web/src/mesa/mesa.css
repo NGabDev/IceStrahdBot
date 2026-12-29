@@ -164,6 +164,9 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.12fr) min
 .elenco input[type=checkbox]{position:absolute;opacity:0}.elenco>div:has(input[type=checkbox]:focus-visible){outline:3px solid var(--tinta);outline-offset:3px}input.iniciativa{width:58px;min-height:38px;padding:3px 5px;text-align:center;font-weight:700}.elenco .sim .iniciativa{background:var(--papel);color:var(--tinta)}.bando .iniciativa{flex:none}
 .bando{list-style:none;margin:14px 0}.bando li{display:flex;align-items:center;gap:11px;border-top:2px solid var(--tinta);padding:6px 0}.bando .retrato{width:44px;height:44px;flex:none}.bando span{flex:1}
 
+.solto{flex-wrap:wrap;gap:6px}.solto button+button{border-left:2px solid var(--tinta)}.rapido{border-left:7px solid var(--tinta);padding-left:12px;margin-bottom:14px}.rapido>div{margin-bottom:9px}.rapido details{margin:0}.rapido .dica{margin:0}
+.saiu{border:3px solid var(--tinta);padding:9px 13px;margin-bottom:14px;max-width:62ch}.saiu>p{font-size:20px}.saiu details{margin:6px 0 0}
+.perigo{border:3px solid var(--tinta);padding:8px 13px;max-width:62ch}.perigo summary b{font:900 25px/1 var(--titulo)}.perigo .md{margin-top:8px}
 .pesa{border-left:7px solid var(--tinta);padding:2px 0 2px 12px;margin-bottom:12px;max-width:62ch}
 .efeito{flex-basis:100%;border-top:2px solid var(--tinta);padding-top:7px;max-width:62ch}
 .morte{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;border:4px solid var(--tinta);padding:10px 16px;margin-bottom:16px}.morte strong{font:900 36px/1 var(--titulo)}
@@ -225,6 +228,7 @@ dialog::backdrop{background:#000b}dialog h2{font-size:46px}dialog ol{padding-lef
 }
 @media(max-width:860px){
   #raiz{height:auto}main{display:block}
+  main:has(.preparar){display:flex;flex-direction:column}main:has(.preparar) .lado-alvo{order:-1}main:has(.preparar) .palco{flex:none}
   .palco,.lado-alvo,.lado-ator{overflow:visible;margin:0;padding:18px 18px 26px;clip-path:none;overflow-x:clip}
   footer.barra{position:sticky;bottom:0;background:var(--preto);grid-template-columns:minmax(0,1fr) auto;z-index:2;padding:7px 12px}
   .dados{display:none}.placar{min-height:56px;gap:10px}.placar>b{font-size:44px}.placar .md{max-height:2.6em;overflow:hidden}
@@ -267,7 +271,7 @@ select.gasta{width:auto;max-width:100%}.alerta{font-weight:700}
 @media(max-width:900px){.meio>.fichas{grid-template-columns:minmax(0,1fr)}.detalhe{margin-top:28px}}
 .detalhe{min-width:0}.lista .filtros{margin:8px 0}.lista>.grupo{margin-bottom:4px}.entrar{border:3px solid var(--tinta);padding:10px 14px;margin:12px 0}.novo-grupo{max-width:560px;border-top:3px solid var(--tinta);padding-top:12px;margin-top:16px}.novo-grupo label{margin-top:8px}.novo-grupo button{margin-top:10px}
 @media(max-width:600px){h1{font-size:25px;margin-right:auto}header>button{order:-1;padding:4px 5px}h1{order:-2}.menu{width:100%;margin:0;justify-content:space-between;gap:0}.menu button{padding:4px 5px;font-size:17px}.abas button{padding:8px;font-size:20px}
-  footer.barra{grid-template-columns:minmax(0,1fr);gap:5px}.placar{min-height:38px;padding:0 4px;gap:12px}.placar>b{font-size:36px}.placar strong{font-size:18px}.placar .md{max-height:2.9em}.placar .md p{font-size:16px;white-space:nowrap}
+  footer.barra{grid-template-columns:minmax(0,1fr);gap:5px}.placar{min-height:38px;padding:0 4px;gap:12px}.placar>b{font-size:36px}.placar strong{font-size:18px}.placar .md{max-height:2.9em}.placar .md p{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .turno .botoes{flex-direction:row}.turno .botoes button{min-height:46px}.proximo{flex:1;max-width:none;min-height:46px;padding:4px 14px}.proximo span{font-size:22px}.proximo small{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 .passos{padding-left:26px;max-width:680px}.passos li{margin:0 0 16px}.passos li::marker{font:400 21px var(--titulo)}.copiar{margin-top:8px}.copiar .salvo{margin-top:2px}
 .caderno{list-style:none;margin:10px 0}.caderno li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px 0;border-top:2px solid var(--tinta)}.caderno li>span,.caderno li>label{flex:1 1 200px;margin:0;min-width:0;overflow-wrap:anywhere}.caderno small{display:block;font-size:15px}

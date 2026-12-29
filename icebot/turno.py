@@ -119,9 +119,9 @@ def cartao(t) -> list:
     if pv <= 0 and f.pv_maximo:
         bons, ruins = c.morte_de(t.chave, f.versao)
         agora = ("💀 Três falhas. Fale com o Mestre." if ruins >= 3 else "🕯️ Você está estável, e continua inconsciente até recuperar PV." if bons >= 3
-                 else "⚰️ Você está com 0 PV: no começo da sua vez, faça o teste contra a morte.")
+                 else "⚰️ Você já fez o teste contra a morte nesta rodada." if c.testou_agora(t.chave) else "⚰️ Você está com 0 PV: no começo da sua vez, faça o teste contra a morte.")
         return [*t.cabeca("🧭 Meu turno", f"{dizer}\n{agora}"),
-                ui.ActionRow(*[t.botao("Contra a morte", "mor", "vez", t.b.telas.VERMELHO, "⚰️")] * (max(bons, ruins) < 3), *fim, t.voltar())]
+                ui.ActionRow(*[t.botao("Contra a morte", "mor", "vez", t.b.telas.VERMELHO, "⚰️", apagado=c.testou_agora(t.chave))] * (max(bons, ruins) < 3), *fim, t.voltar())]
     if esta.exaustao >= 6:
         return [*t.cabeca("🧭 Meu turno", f"{dizer}\n💀 Exaustão 6. Fale com o Mestre."), ui.ActionRow(*fim, t.voltar())]
     if incapaz := [CONDICOES[x] for x in esta.condicoes if x in INCAPAZ]:

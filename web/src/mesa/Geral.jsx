@@ -17,11 +17,11 @@ function pendencias(f, g, agora) {
 }
 
 function Situacao({ irPara }) {
-  const { estado } = useMesa(), c = estado.combate, vez = c.aberto && participantes(estado).find((p) => p.quem === c.vez);
+  const { estado, fazer } = useMesa(), c = estado.combate, vez = c.aberto && participantes(estado).find((p) => p.quem === c.vez);
   return (
     <div className="chamada">
       <p>{!c.aberto ? "Nenhum combate agora." : vez ? <>Combate na rodada <b>{c.rodada}</b>, vez de <b>{vez.nome}</b>.</> : c.rolado ? "Iniciativa rolada. Falta começar o combate." : "Combate montado. Falta rolar a iniciativa."}</p>
-      <Botao className="cheio" acao={() => irPara("combate")}>{c.aberto ? "Voltar ao combate" : "Montar combate"}</Botao>
+      <Botao className="cheio" acao={async () => { if (c.aberto || await fazer("combate_montar", {}, { quieto: true })) irPara("combate"); }}>{c.aberto ? "Voltar ao combate" : "Montar combate"}</Botao>
     </div>
   );
 }
@@ -35,6 +35,18 @@ function Descanso({ linhas }) {
       <p>Os PV e as condições continuam de uma luta para a outra.{caidos.length > 0 && <> Com 0 PV não dá para descansar: <b>{caidos.map(({ f }) => f.nome).join(", ")}</b>.</>}</p>
       {estado.combate.desfazer && <Botao acao={() => fazer("combate_desfazer")}>Desfazer: {estado.combate.desfazer}</Botao>}
       {podem.length > 0 && <ComCerteza pergunta={`Descansar ${podem.length === 1 ? podem[0].f.nome : `os ${podem.length}`}?`} rotulo="Descanso longo do grupo" acao={() => fazer("descanso_longo", { quais: podem.map(({ f }) => f.chave) })}>Descanso longo</ComCerteza>}
+    </div>
+  );
+}
+
+/** Leva os PV e as condições daqui para o Ice5e. O jogador aceita na ficha dele. */
+function ParaOIce() {
+  const { fazer, estado } = useMesa(), com = estado.fichas.filter((f) => f.escrita).length;
+  if (!com) return null;
+  return (
+    <div className="chamada para-ice">
+      <p>Os PV e as condições daqui podem ir para o Ice5e. Cada jogador aceita na ficha dele. {com} de {estado.fichas.length} com link de escrita.</p>
+      <Botao acao={() => fazer("mandar_ice")}>Mandar para o Ice5e</Botao>
     </div>
   );
 }
@@ -89,7 +101,7 @@ export default function Geral({ irPara, abrirFicha }) {
           </table>
         </div>
         <p className="dica">Percepção, Intuição e Investigação são as passivas: 10 mais o bônus. Os PV são os de agora: o que mudou na luta continua valendo até a ficha mudar no Ice5e.</p>
-        <Descanso linhas={linhas.filter((l) => l.agora)} />
+        <Descanso linhas={linhas.filter((l) => l.agora)} /><ParaOIce />
         <div className="colunas">
           <section>
             <h2>O que falta resolver</h2>

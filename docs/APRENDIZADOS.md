@@ -148,6 +148,13 @@ Referências (só ideias, nenhum código copiado): dnd-battle-tracker, dnd-chara
 - **Apagar muita coisa num clique pede volta.** Encerrar guarda uma cópia do combate, e Desfazer traz tudo de volta: ordem, rodada, monstros.
 - **Teste que trava pode ser o PC, não o código.** Cada `asyncio.run` prende uma porta do Windows por dois minutos. Com vários conjuntos ao mesmo tempo, as 16 mil acabaram, e tudo parou em `socket.accept`. `testes/portas.py` solta a porta na hora: de 101 presas para 3 em cem voltas.
 
+- **`[algo()] * bool(x)` faz a conta mesmo quando x é falso.** Derrubou duas telas na mesma noite. Quando o conteúdo só existe em alguns casos, use `[algo()] if x else []`.
+- **O Ice5e guarda o mesmo contador em dois lugares, e um deles fica parado.** Cura pelas Mãos aparecia cheia no traço (`uses`) e vazia no contador da classe (`classResources`). Vale o da classe, conferido comparando duas versões da mesma ficha. *Guarda:* `test_vale_o_contador_da_classe_e_nao_o_do_traco`.
+- **Sugestão errada ensina errado.** "Me dê uma ideia" oferecia magia que leva um minuto para lançar. Agora lê o tempo na página e só sugere o que cabe no turno, com o espaço que gasta. *Guarda:* `test_qa2.py`.
+- **Um traço pode ter a página com outro nome:** "Spellcasting" está como "Paladin Spellcasting", e "Defense", como "Fighting Style: Defense". *Guarda:* `test_conjuracao_e_estilo_de_luta_abrem_a_pagina_da_classe_certa`.
+- **Pausa anônima não pode ser resposta ao toque.** O Discord liga a resposta à mensagem de onde ela saiu. Vai direto ao canal e não entra no histórico. *Guarda:* `test_pausa_vai_direto_ao_canal_e_nunca_como_resposta`.
+- **Ver no Discord de verdade ainda acha coisa.** Com 1.700 testes passando, o nome em inglês no meio da tela só apareceu com uma ficha real aberta.
+
 ## A revisão da tela de combate (29/12/2026)
 
 - **O que está pendente é da luta, não do alvo.** Clicar em outra pessoa apagava o dano por aplicar. Agora ele só some ao aplicar, dispensar ou mudar o turno. *Guarda:* `luta.mjs pendente`.
@@ -162,3 +169,12 @@ Referências (só ideias, nenhum código copiado): dnd-battle-tracker, dnd-chara
 - **Código trocado duas vezes no mesmo segundo ressuscitava o primeiro**, porque só o prazo muda de um para outro. Agora o prazo novo é sempre maior. *Guarda:* `test_trocar_faz_outro_mesmo_no_mesmo_segundo`.
 - **O campo de texto tira as quebras de linha do que se cola.** O código do Discord chegava grudado na frase seguinte e era recusado. *Guarda:* `owlbear_ritmo.mjs`.
 - **Parar de perguntar pede um jeito fácil de voltar.** Só o botão Atualizar deixaria todos olhando "Nenhum combate" com a luta começada. Passar o mouse também acorda, no máximo uma vez a cada 4 segundos.
+
+## Dano, estado e link de escrita (29/12/2026)
+
+- **Conta repetida em três lugares erra em dois.** Dano comum, área e turno rápido tinham cada um a sua conta, e só uma sabia dos PV temporários. Agora todos passam por `como_esta_agora` e `ferir`. *Guarda:* `test_area_nao_devolve_os_temporarios_ja_gastos`.
+- **Trocar o estado inteiro apaga o campo que ficou de fora.** Copie o que está guardado e mude só o que mudou.
+- **Conferir tudo antes de mudar qualquer coisa.** O ataque recusado já tinha trocado a concentração. *Guarda:* `test_ataque_recusado_nao_troca_a_concentracao`.
+- **Os dois links do Ice5e têm o mesmo formato de endereço.** Só dá para saber qual é pelo uso: o de dados responde 405 a um POST.
+- **Para mandar, o valor de antes tem de ser o da ficha de agora.** O bot lê o link de dados sem guardar: guardar trocaria a versão e apagaria o que a luta anotou.
+- **Há duas `mesa` nos testes:** a de `test_nuvem` e a de `test_bot`. No mesmo arquivo, uma esconde a outra.

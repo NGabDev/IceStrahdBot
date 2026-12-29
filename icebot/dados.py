@@ -81,6 +81,11 @@ def rolar(expressao: str, critico: bool = False, rng=None) -> Rolagem:
     return Rolagem(total, " ".join(partes))
 
 
+def sortear(lista: list):
+    """Um da lista. Passa pela Fita, como os dados: pedido refeito sorteia o mesmo."""
+    return lista[(_fita.get() or random).randint(0, len(lista) - 1)] if len(lista) > 1 else lista[0]
+
+
 @dataclass
 class D20:
     natural: int

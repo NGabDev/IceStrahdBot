@@ -13,7 +13,8 @@ export default function Ator() {
   const [aba, setAba] = useRascunho(`luta|aba|${turnoDe(c)}|${ator}`, "Ataques");
   const p = participantes(estado).find((x) => c.aberto && x.quem === ator), f = estado.fichas.find((x) => `j:${x.chave}` === ator);
   if (!p && !f) return <div className="convite"><h2>Nenhuma ficha guardada</h2><Enviar /></div>;
-  const de = p ?? { ...f, vidas: [f.pv], marcas: marcasDe(f, null, estado) }, vez = c.vez === ator, m = p?.monstro, concentra = f && c.jogadores.find((j) => j.chave === f.chave)?.concentra;
+  const agora = f && c.jogadores.find((j) => j.chave === f.chave);
+  const de = p ?? { ...f, vidas: [agora?.pv ?? f.pv], marcas: marcasDe(f, agora, estado) }, vez = c.vez === ator, m = p?.monstro, concentra = f && c.jogadores.find((j) => j.chave === f.chave)?.concentra;
   const cura = Number(/(\d+) PV/.exec(m?.lembrete)?.[1]), ferido = cura > 0 && m.pv.some((x) => x > 0 && x < m.pv_maximo);
   const resumo = f ? `${f.resumo} · ${f.jogador ? `joga: ${f.jogador}` : "sem jogador"}` : m.pv_maximo ? m.de : "sem ficha";
   const regenerar = () => fazer("monstro_editar", { qual: m.nome, pv: m.pv.map((x) => (x > 0 ? Math.min(m.pv_maximo, x + cura) : 0)) }, { quieto: true });

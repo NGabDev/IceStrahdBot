@@ -33,7 +33,7 @@ from icebot.regras import Regras, limpo
 
 RAIZ = Path(__file__).resolve().parent
 ROXO = 0x8A12FF
-DOURADO = 0xE0A526  # só o 20 natural de um ataque
+DOURADO = 0xE0A526  # o 20 natural de um ataque e a subida de nível
 log = logging.getLogger("icestrahdbot")
 
 arquivo = Arquivo(RAIZ / "fichas", RAIZ / "dados" / "vinculos.json")
@@ -340,6 +340,10 @@ async def cmd_salvaguarda(it: discord.Interaction, atributo: str, vantagem: int 
 @app_commands.choices(vantagem=VANTAGEM)
 async def cmd_morte(it: discord.Interaction, vantagem: int = 0, secreto: bool = False, extra: str = ""):
     ficha = minha_ficha(it)
+    if painel_web.pv_de(sys.modules[__name__], ficha)[0] <= 0 and combate.morte_de(normalizar(ficha.nome), ficha.versao)[1] == 3:
+        raise ErroDeFicha("Já são três falhas no teste contra a morte. Fale com o Mestre.")
+    if combate.testou_agora(normalizar(ficha.nome)):
+        raise ErroDeFicha("Você já fez o teste contra a morte nesta rodada. É um por turno: espere a sua próxima vez.")
     exausto = como_esta(ficha).exaustao >= 3
     soma = rolar(extra) if extra.strip() else None
     r = rolar_d20(0, somar_vantagem(vantagem, exausto), ficha.sortudo)
@@ -375,8 +379,9 @@ def marcar_morte(ficha: Ficha, r, total: int) -> str:
     else:
         ruins = min(3, ruins + 1 + r.falha_critica)
     combate.marcar_morte(chave, [bons, ruins])
+    combate.marcar_teste(chave)
     conta = f"\n**Marcado:** {bons} de 3 sucessos, {ruins} de 3 falhas."
-    return conta + (" **Morreu.**" if ruins == 3 else " **Está estável.**" if bons == 3 else "")
+    return conta + (" **A terceira falha.** Agora é com o Mestre." if ruins == 3 else " **Está estável.**" if bons == 3 else "")
 
 
 def iniciativa_de(ficha: Ficha, vantagem: int = 0):
@@ -514,7 +519,7 @@ async def atacar_com(it, arma: str, vantagem: int = 0, duas_maos: bool = False, 
     lancada = magia
     ficha = minha_ficha(it)
     s = situacao(ficha, "ataque")
-    pesada = False
+    pesada, nota_da_magia, concentra = False, "", None
     dano, tipo, avisos = None, "", []
     dano_extra, acerto_extra = dano_extra.strip(), acerto_extra.strip()
     arma = item["name"] if item else arma_digitada(ficha, arma)
@@ -524,6 +529,8 @@ async def atacar_com(it, arma: str, vantagem: int = 0, duas_maos: bool = False, 
         bonus = ficha.conjuracao[0]
         dano, tipo = ficha.magias_de_ataque[magia]
         arma, tipo = nome_da_magia(magia), traducao.dano(tipo)
+        if not lancada and (dita := next((m for m in painel_web.magias_de(sys.modules[__name__], ficha)["lista"] if m["valor"] == magia), None)):
+            concentra = dita
         if lancada and lancada["dano"]:
             dano = lancada["dano"]
     elif not item and normalizar(arma) == "ataque magico" and ficha.conjuracao:
@@ -549,6 +556,8 @@ async def atacar_com(it, arma: str, vantagem: int = 0, duas_maos: bool = False, 
         rolar(dano, rng=random.Random())  # se o texto estiver errado, avisa antes de rolar o ataque
     if acerto_extra:
         rolar(acerto_extra, rng=random.Random())
+    if concentra:  # só depois de tudo conferido: um ataque recusado não acaba com a concentração de antes
+        nota_da_magia = painel_web.concentrar(sys.modules[__name__], ficha, concentra)
     if pesada:
         s.desvantagens.append("arma pesada para quem é Pequeno")
     nota = nota_de(s.desvantagens, vantagem, s.vantagens)
@@ -571,9 +580,9 @@ async def atacar_com(it, arma: str, vantagem: int = 0, duas_maos: bool = False, 
         linhas.append(f"-# São {feixes} feixes no seu nível, e este é um deles. Ataque de novo para cada um dos outros.")
     if vezes == 1 and not magia and dano and not outra_mao and ficha.tem_traco("Extra Attack", "class"):
         linhas.append("-# Você tem Ataque Extra: na ação Atacar, ataque de novo para o próximo golpe.")
-    linhas += [f"-# ⚠️ {a[0].upper()}{a[1:]}." for a in avisos] + ([lancada["nota"]] if lancada and lancada.get("nota") else [])
+    linhas += [f"-# ⚠️ {a[0].upper()}{a[1:]}." for a in avisos] + ([lancada["nota"]] if lancada and lancada.get("nota") else [nota_da_magia] if nota_da_magia else [])
     critico = any("💥" in li for li in linhas)
-    linhas += ["-# 🎬 Conte para a mesa como foi esse golpe."] * critico
+    linhas += ["-# 🎬 Conte para a mesa como foi esse golpe."] * (critico and not secreto)
     e = painel(f"⚔️ {ficha.nome}: {arma}", "\n".join(linhas))
     e.color = DOURADO if critico else e.color
     await responder(it, "rolagem", e, secreto)
@@ -589,7 +598,7 @@ def painel_ficha(f: Ficha) -> discord.Embed:
     e = painel(f"📜 {f.nome}", resumo(f))
     pv = f.combate.get("hitPoints") or {}
     maximo = f.pv_maximo // 2 if f.exaustao >= 4 else f.pv_maximo
-    estado = [f"+{pv['temporary']} PV temporários"] if pv.get("temporary") else []
+    estado = [f"+{pv['temporary']} PV temporários"] if inteiro(pv.get("temporary")) > 0 else []
     if f.exaustao:
         estado.append(f"exaustão {f.exaustao}" + (" (PV máximo pela metade)" if f.exaustao >= 4 else ""))
     if f.condicoes:
@@ -727,6 +736,11 @@ async def cadastrar_link(it: discord.Interaction, f: Ficha, endereco: str) -> No
     anotar(it, "ficha", f"Link de dados: {f.nome}", "Link cadastrado.", f)
     await it.followup.send(f"🔗 Link de **{f.nome}** guardado. Mudou algo no Ice5e? Use `/ficha` > **Ficha** > **Atualizar**, e eu busco na hora.\n{texto}",
                            embed=analise, ephemeral=True)
+
+
+def guardar_escrita(it: discord.Interaction, f: Ficha, endereco: str) -> None:
+    links.guardar(f"escrita|{normalizar(f.nome)}", link.limpar(endereco))
+    anotar(it, "ficha", f"Link de escrita: {f.nome}", "Link cadastrado.", f)
 
 
 @grupo_ficha.command(name="link", description="Cadastra o link de dados do Ice5e, para eu buscar a sua ficha sozinho")

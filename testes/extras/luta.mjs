@@ -24,6 +24,62 @@ const daMagia = async (nome, botao) => { await t.js(`[...document.querySelectorA
 const pvDosLobos = async () => (await t.estado()).combate.monstros.find((m) => m.nome === "3 lobos").pv.join();
 
 const PARTES = {
+  async rapido() { // o grupo inteiro ataca de uma vez, em quem estiver marcado, e um Desfazer volta todos
+    await t.tela(1366, 768);
+    await comecar(LOBOS);
+    const vidas = async () => (await t.estado()).combate.jogadores.map((j) => j.pv[0]).join();
+    const cheios = await vidas();
+    certo("começa como sempre foi: um de cada vez", !await texto(".rapido") && !await t.js(`document.querySelector(".golpes button").disabled`));
+    await clicar("Todos", ".lado-ator .grupo button");
+    certo("sem alvo marcado, não ataca", await t.js(`document.querySelector(".golpes button").disabled`) && (await texto(".rapido")).includes("Marque ao menos um alvo"), await texto(".rapido"));
+    await clicar("Zé", ".rapido button"); await clicar("Aventureira Um", ".rapido button"); await clicar("Médio", ".rapido button");
+    certo("o ataque continua à vista", await t.aVista(".golpes button"));
+    await t.fotografar("rapido_marcar");
+    for (let i = 0; i < 8 && await vidas() === cheios; i++) await clicar("Mordida", ".golpes button"); // com azar, todos erram
+    const dito = await texto(".saiu"), feridos = await vidas();
+    certo("diz por alvo quantos acertaram e o dano", /\d de \d acert(ou|aram)/.test(dito) && /\d+ de perfuração/.test(dito) && !dito.includes("contra CA"), dito);
+    certo("só os marcados apanham", feridos !== cheios && feridos.split(",").slice(1, 3).join() === cheios.split(",").slice(1, 3).join(), feridos);
+    certo("o resultado aparece sem rolar a tela", await t.aVista(".saiu"));
+    await t.fotografar("rapido_saiu");
+    await t.js(`document.querySelector(".saiu summary").click()`); await pausa(300);
+    certo("os dados abrem com um toque", (await texto(".saiu")).includes("contra CA"), await texto(".saiu"));
+    await clicar("Desfazer", ".turno button");
+    certo("um Desfazer volta todos, e o resultado some", await vidas() === cheios && !await texto(".saiu") && !(await t.estado()).combate.desfazer, await vidas());
+    await clicar("1º", '.rapido [aria-label="Atacam"] button'); await clicar("Mordida", ".golpes button");
+    certo("quem fica de fora não ataca", !(await t.js(`document.querySelector(".saiu").textContent`)).includes("1º em"), await texto(".saiu"));
+    await t.js(`document.querySelector(".rapido summary").click()`); await clicar("Vulto", ".rapido button");
+    certo("alvo com defesa pergunta de onde veio o golpe", await t.js(`!!document.getElementById("r-origem")`));
+    await clicar("2º", '[aria-label="Quem ataca"] button'); await clicar("Mordida", ".golpes button");
+    certo("um de cada vez continua igual", /Acertou|Errou|1 natural|Crítico|Em quem/.test(await texto(".duelo")) && !await texto(".rapido"), await texto(".duelo"));
+    await clicar("Próximo turno", ".turno button"); await mandar("combate_vez", { para: LOBOS }); await t.recarregar();
+    await t.tela(390, 844); await clicar("Todos", ".lado-ator .grupo button"); await clicar("Zé", ".rapido button"); await clicar("Barda", ".rapido button");
+    await t.js(`document.querySelector(".rapido").scrollIntoView()`); await pausa(300); await t.fotografar("rapido_marcar");
+    await clicar("Mordida", ".golpes button");
+    certo("no celular o resultado aparece sozinho", await t.aVista(".saiu p"), await texto(".saiu"));
+    await t.fotografar("rapido_saiu");
+  },
+  async perigo() { // montar a luta mostra o quanto ela é perigosa, e a conta só abre com um toque
+    await t.tela(1366, 768);
+    await mandar("combate_encerrar").catch(() => {}); await mandar("combate_montar");
+    await t.js(`location.hash = "combate"`); await t.recarregar();
+    certo("sem monstro, nenhum aviso", !await texto(".perigo"));
+    const por = async (quais) => { await t.por("monstros", quais); await clicar("Adicionar", ".preparar button"); };
+    await por("lobo");
+    const leve = await texto(".perigo summary");
+    await por("Vulto = dragão vermelho jovem");
+    certo("um dragão muda o aviso para mortal", leve && leve !== await texto(".perigo summary") && (await texto(".perigo summary")).includes("mortal"), `${leve} / ${await texto(".perigo summary")}`);
+    certo("e não proíbe rolar", await t.js(`![...document.querySelectorAll(".preparar .grande")].at(-1).disabled`));
+    const aberta = () => t.js(`document.querySelector(".perigo .md").checkVisibility()`);
+    const antes = await aberta();
+    await t.js(`document.querySelector(".perigo summary").click()`); await pausa(300);
+    certo("a conta abre com um toque", !antes && await aberta() && (await texto(".perigo .md")).includes("Vulto"), await texto(".perigo"));
+    await por("Capanga +2");
+    certo("quem não tem XP é dito pelo nome", (await texto(".perigo")).includes("pelo menos mortal") && (await texto(".perigo .md")).includes("Capanga: sem XP"), await texto(".perigo"));
+    for (const [largura, altura] of [[1366, 768], [390, 844]]) {
+      await t.tela(largura, altura); await t.js(`document.querySelector(".perigo").scrollIntoView({ block: "center" })`); await pausa(300);
+      await t.fotografar("perigo");
+    }
+  },
   async duracao() { // cego por 1 rodada: conta, avisa e só sai com o Mestre
     await t.tela(1366, 768); await comecar(BARDA); await mirar("Vulto");
     await t.por("d-cond", "blinded"); await t.por("d-rodadas", "1");

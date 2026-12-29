@@ -45,13 +45,14 @@ function Carta({ p, anterior }) {
 export default function Faixa() {
   const { estado, ator, fazer, mirar, preparar, preparando } = useMesa();
   const c = estado.combate;
+  const pvDe = (f) => c.jogadores.find((j) => j.chave === f.chave)?.pv ?? f.pv; // o que ficou da última luta
   if (!c.aberto) return (
     <nav className="faixa" aria-label="Personagens">
       <ul>
         {estado.fichas.map((f) => (
           <li key={f.chave} className={`carta heroi ${ator === `j:${f.chave}` ? "vez" : ""}`}>
             <button type="button" className="abre" aria-pressed={ator === `j:${f.chave}`} onClick={() => mirar(`j:${f.chave}`)}>
-              <span className="quadro"><Retrato de={f} /></span><span className="nome">{f.nome}</span><Vida pv={f.pv[0]} max={f.pv[1]} />
+              <span className="quadro"><Retrato de={f} /></span><span className="nome">{f.nome}</span><Vida pv={pvDe(f)[0]} max={pvDe(f)[1]} />
             </button>
           </li>
         ))}

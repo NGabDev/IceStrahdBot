@@ -2,8 +2,13 @@
 
 O Ice5e autorizou este uso em 27/12/2026, com até 10 consultas por minuto em cada link. Quem é dono da ficha liga o link
 em Compartilhar > Avançado. Quem tem o endereço lê a ficha: ele nunca vai para mensagem, histórico, log nem para o Git.
+
+Link de escrita (Write link, aberto pelo Ice5e em 29/12/2026 a nosso pedido): o bot sugere PV, PV temporários, condições e
+exaustão, e o dono da ficha aceita ou ignora. Ele tem o mesmo formato de endereço e é tão secreto quanto o outro.
+Formato: https://ice5e.com/help/sharing#write-link-for-your-tools
 """
 import asyncio
+import json
 import re
 import time
 from collections import deque
@@ -67,8 +72,23 @@ async def baixar(url: str) -> Ficha:
     return Ficha.de_bytes(corpo)
 
 
+async def mandar(url: str, mudanca: dict) -> None:
+    """Sugere a mudança. O Ice5e só diz que recebeu: se o jogador aceitou, aparece na ficha."""
+    _contar(url)
+    try:
+        async with aiohttp.ClientSession(headers=QUEM, timeout=aiohttp.ClientTimeout(total=ESPERA)) as sessao:
+            async with sessao.post(url, json=mudanca, allow_redirects=False) as r:
+                status = r.status
+    except (aiohttp.ClientError, asyncio.TimeoutError, OSError):
+        raise ErroDeLink("O Ice5e não respondeu agora.") from None  # o erro original traz o endereço
+    if status not in (200, 202):
+        raise ErroDeLink({400: "O Ice5e não aceitou o que mandei. Avise o Mestre.", 401: "O Ice5e recusou o servidor do bot.", 403: "O Ice5e recusou o servidor do bot.",
+                          404: "O link de escrita foi desligado ou trocado no Ice5e.", 405: "Esse link é só leitura: é o link de dados, e não o de escrita.",
+                          429: "O Ice5e pediu para esperar um minuto."}.get(status, "O Ice5e não respondeu como devia."))
+
+
 class Links:
-    """{chave da ficha: link de dados}. Fica só neste PC."""
+    """{chave da ficha: link de dados} e {"escrita|chave": link de escrita}. Fica só neste PC."""
 
     def __init__(self, arq: Path):
         self.arq = Path(arq)
@@ -78,7 +98,29 @@ class Links:
         url = self._links.get(chave)
         return url if url and ENDERECO.fullmatch(url) else None
 
+    def escrita(self, chave: str) -> str | None:
+        return self.de(f"escrita|{chave}")
+
+    def mandado(self, chave: str, versao: str) -> dict:
+        """O que já foi sugerido ao Ice5e com esta versão da ficha: {campo: valor, "condicoes": [...]}."""
+        try:
+            v = json.loads(self._links.get(f"mandado|{chave}", "{}"))
+        except ValueError:
+            return {}
+        return v if v.get("versao") == versao else {}
+
     def guardar(self, chave: str, url: str) -> None:
+        """Os dois links têm a mesma cara: o que já está num lugar não entra no outro."""
+        if chave.startswith("escrita|") and url == self.de(chave[8:]):
+            raise ErroDeFicha("Esse é o link de dados, que já tenho. O de escrita é outro: **Compartilhar** > **Ferramentas** (Tools) > **Link de escrita** (Write link).")
+        if url == self.escrita(chave):
+            raise ErroDeFicha("Esse é o link de escrita, que já tenho. O link de dados é outro.")
+        self._por(chave, url)
+
+    def anotar_mandado(self, chave: str, o_que: dict) -> None:
+        self._por(f"mandado|{chave}", json.dumps(o_que))
+
+    def _por(self, chave: str, url: str) -> None:
         self._links[chave] = url
         Arquivo._gravar(self.arq, self._links)
         Arquivo._gravar(self.arq.with_suffix(".bak"), self._links)

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Botao, Campos, Grupo, pedir, semEmoji, Texto, useBusca, useMesa, useRascunho } from "./comum.jsx";
 
-const SEM_DESTINO = new Set(["atualizar", "atualizar_todas", "link", "enviar", "vincular"]);
+const SEM_DESTINO = new Set(["atualizar", "atualizar_todas", "link", "link_escrita", "mandar_ice", "enviar", "vincular"]);
 const DICAS = { regra: "agarrar, caído, bola de fogo", monstro: "lobo, ou nd 1/4 morto-vivo" };
 
 function Cartao({ c, primeiro }) {
@@ -47,7 +47,7 @@ export function Historico() {
         <article className="md" key={e.quando + i}>
           <h3>{semEmoji(e.titulo)}</h3>
           {e.texto.length > 260 ? <details><summary>Ver tudo</summary><Texto>{e.texto}</Texto></details> : <Texto>{e.texto}</Texto>}
-          <p className="miudo">{`${e.quando.slice(8, 10)}/${e.quando.slice(5, 7)} ${e.quando.slice(11, 16)}`}{e.nome && ` · ${e.nome}`}{e.secreto && " · só você viu"}</p>
+          <p className="miudo">{`${e.quando.slice(8, 10)}/${e.quando.slice(5, 7)} ${e.quando.slice(11, 16)}`}{e.nome && ` · ${e.nome}`}{e.secreto && " · só você e quem rolou"}</p>
         </article>
       ))}
       {linhas?.length >= quantos && quantos < 9000 && <button type="button" onClick={() => setQuantos(quantos + 200)}>Ver mais antigos</button>}

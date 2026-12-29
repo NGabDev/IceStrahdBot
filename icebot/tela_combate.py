@@ -71,7 +71,9 @@ class Tela:
             discord.SelectOption(value=v, label=n[:100], description=d[:100] or None, default=marcada) for v, n, d, marcada in opcoes[:CABE]]))
 
     def desfazer(self) -> list[ui.Button]:
-        return [self.botao("Desfazer", "des", self.marca_do_desfazer(), emoji="↩️")] * bool(self.c.desfazer)
+        if not self.c.desfazer:
+            return []
+        return [self.botao(f"Desfazer: {self.c.desfazer[-1][0]}", "des", self.marca_do_desfazer(), emoji="↩️")]
 
     def rolar(self, texto: str, cor=CINZA) -> ui.Button:
         return self.botao(texto, "rol", self.marca(), cor=cor, emoji="🎲")
