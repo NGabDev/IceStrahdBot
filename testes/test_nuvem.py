@@ -1,6 +1,7 @@
 """O bot no Vercel: o Discord chama um endereço nosso, e o mesmo código do bot.py responde, com um banco no lugar dos arquivos."""
 import http.client
 import json
+import re
 import secrets
 import threading
 import time
@@ -129,6 +130,12 @@ def clicar(m, qual, tipo=2, valores=(), quem=MESTRE):
     return m.atender(pedido(3, {"custom_id": qual, "component_type": tipo, "values": list(valores)}, quem, message=msg))
 
 
+def toque_de(acao):
+    """O nome que esse botão do /combate tem agora."""
+    texto = json.dumps([bot.tela_combate.Tela(bot).montar(t).to_components() for t in ("ini", "gente", "fim")])
+    return re.search(rf'"(c:{acao}:[^"]*)"', texto)[1]
+
+
 def janela(m, texto, **extra):
     return m.atender(pedido(5, {"custom_id": "monstros", "components": [
         {"type": 1, "components": [{"type": 4, "custom_id": "quais", "value": texto}]}]}, MESTRE, **extra))
@@ -204,14 +211,14 @@ def test_depois_do_esperar_a_resposta_vai_pela_rede(mesa, monkeypatch):
 # --- combate -------------------------------------------------------------------
 def test_combate_inteiro(mesa):
     r = usar(mesa, "combate", MESTRE)
-    assert r["data"]["flags"] == 64 and r["data"]["components"]
-    assert clicar(mesa, "adicionar")["type"] == 9
+    assert r["data"]["flags"] == nuvem.TELA_V2 | 64 and r["data"]["components"]
+    assert clicar(mesa, "c:mod::ini")["type"] == 9
     assert "Entraram" in json.dumps(janela(mesa, "3 lobos, Capanga +2"), ensure_ascii=False)
     assert len(json.loads(mesa.banco.arquivos["dados/combate.json"][1])["monstros"]) == 2
-    r = clicar(mesa, "rolar")  # atualiza o painel e manda a ordem à mesa
+    r = clicar(mesa, toque_de("rol"))  # atualiza o painel e manda a ordem à mesa
     assert r is None and mesa.enviados[0][1]["type"] == 7 and "Capanga" in json.dumps(mesa.enviados[1][1], ensure_ascii=False)
-    assert clicar(mesa, "tirar", 3, ["Capanga"]) is None
-    assert clicar(mesa, "encerrar")["type"] == 7
+    assert clicar(mesa, toque_de("tir"), 3, [bot.telas.codigo("Capanga")]) is None
+    assert clicar(mesa, toque_de("enc"))["type"] == 7
     assert json.loads(mesa.banco.arquivos["dados/combate.json"][1])["aberto"] is False
 
 
@@ -228,19 +235,19 @@ def test_combate_continua_noutra_copia(mesa, tmp_path):
 def test_escolher_jogadores(mesa):
     usar(mesa, "combate", MESTRE)
     chave = bot.normalizar(mesa.f.nome)
-    assert clicar(mesa, "jogadores", 3, [chave])["type"] == 7
+    assert clicar(mesa, toque_de("jog"), 3, [bot.telas.codigo(chave)])["type"] == 7
     assert json.loads(mesa.banco.arquivos["dados/combate.json"][1])["jogadores"] == [chave]
 
 
 def test_painel_do_combate_e_so_do_mestre(mesa):
     usar(mesa, "combate", MESTRE)
     antes = mesa.banco.arquivos["dados/combate.json"]
-    r = clicar(mesa, "encerrar", quem=JOGADORA)
+    r = clicar(mesa, toque_de("enc"), quem=JOGADORA)
     assert "Só o Mestre" in r["data"]["content"] and mesa.banco.arquivos["dados/combate.json"] == antes
 
 
 def test_botao_que_nao_existe_mais(mesa):
-    assert clicar(mesa, "tirar", 3, ["x"])["data"]["flags"] == 64
+    assert "antigo" in clicar(mesa, "sumiu", 3, ["x"])["data"]["content"]
 
 
 # --- banco ---------------------------------------------------------------------
@@ -426,11 +433,12 @@ def test_banco_lento_no_painel_do_combate(lento, monkeypatch):
     usar(lento, "combate", MESTRE)
     monkeypatch.setattr(nuvem, "PACIENCIA", 0.05)
     lento.enviados.clear()
-    clicar(lento, "encerrar")
+    clicar(lento, toque_de("enc"))
     assert lento.enviados[0][1]["type"] == 6 and passos(lento) == ["callback", "@original"]
     lento.enviados.clear()
-    clicar(lento, "adicionar")  # janela não abre depois da espera: explica
-    assert "de novo" in lento.enviados[-1][1]["content"] and lento.enviados[-1][1]["flags"] == 64
+    leituras = lento.banco.leituras
+    assert clicar(lento, "c:mod::ini")["type"] == 9 and lento.banco.leituras == leituras  # a janela abre antes do banco: não abriria depois da espera
+    assert clicar(lento, "c:mod::ini", quem=JOGADORA) is None or "Só o Mestre" in json.dumps(lento.enviados[-1], ensure_ascii=False)
 
 
 def test_banco_lento_com_comando_que_ja_espera(lento, monkeypatch):

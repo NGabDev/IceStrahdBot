@@ -2,13 +2,17 @@
 import asyncio
 import json
 import re
+from types import SimpleNamespace
 from unittest.mock import AsyncMock
 
+import discord
 import pytest
 
 import bot
 from icebot.combate import Combate
 from icebot.fichas import ErroDeFicha, Ficha
+from icebot.telas import codigo
+from celular import conferir_limites, tudo
 from test_bot import dados_ficha, interacao, mesa  # noqa: F401 (mesa é fixture)
 
 
@@ -32,32 +36,26 @@ def abrir():
     return it.response.send_message.call_args.kwargs
 
 
-def peca(view, tipo):
-    return next(p for p in view.children if getattr(p, "custom_id", "") == tipo)
-
-
-def usar(tipo, valores=None):
-    """Clica numa peça do painel, como o Discord faria."""
+def usar(tipo, valores=()):
+    """Toca numa peça da tela, como o Discord faria. tipo: a ação da peça; valores: os nomes escolhidos no menu."""
     it = mestre()
-
-    async def ir():
-        p = peca(bot.PainelCombate(), tipo)
-        if valores is not None:
-            p._values = valores
-        await p.callback(it)
-    asyncio.run(ir())
+    it.type, it.message = discord.InteractionType.component, SimpleNamespace(id=1)
+    pecas = [p for t in ("ini", "gente", "fim") for p in tudo(bot.tela_combate.Tela(bot).montar(t).to_components())]
+    nome = next(p["custom_id"] for p in pecas if p.get("custom_id", "").startswith(f"c:{tipo}:"))
+    it.data = {"custom_id": nome, "values": [codigo(v) for v in valores]}
+    asyncio.run(bot.tela_combate.clique(bot, it))
     return it
 
 
 def adicionar(texto):
     it = mestre()
-
-    async def ir():
-        m = bot.JanelaMonstros()
-        m.quais._value = texto
-        await m.on_submit(it)
-    asyncio.run(ir())
+    asyncio.run(bot.entrar_monstros(it, texto))
     return it
+
+
+def texto_da_tela():
+    view = abrir()["view"]
+    return "\n".join(p["content"] for p in tudo(view.to_components()) if p["type"] == 10)
 
 
 def iniciativa(**k):
@@ -79,9 +77,8 @@ def publico(it):
 
 def test_painel_e_so_do_mestre_e_ja_vem_com_todos(grupo):
     k = abrir()
-    assert k["ephemeral"] and "Ana" in k["embed"].description and "Bia" in k["embed"].description
-    menu = peca(k["view"], "jogadores")
-    assert [(o.label, o.default) for o in menu.options] == [("Ana", True), ("Bia", True)] and menu.min_values == 0
+    menu = next(p for p in tudo(k["view"].to_components()) if p["type"] == 3)
+    assert k["ephemeral"] and [(o["label"], o["default"]) for o in menu["options"]] == [("Ana", True), ("Bia", True)] and menu["min_values"] == 0
     assert bot.cmd_combate.default_permissions.manage_guild and bot.grupo_monstro.default_permissions.manage_guild
 
 
@@ -94,7 +91,7 @@ def test_jogador_e_barrado_mesmo_se_o_servidor_liberar_o_comando(grupo):
 
 def test_fluxo_completo(grupo):
     abrir()
-    usar("jogadores", ["ana"])
+    usar("jog", ["ana"])
     it = adicionar("3 lobos, Vulto = vampiro")
     assert publico(it) == ""  # antes de rolar, montar o combate não avisa a mesa
     texto = iniciativa()
@@ -117,19 +114,20 @@ def test_no_meio_do_combate_quem_ja_rolou_mantem_o_numero(grupo):
 def test_iniciativa_de_novo_nao_rola_de_novo(grupo):
     abrir()
     adicionar("lobo")
-    assert linhas(iniciativa()) == linhas(iniciativa()) == linhas(publico(usar("rolar")))
+    assert linhas(iniciativa()) == linhas(iniciativa())
+    assert publico(usar("dar", ["m:lobo"])).count("º") == 0
 
 
 def test_jogador_que_chega_atrasado_so_ele_rola(grupo):
     abrir()
-    usar("jogadores", ["ana"])
+    usar("jog", ["ana"])
     antes = linhas(iniciativa())
-    usar("jogadores", ["ana", "bia"])
-    assert "falta rolar" in abrir()["embed"].description
+    usar("jog", ["ana", "bia"])
+    assert "Falta rolar: Bia" in texto_da_tela()
     depois = linhas(iniciativa())
     assert depois["Ana"] == antes["Ana"] and "Bia" in depois
-    usar("jogadores", ["ana"])  # clique errado: volta com o mesmo número
-    usar("jogadores", ["ana", "bia"])
+    usar("jog", ["ana"])  # clique errado: volta com o mesmo número
+    usar("jog", ["ana", "bia"])
     assert linhas(iniciativa()) == depois
 
 
@@ -143,7 +141,7 @@ def test_monstros_com_o_mesmo_nome_ganham_numero(grupo):
 def test_remover_pelo_menu_e_pelo_comando(grupo):
     abrir()
     adicionar("lobo, Capanga +2, Coisa +1")
-    usar("tirar", ["Capanga"])
+    usar("tir", ["Capanga"])
     assert [m["nome"] for m in bot.combate.monstros] == ["lobo", "Coisa"]
     for ruim in ("dragão", "", "o"):  # "o" serviria para os dois
         with pytest.raises(ErroDeFicha):
@@ -178,21 +176,11 @@ def test_monstro_errado_nao_estraga_o_combate(grupo):
     assert len(bot.combate.monstros) == 19
 
 
-def test_janela_e_botoes_explicam_o_erro_so_ao_mestre(grupo):
-    async def ir(it):
-        await bot.JanelaMonstros().on_error(it, ErroDeFicha("Não achei"))
-        await bot.PainelCombate().on_error(it, ValueError("x"), None)
-    it = mestre()
-    asyncio.run(ir(it))
-    a, b = it.response.send_message.call_args_list
-    assert a.args == ("Não achei",) and a.kwargs["ephemeral"] and "Algo deu errado" in b.args[0]
-
-
 def test_encerrar_limpa_e_iniciativa_volta_ao_normal(grupo):
     abrir()
     adicionar("lobo")
     iniciativa()
-    usar("encerrar")
+    usar("enc")
     assert not bot.combate.aberto and set(linhas(iniciativa(quem=""))) == {"Ana", "Bia"}
     with pytest.raises(ErroDeFicha, match="/combate"):
         iniciativa()
@@ -234,9 +222,9 @@ def test_rolar_so_um_que_esta_no_combate_vale_no_combate(grupo, monkeypatch):
     monkeypatch.setattr(bot, "rolar_d20", dado(3))
     iniciativa(quem="ana")
     assert linhas(iniciativa()) == {"Ana": 3, "Bia": 12, "lobo": 12}
-    usar("jogadores", ["ana"])
+    usar("jog", ["ana"])
     iniciativa(quem="bia")  # fora do combate: rola solto
-    usar("jogadores", ["ana", "bia"])
+    usar("jog", ["ana", "bia"])
     assert linhas(iniciativa())["Bia"] == 12
 
 
@@ -274,7 +262,7 @@ def test_combate_sobrevive_a_queda_do_bot(grupo, monkeypatch):
     assert linhas(iniciativa()) == antes
 
 
-@pytest.mark.parametrize("lixo", ["", "{", "[]", "null", '{"jogadores": 3, "monstros": [1, {"nome": 2}], "rolados": []}', '{"jogadores": ["ana", 5]}'])
+@pytest.mark.parametrize("lixo", ["", "{", "[]", "null", '{"jog": 3, "monstros": [1, {"nome": 2}], "rolados": []}', '{"jog": ["ana", 5]}'])
 def test_arquivo_estragado_vira_sem_combate_ou_so_o_que_presta(tmp_path, lixo):
     arq = tmp_path / "c.json"
     arq.write_text(lixo, encoding="utf8")
@@ -293,7 +281,7 @@ def test_ficha_que_sumiu_nao_quebra(grupo):
 
 def test_ninguem_no_combate(grupo):
     abrir()
-    usar("jogadores", [])
+    usar("jog", [])
     with pytest.raises(ErroDeFicha, match="[Nn]inguém"):
         iniciativa()
 
@@ -310,34 +298,22 @@ def test_mesa_cheia_cabe_nos_limites_do_discord(grupo):
     for lote in range(2):
         adicionar(", ".join(f"Inimigo de nome bem comprido {'x' * 28} {lote}{i} +1" for i in range(10)))
     iniciativa()
-    k = abrir()
-    assert len(k["embed"].description) <= 4096
-    for p in k["view"].to_components():
-        for c in p["components"]:
-            for o in c.get("options", []):
-                assert len(o["label"]) <= 100 and len(o["value"]) <= 100 and len(o.get("description") or "") <= 100
-            assert c.get("max_values", 1) <= 25
-    json.dumps(k["view"].to_components())
+    conferir_limites(abrir()["view"].to_components())
 
 
 def test_clique_no_painel_atualiza_o_painel_e_manda_a_ordem_para_a_mesa(grupo):
     abrir()
-
-    async def ir(it):
-        await peca(bot.PainelCombate(), "rolar").callback(it)
-    it = mestre()
-    it.message = object()
-    asyncio.run(ir(it))
+    it = usar("rol")
     it.response.edit_message.assert_awaited_once()
     assert set(linhas(publico(it))) == {"Ana", "Bia"} and it.response.send_message.await_count == 0
 
 
 def test_tirar_o_ultimo_de_um_combate_sem_jogadores_nao_da_erro(grupo):
     abrir()
-    usar("jogadores", [])
+    usar("jog", [])
     adicionar("lobo")
     iniciativa()
-    usar("tirar", ["lobo"])
+    usar("tir", ["lobo"])
     assert bot.combate.monstros == []
 
 

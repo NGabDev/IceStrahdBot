@@ -36,18 +36,18 @@ def pc(tmp_path, monkeypatch):
 
 def test_painel_do_combate_de_ontem_funciona_no_pc(pc):
     bot.combate.abrir(["ana"])
-    it = no_pc("encerrar", mestre=True)
+    it = no_pc("c:enc:00-antiga:", mestre=True)  # pergunta de novo, em vez de encerrar outro combate
     it.response.edit_message.assert_awaited_once()
-    assert not bot.combate.aberto
-    bot.combate.abrir(["ana"])
+    assert bot.combate.aberto
     it = no_pc("encerrar")
     assert "Só o Mestre" in it.response.send_message.call_args.args[0] and bot.combate.aberto
+    assert "antigo" in no_pc("botao_de_outra_epoca", mestre=True).response.send_message.call_args.args[0]
 
 
-def test_nenhuma_tela_fica_guardada_na_memoria_do_bot():
+def test_nenhuma_tela_fica_guardada_na_memoria_do_bot(pc):
     """Guardada, a biblioteca também responderia ao clique, em dobro."""
     async def ir():
-        return bot.PainelCombate().is_finished(), bot.JanelaMonstros().is_finished()
+        return bot.tela_combate.Tela(bot).montar().is_finished(), bot.tela_combate.janela().is_finished()
     assert asyncio.run(ir()) == (True, True)
 
 

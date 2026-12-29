@@ -338,7 +338,7 @@ class Mesa:
             ligacao.user = discord.ClientUser(state=ligacao, data={"id": pedido["application_id"], "username": "IceStrahdBot",
                                                                    "discriminator": "0", "avatar": None})
         it = discord.Interaction(data=pedido, state=ligacao)
-        if pedido["type"] == 3 and (janela := bot.telas.janela(dados)):
+        if pedido["type"] == 3 and (janela := bot.telas.janela(dados) or it.permissions.manage_guild and bot.tela_combate.janela_de(dados)):
             await it.response.send_modal(janela)  # não depende da mesa, e não abriria depois do aviso de espera
             return saida.guardada
         inicio, tempo = time.perf_counter(), {}

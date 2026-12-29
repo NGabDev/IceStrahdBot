@@ -1,4 +1,4 @@
-"""Um celular de mentira: abre a /ficha, enxerga os botões e toca neles, pelo mesmo caminho do Vercel."""
+"""Um celular de mentira: abre a /ficha ou o /combate, enxerga os botões e toca neles, pelo mesmo caminho do Vercel."""
 import json
 from itertools import count
 
@@ -67,9 +67,9 @@ class Celular:
                 (self.particulares if corpo.get("flags", 0) & SO_EU else self.publicos).append(corpo)
         return r
 
-    def abrir(self):
+    def abrir(self, qual="ficha"):
         self.mensagem = MENSAGEM | {"id": str(next(NUMEROS))}  # cada /ficha é uma mensagem nova
-        self._mandar(2, comando("ficha"))
+        self._mandar(2, comando(qual))
         return self
 
     @property

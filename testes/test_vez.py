@@ -131,4 +131,4 @@ def test_arquivo_estragado_nao_derruba(tmp_path):
 def test_botao_do_discord(luta):
     it = usar("vez")
     assert "Vulto" in it.followup.send.call_args.kwargs["embed"].title
-    assert "▶️" in it.response.edit_message.call_args.kwargs["embed"].description
+    assert "Vez de Vulto" in str(it.response.edit_message.call_args.kwargs["view"].to_components())

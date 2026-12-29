@@ -18,7 +18,7 @@ import discord
 from discord import app_commands
 from dotenv import load_dotenv
 
-from icebot import link, lote, painel as painel_web, telas, traducao
+from icebot import link, lote, painel as painel_web, tela_combate, telas, traducao
 from icebot.analise import NAO_CONFERIDO, analisar, ca
 from icebot.combate import MAX_IGUAIS, Combate
 from icebot import condicoes as regras_de_condicao
@@ -93,7 +93,9 @@ async def clique(it: discord.Interaction, reler=None) -> None:
             try:
                 if nome.startswith(telas.PREFIXO):
                     return await telas.clique(sys.modules[__name__], it, faltam)
-                return await _clique_do_combate(it)
+                if tela_combate.e_daqui(nome):
+                    return await tela_combate.clique(sys.modules[__name__], it, faltam)
+                return await it.response.send_message("Este botão é antigo. Use o comando outra vez para abrir uma tela nova.", ephemeral=True)
             except Conflito:
                 lote.descartar()
                 if not faltam or it.response.is_done():  # se algo já apareceu, repetir faria em dobro
@@ -101,21 +103,6 @@ async def clique(it: discord.Interaction, reler=None) -> None:
                 await reler()
     except Exception as erro:
         await explicar_erro(it, erro)
-
-
-async def _clique_do_combate(it: discord.Interaction) -> None:
-    dados = it.data
-    if not it.permissions.manage_guild:
-        await it.response.send_message("Só o Mestre pode usar esse painel.", ephemeral=True)
-    elif it.type is discord.InteractionType.modal_submit and dados["custom_id"] == "monstros":
-        await JanelaMonstros()._scheduled_task(it, dados["components"], app_commands.Namespace._get_resolved_items(it, dados.get("resolved", {})))
-    else:
-        quadro = PainelCombate()
-        item = next((i for i in quadro.children if getattr(i, "custom_id", None) == dados["custom_id"]), None)
-        if item and it.type is discord.InteractionType.component:
-            await quadro._scheduled_task(item, it)
-        else:
-            await it.response.send_message("Este painel ficou velho. Abra outro com `/combate`.", ephemeral=True)
 
 
 class Bot(discord.Client):
@@ -957,114 +944,38 @@ def escolher_jogadores(chaves: list[str]) -> None:
     combate.acertar_a_vez(antes, ordem_do_combate())
 
 
-def painel_combate() -> discord.Embed:
-    agora = next((o["nome"] for o in ordem_do_combate() if o["quem"] == combate.vez), "")
-    linhas = [f"▶️ **Vez de {agora}** · rodada {combate.rodada}", ""] * bool(agora) + ["**Jogadores**"]
-    linhas += [f"• {f.nome}" + (f": {combate.rolados[k][0]}" if k in combate.rolados else " (falta rolar)" if combate.rolado else "")
-               for k, f in no_combate().items()] or ["Ninguém."]
-    linhas += ["", "**Monstros**"]
-    linhas += [f"• {m['nome']} {com_sinal(m['bonus'])} ({m['de']})" + (f": {m['total']}" if m["total"] is not None else "")
-               for m in combate.monstros] or ["Nenhum."]
-    p = painel("⚔️ Combate", "\n".join(linhas))
-    p.set_footer(text="Só você vê este painel. Tudo pronto? Use o botão ou /iniciativa quem: Combate.")
-    return p
-
-
 async def mostrar_mudanca(it: discord.Interaction, aviso: str, publicar: bool) -> None:
-    """Atualiza o painel, se a mudança veio dele, e manda a ordem nova para a mesa."""
-    ordem = rolar_combate() if publicar else None
-    do_painel = getattr(it, "message", None) is not None
-    if do_painel:
-        await it.response.edit_message(embed=painel_combate(), view=PainelCombate())
-        if ordem:
-            await it.followup.send(embed=ordem)
-    elif ordem:
-        await it.response.send_message(embed=ordem)
-        await it.followup.send(aviso, ephemeral=True)
-    else:
-        await it.response.send_message(aviso, ephemeral=True)
-    if ordem:
-        anotar(it, "rolagem", ordem.title, ordem.description)
+    """Manda a ordem nova para a mesa e o aviso para o Mestre."""
+    if not publicar:
+        return await it.response.send_message(aviso, ephemeral=True)
+    ordem = rolar_combate()
+    await it.response.send_message(embed=ordem)
+    await it.followup.send(aviso, ephemeral=True)
+    anotar(it, "rolagem", ordem.title, ordem.description)
 
 
-async def tirar_monstro(it: discord.Interaction, qual: str) -> None:
+def tirar_do_combate(qual: str) -> str:
     antes = ordem_do_combate()
     nome = combate.remover(qual)
     combate.acertar_a_vez(antes, ordem_do_combate())
-    await mostrar_mudanca(it, f"**{nome}** saiu do combate.", combate.rolado and bool(no_combate() or combate.monstros))
+    return nome
 
 
-async def entrar_monstros(it: discord.Interaction, quais: str) -> None:
+def por_no_combate(quais: str) -> str:
     novos = ler_inimigos(quais, disfarce=True)
     abrir_combate()
     nomes = combate.adicionar(novos)
     usei = "; ".join(f"**{m['nome']}** {com_sinal(m['bonus'])} ({m['de']})" for m in combate.monstros if m["nome"] in nomes)
-    await mostrar_mudanca(it, f"Entraram: {usei}."[:1900], combate.rolado)
+    return f"Entraram: {usei}."
 
 
-class JanelaMonstros(discord.ui.Modal, title="Adicionar monstros"):
-    quais = discord.ui.TextInput(custom_id="quais", label="Monstros, separados por vírgula", style=discord.TextStyle.paragraph, max_length=1000,
-                                 placeholder="3 lobos, Capanga +2, Vulto = vampiro (todos veem só o nome antes do =)")
-
-    def __init__(self):
-        super().__init__(custom_id="monstros")  # nome fixo: quem recebe a resposta pode ser outra cópia do bot
-        self.stop()
-
-    async def on_submit(self, it: discord.Interaction) -> None:
-        await entrar_monstros(it, self.quais.value)
-
-    async def on_error(self, it: discord.Interaction, erro: Exception) -> None:
-        if isinstance(erro, Conflito):
-            raise erro  # clique() tenta de novo ou explica
-        await explicar_erro(it, erro)
+async def tirar_monstro(it: discord.Interaction, qual: str) -> None:
+    nome = tirar_do_combate(qual)
+    await mostrar_mudanca(it, f"**{nome}** saiu do combate.", combate.rolado and bool(no_combate() or combate.monstros))
 
 
-class PainelCombate(discord.ui.View):
-    def __init__(self):
-        super().__init__(timeout=None)
-        if mesa := list(fichas_da_mesa().items())[:25]:
-            menu = discord.ui.Select(custom_id="jogadores", placeholder="Quais jogadores entram?", min_values=0, max_values=len(mesa), options=[
-                discord.SelectOption(label=f.nome[:100], value=k[:100], default=k in combate.jogadores) for k, f in mesa])
-            menu.callback = lambda it: self.escolher(it, menu.values)
-            self.add_item(menu)
-        if combate.monstros:
-            tirar = discord.ui.Select(custom_id="tirar", placeholder="Tirar um monstro", options=[
-                discord.SelectOption(label=m["nome"][:100], value=m["nome"][:100]) for m in combate.monstros])
-            tirar.callback = lambda it: tirar_monstro(it, tirar.values[0])
-            self.add_item(tirar)
-        for chave, texto, cor, acao in (("adicionar", "Adicionar monstros", discord.ButtonStyle.primary, self.adicionar),
-                                        ("rolar", "Rolar iniciativa", discord.ButtonStyle.success, self.rolar),
-                                        *[("vez", "Próximo", discord.ButtonStyle.success, self.proximo)] * combate.rolado,
-                                        ("encerrar", "Encerrar", discord.ButtonStyle.danger, self.encerrar)):
-            botao = discord.ui.Button(label=texto, style=cor, custom_id=chave)
-            botao.callback = acao
-            self.add_item(botao)
-        self.stop()  # parado, a biblioteca não guarda nem responde em dobro: quem responde é clique()
-
-    async def escolher(self, it: discord.Interaction, chaves: list[str]) -> None:
-        escolher_jogadores(chaves)
-        await it.response.edit_message(embed=painel_combate(), view=PainelCombate())
-
-    async def adicionar(self, it: discord.Interaction) -> None:
-        await it.response.send_modal(JanelaMonstros())
-
-    async def rolar(self, it: discord.Interaction) -> None:
-        abrir_combate()
-        await mostrar_mudanca(it, "Pronto.", True)
-
-    async def proximo(self, it: discord.Interaction) -> None:
-        combate.passar(ordem_do_combate(), 1)
-        await it.response.edit_message(embed=painel_combate(), view=PainelCombate())
-        await it.followup.send(embed=painel_da_vez())
-
-    async def encerrar(self, it: discord.Interaction) -> None:
-        combate.encerrar(versoes())
-        await it.response.edit_message(embed=painel("⚔️ Combate encerrado", "Os PV e as condições dos jogadores ficaram guardados.\nPara montar outro, use `/combate`."), view=None)
-
-    async def on_error(self, it: discord.Interaction, erro: Exception, item) -> None:
-        if isinstance(erro, Conflito):
-            raise erro
-        await explicar_erro(it, erro)
+async def entrar_monstros(it: discord.Interaction, quais: str) -> None:
+    await mostrar_mudanca(it, por_no_combate(quais)[:1900], combate.rolado)
 
 
 @app_commands.command(name="combate", description="Só para o Mestre: monta o combate, com jogadores e monstros")
@@ -1072,7 +983,7 @@ class PainelCombate(discord.ui.View):
 @app_commands.checks.has_permissions(manage_guild=True)
 async def cmd_combate(it: discord.Interaction):
     abrir_combate()
-    await it.response.send_message(embed=painel_combate(), view=PainelCombate(), ephemeral=True)
+    await it.response.send_message(view=tela_combate.Tela(sys.modules[__name__]).montar(), ephemeral=True, allowed_mentions=telas.NINGUEM)
 
 
 grupo_monstro = GrupoMestre(name="monstro", description="Só para o Mestre: monstros no combate",
@@ -1087,7 +998,7 @@ async def completar_no_combate(it: discord.Interaction, atual: str):
 
 @grupo_monstro.command(name="adicionar", description="Coloca monstros no combate. Se já rolou, só os novos rolam")
 async def monstro_adicionar(it: discord.Interaction):
-    await it.response.send_modal(JanelaMonstros())
+    await it.response.send_modal(tela_combate.janela())
 
 
 @grupo_monstro.command(name="remover", description="Tira um monstro do combate")

@@ -21,7 +21,7 @@ Use `/mestre vincular` para ligar cada jogador ao personagem. Os comandos `/mest
 |---|---|---|
 | `/rolar` `/teste` `/salvaguarda` `/ataque` `/iniciativa` `/morte` | Rola dados; todos menos `/rolar` usam a ficha | todos (há a opção `secreto`, menos na iniciativa) |
 | `/ficha` | **A tela do jogador.** Tudo por botões: atacar, testar, resistir, magias (gastam o espaço), itens, regras, conferir e atualizar a ficha. Quem é Mestre e não tem ficha escolhe um personagem | a tela, só quem abriu; as jogadas, todos (há o botão `Todos veem`/`Secreto`) |
-| `/combate` (Mestre) | Painel para escolher os jogadores, adicionar e tirar monstros, rolar e encerrar. Continua valendo se o bot cair. Encerrar guarda os PV e as condições dos jogadores | só o Mestre |
+| `/combate` (Mestre) | Uma tela só sua. Escolha quem joga, entre com um grupo pronto da Mesa ou escreva os monstros, e toque em **Rolar iniciativa**. Depois, **Próximo** passa a vez e avisa a mesa. Também dá para voltar a vez, desfazer, decidir empates, pôr e tirar gente no meio. **Encerrar** pergunta antes e guarda os PV e as condições dos jogadores. Dois toques sem querer passam a vez uma vez só |
 | `/monstro adicionar` e `/monstro remover` (Mestre) | Muda o combate no meio da luta: só os novos rolam. Aceita `3 lobos, Capanga +2, Vulto = vampiro`; a mesa vê só o nome antes do `=` | a ordem, todos |
 | `/iniciativa` usada pelo Mestre | O campo `quem` escolhe: Combate (o que foi montado), Todos ou um personagem. Vazio = todos | todos |
 | `/inventario` | Itens, moedas e peso | só o jogador |

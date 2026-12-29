@@ -182,7 +182,7 @@ def test_combate_inteiro_grava_e_vale_no_discord(cli):
     ok(cli(("combate_jogadores", {"quais": ["ana"]}), ("monstro_adicionar", {"quais": "3 lobos, Vulto = vampiro"})))
     salvo = json.loads(bot.combate.arq.read_text("utf-8"))
     assert salvo["jogadores"] == ["ana"] and [m["nome"] for m in salvo["monstros"]] == ["3 lobos", "Vulto"]
-    assert "Vulto" in bot.painel_combate().description  # o painel do Discord lê o mesmo combate
+    assert "Vulto" in str(bot.tela_combate.Tela(bot).montar("gente").to_components())  # o painel do Discord lê o mesmo combate
     r = ok(cli(("combate_rolar", {}, NA_MESA)))
     publico = cli.discord.canal.send.call_args.kwargs["embed"].description
     assert "Vulto" in publico and "ampiro" not in publico and "Bia" not in publico and "Ana" in texto(r)
