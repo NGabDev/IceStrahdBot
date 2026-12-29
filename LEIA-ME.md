@@ -78,7 +78,7 @@ Com o bot ligado, abra **http://127.0.0.1:47116** no navegador deste PC. Com **F
 - As condições marcadas na ficha entram nas rolagens de quem as tem. As do alvo (atacar alguém caído, por exemplo) não: use `vantagem`.
 - Bônus que dependem da situação (Fúria, Ataque Furtivo, Bênção) ficam no menu "Somar algo só nesta jogada" da `/ficha` (Fúria e Furtivo só entram na arma que a regra deixa), ou no campo `dano_extra` de `/ataque`.
 - Na `/ficha`, nada fica guardado na memória: o que está ligado vai no nome dos botões. Por isso uma tela aberta ontem funciona depois de reiniciar o bot.
-- O bot não entra na conta de ninguém no Ice5e. Ele só lê o link de dados que cada jogador liga, com a permissão que o site deu em 27/12/2026. Ver "Atualizar uma ficha".
+- O bot não entra na conta de ninguém no Ice5e. Ele lê o link de dados que cada jogador liga e, se o jogador também ligar o **link de escrita** (Write link, em Compartilhar > Tools), sugere PV, PV temporários, condições e exaustão quando o Mestre toca em **Mandar para o Ice5e**, na Visão geral da Mesa. Nada muda sem o jogador aceitar na ficha, a não ser que ele ligue "Apply without asking". As duas permissões vieram do site, em 27 e 29/12/2026. Ver "Atualizar uma ficha".
 - `/ataque` já soma Arquearia e Duelismo e dá desvantagem com arma pesada para quem é Pequeno. *Shillelagh* não entra: some à mão.
 
 ## Atualizar uma ficha
