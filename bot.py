@@ -734,6 +734,11 @@ async def cadastrar_link(it: discord.Interaction, f: Ficha, endereco: str) -> No
                            embed=analise, ephemeral=True)
 
 
+def guardar_escrita(it: discord.Interaction, f: Ficha, endereco: str) -> None:
+    links.guardar(f"escrita|{normalizar(f.nome)}", link.limpar(endereco))
+    anotar(it, "ficha", f"Link de escrita: {f.nome}", "Link cadastrado.", f)
+
+
 @grupo_ficha.command(name="link", description="Cadastra o link de dados do Ice5e, para eu buscar a sua ficha sozinho")
 @app_commands.describe(endereco="No Ice5e: Compartilhar > Avançado > Link de dados. Só você vê")
 async def ficha_link(it: discord.Interaction, endereco: str):

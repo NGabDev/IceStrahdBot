@@ -24,7 +24,7 @@ async function entrarPeloLink() {
 }
 const AREAS = [["geral", "Visão geral"], ["combate", "Combate"], ["fichas", "Fichas"], ["monstros", "Monstros"], ["sessao", "Sessão"]];
 const doEndereco = () => { const a = location.hash.slice(1); return AREAS.some(([k]) => k === a) ? a : ""; };
-const LONGOS = new Set(["regra", "monstro", "atualizar", "atualizar_todas", "link", "enviar"]); // resposta comprida: abre o livro sozinha
+const LONGOS = new Set(["regra", "monstro", "atualizar", "atualizar_todas", "link", "link_escrita", "mandar_ice", "enviar"]); // resposta comprida: abre o livro sozinha
 let entrada; // uma vez só, mesmo que o React monte a tela de novo
 
 export default function App() {

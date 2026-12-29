@@ -841,6 +841,77 @@ async def link(b, it, _, personagem, endereco):
     await b.cadastrar_link(it, b.achar(personagem), endereco)
 
 
+async def link_escrita(b, it, _, personagem, endereco):
+    f = b.achar(personagem)
+    b.guardar_escrita(it, f, endereco)
+    await it.followup.send(f"✍️ Link de escrita de **{f.nome}** guardado. Em **Visão geral**, **Mandar para o Ice5e** leva os PV e as condições daqui.", ephemeral=True)
+
+
+def mudanca_de(b, f: Ficha, la: Ficha) -> tuple[dict, dict, list[str]]:
+    """O que sugerir ao Ice5e, o que anotar como mandado e como dizer. la: a ficha como está no Ice5e agora. Só vai o que a Mesa mexeu."""
+    chave = normalizar(f.nome)
+    aqui, antes = b.combate.estado_de(chave, f.versao), b.links.mandado(chave, f.versao)
+    postas = b.combate.condicoes_de(chave, f.versao)
+    vida = la.combate.get("hitPoints") or {}
+    campos = [("currentHp", "PV", "pv" in aqui, inteiro(vida.get("current")), pv_de(b, f)[0]),
+              ("temporaryHp", "PV temporários", "temp" in aqui, inteiro(vida.get("temporary")), temporarios_de(b, f)),
+              ("exhaustion", "Exaustão", "exhaustion" in postas, la.exaustao, b.como_esta(f).exaustao)]
+    muda, mandado, dito = {}, {"versao": f.versao}, []
+    for campo, nome, mexeu, de, para in campos:
+        teto = 6 if campo == "exhaustion" else 9999
+        de, para = (max(0, min(teto, n)) for n in (de, para))
+        if mexeu or campo in antes:
+            if de != para or antes.get(campo, para) != para:  # voltou ao que era: desfaz a sugestão que espera lá
+                muda[campo] = {"from": de, "to": para}
+                dito.append(f"{nome}: {de} → {para}")
+            mandado[campo] = para
+    postas = {c for c in postas if c != "exhaustion"} - set(f.condicoes)
+    ja = set(antes.get("condicoes", []))
+    if poe := sorted(postas - set(la.condicoes)):
+        muda["addConditions"] = poe
+        dito.append("Põe: " + ", ".join(luta.NOMES[c] for c in poe))
+    if tira := sorted(ja - postas):
+        muda["removeConditions"] = tira
+        dito.append("Tira: " + ", ".join(luta.NOMES[c] for c in tira))
+    mandado["condicoes"] = sorted(postas & (ja | set(poe)))
+    return muda, mandado, dito
+
+
+async def _mandar_um(b, f: Ficha, url: str) -> str:
+    chave, la = normalizar(f.nome), f
+    if dados := b.links.de(chave):
+        try:
+            nova = await b.link.baixar(dados)  # só para saber o valor de agora: guardar trocaria o que a luta anotou
+            la = nova if normalizar(nova.nome) == chave else f
+        except ErroDeFicha:
+            pass  # vale a que tenho; se ela mudou lá, o Ice5e avisa o jogador
+    muda, mandado, dito = mudanca_de(b, f, la)
+    if not muda:
+        return "Já está igual ao Ice5e."
+    await b.link.mandar(url, muda | {"note": "Mandado pelo Mestre"})
+    b.links.anotar_mandado(chave, mandado)
+    return " · ".join(dito)
+
+
+async def mandar_ice(b, it, _):
+    """Sugere a cada ficha com link de escrita o que mudou aqui. O erro de uma não para as outras."""
+    com = [(f, url) for k, f in list(b.arquivo.fichas.items()) if (url := b.links.escrita(k))]
+    if not com:
+        raise ErroDeFicha("Nenhuma ficha tem o **link de escrita** ainda. O jogador cola em `/ficha` > **Ficha** > **Link do Ice5e**, ou você guarda em **Ajustes**.")
+    linhas = []
+    for (f, _), r in zip(com, await asyncio.gather(*(_mandar_um(b, f, url) for f, url in com), return_exceptions=True)):
+        if isinstance(r, BaseException) and not isinstance(r, ErroDeFicha):
+            log.error("Erro ao mandar para o Ice5e: %s", type(r).__name__)
+            r = "Algo deu errado. Nada mudou lá."
+        linhas.append(f"**{f.nome}**\n" + (f"⚠️ {r}" if isinstance(r, BaseException) else r))
+    if sem := [f.nome for k, f in b.arquivo.fichas.items() if not b.links.escrita(k)]:
+        linhas.append(f"**Sem link de escrita, não mandei:** {', '.join(sem)}")
+    linhas.append("-# Cada jogador vê um cartão na própria ficha do Ice5e e toca em Aceitar ou Ignorar. Espaços de magia não vão.")
+    e = b.painel("Mandado para o Ice5e", "\n".join(linhas))
+    await it.followup.send(embed=e, ephemeral=True)
+    b.anotar(it, "ficha", e.title, e.description)
+
+
 async def atualizar_todas(b, it, _):
     """Busca as fichas com link ao mesmo tempo. O erro de uma não para as outras."""
     com = [(k, f, url) for k, f in list(b.arquivo.fichas.items()) if (url := b.links.de(k))]
@@ -928,6 +999,8 @@ COMANDOS = {  # nome: (o que faz, {campo: (confere, obrigatório)})
     "atualizar": (do_personagem("ficha_atualizar"), {"personagem": NOME}),
     "atualizar_todas": (atualizar_todas, {}),
     "link": (link, {"personagem": NOME, "endereco": texto(300, True)}),
+    "link_escrita": (link_escrita, {"personagem": NOME, "endereco": texto(300, True)}),
+    "mandar_ice": (mandar_ice, {}),
     "enviar": (enviar, {"arquivo": texto(MAX_BYTES, True)}),
     "vincular": (vincular, {"personagem": NOME, "jogador": (lambda v: isinstance(v, str) and re.fullmatch(r"\d{1,20}", v, re.ASCII), True)}),
     "regra": (direto("cmd_regra"), {"busca": texto(200, True), "publico": LIGA}),
@@ -1028,7 +1101,7 @@ def criar_app(b, cliente) -> web.Application:
                    "pv": [inteiro((f.combate.get("hitPoints") or {}).get("current")), f.pv_maximo],
                    "condicoes": [CONDICOES[c] for c in f.condicoes] + [f"exaustão {f.exaustao}"] * bool(f.exaustao),
                    "espacos": [[n, *v, f.espacos[n][0]] for n, v in espacos_de(b, f).items()],
-                   "jogador": await nomes.de(dono[k]) if k in dono else "", "link": bool(b.links.de(k))}
+                   "jogador": await nomes.de(dono[k]) if k in dono else "", "link": bool(b.links.de(k)), "escrita": bool(b.links.escrita(k))}
                   for k, f in list(b.arquivo.fichas.items())]
         rolados, ordem = b.combate.rolados, [o["quem"] for o in b.ordem_do_combate()]
         lugar = {q: i for i, q in enumerate(ordem)}

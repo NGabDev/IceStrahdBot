@@ -130,6 +130,8 @@ function Ajustes({ f }) {
   const [pessoa, setPessoa] = useState("");
   const [achadas] = useBusca(pessoa, (q) => pedir("sugestoes", { filtros: { tipo: "pessoa", q } }), 300);
   const guardarLink = async () => { if (endereco.trim() && await fazer("link", { personagem: f.nome, endereco })) setEndereco(""); };
+  const [escrita, setEscrita] = useRascunho(`escrita|${f.chave}`, "");
+  const guardarEscrita = async () => { if (escrita.trim() && await fazer("link_escrita", { personagem: f.nome, endereco: escrita })) setEscrita(""); };
   const mudou = f.espacos.filter(([, restam, , naFicha]) => restam !== naFicha);
   return (
     <>
@@ -145,6 +147,14 @@ function Ajustes({ f }) {
         <div className="junto">
           <input id="endereco" maxLength={300} autoComplete="off" placeholder="https://sheet.ice5e.com/….json" value={endereco} onChange={(e) => setEndereco(e.target.value)} />
           <Botao acao={guardarLink}>Guardar</Botao>
+        </div>
+      </div>
+      <div className="ajuste">
+        <label htmlFor="escrita">{f.escrita ? "Trocar" : "Guardar"} o link de escrita</label>
+        <p>Com ele, os PV e as condições daqui chegam à ficha do Ice5e, e o jogador aceita ou ignora. Quem é dono da ficha abre Compartilhar &gt; Ferramentas &gt; Link de escrita.</p>
+        <div className="junto">
+          <input id="escrita" maxLength={300} autoComplete="off" placeholder="https://sheet.ice5e.com/….json" value={escrita} onChange={(e) => setEscrita(e.target.value)} />
+          <Botao acao={guardarEscrita}>Guardar</Botao>
         </div>
       </div>
       <div className="ajuste">

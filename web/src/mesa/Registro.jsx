@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Botao, Campos, Grupo, pedir, semEmoji, Texto, useBusca, useMesa, useRascunho } from "./comum.jsx";
 
-const SEM_DESTINO = new Set(["atualizar", "atualizar_todas", "link", "enviar", "vincular"]);
+const SEM_DESTINO = new Set(["atualizar", "atualizar_todas", "link", "link_escrita", "mandar_ice", "enviar", "vincular"]);
 const DICAS = { regra: "agarrar, caído, bola de fogo", monstro: "lobo, ou nd 1/4 morto-vivo" };
 
 function Cartao({ c, primeiro }) {

@@ -35,6 +35,8 @@ TELA_ANTIGA = "Este botão é de uma tela antiga. Use `/ficha` para abrir outra.
 SEM_LINK = ("É uma vez só:\n1. No Ice5e, abra a sua ficha > **Compartilhar** > **Avançado** e ligue o **Link de dados** (Data link).\n"
             "2. Copie o endereço e toque em **Colar o link**.\n\nDepois disso, o botão **Atualizar** busca a sua ficha na hora.\n"
             "-# Não poste o link no canal: quem tem o endereço lê a sua ficha.")
+ESCRITA = ("**Quer que os PV da luta cheguem sozinhos à sua ficha?** No Ice5e, em **Compartilhar** > **Ferramentas** (Tools), ligue o **Link de escrita** (Write link) e cole aqui. "
+           "Depois da luta aparece um cartão na sua ficha, e você toca em Aceitar ou Ignorar.")
 FALHOU = (discord.HTTPException, aiohttp.ClientError, OSError)  # o Discord recusou, demorou demais, ou a rede caiu
 NINGUEM = discord.AllowedMentions.none()  # num texto da tela, uma menção escrita na ficha avisaria a pessoa
 recentes: dict[tuple, float] = {}  # (pessoa, toque): quando. Só para o dedo que bate duas vezes nesta cópia; entre cópias, é o banco
@@ -107,6 +109,8 @@ def janela(dados: dict) -> ui.Modal | None:
         return _janela("Procurar uma regra", f"f:jr:{estado}:", ("busca", "O que você quer saber?", "Ex.: agarrar, bola de fogo, estou caído", True, 200))
     if acao == "mod" and alvo == "lin":
         return _janela("Link de dados do Ice5e", f"f:jl:{estado}:", ("endereco", "Endereço do link", "https://sheet.ice5e.com/...", True, 300))
+    if acao == "mod" and alvo == "esc":
+        return _janela("Link de escrita do Ice5e", f"f:je:{estado}:", ("endereco", "Endereço do link", "https://sheet.ice5e.com/...", True, 300))
     if acao == "mod" and re.fullmatch(r"u-\w+\.\d{1,3}", alvo, re.ASCII):
         return _janela("Usar pontos", f"f:ju:{estado}:{alvo[2:]}", ("pontos", f"Quantos pontos? Você tem {alvo.split('.')[1]}", "Ex.: 5", True, 3))
     if acao == "mod" and re.fullmatch(r"d-\w+\.\d{1,3}\.\d{1,3}", alvo, re.ASCII):
@@ -738,7 +742,8 @@ class Tela:
         tem = bool(self.b.links.de(self.chave))
         antes = "✅ Já tenho o seu link. Só cole outro se ele mudou.\n\n" if tem else "Com ele, eu busco a sua ficha sozinho. "
         return [*self.cabeca("🔗 Link de dados do Ice5e", antes + SEM_LINK),
-                ui.ActionRow(self.botao("Colar o link", "mod", "lin", CINZA if tem else AZUL, "📋"), self.voltar("fic"))]
+                ui.ActionRow(self.botao("Colar o link", "mod", "lin", CINZA if tem else AZUL, "📋"), self.voltar("fic")),
+                ui.TextDisplay(("✅ Já tenho o seu link de escrita.\n" if self.b.links.escrita(self.chave) else "") + ESCRITA), ui.ActionRow(self.botao("Link de escrita", "mod", "esc", emoji="✍️"))]
 
 
 TELAS = {n.removeprefix("tela_") for n in vars(Tela) if n.startswith("tela_")}
@@ -1074,10 +1079,16 @@ async def colei(t: Tela, _, __) -> tuple[str, list]:
     return await _buscar(t, limpar(_escrito(t.it.data).get("endereco", "")), True)
 
 
+async def colei_escrita(t: Tela, _, __) -> tuple[str, list]:
+    t.b.guardar_escrita(t.it, t.f, _escrito(t.it.data).get("endereco", ""))
+    t.resultado = "✍️ Link de escrita guardado. Depois da luta, olhe o cartão na sua ficha do Ice5e."
+    return "fic", []
+
+
 ACOES = {"atk": atacar, "tes": testar, "sal": resistir, "mor": morte, "ini": iniciativa, "cas": conjurar, "rep": repetir, "pub": publicar, "esp": devolver, "uso": usar, "ju": usar_pontos, "dev": devolver_uso, "jd": devolver_pontos, "mai": somar_depois, "niv": contar_nivel, "pau": pausar, "des": descansar,
-         "ir": ir, "sel": escolher, "x": somar, "per": personagem, "cnd": condicao, "upd": atualizar, "jr": procurei, "jx": somei, "jl": colei}
+         "ir": ir, "sel": escolher, "x": somar, "per": personagem, "cnd": condicao, "upd": atualizar, "jr": procurei, "jx": somei, "jl": colei, "je": colei_escrita}
 SEM_FICHA = {"ir", "sel", "pub", "per", "jr", "pau"}
-DEPOIS_DO_ERRO = {"atk": "atk.0", "tes": "tes", "sal": "res", "mor": "res", "cas": "mag", "esp": "esp", "uso": "hab", "ju": "hab", "dev": "des", "jd": "des", "des": "des", "pub": "reg", "jr": "reg", "jl": "lin"}
+DEPOIS_DO_ERRO = {"atk": "atk.0", "tes": "tes", "sal": "res", "mor": "res", "cas": "mag", "esp": "esp", "uso": "hab", "ju": "hab", "dev": "des", "jd": "des", "des": "des", "pub": "reg", "jr": "reg", "jl": "lin", "je": "lin"}
 
 
 def toque(pedido: dict) -> str | None:
