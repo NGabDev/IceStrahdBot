@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Botao, marcasDe, pedir, sinal, Texto, useMesa, Vida } from "./comum.jsx";
+import { Botao, ComCerteza, marcasDe, pedir, sinal, Texto, useMesa, Vida } from "./comum.jsx";
 import { participantes } from "./Faixa.jsx";
 import Retrato from "./Retrato.jsx";
 
@@ -22,6 +22,19 @@ function Situacao({ irPara }) {
     <div className="chamada">
       <p>{!c.aberto ? "Nenhum combate agora." : vez ? <>Combate na rodada <b>{c.rodada}</b>, vez de <b>{vez.nome}</b>.</> : c.rolado ? "Iniciativa rolada. Falta começar o combate." : "Combate montado. Falta rolar a iniciativa."}</p>
       <Botao className="cheio" acao={() => irPara("combate")}>{c.aberto ? "Voltar ao combate" : "Montar combate"}</Botao>
+    </div>
+  );
+}
+
+/** PDF 187: PV e espaços cheios, um nível a menos de exaustão. Só fora da luta e para quem tem pelo menos 1 PV. */
+function Descanso({ linhas }) {
+  const { fazer, estado } = useMesa(), podem = linhas.filter(({ agora }) => agora.pv[0] > 0), caidos = linhas.filter(({ agora }) => agora.pv[0] <= 0);
+  if (estado.combate.aberto || !linhas.length) return null;
+  return (
+    <div className="chamada descanso">
+      <p>Os PV e as condições continuam de uma luta para a outra.{caidos.length > 0 && <> Com 0 PV não dá para descansar: <b>{caidos.map(({ f }) => f.nome).join(", ")}</b>.</>}</p>
+      {estado.combate.desfazer && <Botao acao={() => fazer("combate_desfazer")}>Desfazer: {estado.combate.desfazer}</Botao>}
+      {podem.length > 0 && <ComCerteza pergunta={`Descansar ${podem.length === 1 ? podem[0].f.nome : `os ${podem.length}`}?`} rotulo="Descanso longo do grupo" acao={() => fazer("descanso_longo", { quais: podem.map(({ f }) => f.chave) })}>Descanso longo</ComCerteza>}
     </div>
   );
 }
@@ -76,6 +89,7 @@ export default function Geral({ irPara, abrirFicha }) {
           </table>
         </div>
         <p className="dica">Percepção, Intuição e Investigação são as passivas: 10 mais o bônus. Os PV são os de agora: o que mudou na luta continua valendo até a ficha mudar no Ice5e.</p>
+        <Descanso linhas={linhas.filter((l) => l.agora)} />
         <div className="colunas">
           <section>
             <h2>O que falta resolver</h2>

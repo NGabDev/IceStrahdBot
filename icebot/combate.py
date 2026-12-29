@@ -239,6 +239,18 @@ class Combate:
         self.gastos[chave] = {"versao": versao, "restam": niveis | {str(nivel): restam}}
         self.gravar()
 
+    def descansar(self, quem: dict[str, dict]) -> None:
+        """Descanso longo (PDF 187). quem: {personagem: {"versao", "pv" depois do descanso, "espacos": {nível: total}}}."""
+        self.desfazer = [*self.desfazer, ["descanso longo", "*", {"descanso": copy.deepcopy({"feridos": self.feridos, "gastos": self.gastos})}]][-10:]
+        for k, d in quem.items():
+            condicoes = dict(self.estado_de(k, d["versao"]).get("condicoes", {}))
+            if (exaustao := condicoes.pop("exhaustion", 0)) > 1:
+                condicoes["exhaustion"] = exaustao - 1
+            self.feridos[k] = {"pv": d["pv"], "condicoes": condicoes, "versao": d["versao"]}
+            if d["espacos"]:
+                self.gastos[k] = {"versao": d["versao"], "restam": {str(n): total for n, total in d["espacos"].items()}}
+        self.gravar()
+
     def _estado_de(self, quem: str) -> dict | None:
         if quem[0] == "j":
             return copy.deepcopy(self.feridos.get(quem[2:]))
@@ -256,6 +268,8 @@ class Combate:
                 m = (antes or {}).get("monstro")
                 if isinstance((antes or {}).get("combate"), dict):
                     self._ler(antes["combate"] | {k: getattr(self, k) for k in ("feridos", "gastos", "desfazer")})
+                elif isinstance((antes or {}).get("descanso"), dict):
+                    self._ler({k: getattr(self, k) for k in (*DO_COMBATE, "desfazer")} | {k: antes["descanso"].get(k) for k in ("feridos", "gastos")})
                 elif isinstance(m, dict) and all(x["nome"] != m.get("nome") for x in self.monstros):
                     self.monstros.insert(antes.get("onde", 0), m)
                 elif isinstance((antes or {}).get("jogadores"), list):

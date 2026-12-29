@@ -490,6 +490,29 @@ async def jogador_condicao(b, it, _, personagem, condicao, nivel):
         await it.followup.send(embed=b.painel(f"{f.nome}: {dita}" + (f" {nivel}" if condicao == "exhaustion" else ""), luta.EFEITOS[condicao]), ephemeral=True)
 
 
+async def descanso_longo(b, it, _, quais):
+    """PDF 187: todos os PV e espaços de magia, e um nível a menos de exaustão."""
+    if b.combate.aberto:
+        raise ErroDeFicha("O combate ainda está aberto. Encerre a luta antes do descanso.")
+    if not quais or not all(k in b.arquivo.fichas for k in quais):
+        raise ErroDeFicha("Escolha quem vai descansar.")
+    fichas = [b.arquivo.fichas[k] for k in quais]
+    if caidos := [f.nome for f in fichas if not pv_de(b, f)[0]]:
+        raise ErroDeFicha(f"Com 0 PV não dá para começar o descanso longo: {', '.join(caidos)}. Cure antes, ou deixe fora do descanso.")
+    como = {}
+    for f in fichas:
+        exaustao = max(f.exaustao, b.combate.condicoes_de(normalizar(f.nome), f.versao).get("exhaustion", 0) - 1)
+        como[normalizar(f.nome)] = {"versao": f.versao, "pv": f.pv_maximo // 2 if exaustao >= 4 else f.pv_maximo,
+                                    "espacos": {n: total for n, (_, total) in f.espacos.items()}}
+    b.combate.descansar(como)
+    cansados = [f.nome for f in fichas if f.exaustao]
+    e = b.painel("🌙 Descanso longo", f"{', '.join(f.nome for f in fichas)}: PV cheios e espaços de magia de volta.\n"
+                 "Voltam também até metade dos Dados de Vida e as habilidades de descanso longo: marque isso, e o descanso, no Ice5e."
+                 + (f"\n⚠️ {', '.join(cansados)}: tire 1 nível de exaustão na ficha do Ice5e." if cansados else ""))
+    await it.followup.send(embed=e, ephemeral=True)
+    b.anotar(it, "mestre", e.title, e.description)
+
+
 async def combate_desfazer(b, it, _):
     await it.followup.send(f"Desfeito: {b.combate.voltar_atras()}.", ephemeral=True)
 
@@ -553,6 +576,7 @@ COMANDOS = {  # nome: (o que faz, {campo: (confere, obrigatório)})
     "combate_vez": (combate_vez, {"passo": um_de((1, -1)), "para": texto(120)}),
     "combate_empate": (combate_empate, {"quem": texto(120, True)}),
     "combate_encerrar": (combate_encerrar, {}),
+    "descanso_longo": (descanso_longo, {"quais": (lambda v: isinstance(v, list) and len(v) <= 100 and all(isinstance(k, str) for k in v), True)}),
     "monstro_adicionar": (monstro_adicionar, {"quais": texto(1000, True)}),
     "monstro_remover": (direto("monstro_remover"), {"qual": NOME}),
     "sessao_guardar": (do_caderno("sessoes"), {"id": (NUMERO, False), "nome": texto(80), "dia": (_dia, False), "notas": texto(MAX_NOTAS)}),
