@@ -29,7 +29,7 @@ def test_jogador_perde_pv_no_combate_e_a_ficha_nao_muda(luta):  # noqa: F811
     ok(luta(("jogador_editar", {"personagem": "Ana", "pv": 12})))
     assert jogador(luta)["pv"] == [12, 38]
     ok(luta(("combate_encerrar", {})))
-    assert bot.combate.feridos == {}
+    assert jogador(luta)["pv"] == [12, 38]  # não cura sozinho: ver test_entre_lutas.py
 
 
 @pytest.mark.parametrize("campos", [dano("-5"), dano("banana"), dano("5") | {"personagem": "ninguém"}])

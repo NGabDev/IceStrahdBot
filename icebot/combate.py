@@ -59,6 +59,9 @@ def _gasto_certo(v) -> bool:
         re.fullmatch("[1-9]", n) and _de_ate(r, 0, 99) for n, r in v["restam"].items())
 
 
+DO_COMBATE = ("aberto", "rolado", "jogadores", "monstros", "rolados", "vez", "rodada", "frente")  # o que acaba junto com ele
+
+
 def _quantos(nome: str) -> int:
     """"3 lobos" são três; "Capanga" é um."""
     n = re.match(r"(\d+)\s*x?\s+\S", nome)
@@ -68,14 +71,19 @@ def _quantos(nome: str) -> int:
 class Combate:
     def __init__(self, arq: Path):
         self.arq = Path(arq)
-        self.gastos: dict[str, dict] = {}  # personagem: {"versao" da ficha, "restam": {nível: espaços}}. Não acaba com o combate
-        self.encerrar(gravar=False)
+        # os dois não acabam com o combate: valem até o Ice5e mandar outra versão da ficha
+        self.gastos: dict[str, dict] = {}  # personagem: {"versao" da ficha, "restam": {nível: espaços}}
+        self.feridos: dict[str, dict] = {}  # personagem: {"versao", "pv", "condicoes", "morte"}
+        self._zerar()
         try:
             d = json.loads(self.arq.read_text(encoding="utf-8"))
         except (OSError, ValueError):
             return
-        if not isinstance(d, dict):
-            return
+        if isinstance(d, dict):
+            self._ler(d)
+
+    def _ler(self, d: dict) -> None:
+        """O que estiver estragado volta ao começo, sem derrubar o resto."""
         lista = lambda k: d[k] if isinstance(d.get(k), list) else []  # noqa: E731
         gastos = d.get("gastos") if isinstance(d.get("gastos"), dict) else {}
         self.gastos = {k: v for k, v in gastos.items() if _gasto_certo(v)}
@@ -102,10 +110,12 @@ class Combate:
         for v in self.feridos.values():
             if not _morte_certa(v.get("morte", [0, 0])):
                 del v["morte"]
+            if not isinstance(v.get("versao", ""), str):
+                del v["versao"]
         self.desfazer = [u for u in lista("desfazer") if isinstance(u, list) and len(u) == 3 and isinstance(u[0], str) and isinstance(u[1], str)
                          and (u[2] is None or isinstance(u[2], dict))]
 
-    def encerrar(self, gravar: bool = True) -> None:
+    def _zerar(self) -> None:
         self.aberto = False
         self.rolado = False  # a mesa já viu uma ordem deste combate
         self.jogadores: list[str] = []
@@ -114,17 +124,27 @@ class Combate:
         self.vez: str | None = None  # "j:chave" ou "m:nome"
         self.rodada = 0
         self.frente: list[str] = []  # quem o Mestre pôs na frente num empate
-        self.feridos: dict[str, dict] = {}  # personagem: {"pv", "condicoes"} só deste combate; a ficha não muda
         self.desfazer: list[list] = []  # [o que foi, em quem, como estava antes]
-        if gravar:
-            self.gravar()
+
+    def encerrar(self, versoes: dict[str, str] | None = None) -> None:
+        """versoes: {personagem: versão da ficha}. Os PV e as condições ficam, e valem enquanto essa for a versão."""
+        if self.aberto:
+            for k, v in self.feridos.items():
+                v["versao"] = (versoes or {}).get(k, "")
+            antes = copy.deepcopy({k: getattr(self, k) for k in DO_COMBATE})
+            passos = self.desfazer
+            self._zerar()
+            self.desfazer = [*passos, ["fim do combate", "*", {"combate": antes}]][-10:]
+        self.gravar()
 
     def gravar(self) -> None:
-        Arquivo._gravar(self.arq, {k: getattr(self, k) for k in ("aberto", "rolado", "jogadores", "monstros", "rolados", "vez", "rodada", "frente", "feridos", "desfazer", "gastos")})
+        Arquivo._gravar(self.arq, {k: getattr(self, k) for k in (*DO_COMBATE, "feridos", "desfazer", "gastos")})
 
-    def abrir(self, todos: list[str]) -> None:
+    def abrir(self, todos: list[str], versoes: dict[str, str] | None = None) -> None:
         if not self.aberto:
-            self.encerrar(gravar=False)
+            self._zerar()
+            if versoes is not None:  # ferimento de uma ficha que já mudou não volta
+                self.feridos = {k: v for k, v in self.feridos.items() if k in versoes and v.get("versao") == versoes[k]}
             self.aberto, self.jogadores = True, list(todos)
             self.gravar()
 
@@ -161,13 +181,23 @@ class Combate:
         return achados[0]["nome"]
 
     # --- vida e condições de quem joga, e desfazer
-    def ferido(self, chave: str) -> dict:
-        if not self.aberto or chave not in self.jogadores:
+    def ferido(self, chave: str, versao: str | None = None) -> dict:
+        """O que mudar aqui muda a vida do personagem. Fora do combate também vale: poção não espera a próxima luta."""
+        if self.aberto and chave not in self.jogadores:
             raise ErroDeFicha("Esse personagem não está no combate. Marque-o em **Jogadores no combate**.")
+        if versao is not None:
+            if not self.estado_de(chave, versao):
+                self.feridos.pop(chave, None)
+            self.feridos.setdefault(chave, {"pv": None, "condicoes": {}})["versao"] = versao
         return self.feridos.setdefault(chave, {"pv": None, "condicoes": {}})
 
-    def condicoes_de(self, chave: str) -> dict:
-        return self.feridos.get(chave, {}).get("condicoes", {}) if self.aberto and chave in self.jogadores else {}
+    def estado_de(self, chave: str, versao: str) -> dict:
+        """{"pv", "condicoes", "morte"} guardado. Na luta, vale sempre; fora dela, até a ficha mudar no Ice5e."""
+        v = self.feridos.get(chave, {})
+        return v if self.aberto or v.get("versao") == versao else {}
+
+    def condicoes_de(self, chave: str, versao: str) -> dict:
+        return {} if self.aberto and chave not in self.jogadores else self.estado_de(chave, versao).get("condicoes", {})
 
     def mudar_pv(self, chave: str, pv: int) -> None:
         if not _de_ate(pv, 0, 9999):
@@ -177,9 +207,9 @@ class Combate:
             self.feridos[chave].pop("morte", None)
         self.gravar()
 
-    def morte_de(self, chave: str) -> list[int]:
+    def morte_de(self, chave: str, versao: str) -> list[int]:
         """[sucessos, falhas] do teste contra a morte. Só vale com 0 PV."""
-        return list(self.feridos.get(chave, {}).get("morte", [0, 0]))
+        return list(self.estado_de(chave, versao).get("morte", [0, 0]))
 
     def marcar_morte(self, chave: str, morte: list[int]) -> None:
         if not _morte_certa(morte):
@@ -224,7 +254,9 @@ class Combate:
             o_que, quem, antes = self.desfazer.pop()
             if quem == "*":  # alguém saiu: volta como estava
                 m = (antes or {}).get("monstro")
-                if isinstance(m, dict) and all(x["nome"] != m.get("nome") for x in self.monstros):
+                if isinstance((antes or {}).get("combate"), dict):
+                    self._ler(antes["combate"] | {k: getattr(self, k) for k in ("feridos", "gastos", "desfazer")})
+                elif isinstance(m, dict) and all(x["nome"] != m.get("nome") for x in self.monstros):
                     self.monstros.insert(antes.get("onde", 0), m)
                 elif isinstance((antes or {}).get("jogadores"), list):
                     self.jogadores = antes["jogadores"]

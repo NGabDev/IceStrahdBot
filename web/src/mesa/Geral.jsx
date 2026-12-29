@@ -6,10 +6,11 @@ import Retrato from "./Retrato.jsx";
 const ANDAR = { walk: "", fly: "voo ", swim: "natação ", climb: "escalada ", burrow: "escavação " };
 
 /** O que falta resolver em cada ficha, do mais urgente ao que é só confirmar. */
-function pendencias(f, g) {
+function pendencias(f, g, agora) {
   const gasto = f.espacos.filter(([, restam, , naFicha]) => restam !== naFicha);
   return [
     ...g.corrigir.map((t) => ["Corrigir", t]),
+    ...(agora && agora.pv[0] !== f.pv[0] ? [["Passar", `Para o Ice5e: PV ${agora.pv[0]} de ${agora.pv[1]}. Na ficha estão ${f.pv[0]}.`]] : []),
     ...(gasto.length ? [["Passar", `Para o Ice5e: ${gasto.map(([n, restam, total]) => `espaços de ${n}º nível, restam ${restam} de ${total}`).join("; ")}.`]] : []),
     ...g.confirmar.map((t) => ["Confirmar", t]),
   ];
@@ -46,8 +47,8 @@ export default function Geral({ irPara, abrirFicha }) {
     pedir("geral").then((r) => vale && setGrupo(r.personagens), (e) => vale && erro(e));
     return () => { vale = false; };
   }, [versao, erro]);
-  const linhas = estado.fichas.map((f) => ({ f, g: grupo?.find((g) => g.chave === f.chave), luta: estado.combate.aberto && estado.combate.jogadores.find((j) => j.chave === f.chave && j.dentro) }));
-  const prontas = linhas.filter((l) => l.g), faltam = prontas.map((l) => ({ ...l, lista: pendencias(l.f, l.g) })).filter((l) => l.lista.length);
+  const linhas = estado.fichas.map((f) => ({ f, g: grupo?.find((g) => g.chave === f.chave), agora: estado.combate.jogadores.find((j) => j.chave === f.chave) }));
+  const prontas = linhas.filter((l) => l.g), faltam = prontas.map((l) => ({ ...l, lista: pendencias(l.f, l.g, l.agora) })).filter((l) => l.lista.length);
   const semLink = linhas.filter((l) => !l.f.link), semDono = linhas.filter((l) => !l.f.jogador), nomes = (l) => l.map(({ f }) => f.nome).join(", ");
   return (
     <main className="area">
@@ -57,8 +58,8 @@ export default function Geral({ irPara, abrirFicha }) {
         <div className="rolavel" tabIndex={0} role="region" aria-label="Tabela do grupo">
           <table className="grupo-todo">
             <thead><tr><th>Personagem</th><th>PV</th><th>CA</th><th><abbr title="Percepção passiva">Percepção</abbr></th><th><abbr title="Intuição passiva">Intuição</abbr></th><th><abbr title="Investigação passiva">Investigação</abbr></th><th>Iniciativa</th><th>Andar</th><th>CD</th><th>Espaços</th></tr></thead>
-            <tbody>{prontas.map(({ f, g, luta }) => {
-              const [pv, max] = luta ? luta.pv : f.pv, marcas = marcasDe(f, luta, estado);
+            <tbody>{prontas.map(({ f, g, agora }) => {
+              const [pv, max] = agora ? agora.pv : f.pv, marcas = marcasDe(f, agora, estado);
               return (
                 <tr key={f.chave}>
                   <th scope="row"><button type="button" onClick={() => abrirFicha(f.chave, "Ficha")}><Retrato de={f} /><span>{f.nome}<small>{f.resumo}</small>{marcas.length > 0 && <small className="cond">{marcas.join(", ")}</small>}</span></button></th>
@@ -74,7 +75,7 @@ export default function Geral({ irPara, abrirFicha }) {
             })}</tbody>
           </table>
         </div>
-        <p className="dica">Percepção, Intuição e Investigação são as passivas: 10 mais o bônus. Os PV são os do combate, para quem está nele; os outros são os da ficha.</p>
+        <p className="dica">Percepção, Intuição e Investigação são as passivas: 10 mais o bônus. Os PV são os de agora: o que mudou na luta continua valendo até a ficha mudar no Ice5e.</p>
         <div className="colunas">
           <section>
             <h2>O que falta resolver</h2>

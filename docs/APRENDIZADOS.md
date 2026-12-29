@@ -126,3 +126,9 @@ Referências (só ideias, nenhum código copiado): dnd-battle-tracker, dnd-chara
 - **Tela nova (Components V2) precisa do sinal 32768 também ao editar o "pensando…"**, e não aceita quadro nem texto solto junto. *Guarda:* `test_banco_dormindo_a_tela_troca_sozinha`.
 - **Bênção e Orientação não são a mesma coisa.** Bênção vale em ataque e resistência; Orientação, em teste de atributo; Ataque Furtivo e Fúria, no dano. *Guarda:* `test_cada_tela_so_oferece_o_que_a_regra_permite`.
 - **Limite conhecido:** quem marca "Outro valor" e fecha a janela sem enviar vê o menu marcado, mas a tela não mudou: o Discord não avisa que a janela foi fechada. A conta impressa na jogada é a que valeu.
+
+## Aprendido na noite de 29/12/2026
+
+- **Encerrar não pode curar.** Os PV e as condições sumiam com o combate, e a luta seguinte começava com todos cheios. Agora ficam guardados até a ficha mudar no Ice5e, como os espaços de magia. *Guarda:* `test_entre_lutas.py`.
+- **Apagar muita coisa num clique pede volta.** Encerrar guarda uma cópia do combate, e Desfazer traz tudo de volta: ordem, rodada, monstros.
+- **Teste que trava pode ser o PC, não o código.** Cada `asyncio.run` prende uma porta do Windows por dois minutos. Com vários conjuntos ao mesmo tempo, as 16 mil acabaram, e tudo parou em `socket.accept`. `testes/portas.py` solta a porta na hora: de 101 presas para 3 em cem voltas.

@@ -113,7 +113,7 @@ def direto(comando: str):
 
 
 async def combate_montar(b, it, _):
-    b.combate.abrir(list(b.fichas_da_mesa()))
+    b.abrir_combate()
 
 
 async def combate_jogadores(b, it, _, quais):
@@ -140,7 +140,7 @@ async def combate_rolar(b, it, _):
 
 
 async def combate_encerrar(b, it, _):
-    b.combate.encerrar()
+    b.combate.encerrar(b.versoes())
 
 
 async def monstro_adicionar(b, it, _, quais):
@@ -442,8 +442,8 @@ def pesa(condicoes: dict, exaustao: int = 0) -> dict:
 
 
 def pv_de(b, f: Ficha) -> list[int]:
-    """[agora, máximo] neste combate. Começa com o que está na ficha."""
-    ferido = b.combate.feridos.get(normalizar(f.nome), {}).get("pv") if b.combate.aberto else None
+    """[agora, máximo]. Começa com o que está na ficha e continua de uma luta para a outra."""
+    ferido = b.combate.estado_de(normalizar(f.nome), f.versao).get("pv")
     return [inteiro((f.combate.get("hitPoints") or {}).get("current")) if ferido is None else ferido, f.pv_maximo]
 
 
@@ -453,13 +453,13 @@ async def jogador_dano(b, it, _, personagem, partes):
     contas = [(rolar(p["quanto"]), p["tipo"]) for p in partes]
     if any(r.total < 0 for r, _ in contas):
         raise ErroDeFicha("O dano não pode ser negativo.")
-    b.combate.ferido(chave)  # recusa quem não está no combate
+    b.combate.ferido(chave, f.versao)  # recusa quem não está no combate
     soma = sum(r.total for r, _ in contas)
     depois = max(0, antes - soma)
     b.combate.lembrar(f"{soma} de dano em {f.nome}", f"j:{chave}")
     b.combate.mudar_pv(chave, depois)
     if caido := antes == 0 and soma > 0:  # PDF 198: dano com 0 PV é uma falha
-        bons, ruins = b.combate.morte_de(chave)
+        bons, ruins = b.combate.morte_de(chave, f.versao)
         b.combate.marcar_morte(chave, [bons, min(3, ruins + 1)])
     linhas = [f"{r.total} de {tipo or 'dano sem tipo'}" + (f"\n-# {r.detalhe}" if "d" in r.detalhe else "") for r, tipo in contas]
     linhas.append(f"PV: {antes} → **{depois} PV**" + (". Na próxima vez, faz o teste contra a morte." if not depois else ""))
@@ -473,7 +473,7 @@ async def jogador_dano(b, it, _, personagem, partes):
 
 async def jogador_editar(b, it, _, personagem, pv=None, morte=None):
     f = b.achar(personagem)
-    b.combate.ferido(normalizar(f.nome))
+    b.combate.ferido(normalizar(f.nome), f.versao)
     b.combate.lembrar(f"{'PV' if morte is None else 'marcas da morte'} de {f.nome}", f"j:{normalizar(f.nome)}")
     if morte is not None:
         b.combate.marcar_morte(normalizar(f.nome), morte)
@@ -483,7 +483,7 @@ async def jogador_editar(b, it, _, personagem, pv=None, morte=None):
 
 async def jogador_condicao(b, it, _, personagem, condicao, nivel):
     f, dita = b.achar(personagem), luta.NOMES.get(condicao, "")
-    b.combate.ferido(normalizar(f.nome))
+    b.combate.ferido(normalizar(f.nome), f.versao)
     b.combate.lembrar(f"{dita} em {f.nome}", f"j:{normalizar(f.nome)}")
     b.combate.condicao_de_jogador(normalizar(f.nome), condicao, nivel)
     if nivel:
@@ -687,8 +687,8 @@ def criar_app(b, cliente) -> web.Application:
                         "ordem": [o["quem"] for o in b.ordem_do_combate()], "empates": b.empates_abertos(),
                         "desfazer": b.combate.desfazer[-1][0] if b.combate.desfazer else "", "monstros": monstros,
                         "jogadores": [{"chave": k, "nome": f.nome, "dentro": k in dentro, "total": rolados.get(k, [None])[0],
-                                         "pv": pv_de(b, f), "condicoes": b.combate.condicoes_de(k), "morte": b.combate.morte_de(k),
-                                         "pesa": pesa(dict.fromkeys(f.condicoes, 1) | b.combate.condicoes_de(k), f.exaustao)} for k, f in mesa.items()]},
+                                         "pv": pv_de(b, f), "condicoes": b.combate.condicoes_de(k, f.versao), "morte": b.combate.morte_de(k, f.versao),
+                                         "pesa": pesa(dict.fromkeys(f.condicoes, 1) | b.combate.condicoes_de(k, f.versao), f.exaustao)} for k, f in mesa.items()]},
             "testes": b.TESTES, "atributos": ATRIBUTOS, "pericias": {f"p:{k}": a for k, (_, a) in PERICIAS.items()}, "tipos": TIPOS, "danos": luta.TIPOS, "origens": luta.ORIGENS,
             "condicoes": [{"chave": k, "nome": n, "efeito": luta.EFEITOS[k]} for k, n in luta.NOMES.items()]})
 

@@ -372,7 +372,7 @@ def marcar_morte(ficha: Ficha, r, total: int) -> str:
     if r.critico:
         combate.mudar_pv(chave, 1)
         return ""
-    bons, ruins = combate.morte_de(chave)
+    bons, ruins = combate.morte_de(chave, ficha.versao)
     if total >= 10 and not r.falha_critica:
         bons = min(3, bons + 1)
     else:
@@ -394,7 +394,7 @@ def rolar_iniciativa(ficha: Ficha, vantagem: int = 0):
 
 def situacao(ficha: Ficha, acao: str, atributo: str = "") -> Situacao:
     """Junta as condições da ficha com as que o Mestre pôs neste combate."""
-    postas = combate.condicoes_de(normalizar(ficha.nome))
+    postas = combate.condicoes_de(normalizar(ficha.nome), ficha.versao)
     todas = SimpleNamespace(condicoes=sorted({*ficha.condicoes, *(c for c in postas if c != "exhaustion")}),
                             exaustao=max(ficha.exaustao, postas.get("exhaustion", 0)))
     return regras_de_condicao.situacao(todas, acao, atributo)
@@ -857,6 +857,14 @@ def fichas_da_mesa() -> dict[str, Ficha]:
     return {k: f for k, f in arquivo.fichas.items() if k in ligadas}
 
 
+def versoes() -> dict[str, str]:
+    return {k: f.versao for k, f in arquivo.fichas.items()}
+
+
+def abrir_combate(todos: list[str] | None = None) -> None:
+    combate.abrir(list(fichas_da_mesa()) if todos is None else todos, versoes())
+
+
 def no_combate() -> dict[str, Ficha]:
     return {k: f for k, f in fichas_da_mesa().items() if k in combate.jogadores}
 
@@ -917,7 +925,7 @@ async def iniciativa_do_combate(it: discord.Interaction, vantagem: int) -> None:
 
 
 def escolher_jogadores(chaves: list[str]) -> None:
-    combate.abrir([])
+    abrir_combate([])
     antes = ordem_do_combate()
     sairam = [f.nome for k, f in no_combate().items() if k not in chaves]
     combate.escolher(chaves, " e ".join(sairam) if len(sairam) < 3 else f"{len(sairam)} jogadores")
@@ -963,7 +971,7 @@ async def tirar_monstro(it: discord.Interaction, qual: str) -> None:
 
 async def entrar_monstros(it: discord.Interaction, quais: str) -> None:
     novos = ler_inimigos(quais, disfarce=True)
-    combate.abrir(list(fichas_da_mesa()))
+    abrir_combate()
     nomes = combate.adicionar(novos)
     usei = "; ".join(f"**{m['nome']}** {com_sinal(m['bonus'])} ({m['de']})" for m in combate.monstros if m["nome"] in nomes)
     await mostrar_mudanca(it, f"Entraram: {usei}."[:1900], combate.rolado)
@@ -1016,7 +1024,7 @@ class PainelCombate(discord.ui.View):
         await it.response.send_modal(JanelaMonstros())
 
     async def rolar(self, it: discord.Interaction) -> None:
-        combate.abrir(list(fichas_da_mesa()))
+        abrir_combate()
         await mostrar_mudanca(it, "Pronto.", True)
 
     async def proximo(self, it: discord.Interaction) -> None:
@@ -1025,8 +1033,8 @@ class PainelCombate(discord.ui.View):
         await it.followup.send(embed=painel_da_vez())
 
     async def encerrar(self, it: discord.Interaction) -> None:
-        combate.encerrar()
-        await it.response.edit_message(embed=painel("⚔️ Combate encerrado", "Para montar outro, use `/combate`."), view=None)
+        combate.encerrar(versoes())
+        await it.response.edit_message(embed=painel("⚔️ Combate encerrado", "Os PV e as condições dos jogadores ficaram guardados.\nPara montar outro, use `/combate`."), view=None)
 
     async def on_error(self, it: discord.Interaction, erro: Exception, item) -> None:
         if isinstance(erro, Conflito):
@@ -1038,7 +1046,7 @@ class PainelCombate(discord.ui.View):
 @app_commands.default_permissions(manage_guild=True)
 @app_commands.checks.has_permissions(manage_guild=True)
 async def cmd_combate(it: discord.Interaction):
-    combate.abrir(list(fichas_da_mesa()))
+    abrir_combate()
     await it.response.send_message(embed=painel_combate(), view=PainelCombate(), ephemeral=True)
 
 
