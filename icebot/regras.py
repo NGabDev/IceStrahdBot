@@ -78,6 +78,7 @@ PRIMEIRAS = {
 }
 
 
+@lru_cache(maxsize=20_000)  # a base tem umas 9 mil palavras diferentes, repetidas mais de 150 mil vezes
 def raiz(p: str) -> str:
     """Forma simples para igualar plural e gênero: poções/poção, envenenados/envenenado."""
     if len(p) < 4:
@@ -142,6 +143,8 @@ class Regras:
             grupos = (e["_titulos"], e["_jeitos"], e["_apelidos"])
             e["_exato"] = grupos
             e["_raiz"] = tuple([frase(t) for t in g] for g in grupos)
+            for campo in ("_exato", "_raiz"):  # todos os nomes num texto só, para descartar a página de uma vez
+                e[f"{campo}_junto"] = "\n".join(t for g in e[campo] for t in g)
             titulo, jeito, apelido = ({p for t in g for p in t.split()} for g in e["_raiz"])
             e["_palavras"] = (titulo | jeito, apelido, {raiz(p) for p in e["_texto"].split()})
             vistas.update(titulo | jeito | apelido)
@@ -159,6 +162,8 @@ class Regras:
 
     @staticmethod
     def _nota(e: dict, q: str, campo: str) -> int:
+        if q not in e[f"{campo}_junto"]:  # toda nota abaixo exige a consulta dentro de algum nome
+            return 0
         preferida = e["origem"] != "srd"
         # em nota igual: condição primeiro, depois a página conferida
         extra = 10 if e["tipo"] == "Condição" else 5 if preferida and e["tipo"] != "Errata" else 0
