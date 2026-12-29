@@ -15,6 +15,7 @@ Cada item diz o que aconteceu, por quê, e o que impede de voltar. Acrescente os
 
 - **Só confira o que alguém plantou errado.** Ao pôr erros de propósito nas fichas, oito tipos passavam em silêncio (dado de vida, atributo de conjuração, especialização sem proficiência, moeda negativa e outros). *Guarda:* `test_analise_pega_engano_de_digitacao`.
 - **Aviso dispensado no Ice5e some da ficha exportada.** Subclasse e Estilo de Luta podiam faltar sem ninguém saber. *Hoje:* a análise olha a escolha em si, não só o aviso. *Guarda:* `test_subclasse_faltando_no_nivel_certo`.
+- **Lista vazia também é engano.** Uma ficha de verdade estava sem nenhuma magia, embora a classe já conjurasse, e nada avisava. *Guarda:* `test_conjurador_sem_magia_nenhuma_e_avisado`.
 - **Separe "corrigir" de "confirmar".** Atributo acima de 20 pode vir de item mágico. Alarme falso faz as pessoas ignorarem os avisos.
 - **Ajuste manual vence o cálculo.** PV máximo fixado à mão não sobe com o nível; o bot tem de avisar.
 - **Cada ficha escolhe se as moedas pesam.** O bot ignorava isso. *Guarda:* `test_peso_das_moedas_segue_a_ficha`.

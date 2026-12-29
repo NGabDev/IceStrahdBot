@@ -65,7 +65,7 @@ Com o bot ligado, abra **http://127.0.0.1:47116** no navegador deste PC. Com **F
 - Monstros: `dados/monstros.json` é gerado por `python ferramentas/montar_monstros.py` a partir do SRD 5.1. Nomes e textos em português ficam em `banco/monstros/`; `--faltam` lista o que ainda está em inglês, que aparece no bot com 🇬🇧. Nada vem do D&D Beyond: os termos proíbem robôs e cópia, então o bot só mostra um link de busca.
 - Monstros da mesa: `dados/monstros_da_mesa.json` guarda os que não estão no SRD, no formato `{"monstros": [{"nome", "en", "nd", "tipo", "texto", "apelidos", "fonte"}], "apelidos": {"Nome no SRD": ["outro nome"]}}`. Só o Mestre vê, o arquivo fica fora do GitHub e vai para o banco com `ferramentas/copiar_mesa.py`. A cópia nunca troca um arquivo que já está no banco.
 - As páginas do Notion são uma cópia: se mudarem lá, é preciso importar de novo (`ferramentas/importar_notion.py`). Só entram as páginas da lista fechada desse arquivo, e a importação para se achar um termo da campanha.
-- A análise não confere compra de pontos, quantidade de perícias e idiomas, magias nem equipamento inicial.
+- A análise não confere compra de pontos, quantidade de perícias e idiomas, quais magias foram escolhidas nem equipamento inicial. De magias, só avisa quando a classe já conjura e a lista está vazia.
 - As condições marcadas na ficha entram nas rolagens de quem as tem. As do alvo (atacar alguém caído, por exemplo) não: use `vantagem`.
 - Bônus que dependem da situação (Fúria, Ataque Furtivo, Bênção) entram em `dano_extra` ou em `/rolar`.
 - O bot não entra na conta de ninguém no Ice5e. Ele só lê o link de dados que cada jogador liga, com a permissão que o site deu em 27/12/2026. Ver "Atualizar uma ficha".
