@@ -22,7 +22,7 @@ TOKEN = "segredo-de-teste"
 class BancoFalso:
     """As mesmas regras do banco de verdade, na memória."""
     def __init__(self):
-        self.arquivos, self.linhas, self.leituras = {}, [], 0
+        self.arquivos, self.linhas, self.leituras, self.quando = {}, [], 0, {}
 
     def mudancas(self, versoes):
         self.leituras += 1
@@ -32,8 +32,11 @@ class BancoFalso:
         atual = self.arquivos.get(caminho, (None,))[0]
         if atual != versao and not caminho.startswith("fichas/versoes/"):
             return None
-        self.arquivos[caminho] = ((atual or 0) + 1, texto)
+        self.arquivos[caminho], self.quando[caminho] = ((atual or 0) + 1, texto), time.time()
         return self.arquivos[caminho][0]
+
+    def idade(self, caminho):
+        return int(time.time() - self.quando.get(caminho, time.time()))
 
     def anotar(self, linha):
         self.linhas.append(linha)

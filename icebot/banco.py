@@ -58,6 +58,11 @@ class Banco:
         linhas = self._usar(sql, dados)
         return linhas[0][0] if linhas else None
 
+    def idade(self, caminho: str) -> int:
+        """Há quantos segundos o arquivo mudou."""
+        linhas = self._usar("SELECT floor(extract(epoch FROM now() - quando))::int FROM arquivos WHERE caminho = %s", (caminho,), repetir=True)
+        return linhas[0][0] if linhas else 0
+
     def anotar(self, linha: dict) -> None:
         self._usar("INSERT INTO historico (linha) VALUES (%s::jsonb)", (json.dumps(linha, ensure_ascii=False),))
 

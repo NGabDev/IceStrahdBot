@@ -29,7 +29,7 @@ import bot
 from icebot.combate import Combate
 from icebot.fichas import Arquivo, Conflito
 from icebot.historico import BRASILIA, Historico
-from icebot.sala import Sala
+from icebot.sala import Sala, publica
 from icebot.sessoes import Sessoes
 from icebot.link import Links
 from icebot.painel import criar_app, quadro
@@ -263,6 +263,17 @@ class Mesa:
               f"dados {banco * 1000:.0f} ms", flush=True)
         return saida.guardada
 
+    # --- janelinha do Owlbear ---------------------------------------------------
+    def sala(self, codigo: str) -> dict | None:
+        return self._rodar(self._sala(codigo))
+
+    async def _sala(self, codigo: str) -> dict | None:
+        await self.sincronizar()
+        if not hmac.compare_digest(codigo.encode(), bot.sala.codigo.encode()):  # assinado pelo bot, mas já trocado
+            return None
+        idade = await asyncio.to_thread(self.banco.idade, "dados/combate.json")
+        return publica(bot.combate, bot.ordem_do_combate(), idade)
+
     # --- Mesa do Mestre, no navegador ------------------------------------------
     async def _conhecer_servidor(self) -> None:
         """Canais e permissões. No PC eles chegam pela conexão; aqui é preciso perguntar, de dez em dez minutos."""
@@ -335,6 +346,20 @@ def regra(numero: str) -> dict | None:
     if not (numero.isascii() and numero.isdigit() and int(numero) < len(bot.regras.entradas)):
         return None
     return quadro(bot.painel_regra(f"#{int(numero)}"))
+
+
+# --- janelinha do Owlbear, só leitura ----------------------------------------------
+def ordem_da_sala(codigo: str) -> tuple[int, dict] | tuple[int, dict, dict]:
+    """O que está em icebot/sala.py, para quem tem o código. Falso, vencido ou trocado: a mesma resposta."""
+    try:
+        r = mesa().sala(codigo) if vale("sala", codigo) else None  # código falso não chega ao banco
+    except Exception as erro:  # a mensagem do erro pode trazer o endereço do banco
+        print("banco não abriu:", type(erro).__name__, flush=True)
+        return 503, {"erro": SEM_BANCO["data"]["content"]}
+    if r is None:
+        return 404, {"erro": "Sala não encontrada."}
+    # o Vercel guarda por 4 segundos: a mesa inteira olhando gasta uma consulta só. O navegador não guarda
+    return 200, r, {"Cache-Control": "max-age=0", "Vercel-CDN-Cache-Control": "max-age=4"}
 
 
 # --- entrada do Mestre -------------------------------------------------------------
