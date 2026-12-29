@@ -418,3 +418,18 @@ def test_cair_de_novo_pela_mao_do_mestre_zera_as_marcas(cli, ice):  # noqa: F811
     bot.combate.feridos["ana"]["pv"] = 20
     ok(cli(("jogador_editar", {"personagem": "Ana", "pv": 0})))
     assert bot.combate.feridos["ana"].get("morte", [0, 0]) == [0, 0]
+
+
+def test_desfazer_nao_traz_de_volta_a_ficha_antiga(cli, ice):  # noqa: F811
+    """Saiu da luta, atualizou a ficha e voltou: os passos de antes, e os prazos, eram da ficha velha."""
+    j = Jogador(cli, ice)
+    ok(cli(("combate_jogadores", {"quais": ["ana", "bia"]}), ("jogador_editar", {"personagem": "Ana", "pv": 22})))
+    ok(cli(("jogador_condicao", {"personagem": "Ana", "condicao": "prone", "nivel": 1, "rodadas": 3})))
+    ok(cli(("dano_area", {"alvos": [{"quem": "j:ana", "n": 0, "passou": False}], "partes": [{"quanto": 1, "tipo": "fogo"}], "origem": "magia"})))
+    ok(cli(("combate_jogadores", {"quais": []})))
+    ice["naficha"] = ana(pv=30)
+    j.atualiza()
+    ok(cli(("combate_jogadores", {"quais": ["ana"]})))
+    while cli(("combate_desfazer", {}))[0][0] == 200:
+        assert "ana" not in bot.combate.feridos
+    assert not any("j:ana" in k for k in bot.combate.prazos)

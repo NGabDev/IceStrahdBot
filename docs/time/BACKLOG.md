@@ -25,7 +25,7 @@ Prioridade: 1 é o que mais ajuda na próxima sessão. Todo item tem evidência 
 | 18 | Mandar PV e condições para o Ice5e | Depois da luta, cada jogador redigitava tudo na ficha. O Ice5e abriu o link de escrita em 29/12, a nosso pedido | A ficha recebe a sugestão, e o jogador aceita; o endereço nunca aparece | No ar; falta um envio de verdade, com o link ligado pelo dono |
 | 19 | Sobras do QA | Contar reenviado depois de 30 s anuncia de novo | O de cada uma | A fazer |
 | 20 | Sobras da avaliação da Mesa | Anunciar o descanso à mesa; o rodapé em 390 pontos já aparece inteiro (foto de 29/12, 10h47) | O de cada uma | Pronto |
-| 21 | Sobras do link de escrita | Cartão ignorado por engano não pode ser repetido; o teste de concentração pela Mesa fala antes de gravar | Botão "mandar de novo"; nada aparece sem estar gravado | A fazer |
+| 21 | Sobras do link de escrita | Cartão ignorado por engano não pode ser repetido | Botão "mandar de novo" | A fazer |
 
 ## Dúvidas para o Mestre (já resolvidas do jeito mais simples)
 

@@ -104,4 +104,7 @@
 - No Ice5e, a aba dos links agora se chama **Ferramentas**, e não Avançado: todos os passo a passo foram trocados.
 - O descanso longo avisa a mesa, quando há um canal escolhido.
 
-**Ficou para depois:** repetir de propósito um cartão que o jogador ignorou; e, no teste de concentração rolado pela Mesa, a rolagem ainda aparece antes de gravar.
+- Às 11h07: o teste de concentração rolado pela Mesa também grava antes de aparecer.
+- Às 11h20, última conferência do QA: 1.000 sequências sorteadas do envio, sem repetir cartão nem tirar condição que valia. Dois consertos dali: Desfazer não traz de volta a ficha antiga de quem saiu e atualizou, e um ataque recusado no PC não troca mais a concentração.
+
+**Ficou para depois:** repetir de propósito um cartão que o jogador ignorou. Se o jogador marca sozinho a mesma exaustão que a Mesa já mandou, o bot acha que é a da Mesa (raro).

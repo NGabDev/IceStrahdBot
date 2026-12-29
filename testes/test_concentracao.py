@@ -189,3 +189,26 @@ def test_marca_estragada_no_arquivo_some_sem_levar_o_resto(sabia, ruim):
     bot.combate.arq.write_text(json.dumps(d), "utf-8")
     novo = Combate(bot.combate.arq).feridos["ana"]
     assert "concentra" not in novo and novo["pv"] == 7
+
+
+def test_a_mesa_so_ve_o_teste_com_o_resultado_ja_guardado(sabia):
+    """Se a gravação falha depois de falar, a mesa viu uma rolagem que não valeu."""
+    conjura(sabia, "Bless")
+    ok(sabia(("jogador_dano", dano("5"))))
+    faltava = []
+
+    async def send(*_, **__):
+        c = bot.combate.concentra_de("ana", bot.achar("ana").versao)
+        faltava.append(len(c["cds"]) if c else 0)
+    sabia.discord.canal.send = send
+    ok(sabia(("concentracao", {"personagem": "Ana", "como": "rolar"}, {"canal": "77"})))
+    assert faltava == [0]
+
+
+@pytest.mark.parametrize("erro", [{"dano_extra": "xx"}, {"acerto_extra": "zz"}, {"arma": "Nada"}])
+def test_ataque_recusado_nao_troca_a_concentracao(sabia, erro):
+    bot.achar("ana").c["magic"]["spells"].append({"name": "Witch Bolt", "level": 1, "prepared": True, "concentration": True})
+    conjura(sabia, "Bless")
+    antes = [str(bot.combate.feridos), str(bot.combate.gastos), str(bot.combate.desfazer)]
+    [(status, _)] = sabia(("ataque", {"personagem": "Ana", "arma": "Ataque mágico", "magia": "Witch Bolt", "espaco": 1} | erro))
+    assert status == 400 and [str(bot.combate.feridos), str(bot.combate.gastos), str(bot.combate.desfazer)] == antes

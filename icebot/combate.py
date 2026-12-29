@@ -2,6 +2,7 @@
 import copy
 import json
 import re
+from contextlib import contextmanager
 from pathlib import Path
 
 from .condicoes import CONDICOES
@@ -162,6 +163,37 @@ class Combate:
         self.frente: list[str] = []  # quem o Mestre pôs na frente num empate
         self.prazos: dict[str, list] = {}  # "quem|n|condição": [rodada em que acaba, na vez de quem]
         self.desfazer: list[list] = []  # [o que foi, em quem, como estava antes]
+
+    @contextmanager
+    def tudo_ou_nada(self):
+        """Uma jogada recusada no meio não deixa rastro. Na nuvem o lote já faz isso."""
+        antes = copy.deepcopy(vars(self))
+        try:
+            yield
+        except ValueError:
+            vars(self).update(antes)
+            self.gravar()
+            raise
+
+    def esquecer(self, chave: str) -> None:
+        """A ficha mudou com a pessoa fora da luta: o que estava anotado, e os passos para voltar a isso, eram da ficha velha."""
+        if not self.feridos.pop(chave, None):
+            return
+        quem, passos = f"j:{chave}", []
+        self.prazos = {k: v for k, v in self.prazos.items() if not k.startswith(quem + "|")}
+        for o_que, em, antes in self.desfazer:
+            if em == quem:
+                continue
+            if em == "*" and "varios" in (antes or {}):
+                antes = antes | {"varios": [v for v in antes["varios"] if v[0] != quem]}
+                if not antes["varios"]:
+                    continue
+            for parte in ("descanso", "combate"):
+                if em == "*" and isinstance((antes or {}).get(parte), dict) and isinstance(antes[parte].get("feridos"), dict):
+                    antes = antes | {parte: antes[parte] | {"feridos": {k: v for k, v in antes[parte]["feridos"].items() if k != chave}}}
+            passos.append([o_que, em, antes])
+        self.desfazer = passos
+        self.gravar()
 
     def encerrar(self, versoes: dict[str, str] | None = None) -> None:
         """versoes: {personagem: versão da ficha}. Os PV e as condições ficam, e valem enquanto essa for a versão."""
