@@ -1,7 +1,11 @@
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
+
+from portas import soltar_portas
+
+soltar_portas()  # antes de qualquer teste abrir um laço
 
 import pytest
 
