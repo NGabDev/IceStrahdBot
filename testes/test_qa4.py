@@ -20,3 +20,15 @@ def test_ataque_recusado_nao_troca_a_concentracao(cel, mesa):  # noqa: F811
     r = usar(mesa, "ataque", arma="Witch Bolt", dano_extra="abc")
     assert "Não entendi" in json.dumps(r, ensure_ascii=False)
     assert not (bot.combate.feridos.get("primeira") or {}).get("concentra")
+
+
+def test_quem_ja_tem_tres_falhas_nao_testa_mais(cel, mesa):  # noqa: F811
+    trocar(mesa, lambda c: c["combat"]["hitPoints"].update(current=0))
+    tela = cel.abrir()
+    f = bot.arquivo.fichas["primeira"]
+    bot.combate.ferido("primeira", f.versao)
+    bot.combate.marcar_morte("primeira", [1, 3])
+    dito = json.dumps(usar(mesa, "morte"), ensure_ascii=False)
+    assert "três falhas" in dito and "Mestre" in dito
+    assert bot.combate.morte_de("primeira", f.versao) == [1, 3]
+    assert tela

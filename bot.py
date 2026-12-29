@@ -340,6 +340,8 @@ async def cmd_salvaguarda(it: discord.Interaction, atributo: str, vantagem: int 
 @app_commands.choices(vantagem=VANTAGEM)
 async def cmd_morte(it: discord.Interaction, vantagem: int = 0, secreto: bool = False, extra: str = ""):
     ficha = minha_ficha(it)
+    if painel_web.pv_de(sys.modules[__name__], ficha)[0] <= 0 and combate.morte_de(normalizar(ficha.nome), ficha.versao)[1] == 3:
+        raise ErroDeFicha("Já são três falhas no teste contra a morte. Fale com o Mestre.")
     if combate.testou_agora(normalizar(ficha.nome)):
         raise ErroDeFicha("Você já fez o teste contra a morte nesta rodada. É um por turno: espere a sua próxima vez.")
     exausto = como_esta(ficha).exaustao >= 3
