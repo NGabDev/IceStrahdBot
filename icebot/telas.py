@@ -474,7 +474,7 @@ class Tela:
         return pecas + [ui.TextDisplay("-# Só você vê esta tela. As jogadas aparecem para a mesa, menos as secretas.")]
 
     def _sem_ficha(self) -> list:
-        regras = ui.ActionRow(self.botao("Regras", "ir", "reg", AZUL, "📖"))
+        regras = ui.ActionRow(self.botao("Regras", "ir", "reg", AZUL, "📖"), self.botao("Pausa", "ir", "pau", emoji="⏸️"))
         fichas = sorted(self.b.arquivo.fichas.items())
         if self.mestre and fichas:
             menus = [self.menu("per", str(i), "Jogar por qual personagem?", [(codigo(k), f.nome, self.b.resumo(f), False) for k, f in fichas[i:i + 25]])

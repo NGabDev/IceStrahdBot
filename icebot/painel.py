@@ -803,6 +803,9 @@ async def jogador_condicao(b, it, _, personagem, condicao, nivel, rodadas=0):
     b.combate.lembrar(f"{dita} em {f.nome}", f"j:{normalizar(f.nome)}")
     if nivel:
         b.combate.marcar_prazo(f"j:{normalizar(f.nome)}", 0, condicao, rodadas)
+    if condicao == "exhaustion" and (nivel >= 4) != (b.como_esta(f).exaustao >= 4) and f.pv_maximo:
+        # entrar na exaustão 4 corta os PV de verdade: sair dela devolve o máximo, e não a vida (PDF 292)
+        b.combate.ferido(normalizar(f.nome), f.versao)["pv"] = min(pv_de(b, f)[0], f.pv_maximo // 2)
     b.combate.condicao_de_jogador(normalizar(f.nome), condicao, nivel)
     if nivel:
         await it.followup.send(embed=b.painel(f"{f.nome}: {dita}" + (f" {nivel}" if condicao == "exhaustion" else ""), luta.EFEITOS[condicao]
@@ -853,8 +856,8 @@ def mudanca_de(b, f: Ficha, la: Ficha) -> tuple[dict, dict, list[str]]:
     aqui, antes = b.combate.estado_de(chave, f.versao), b.links.mandado(chave, f.versao)
     postas = b.combate.condicoes_de(chave, f.versao)
     vida = la.combate.get("hitPoints") or {}
-    campos = [("currentHp", "PV", "pv" in aqui, inteiro(vida.get("current")), pv_de(b, f)[0]),
-              ("temporaryHp", "PV temporários", "temp" in aqui, inteiro(vida.get("temporary")), temporarios_de(b, f)),
+    campos = [("currentHp", "PV", aqui.get("pv") is not None, inteiro(vida.get("current")), pv_de(b, f)[0]),
+              ("temporaryHp", "PV temporários", aqui.get("temp") is not None, inteiro(vida.get("temporary")), temporarios_de(b, f)),
               ("exhaustion", "Exaustão", "exhaustion" in postas, la.exaustao, b.como_esta(f).exaustao)]
     muda, mandado, dito = {}, {"versao": f.versao}, []
     for campo, nome, mexeu, de, para in campos:

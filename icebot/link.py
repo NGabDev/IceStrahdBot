@@ -65,6 +65,8 @@ async def baixar(url: str) -> Ficha:
         raise ErroDeLink(f"O Ice5e recusou o servidor do bot (código {status}{', proteção do site' if protecao else ''}). O link pode estar certo, e a sua ficha não tem culpa: avise o Mestre.")
     if status in (404, 410):
         raise ErroDeLink("O link de dados foi desligado ou trocado no Ice5e. Copie o novo e cole em `/ficha` > **Ficha** > **Link do Ice5e**.")
+    if status == 405:
+        raise ErroDeLink("Esse parece ser o link de escrita. Aqui vai o **link de dados** (Data link).")
     if status == 429:
         raise ErroDeLink("O Ice5e pediu para esperar um minuto.")
     if status != 200:
