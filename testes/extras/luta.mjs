@@ -392,10 +392,25 @@ const PARTES = {
     certo("no turno seguinte, volta para sem tipo", await t.valor("d-tipo") === "", await t.valor("d-tipo"));
   },
 
+  async cena() { // quem joga de um lado, os monstros do outro, e dá para mirar um só do grupo
+    await comecar(UM, "3 lobos, Vulto = espectro, 6 goblins");
+    const meio = (cor) => t.js(`[...document.querySelectorAll(".gente .carta.${cor}")].map((c) => c.getBoundingClientRect().left)`);
+    certo("os lados não se misturam", Math.max(...await meio("heroi")) < Math.min(...await meio("inimigo")), JSON.stringify([await meio("heroi"), await meio("inimigo")]));
+    certo("a estrada segue a ordem de jogar", await t.js(`[...document.querySelectorAll(".estrada .marco span")].map((s) => s.textContent).join()`) === await t.js(`[...document.querySelectorAll(".estrada .marco")].map((s) => s.title).join()`) && (await t.estado()).combate.ordem.length === await t.js(`document.querySelectorAll(".estrada li").length`));
+    const lobo = (n) => t.js(`document.querySelector('.gente [data-n="${n}"] svg').dispatchEvent(new MouseEvent("click", { bubbles: true }))`).then(() => pausa(300));
+    const marcado = () => t.js(`[...document.querySelectorAll(".lado-alvo .alvos button")].findIndex((b) => b.getAttribute("aria-pressed") === "true")`);
+    await lobo(1); certo("clicar no segundo lobo mira o segundo", await marcado() === 1, await marcado());
+    await lobo(2); certo("clicar em outro troca, sem soltar o alvo", await marcado() === 2, await marcado());
+    await lobo(2); certo("clicar de novo no mesmo solta", !await texto(".lado-alvo h2") || (await texto(".lado-alvo h2")).includes("Em quem"), await texto(".lado-alvo h2"));
+    certo("grupo grande vira um desenho só", await t.js(`[...document.querySelectorAll(".gente .carta")].find((c) => c.innerText.includes("6 goblins")).querySelectorAll(".quadro svg").length`) === 1);
+    await clicar("Vulto", ".estrada .marco"); certo("a estrada também mira", (await texto(".lado-alvo h2")).includes("Vulto"), await texto(".lado-alvo h2"));
+    for (const [l, a] of [[1366, 768], [1920, 1080], [390, 844]]) { await t.tela(l, a); await t.fotografar("cena"); }
+  },
+
   async faixa() { // doze na ordem cabem no notebook, com nome legível e a vida de cada um do grupo
     await comecar(BARDA, "3 lobos, Vulto = espectro, dragão vermelho jovem, vampiro, 4 goblins, esqueleto, zumbi, 2 ogros");
     await mandar("monstro_editar", { qual: "4 goblins", pv: [7, 5, 0, 2] }); await t.recarregar();
-    const cabem = () => t.js(`(() => { const l = document.querySelector(".faixa ol").getBoundingClientRect(); return [...document.querySelectorAll(".carta")].filter((c) => { const r = c.getBoundingClientRect(); return r.left >= l.left - 1 && r.right <= l.right + 1; }).length; })()`);
+    const cabem = () => t.js(`(() => { const l = document.querySelector(".faixa .gente").getBoundingClientRect(); return [...document.querySelectorAll(".carta")].filter((c) => { const r = c.getBoundingClientRect(); return r.left >= l.left - 1 && r.right <= l.right + 1; }).length; })()`);
     for (const [largura, altura, quantas] of [[1366, 768, 12], [1366, 650, 12], [1920, 1080, 12], [1024, 768, 8], [390, 844, 2]]) {
       await t.tela(largura, altura); await pausa(500);
       const n = await cabem();

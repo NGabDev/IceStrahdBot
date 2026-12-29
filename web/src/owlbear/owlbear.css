@@ -1,31 +1,31 @@
 /* A mesma xilogravura da Mesa do Mestre, numa janelinha de 280 por 320. As cores são copiadas de propósito: esta página não carrega nada da Mesa.
    Mostarda é de quem joga, verde é a mesa parada, vermelhão é problema. */
-:root{--preto:#17110e;--mostarda:#e5ac35;--vermelhao:#e76a45;--verde:#83bda6;--cru:#f1e4cf;
-  --titulo:"Londrina Solid","Arial Narrow",sans-serif;--texto:"Alegreya Sans","Segoe UI",sans-serif;
+:root{--preto:#0f1a1c;--mostarda:#f2c14b;--vermelhao:#f0a08c;--verde:#b8cac4;--cru:#dfe8e0;
+  --titulo:"Grenze","Arial Narrow",sans-serif;--texto:"Cabin","Segoe UI",sans-serif;
   --goiva:polygon(0 3px,18% 0,47% 2px,81% 0,100% 2px,calc(100% - 2px) 38%,100% 71%,calc(100% - 1px) 100%,64% calc(100% - 2px),29% 100%,2px calc(100% - 1px),0 62%,2px 27%)}
 *{box-sizing:border-box}
 html,body,#raiz{height:100%;margin:0}
 body{background:var(--preto);color:var(--cru);font:400 17px/1.3 var(--texto);overflow:hidden}
 h1,p,ol{margin:0;padding:0}
-h1{font:900 34px/.98 var(--titulo);letter-spacing:.01em;overflow-wrap:anywhere;text-wrap:balance}
+h1{font:800 34px/.98 var(--titulo);letter-spacing:.01em;overflow-wrap:anywhere;text-wrap:balance}
 button{font:700 17px var(--texto);min-height:36px;padding:3px 14px;border:2px solid;border-radius:0;background:var(--preto);color:var(--cru);border-color:var(--preto);cursor:pointer;clip-path:var(--goiva)}
-button:hover:not(:disabled){background:#3a2b22}button:active:not(:disabled){transform:translateY(2px)}button:disabled{opacity:.6;cursor:default}
+button:hover:not(:disabled){background:#22363a}button:active:not(:disabled){transform:translateY(2px)}button:disabled{opacity:.6;cursor:default}
 :focus-visible{outline:3px solid var(--preto);outline-offset:-5px}button:focus-visible{outline-color:var(--cru)}
 
 /* a luta */
 .luta{height:100%;display:flex;flex-direction:column}
 .vez{background:var(--mostarda);color:var(--preto);padding:9px 14px 13px;clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),83% calc(100% - 5px),66% calc(100% - 8px),41% calc(100% - 2px),19% calc(100% - 5px),0 100%);flex:none;
-  background-image:repeating-linear-gradient(115deg,transparent 0 9px,#c98f1f 9px 10.5px);background-size:78px 100%;background-position:right;background-repeat:no-repeat}
+  background-image:repeating-linear-gradient(115deg,transparent 0 9px,#d9a62f 9px 10.5px);background-size:78px 100%;background-position:right;background-repeat:no-repeat}
 .vez p{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:700}
-.rodada{background:var(--preto);color:var(--cru);padding:1px 9px 2px;margin-right:-4px;font-weight:400;white-space:nowrap;clip-path:var(--goiva)}.rodada b{font:900 21px/1 var(--titulo)}
+.rodada{background:var(--preto);color:var(--cru);padding:1px 9px 2px;margin-right:-4px;font-weight:400;white-space:nowrap;clip-path:var(--goiva)}.rodada b{font:800 21px/1 var(--titulo)}
 .vez h1{margin-top:5px;background:linear-gradient(var(--mostarda),var(--mostarda)) no-repeat;width:fit-content;max-width:100%;padding-right:6px}
 .g1{font-size:62px}.g2{font-size:44px}.g3{font-size:32px}.g4{font-size:23px;line-height:1.02}
 .depois{padding:3px 14px 6px;font-size:18px;flex:none;overflow-wrap:anywhere}.depois b{color:var(--mostarda)}
 .luta ol{list-style:none;flex:1;min-height:52px;overflow-y:auto;border-top:2px solid var(--cru);scrollbar-color:var(--cru) var(--preto);scrollbar-width:thin;scroll-behavior:smooth}
 .luta ol:focus-visible{outline-color:var(--cru);outline-offset:-3px}
-.luta li{display:flex;gap:9px;align-items:baseline;padding:3px 14px 4px;border-bottom:1px solid #4d3f35;line-height:1.2}
-.luta li i{font:400 18px/1 var(--titulo);width:19px;text-align:right;flex:none;color:#cbb898}.luta li span{min-width:0;overflow-wrap:anywhere}
-.luta li[aria-current]{background:var(--mostarda);color:var(--preto);font-weight:700;clip-path:polygon(0 0,calc(100% - 11px) 0,100% 50%,calc(100% - 11px) 100%,0 100%);border-color:transparent}.luta li[aria-current] i{color:var(--preto);font-weight:900}
+.luta li{display:flex;gap:9px;align-items:baseline;padding:3px 14px 4px;border-bottom:1px solid #33474b;line-height:1.2}
+.luta li i{font:600 18px/1 var(--titulo);width:19px;text-align:right;flex:none;color:#a9beb7}.luta li span{min-width:0;overflow-wrap:anywhere}
+.luta li[aria-current]{background:var(--mostarda);color:var(--preto);font-weight:700;clip-path:polygon(0 0,calc(100% - 11px) 0,100% 50%,calc(100% - 11px) 100%,0 100%);border-color:transparent}.luta li[aria-current] i{color:var(--preto);font-weight:800}
 .tira{flex:none;display:flex;gap:8px;align-items:center;justify-content:space-between;background:var(--cru);color:var(--preto);padding:7px 12px;font-size:16px;line-height:1.15}
 .tira.aviso{background:var(--vermelhao)}.tira button{flex:none;padding:3px 10px}
 

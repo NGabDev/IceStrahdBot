@@ -8,6 +8,7 @@ import Geral from "./Geral.jsx";
 import Faixa, { participantes } from "./Faixa.jsx";
 import Monstros from "./Monstros.jsx";
 import Sessao from "./Sessao.jsx";
+import Paisagem from "./Paisagem.jsx";
 import Preparar from "./Preparar.jsx";
 import Registro from "./Registro.jsx";
 
@@ -115,12 +116,14 @@ export default function App() {
     if (quem.startsWith("j:")) guardar("personagem", quem.slice(2));
   }, []);
   /** Clique na faixa: fora do combate abre a ficha; no combate vira o alvo. */
-  const mirar = (quem) => {
+  const mirar = (quem, n) => {
     const c = estado.combate;
     setMudando(false);
     if (!c.aberto) return agirCom(quem);
-    if (quem !== alvo) setAlvoN(Math.max(0, c.monstros.find((m) => `m:${m.nome}` === quem)?.pv.findIndex((p) => p !== 0) ?? 0)); // do grupo, o primeiro de pé
-    setAlvo(quem === alvo ? null : quem);
+    const outro = n !== undefined && n !== alvoN; // clicou em outro do mesmo grupo: troca, e não solta
+    if (n !== undefined) setAlvoN(n);
+    else if (quem !== alvo) setAlvoN(Math.max(0, c.monstros.find((m) => `m:${m.nome}` === quem)?.pv.findIndex((p) => p !== 0) ?? 0)); // do grupo, o primeiro de pé
+    setAlvo(quem === alvo && !outro ? null : quem);
   };
   const vezAoAbrir = estado?.combate.vez;
   useEffect(() => { if (vezAoAbrir && !jaAbriu.current) agirCom(vezAoAbrir); if (estado) jaAbriu.current = true; }, [estado, vezAoAbrir, agirCom]); // página recarregada no meio da luta
@@ -181,6 +184,8 @@ export default function App() {
 
   return (
     <Mesa value={{ estado, canal: publico ? canal : "", fazer, erro, ator, alvo: mirado, alvoN, setAlvoN, mirar, agirCom, renomear, preparando, preparar: () => setMudando(!mudando) }}>
+      <div className={`tela ${area === "combate" ? "em-luta" : "em-area"} ${noite ? "noite" : ""}`}>
+      <Paisagem />
       <header>
         <h1>Mesa do Mestre</h1>
         <nav className="menu" aria-label="Áreas do painel">{AREAS.map(([k, nome]) => <button key={k} type="button" aria-current={area === k ? "page" : undefined} onClick={() => irPara(k)}>{nome}</button>)}</nav>
@@ -195,7 +200,7 @@ export default function App() {
         <button type="button" onClick={sair}>Sair</button>
       </header>
       {area === "combate" && <Faixa />}
-      {area !== "combate" ? <div className={`meio ${noite ? "noite" : ""} ${livro ? "com-livro" : ""}`}>{area === "geral" ? <Geral {...{ irPara, abrirFicha }} /> : area === "monstros" ? <Monstros /> : area === "sessao" ? <Sessao /> : <Fichas aberta={ficha} abrir={setFicha} aba={abaDaFicha} setAba={setAbaDaFicha} />}{livro && gaveta}</div> : <main className={`${noite ? "noite" : ""} ${livro ? "com-livro" : ""}`}>
+      {area !== "combate" ? <div className={`meio ${livro ? "com-livro" : ""}`}>{area === "geral" ? <Geral {...{ irPara, abrirFicha }} /> : area === "monstros" ? <Monstros /> : area === "sessao" ? <Sessao /> : <Fichas aberta={ficha} abrir={setFicha} aba={abaDaFicha} setAba={setAbaDaFicha} />}{livro && gaveta}</div> : <main className={livro ? "com-livro" : ""}>
         <section className={`palco lado-ator ${lado(ator)}`} aria-label="Quem age"><Ator key={ator} /></section>
         <section className={`palco lado-alvo ${preparando ? "neutro" : lado(mirado)}`} aria-label={preparando ? "Preparar o combate" : "Alvo"}>
           {preparando ? <Preparar fechar={c.rolado ? () => setMudando(false) : null} /> : <Alvo golpes={pendente} feito={(onde, rotulo) => setGolpes((g) => (g?.id === golpes.id ? { ...g, feitos: [...g.feitos, { onde, rotulo }] } : g))} dispensar={() => setGolpes(null)} />}
@@ -203,13 +208,14 @@ export default function App() {
         {livro && gaveta}
       </main>}
       <Barra comTurno={area === "combate"} ultimo={resultados[0]} abrirLivro={abrirLivro} passar={passar} />
+      </div>
       <dialog ref={ajuda} aria-labelledby="t-ajuda">
         <h2 id="t-ajuda">Como usar</h2>
         <h3>Um combate do começo ao fim</h3>
         <ol>
           <li><b>Montar combate</b>: marque quem entra, adicione os monstros e role a iniciativa.</li>
           <li><b>Começar o combate</b>. À esquerda fica quem joga, já com os ataques.</li>
-          <li>Clique na faixa de cima em quem vai apanhar: é o <b>alvo</b>, à direita.</li>
+          <li>Clique na cena em quem vai apanhar: é o <b>alvo</b>. Num grupo de até quatro, clique em um deles.</li>
           <li>Role o ataque. A tela diz se acertou, e <b>Aplicar</b> tira os PV. Errou? <b>Desfazer</b>.</li>
           <li><b>Próximo turno</b>. No meio da luta, <b>+</b> põe ou tira gente.</li>
         </ol>

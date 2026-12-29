@@ -4,7 +4,6 @@ import Duelo from "./Duelo.jsx";
 import { participantes } from "./Faixa.jsx";
 import Morte from "./Morte.jsx";
 import { Folha, useFicha } from "./Personagem.jsx";
-import Retrato from "./Retrato.jsx";
 import Sofrer from "./Sofrer.jsx";
 
 function Criatura({ nome, ver }) {
@@ -56,14 +55,12 @@ export default function Alvo({ golpes, feito, dispensar }) {
   const [ver, setVer] = useRascunho(`luta|ver|${turnoDe(c)}|${alvo}`, false); // a ficha de quem apanha, sem tirar quem age do outro lado
   if (!p) return (
     <div className="convite">
-      {golpes ? <Duelo golpes={golpes} feito={feito} fechar={dispensar} /> : <><h2>Em quem?</h2><p>Clique em alguém na faixa de cima. Aqui você vê se o golpe acertou, dá dano, cura e põe condições.</p></>}
+      {golpes ? <Duelo golpes={golpes} feito={feito} fechar={dispensar} /> : <><h2>Em quem?</h2><p>Clique em alguém na cena. Aqui você vê se o golpe acertou, dá dano, cura e põe condições.</p></>}
     </div>
   );
   return (
     <>
-      <div className="fundo" aria-hidden="true"><Retrato de={p} /></div>
       <div className="topo">
-        <Retrato de={p} className="talha" />
         <div className="quem"><small>Alvo{p.monstro?.pv_maximo && ` · ${p.monstro.de}`}</small>
           {(!p.monstro || p.monstro.pv_maximo) && <button type="button" className="leve" aria-expanded={ver} onClick={() => setVer(!ver)}>{ver ? "Fechar ficha" : "Ver ficha"}</button>}<h2>{p.nome}</h2>
           {p.vidas.length === 1 && <Vida pv={p.vidas[0][0]} max={p.vidas[0][1]} />}</div>
