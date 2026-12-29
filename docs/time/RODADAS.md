@@ -26,3 +26,6 @@
 ## Rodada 5 · 02:00
 - Avaliação da Mesa entregue: 23 achados, 7 altos. O mais grave é perda de informação: encerrar o combate apaga PV e condições sem aviso nem Desfazer.
 - Dividi em duas partes para dois Devs não mexerem no mesmo arquivo: primeiro só a tela (cópia separada, ramo `mesa-tela`), depois o motor.
+- Pesquisa do jogador entregue (cerca de 45 fontes). Achou um erro de regra no meu desenho: Bênção e Orientação estavam no mesmo botão. Conferi na base e corrigi antes de virar código.
+- Limites: o Reddit recusou leitura, os vídeos do YouTube só deram título e descrição, e a RPGpédia veio quase vazia.
+- Medidas de velocidade quase prontas: acordado, o código de cada comando leva menos de 1 ms; o que se sente é o bot acordando.

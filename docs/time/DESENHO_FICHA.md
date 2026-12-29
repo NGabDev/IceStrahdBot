@@ -28,7 +28,7 @@ Uma tela particular no Discord. O jogador só toca. Meta: ação comum em até 3
 ```
 Magias só aparece para quem tem. Personagem sem arma vê isso escrito em Atacar.
 
-**Barra da jogada** (Atacar, Testar, Resistir): `[Normal] [Vantagem] [Desvantagem] [👁️ Todos veem]`, com o que vale em destaque, e um menu "Somar nesta jogada": Nada, Bênção ou Orientação (1d4), Inspiração (1d6), Ataque Furtivo (do nível do Ladino), Fúria (do nível do Bárbaro) e "Outro valor…", que abre uma janela. Só aparece o que serve para a tela.
+**Barra da jogada** (Atacar, Testar, Resistir): `[Normal] [Vantagem] [Desvantagem] [👁️ Todos veem]`, com o que vale em destaque, e um menu "Somar nesta jogada": Nada, Bênção (1d4 no acerto e na resistência), Orientação (1d4, só em Testar), Inspiração Bárdica (d6), Ataque Furtivo (dano, só Ladino), Fúria (dano, só Bárbaro) e "Outro valor…", que abre uma janela. Só aparece o que a regra permite naquela tela.
 
 **Atacar:** uma linha por arma e magia de ataque, com acerto e dano, e um botão ao lado. Arma versátil ganha a linha "com as duas mãos"; duas armas leves, a linha "outra mão (ação bônus)". Seis por página.
 
