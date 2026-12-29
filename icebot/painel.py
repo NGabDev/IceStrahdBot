@@ -470,6 +470,9 @@ def magias_de(b, f: Ficha) -> dict:
     return {"ataque": ataque, "cd": cd, "espacos": [[n, *v] for n, v in espacos_de(b, f).items()], "lista": lista}
 
 
+SOMA_NA_HORA = {"Bless", "Bane", "Guidance", "Resistance"}  # o dado é de cada jogada futura, e não do lançamento
+
+
 async def conjurar(b, it, _, personagem, magia, rolagem=0, secreto=False, espaco=0, no_nivel=0):
     """no_nivel: mais um dado de uma magia já lançada nesse nível, sem gastar outro espaço."""
     f = b.achar(personagem)
@@ -481,7 +484,10 @@ async def conjurar(b, it, _, personagem, magia, rolagem=0, secreto=False, espaco
     como, linhas, nota = lancada(m, espaco or no_nivel), [], concentrar(b, f, m)
     if m["salva"]:
         linhas.append(f"**Teste de resistência: {m['salva']}" + (f", CD {todas['cd']}" if todas["cd"] else "") + "**")
-    if como["rolagens"]:
+    if magia in SOMA_NA_HORA and como["rolagens"]:  # rolar agora mostraria um número que não vale para ninguém
+        dado = como["rolagens"][0]["dados"]
+        linhas += [magias.sobre(m["texto"], m["rolagens"][0]["dados"], dado), f"-# O {dado} é rolado na hora, por quem fizer a jogada."]
+    elif como["rolagens"]:
         r, vezes = como["rolagens"][rolagem], 1 if m["ataque"] else como["vezes"]  # cada raio que ataca acerta ou erra por si
         d = [rolar(r["dados"]) for _ in range(vezes)]
         total = max(0, sum(x.total for x in d))
@@ -492,6 +498,7 @@ async def conjurar(b, it, _, personagem, magia, rolagem=0, secreto=False, espaco
                            "temporarios": f"**PV temporários: {total}**"}.get(r["para"], f"# {total}"))
         if r["para"] == "outro" and (frase := magias.sobre(m["texto"], m["rolagens"][rolagem]["dados"], r["dados"])):
             linhas.append(frase)  # um número sozinho não diz nada a quem está lendo
+        linhas += ["-# Diga ao Mestre quem recebeu."] * (r["para"] in ("cura", "temporarios"))
         linhas.append(f"-# {vezes} {m['cada']}s: {' + '.join(str(x.total) for x in d)} = {total}" if vezes > 1 else f"-# {d[0].detalhe}")
     if not linhas:
         linhas = ["Lançou a magia."] + [f"-# {m['texto'].split(chr(10))[0].strip('* ')}"] * bool(m["texto"])

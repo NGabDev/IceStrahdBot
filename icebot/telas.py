@@ -921,6 +921,7 @@ async def usar_pontos(t: Tela, alvo: str, _) -> tuple[str, list]:
 
 async def devolver_uso(t: Tela, alvo: str, _, quantos: int = 1) -> tuple[str, list]:
     r = _recurso(t, alvo)
+    gastou += f"Isso cura até **{quantos} PV**. Diga ao Mestre quem recebeu.\n" if r["ingles"] == "lay on hands" else ""
     if quantos := min(quantos, r["total"] - r["restam"]):
         t.b.combate.mudar_espacos(t.chave, t.f.versao, {}, f"{r['nome']} de {t.f.nome}", {r["cod"]: r["restam"] + quantos})
         t.aviso = f"🌙 {'Voltou' if quantos == 1 else 'Voltaram'} {quantos} em {r['nome']}: {r['restam'] + quantos} de {r['total']}."
