@@ -81,3 +81,9 @@
 - **Itens 10 e 12** juntos: aviso de combate perigoso e turno rápido.
 - **Mesa, achados do avaliador:** depois da luta a tela mostra os PV de agora; montar combate fica a um toque; no celular, quem entra vem antes da ficha; grupos prontos na tela de montar.
 - Bateria completa: 1856 de 1856. Roteiros de clique sem erro. Caos: sementes 51 e 52 da `/ficha` e 5 da nuvem, tudo certo.
+
+## Rodada 15 · 10:18
+- Cópia do banco guardada fora do repositório. **No ar: 118d852** (antes: 51c01c2). Conferido no ar: páginas, busca (0,41 a 0,46 s) e recusa de pedido sem assinatura.
+- **Testado no Discord de verdade**, no canal de teste, só abrindo telas: `/ficha`, Pausa (sem avisar), Ficha, Link do Ice5e com o link de escrita, e `/combate` no combate que já estava aberto. Nada foi rolado nem mudado.
+- O uso real mostrou uma habilidade de subclasse com o nome em inglês. A base explica essas habilidades dentro da página da subclasse; o bot agora procura lá.
+- Sobras do QA consertadas: sair da exaustão 4 não devolve PV, e quem não tem ficha também acha a Pausa.
