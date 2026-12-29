@@ -20,7 +20,7 @@ Use `/mestre vincular` para ligar cada jogador ao personagem. Os comandos `/mest
 | Comando | O que faz | Quem vê |
 |---|---|---|
 | `/rolar` `/teste` `/salvaguarda` `/ataque` `/iniciativa` `/morte` | Rola dados; todos menos `/rolar` usam a ficha | todos (há a opção `secreto`, menos na iniciativa) |
-| `/ficha` | **A tela do jogador.** Tudo por botões: atacar, testar, resistir, magias (gastam o espaço), itens, regras, conferir e atualizar a ficha. Quem é Mestre e não tem ficha escolhe um personagem | a tela, só quem abriu; as jogadas, todos (há o botão `Todos veem`/`Secreto`) |
+| `/ficha` | **A tela do jogador.** Tudo por botões: atacar, testar, resistir, magias (gastam o espaço), itens, regras, conferir e atualizar a ficha. Quem é Mestre e não tem ficha escolhe um personagem | a tela, só quem abriu; as jogadas, todos (o botão `Rolar em segredo` vale para uma jogada) |
 | `/combate` (Mestre) | Uma tela só sua. Escolha quem joga, entre com um grupo pronto da Mesa ou escreva os monstros, e toque em **Rolar iniciativa**. Depois, **Próximo** passa a vez e avisa a mesa. Também dá para voltar a vez, desfazer, decidir empates, pôr e tirar gente no meio. **Encerrar** pergunta antes e guarda os PV e as condições dos jogadores. Dois toques sem querer passam a vez uma vez só |
 | `/monstro adicionar` e `/monstro remover` (Mestre) | Muda o combate no meio da luta: só os novos rolam. Aceita `3 lobos, Capanga +2, Vulto = vampiro`; a mesa vê só o nome antes do `=` | a ordem, todos |
 | `/iniciativa` usada pelo Mestre | O campo `quem` escolhe: Combate (o que foi montado), Todos ou um personagem. Vazio = todos | todos |
@@ -48,7 +48,7 @@ Com o bot ligado, abra **http://127.0.0.1:47116** no navegador deste PC. Com **F
   - **Ataques Múltiplos:** a frase da ficha aparece em cima dos ataques. Em "Ataque do turno" (1º, 2º...), a tela passa sozinha para o próximo a cada rolagem e recomeça quando muda a vez.
 - **Ataque do turno dos jogadores:** o mesmo seletor. A ficha diz quantos são (Ataque Extra), e o "+1" põe mais um só naquele turno, como o da segunda arma leve.
 - **Magias:** todas as da ficha, com a regra em português, a CD e os espaços. Os botões atacam, rolam o dano ou curam. Com teste de resistência, o alvo mostra "Falhou" e "Passou", um de cada vez.
-  - **Espaços de magia:** conjurar gasta um espaço, e a lista ao lado do botão escolhe um maior ou "Não gasta espaço". Vários dados da mesma conjuração (dardos, raios, ataque e depois dano) gastam um só. Sem espaço, a tela avisa e deixa. **Desfazer** devolve, e os botões − e + corrigem na mão.
+  - **Espaços de magia:** conjurar gasta um espaço, e a lista ao lado do botão escolhe um maior ou "Não gasta espaço". Num espaço maior, os dados, dardos e raios já saem na conta certa; quando o texto da regra não deixa calcular, aparece um aviso. Vários dados da mesma conjuração gastam um espaço só. Sem espaço, a tela avisa e deixa. **Desfazer** devolve, e os botões − e + corrigem na mão.
   - O gasto fica só na Mesa e continua depois do combate. Ao atualizar a ficha, volta a valer o que está no Ice5e, então passe o gasto para lá antes: a aba Ajustes mostra quanto.
   - **Condições:** o efeito aparece na hora e entra nos ataques e na iniciativa. Se o monstro for imune, o painel avisa e não marca.
 - Teclas: `r` para rolar dados, `/` para consultar.
@@ -68,7 +68,7 @@ Com o bot ligado, abra **http://127.0.0.1:47116** no navegador deste PC. Com **F
 - As páginas do Notion são uma cópia: se mudarem lá, é preciso importar de novo (`ferramentas/importar_notion.py`). Só entram as páginas da lista fechada desse arquivo, e a importação para se achar um termo da campanha.
 - A análise não confere compra de pontos, quantidade de perícias e idiomas, quais magias foram escolhidas nem equipamento inicial. De magias, só avisa quando a classe já conjura e a lista está vazia.
 - As condições marcadas na ficha entram nas rolagens de quem as tem. As do alvo (atacar alguém caído, por exemplo) não: use `vantagem`.
-- Bônus que dependem da situação (Fúria, Ataque Furtivo, Bênção) ficam no menu "Somar algo só nesta jogada" da `/ficha`, ou no campo `dano_extra` de `/ataque`.
+- Bônus que dependem da situação (Fúria, Ataque Furtivo, Bênção) ficam no menu "Somar algo só nesta jogada" da `/ficha` (Fúria e Furtivo só entram na arma que a regra deixa), ou no campo `dano_extra` de `/ataque`.
 - Na `/ficha`, nada fica guardado na memória: o que está ligado vai no nome dos botões. Por isso uma tela aberta ontem funciona depois de reiniciar o bot.
 - O bot não entra na conta de ninguém no Ice5e. Ele só lê o link de dados que cada jogador liga, com a permissão que o site deu em 27/12/2026. Ver "Atualizar uma ficha".
 - `/ataque` já soma Arquearia e Duelismo e dá desvantagem com arma pesada para quem é Pequeno. *Shillelagh* não entra: some à mão.

@@ -240,11 +240,17 @@ def encerrar(t: Tela, marca, *_):
     return "ini", []
 
 
+def _se_mudou_a_vez(t: Tela, antes: str | None) -> list[dict]:
+    """Saiu da luta quem estava jogando: a mesa precisa saber quem é agora."""
+    return [tela_vez.aviso(t.b)] if t.c.vez and t.c.vez != antes else []
+
+
 def jogadores(t: Tela, _, __, valores):
     mesa = list(t.b.fichas_da_mesa())
     escondidos = [k for k in mesa[CABE:] if k in t.c.jogadores]  # o menu não mostra, então não pode tirar
+    antes = t.c.vez
     t.b.escolher_jogadores([k for k in mesa[:CABE] if codigo(k) in valores] + escondidos)
-    return "gente", []
+    return "gente", _se_mudou_a_vez(t, antes)
 
 
 def tirar(t: Tela, marca, _, valores):
@@ -253,7 +259,7 @@ def tirar(t: Tela, marca, _, valores):
     t.b.tirar_do_combate(_achado([(m["nome"], m["nome"]) for m in t.c.monstros], _um(valores), "Esse monstro já saiu."))
     if not t.c.rolado or not (t.b.no_combate() or t.c.monstros):
         return "gente", []
-    return "gente", [{"embed": t.b.rolar_combate()}] + [tela_vez.aviso(t.b)] * bool(antes and t.c.vez and t.c.vez != antes)
+    return "gente", [{"embed": t.b.rolar_combate()}] + _se_mudou_a_vez(t, antes)
 
 
 def grupo(t: Tela, marca, _, valores):

@@ -90,6 +90,21 @@ def test_nome_com_everyone_nao_chama_ninguem(luta):
     assert a["allowed_mentions"].get("parse") == [] and not a["allowed_mentions"].get("users")
 
 
+def test_tirar_quem_esta_na_vez_chama_o_proximo(luta):
+    passar(luta)
+    passar(luta)  # Vulto
+    luta.enviados.clear()
+    clicar(luta, toque_de("tir"), 3, [bot.telas.codigo("Vulto")], quem=MESTRE)
+    assert guardado(luta)["vez"] == "j:bia" and publicos(luta)[-1]["content"] == f"<@{OUTRO}>, é a sua vez!"
+
+
+def test_quem_joga_sai_da_luta_na_propria_vez(luta):
+    passar(luta)
+    luta.enviados.clear()
+    clicar(luta, toque_de("jog"), 3, [bot.telas.codigo("bia")], quem=MESTRE)
+    assert guardado(luta)["vez"] == "m:Vulto" and "Vulto" in publicos(luta)[-1]["embeds"][0]["title"]
+
+
 # --- terminei ----------------------------------------------------------------------
 def test_quem_joga_termina_e_o_proximo_e_chamado(luta):
     a = passar(luta)

@@ -972,3 +972,13 @@ def test_nivel_absurdo_e_recusado_no_ensaio(mesa, nivel):  # noqa: F811
     d["character"]["details"]["classes"][0]["level"] = nivel
     with pytest.raises(bot.ErroDeFicha):
         bot.ensaiar(Ficha(d))
+
+
+@pytest.mark.parametrize("nivel", [-1, 10, 10 ** 80])
+def test_nivel_de_magia_absurdo_e_recusado_no_ensaio(mesa, nivel):  # noqa: F811
+    d = copy.deepcopy(mesa.f.dados)
+    maga(d["character"])
+    bot.ensaiar(Ficha(copy.deepcopy(d)))
+    d["character"]["magic"]["spells"][1]["level"] = nivel
+    with pytest.raises(bot.ErroDeFicha, match="Magic Missile"):
+        bot.ensaiar(Ficha(d))

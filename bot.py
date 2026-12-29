@@ -800,6 +800,9 @@ def ensaiar(f: Ficha) -> None:
     niveis = [inteiro(k["level"]) for k in f.classes if k.get("level") is not None]
     if any(not 1 <= n <= 20 for n in niveis) or f.nivel > 20:  # bônus e dados sairiam sem sentido
         raise ErroDeFicha(f"A ficha de {f.nome} diz um nível que não existe: ele vai de 1 a 20. Corrija no Ice5e. Continuo com a anterior.")
+    for m in (f.c.get("magic") or {}).get("spells") or []:
+        if isinstance(m, dict) and m.get("level") is not None and not 0 <= inteiro(m["level"]) <= 9:
+            raise ErroDeFicha(f"Na ficha de {f.nome}, a magia {str(m.get('name'))[:60]} está num nível que não existe: ele vai de 0 (truque) a 9. Corrija no Ice5e. Continuo com a anterior.")
 
 
 # --- regras ---------------------------------------------------------------

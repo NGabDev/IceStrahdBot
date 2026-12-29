@@ -552,7 +552,7 @@ class Tela:
         usar = [self.botao(f"Usar de novo {i}º" if i == self.gastou else f"Usar {i}º ({restam} de {total})", "cas", f"{cod}.{i}.{restam}.a",
                            CINZA if i == self.gastou else VERDE, apagado=not restam)
                 for i, (restam, total) in espacos.items() if i >= nivel] if nivel else []
-        usar.append(self.botao(f"Sem gastar ({usado}º nível)" if usado else "Sem gastar espaço", "cas", f"{cod}.0.{usado or 0}.a") if nivel else self.botao("Usar", "cas", f"{cod}.0.0.a", VERDE))
+        usar.append(self.botao(f"Sem gastar ({usado}º)" if usado else "Sem gastar espaço", "cas", f"{cod}.0.{usado or 0}.a") if nivel else self.botao("Usar", "cas", f"{cod}.0.0.a", VERDE))
         dados = [self.botao(f"{NOMES_DE_ROLAGEM.get(r['para'], 'Rolar')} {r['dados']}" + (f" {r['tipo']}" if r["tipo"] else ""), "cas", f"{cod}.0.{usado or 0}.{i}", emoji="🎲")
                  for i, r in enumerate(painel.lancada(m, inteiro(usado))["rolagens"]) if m["ataque"] or i]
         pecas += [*(self.barra(aqui) if m["ataque"] else []), *self.linhas(usar), *self.linhas(dados)]
