@@ -23,6 +23,12 @@
 | Tela da `/ficha`: banco fora do ar, gravação recusada, duas cópias no mesmo toque, resposta recusada pelo Discord | ✅ | `test_gravar.py`, `test_toque_duplo.py`, `test_telas.py` |
 | Tela da `/ficha`: condição e exaustão do Mestre, 0 PV fora do combate, segredo por uma jogada, Repetir | ✅ | `test_telas.py` |
 | Magia num espaço maior: todas as magias com dado, em todos os espaços | ✅ | `test_magias.py`; três o texto não deixa calcular e saem com aviso |
+| Meu turno, sugestões, Terminei, aviso só para quem vai jogar | ✅ | `test_sua_vez.py`, `test_qa2.py` |
+| Habilidades com usos, pontos, descanso curto e longo, toque duplo | ✅ | `test_habilidades.py` |
+| Somar depois a Bênção ou a Orientação, uma vez só; crítico dourado | ✅ | `test_esqueci.py` |
+| 0 PV, de onde vem o bônus, subida de nível, Ajuda e Pausa sem nome | ✅ | `test_cuidado.py` |
+| Dano que mata na hora: PV máximo, metade pela exaustão | ✅ | `test_avaliacao.py` |
+| `/ficha` aberta no Discord de verdade (computador): início, Meu turno, ideia, Habilidades | ✅ | à mão, 29/12, só leitura |
 | Tela da `/ficha` vista num celular de verdade | ⬜ | os testes usam um Discord de mentira; falta abrir no aplicativo |
 | Colar o link e atualizar pela `/ficha`, por um jogador no Discord | ⬜ | falta alguém da mesa usar |
 
