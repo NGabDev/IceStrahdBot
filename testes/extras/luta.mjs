@@ -395,6 +395,11 @@ const PARTES = {
   async cena() { // quem joga de um lado, os monstros do outro, e dá para mirar um só do grupo
     await comecar(UM, "3 lobos, Vulto = espectro, 6 goblins");
     const meio = (cor) => t.js(`[...document.querySelectorAll(".gente .carta.${cor}")].map((c) => c.getBoundingClientRect().left)`);
+    const noite = () => t.js(`!!document.querySelector(".tela.noite")`);
+    await t.js(`localStorage.setItem("folha", "noite")`); await t.recarregar(); certo("abre de dia, mesmo com a Luz baixa do visual antigo guardada", !await noite());
+    await clicar("Luz baixa", "header button"); await t.recarregar(); certo("a Luz baixa escolhida agora continua depois de recarregar", await noite());
+    await clicar("Luz baixa", "header button"); await t.recarregar(); certo("e o dia também", !await noite());
+    for (const l of [1024, 1366]) { await t.tela(l, 768); certo(`${l}: o topo cabe em uma linha`, await t.js(`(() => { const y = [...document.querySelectorAll("header>button")].map((b) => b.getBoundingClientRect().top); return Math.max(...y) - Math.min(...y) < 8; })()`)); }
     certo("os lados não se misturam", Math.max(...await meio("heroi")) < Math.min(...await meio("inimigo")), JSON.stringify([await meio("heroi"), await meio("inimigo")]));
     certo("a estrada segue a ordem de jogar", await t.js(`[...document.querySelectorAll(".estrada .marco span")].map((s) => s.textContent).join()`) === await t.js(`[...document.querySelectorAll(".estrada .marco")].map((s) => s.title).join()`) && (await t.estado()).combate.ordem.length === await t.js(`document.querySelectorAll(".estrada li").length`));
     const lobo = (n) => t.js(`document.querySelector('.gente [data-n="${n}"] svg').dispatchEvent(new MouseEvent("click", { bubbles: true }))`).then(() => pausa(300));

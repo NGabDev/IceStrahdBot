@@ -187,6 +187,7 @@ O Mestre esperava um visual novo, e a noite só tinha trazido funções. Funçã
 
 - **A letra do desenho pode não servir na tela.** A gótica trocava "Ilda" por "Nlda", então ficou só no título. Outra não tinha o "º", que sumia de "1º lobo" sem aviso nenhum. Veja nomes e números de verdade antes de decidir.
 - **Quem mede contraste não vê o desenho atrás do texto.** Dê ao fundo uma cor parecida com a do desenho, e olhe a foto nos dois modos: à noite, a lua escondia um nome.
+- **Compare a tela no ar com o desenho aprovado, na conta de verdade.** O Mestre abriu e viu outra coisa: a "Luz baixa" guardada no visual antigo mostrava a cena de noite, e para caber tudo eu tinha encolhido a cena. Preferência de um visual não vale para o próximo. *Guarda:* a parte `cena` de `luta.mjs`.
 - **Nome de classe genérico bate com outro.** `.campo` já era da ficha. *Guarda:* a parte `numeros` de `luta.mjs`.
 
 Letras: Grenze, Grenze Gotisch e Cabin (licença OFL).

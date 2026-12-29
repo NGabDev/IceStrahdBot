@@ -43,7 +43,7 @@ export default function App() {
   const [escolhida, setArea] = useState(doEndereco); // vazio: ninguém escolheu, abre onde faz sentido
   const [antes, setAntes] = useState(false);
   const [resultados, setResultados] = useState([]);
-  const [noite, setNoite] = useState(() => lembrar("folha") === "noite");
+  const [noite, setNoite] = useState(() => lembrar("luz") === "baixa");
   const ajuda = useRef(null), jaAbriu = useRef(false);
   const publicoRef = useRef(""); // o canal só vale se o bot ainda puder escrever nele
   const bruto = useRef(""), vez = useRef(0), numero = useRef(0);
@@ -195,7 +195,7 @@ export default function App() {
           <option value="">Rolagens: só aqui</option>
           {estado.canais.map((k) => <option key={k.id} value={k.id}>Rolagens: #{k.nome}</option>)}
         </select>
-        <button type="button" aria-pressed={noite} onClick={() => { guardar("folha", noite ? "papel" : "noite"); setNoite(!noite); }}>Luz baixa</button>
+        <button type="button" aria-pressed={noite} onClick={() => { guardar("luz", noite ? "" : "baixa"); setNoite(!noite); }}>Luz baixa</button>
         <button type="button" onClick={() => ajuda.current.showModal()}>Ajuda</button>
         <button type="button" onClick={sair}>Sair</button>
       </header>
