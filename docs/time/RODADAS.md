@@ -29,3 +29,7 @@
 - Pesquisa do jogador entregue (cerca de 45 fontes). Achou um erro de regra no meu desenho: Bênção e Orientação estavam no mesmo botão. Conferi na base e corrigi antes de virar código.
 - Limites: o Reddit recusou leitura, os vídeos do YouTube só deram título e descrição, e a RPGpédia veio quase vazia.
 - Medidas de velocidade quase prontas: acordado, o código de cada comando leva menos de 1 ms; o que se sente é o bot acordando.
+
+## Rodada 6 · 02:09
+- Item 14 pronto, com teste antes: a conferência avisa quando a classe já conjura e não há nenhuma magia na ficha. Conferido, só lendo, nas sete fichas: aviso em uma, a que tinha o problema. Bateria: 1109 de 1109. Está no ramo `motor`, ainda não publicado.
+- `/ficha`: código e testes em andamento. Mesa: o dano pendente (A3) já está resolvido no ramo `mesa-tela`.
