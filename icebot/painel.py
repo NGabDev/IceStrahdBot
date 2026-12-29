@@ -466,13 +466,16 @@ async def conjurar(b, it, _, personagem, magia, rolagem=0, secreto=False, espaco
     nivel = conferir_espaco(b, f, magia, espaco) if espaco else 0
     como, linhas = lancada(m, espaco or no_nivel), []
     if m["salva"]:
-        linhas.append(f"**Teste de resistência: {m['salva']}" + (f", CD {todas['cd']}" if todas["cd"] else "") + "**" + (" · passou: metade" if m["metade"] else ""))
+        linhas.append(f"**Teste de resistência: {m['salva']}" + (f", CD {todas['cd']}" if todas["cd"] else "") + "**")
     if como["rolagens"]:
         r, vezes = como["rolagens"][rolagem], 1 if m["ataque"] else como["vezes"]  # cada raio que ataca acerta ou erra por si
         d = [rolar(r["dados"]) for _ in range(vezes)]
         total = max(0, sum(x.total for x in d))
-        linhas.append({"dano": f"**Dano: {total}** de {r['tipo']}", "cura": f"**Cura: {total} PV**",
-                       "temporarios": f"**PV temporários: {total}**"}.get(r["para"], f"# {total}"))
+        if r["para"] == "dano" and m["salva"] and m["metade"]:
+            linhas.append(f"**Falhou: {total}** de {r['tipo']} · **Passou: {total // 2}**")
+        else:
+            linhas.append({"dano": f"**Dano: {total}** de {r['tipo']}", "cura": f"**Cura: {total} PV**",
+                           "temporarios": f"**PV temporários: {total}**"}.get(r["para"], f"# {total}"))
         linhas.append(f"-# {vezes} {m['cada']}s: {' + '.join(str(x.total) for x in d)} = {total}" if vezes > 1 else f"-# {d[0].detalhe}")
     await b.responder(it, "rolagem", b.painel(f"✨ {f.nome}: {como['titulo']}", "\n".join(linhas)), secreto)
     if espaco:
@@ -503,6 +506,8 @@ def golpes_de(texto: str, magia: bool = False) -> list[dict]:
             if not golpes:  # magia sem ataque nem teste, como Mísseis Mágicos
                 golpes.append({"total": None, "critico": False, "falha": False, "danos": [], "efeito": "", "direto": True})
             golpes[-1]["danos"] = ([[int(n), t] for n, t in re.findall(r"(\d+) de ([^+=]+?)(?= \+| =|$)", m[1])] or [[int(m[1]), (m[2] or "").strip()]])
+        elif golpes and (m := re.match(r"\*\*Falhou: (\d+)\*\* de (.+?) · \*\*Passou: \d+\*\*", linha)):
+            golpes[-1] |= {"danos": [[int(m[1]), m[2]]], "metade": True}
         elif golpes and linha.startswith("**Se acertar:** "):
             golpes[-1]["efeito"] = linha[16:]
         elif golpes and linha.startswith("**Se falhar:** "):

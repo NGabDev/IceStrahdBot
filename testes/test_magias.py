@@ -168,6 +168,10 @@ def test_conjurar_num_espaco_maior(usa_ana):
     r = ok(usa_ana(("magia", {"personagem": "Ana", "magia": "Burning Hands", "espaco": 2})))
     m = r["mensagens"][0]
     assert "(2º nível)" in m["titulo"] and "4d6" in m["texto"] and "some" not in r["mensagens"][1]["texto"]
+    cheio, meio = map(int, re.search(r"\*\*Falhou: (\d+)\*\* de fogo · \*\*Passou: (\d+)\*\*", m["texto"]).groups())
+    assert meio == cheio // 2 and "metade" not in m["texto"]
+    g, = r["golpes"]
+    assert g["metade"] and g["danos"] == [[cheio, "fogo"]] and g["salva"] == "Destreza"
     m = ok(usa_ana(("magia", {"personagem": "Ana", "magia": "Magic Missile", "espaco": 2})))["mensagens"][0]
     um = re.search(r"\*\*Dano: (\d+)\*\* de energia\n-# 4 dardos: ([\d +]+) = (\d+)", m["texto"])
     assert um and um[1] == um[3] and sum(map(int, um[2].split(" + "))) == int(um[1]) and um[2].count("+") == 3

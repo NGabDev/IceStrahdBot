@@ -668,6 +668,12 @@ def test_missil_num_espaco_maior_rola_todos_os_dardos(cel, mesa):  # noqa: F811
     assert "3 dardos: " in so_resultado(cel.publicos[-1])[1]
 
 
+def test_falhou_e_passou_na_tela_da_ficha(cel, mesa):  # noqa: F811
+    trocar(mesa, maga_forte)
+    cel.abrir().tocar("Magias").escolher("Mãos Flamejantes").tocar("Usar 2º")
+    assert "Falhou: " in cel.texto and "Passou: " in cel.texto and "4d6" in cel.texto
+
+
 def test_o_outro_dado_da_magia_sai_no_nivel_que_foi_usado(cel, mesa):  # noqa: F811
     trocar(mesa, maga_forte)
     nome = bot.nome_da_magia("Melf's Acid Arrow")
