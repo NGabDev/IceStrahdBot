@@ -24,6 +24,18 @@ const daMagia = async (nome, botao) => { await t.js(`[...document.querySelectorA
 const pvDosLobos = async () => (await t.estado()).combate.monstros.find((m) => m.nome === "3 lobos").pv.join();
 
 const PARTES = {
+  async duracao() { // cego por 1 rodada: conta, avisa e só sai com o Mestre
+    await t.tela(1366, 768); await comecar(BARDA); await mirar("Vulto");
+    await t.por("d-cond", "blinded"); await t.por("d-rodadas", "1");
+    await t.fotografar("duracao_por");
+    await clicar("Pôr condição", ".lado-alvo button");
+    certo("a marca diz quanto falta", (await texto(".lado-alvo .marcas")).includes("1 rodada"), await texto(".lado-alvo"));
+    for (let i = 0; i < 6; i++) await clicar("Próximo turno", ".turno button");
+    certo("na mesma vez, uma rodada depois, avisa com os botões à vista", (await texto(".vencidas")).includes("Vulto") && await t.aVista(".vencidas button"), await texto(".lado-ator"));
+    await t.fotografar("duracao_acabou");
+    await clicar("Tirar", ".vencidas button");
+    certo("Tirar resolve", !await texto(".vencidas") && !(await t.estado()).combate.monstros.find((m) => m.nome === "Vulto").marcas.some(Boolean));
+  },
   async iniciativa() { // dado de verdade: o Mestre escreve o total de quem rolou, e a Mesa rola o resto
     await t.tela(1366, 768);
     await mandar("combate_encerrar").catch(() => {}); await mandar("combate_montar"); await mandar("monstro_adicionar", { quais: "3 lobos, Vulto = espectro" });

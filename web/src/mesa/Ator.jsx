@@ -5,6 +5,7 @@ import Morte from "./Morte.jsx";
 import Monstro from "./Monstro.jsx";
 import Personagem, { Enviar } from "./Personagem.jsx";
 import Retrato from "./Retrato.jsx";
+import Vencidas from "./Vencidas.jsx";
 
 /** O lado esquerdo do palco: quem age. */
 export default function Ator() {
@@ -32,6 +33,7 @@ export default function Ator() {
         </div>
         <Escudo ca={de.ca} />
       </div>
+      <Vencidas />
       {alvo && <button type="button" className="so-celular" onClick={() => document.querySelector(".lado-alvo").scrollIntoView()}>Alvo: {participantes(estado).find((x) => x.quem === alvo).nome}</button>}
       {p && f && p.vidas[0][0] === 0 && <Morte nome={p.nome} morte={p.morte} />}
       {f && <Concentra nome={f.nome} concentra={concentra} />}

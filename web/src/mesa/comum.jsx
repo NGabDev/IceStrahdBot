@@ -98,9 +98,12 @@ export function ComCerteza({ pergunta, acao, children, className = "", rotulo, .
   }}>{armado ? pergunta : children}</Botao>;
 }
 
+/** " (9 rodadas)". Sem prazo, nada. */
+export const prazoDito = (p) => (p == null ? "" : p ? ` (${p} rodada${p > 1 ? "s" : ""})` : " (acabou?)");
+
 /** Condições da ficha e as postas neste combate, sem repetir. A concentração vem antes: é a que pede uma ação. */
 export const marcasDe = (f, luta, estado) => [...new Set([...(luta?.concentra ? [luta.concentra.cds.length ? `CD ${luta.concentra.cds[0]}: concentração` : `concentra: ${luta.concentra.magia}`] : []),
-  ...(f?.condicoes ?? []), ...Object.entries(luta?.condicoes || {}).map(([k, n]) => estado.condicoes.find((c) => c.chave === k).nome + (k === "exhaustion" ? ` ${n}` : ""))])];
+  ...(f?.condicoes ?? []), ...Object.entries(luta?.condicoes || {}).map(([k, n]) => estado.condicoes.find((c) => c.chave === k).nome + (k === "exhaustion" ? ` ${n}` : "") + prazoDito(luta.prazos?.[k]))])];
 
 export const Escudo = ({ ca }) => (
   <span className="escudo" title="Classe de Armadura"><svg viewBox="0 0 40 46" aria-hidden="true"><path d="M20 2 37 7v15c0 11-7 18-17 22C10 40 3 33 3 22V7Z" /></svg><span className="some">CA </span><b>{ca ?? "?"}</b></span>
@@ -164,8 +167,7 @@ export function useMonstro(nome) {
   const [salvo, setSalvo] = useState(false);
   const reler = useCallback(async () => {
     try {
-      const r = await pedir("monstro", { filtros: { nome } }), dita = Object.fromEntries(r.lista_condicoes.map((c) => [c.chave, c.nome]));
-      setF({ ...r, marcas: r.condicoes.map((c) => Object.keys(c).map((k) => dita[k]).join(", ")) });
+      setF(await pedir("monstro", { filtros: { nome } }));
     } catch (e) { erro(e); }
   }, [nome, erro]);
   useEffect(() => { reler(); }, [reler, estado]);

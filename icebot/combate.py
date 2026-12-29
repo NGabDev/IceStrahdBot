@@ -78,12 +78,16 @@ def abalar(estado: dict, soma: int, pv: int) -> str:
     return f"Concentração em **{c['magia']}**: falta o teste de resistência de Constituição, **CD {cd}**."
 
 
+def _prazo_certo(v) -> bool:
+    return isinstance(v, list) and len(v) == 2 and _de_ate(v[0], 0, 99999) and (v[1] is None or isinstance(v[1], str))
+
+
 def _gasto_certo(v) -> bool:
     return isinstance(v, dict) and isinstance(v.get("versao"), str) and isinstance(v.get("restam"), dict) and all(
         re.fullmatch("[1-9]", n) and _de_ate(r, 0, 99) for n, r in v["restam"].items())
 
 
-DO_COMBATE = ("aberto", "rolado", "jogadores", "monstros", "rolados", "vez", "rodada", "frente")  # o que acaba junto com ele
+DO_COMBATE = ("aberto", "rolado", "jogadores", "monstros", "rolados", "vez", "rodada", "frente", "prazos")  # o que acaba junto com ele
 
 
 def _quantos(nome: str) -> int:
@@ -128,6 +132,7 @@ class Combate:
         self.vez = d["vez"] if isinstance(d.get("vez"), str) else None
         self.rodada = d["rodada"] if _de_ate(d.get("rodada"), 0, 9999) else 0
         self.frente = [q for q in lista("frente") if isinstance(q, str)]
+        self.prazos = {k: v for k, v in d["prazos"].items() if _prazo_certo(v)} if isinstance(d.get("prazos"), dict) else {}
         feridos = d.get("feridos") if isinstance(d.get("feridos"), dict) else {}
         self.feridos = {k: v for k, v in feridos.items() if isinstance(v, dict) and (v.get("pv") is None or _de_ate(v["pv"], 0, 9999))
                         and _condicoes_certas([v.get("condicoes")], 1)}
@@ -150,6 +155,7 @@ class Combate:
         self.vez: str | None = None  # "j:chave" ou "m:nome"
         self.rodada = 0
         self.frente: list[str] = []  # quem o Mestre pôs na frente num empate
+        self.prazos: dict[str, list] = {}  # "quem|n|condição": [rodada em que acaba, na vez de quem]
         self.desfazer: list[list] = []  # [o que foi, em quem, como estava antes]
 
     def encerrar(self, versoes: dict[str, str] | None = None) -> None:
@@ -265,6 +271,25 @@ class Combate:
         else:
             self.rolados[chave] = [total, "digitado"]
         self.gravar()
+
+    def marcar_prazo(self, quem: str, n: int, condicao: str, rodadas: int) -> None:
+        """Chamar ao pôr a condição, antes do que grava. 0: sem prazo. Tirar a condição não mexe aqui: assim o Desfazer devolve as duas."""
+        chave = f"{quem}|{n}|{condicao}"
+        self.prazos.pop(chave, None)
+        if rodadas and self.aberto:
+            self.prazos[chave] = [max(1, self.rodada) + rodadas, self.vez]
+
+    def prazo_de(self, lugar: dict[str, int], quem: str, n: int, condicao: str) -> int | None:
+        """Rodadas que faltam, 0 se o tempo acabou, None se não tem prazo. lugar: {quem: posição na ordem}."""
+        if not (p := self.prazos.get(f"{quem}|{n}|{condicao}")):
+            return None
+        fim, vez = p
+        falta = fim - max(1, self.rodada)
+        chegou = self.vez is not None and lugar.get(self.vez, 0) >= lugar.get(vez, 0)
+        return falta if falta > 0 else 0 if falta < 0 or chegou else 1
+
+    def prazos_de(self, lugar: dict[str, int], quem: str, n: int, condicoes: dict) -> dict[str, int]:
+        return {c: p for c in condicoes if (p := self.prazo_de(lugar, quem, n, c)) is not None}
 
     def concentra_de(self, chave: str, versao: str) -> dict | None:
         """{"magia", "cds" dos testes que faltam}, ou None."""
@@ -467,6 +492,8 @@ class Combate:
             if any(o is not m and normalizar(o["nome"]) == normalizar(novo["nome"]) for o in self.monstros):
                 raise ErroDeFicha(f"Outro monstro do combate já se chama **{novo['nome']}**.")
             troca = {f"m:{m['nome']}": f"m:{novo['nome']}"}
+            velho = f"m:{m['nome']}|"
+            self.prazos = {f"m:{novo['nome']}|{k[len(velho):]}" if k.startswith(velho) else k: v for k, v in self.prazos.items()}
         if novo.get("texto", "") is None:
             del novo["texto"]  # volta ao do livro
         maximo = novo.get("pv_maximo", antes["pv_maximo"])

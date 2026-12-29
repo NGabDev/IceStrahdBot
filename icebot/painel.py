@@ -341,13 +341,15 @@ async def monstro_dano(b, it, _, qual, partes, origem, quem=0):
     b.anotar(it, "mestre", e.title, e.description)
 
 
-async def monstro_condicao(b, it, _, qual, condicao, nivel, quem=0):
+async def monstro_condicao(b, it, _, qual, condicao, nivel, quem=0, rodadas=0):
     f, nome = aberto(b, qual, quem)
     dita = luta.NOMES.get(condicao, "")
     if nivel and condicao in luta.imune_a(f["texto"], f["condicoes"][quem]):
         await it.followup.send(embed=b.painel(f"🛡️ {nome} é imune a {dita}", "A condição não pega, e eu não marquei."), ephemeral=True)
         return
     b.combate.lembrar(f"{dita} em {nome}", f"m:{b.combate.monstro(qual)['nome']}")
+    if nivel:
+        b.combate.marcar_prazo(f"m:{b.combate.monstro(qual)['nome']}", quem, condicao, rodadas)
     b.combate.condicao(qual, quem, condicao, nivel)
     if nivel:
         titulo = f"{nome}: {dita}" + (f" {nivel}" if condicao == "exhaustion" else "")
@@ -564,11 +566,11 @@ async def jogador_dano(b, it, _, personagem, partes):
     b.anotar(it, "mestre", e.title, e.description)
 
 
-async def dano_area(b, it, _, alvos, partes, origem, metade=False, condicao=""):
+async def dano_area(b, it, _, alvos, partes, origem, metade=False, condicao="", rodadas=0):
     """O mesmo dano em vários alvos, com um Desfazer só. Quem passou sofre metade ou nada, e não recebe a condição."""
     if not partes and not condicao:
         raise ErroDeFicha("Falta dizer o dano ou a condição.")
-    novos, linhas, total = {}, [], 0
+    novos, linhas, total, pegou = {}, [], 0, []
     for a in alvos:  # nada muda até todos os alvos estarem certos
         contas = [(p["quanto"] // (2 if a["passou"] else 1), p["tipo"]) for p in partes if metade or not a["passou"]]
         pega = condicao if not a["passou"] else ""
@@ -601,6 +603,7 @@ async def dano_area(b, it, _, alvos, partes, origem, metade=False, condicao=""):
             if not depois and (bons or ruins):
                 novo["morte"] = [bons, ruins]
         if pega:
+            pegou.append((a["quem"], a["n"]))
             tem.setdefault(pega, 1)
             notas.append(f"agora está {luta.NOMES[pega]}")
         if a["quem"][0] == "j" and (dito := abalar(novo, soma, depois)):
@@ -609,6 +612,8 @@ async def dano_area(b, it, _, alvos, partes, origem, metade=False, condicao=""):
         linhas.append(f"**{nome}:** {'passou' if a['passou'] else 'falhou'}" + (f", sofre **{soma}** · PV: {antes} → **{depois}**" if partes else "") + (" 💀" if soma and not depois else "")
                       + (f"\n-# {'; '.join(notas)}" if notas else ""))
     quantos = f"{len(alvos)} alvo" + "s" * (len(alvos) > 1)
+    for quem, n in pegou:
+        b.combate.marcar_prazo(quem, n, condicao, rodadas)
     b.combate.mudar_varios(f"dano em {quantos}" if partes else f"{luta.NOMES[condicao]} em {quantos}", novos)
     e = b.painel(f"🩸 {quantos[0].upper()}{quantos[1:]}" + (f": {total} de dano ao todo" if partes else f": {luta.NOMES[condicao]}"), "\n".join(linhas))
     await it.followup.send(embed=e, ephemeral=True)  # a resistência é segredo do Mestre
@@ -628,11 +633,13 @@ async def jogador_editar(b, it, _, personagem, pv=None, morte=None, **k):
         b.combate.mudar_pv(normalizar(f.nome), pv)
 
 
-async def jogador_condicao(b, it, _, personagem, condicao, nivel):
+async def jogador_condicao(b, it, _, personagem, condicao, nivel, rodadas=0):
     f, dita = b.achar(personagem), luta.NOMES.get(condicao, "")
     antes = b.combate.concentra_de(normalizar(f.nome), f.versao)
     b.combate.ferido(normalizar(f.nome), f.versao)
     b.combate.lembrar(f"{dita} em {f.nome}", f"j:{normalizar(f.nome)}")
+    if nivel:
+        b.combate.marcar_prazo(f"j:{normalizar(f.nome)}", 0, condicao, rodadas)
     b.combate.condicao_de_jogador(normalizar(f.nome), condicao, nivel)
     if nivel:
         await it.followup.send(embed=b.painel(f"{f.nome}: {dita}" + (f" {nivel}" if condicao == "exhaustion" else ""), luta.EFEITOS[condicao]
@@ -744,13 +751,13 @@ COMANDOS = {  # nome: (o que faz, {campo: (confere, obrigatório)})
     "monstro_acao": (monstro_acao, {"qual": NOME, "acao": (ate(99), True), "quem": (ate(19), False)}),
     "monstros_testar": (monstros_testar, {"alvos": (alvos_certos({}, "m"), True), "atributo": um_de(ATRIBUTOS, True), "cd": (ate(99), False), "vantagem": VANTAGEM, "magia": LIGA}),
     "dano_area": (dano_area, {"alvos": (alvos_certos({"passou": bool}, "mj"), True), "partes": (dano_certo, True), "origem": um_de(luta.ORIGENS, True),
-                              "metade": LIGA, "condicao": um_de(luta.NOMES)}),
+                              "metade": LIGA, "condicao": um_de(luta.NOMES), "rodadas": (ate(99), False)}),
     "monstro_iniciativa": (monstro_iniciativa, {"qual": NOME, "vantagem": VANTAGEM}),
     "monstro_dano": (monstro_dano, {"qual": NOME, "quem": (ate(19), False), "origem": um_de(luta.ORIGENS, True), "partes": (partes_certas, True)}),
-    "monstro_condicao": (monstro_condicao, {"qual": NOME, "quem": (ate(19), False), "condicao": um_de(luta.NOMES, True), "nivel": (ate(6), True)}),
+    "monstro_condicao": (monstro_condicao, {"qual": NOME, "quem": (ate(19), False), "condicao": um_de(luta.NOMES, True), "nivel": (ate(6), True), "rodadas": (ate(99), False)}),
     "jogador_dano": (jogador_dano, {"personagem": NOME, "partes": (partes_certas, True)}),
     "jogador_editar": (jogador_editar, {"personagem": NOME, "pv": (ate(9999), False), "morte": (_morte_certa, False), "iniciativa": (CONFERE["total"], False)}),
-    "jogador_condicao": (jogador_condicao, {"personagem": NOME, "condicao": um_de(luta.NOMES, True), "nivel": (ate(6), True)}),
+    "jogador_condicao": (jogador_condicao, {"personagem": NOME, "condicao": um_de(luta.NOMES, True), "nivel": (ate(6), True), "rodadas": (ate(99), False)}),
     "combate_desfazer": (combate_desfazer, {}),
     "atualizar": (do_personagem("ficha_atualizar"), {"personagem": NOME}),
     "atualizar_todas": (atualizar_todas, {}),
@@ -855,17 +862,28 @@ def criar_app(b, cliente) -> web.Application:
                    "espacos": [[n, *v, f.espacos[n][0]] for n, v in espacos_de(b, f).items()],
                    "jogador": await nomes.de(dono[k]) if k in dono else "", "link": bool(b.links.de(k))}
                   for k, f in list(b.arquivo.fichas.items())]
-        rolados = b.combate.rolados
+        rolados, ordem = b.combate.rolados, [o["quem"] for o in b.ordem_do_combate()]
+        lugar = {q: i for i, q in enumerate(ordem)}
+        prazos = {f"m:{m['nome']}": [b.combate.prazos_de(lugar, f"m:{m['nome']}", n, tem) for n, tem in enumerate(m.get("condicoes", []))] for m in b.combate.monstros} \
+            | {f"j:{k}": [b.combate.prazos_de(lugar, f"j:{k}", 0, b.combate.condicoes_de(k, f.versao))] for k, f in mesa.items()}
+        nomes_de = {f"j:{k}": f.nome for k, f in mesa.items()} | {f"m:{m['nome']}": m["nome"] for m in b.combate.monstros}
+        vencidas = [{"quem": q, "nome": nomes_de[q] + (f" ({n + 1}º)" if len(todos) > 1 else ""), "n": n, "condicao": c, "dita": luta.NOMES[c]}
+                    for q, todos in prazos.items() for n, faltam in enumerate(todos) for c, p in faltam.items() if not p]
+
+        def marca(condicoes, faltam) -> str:
+            quanto = lambda c: "" if c not in faltam else f" ({faltam[c]} rodada{'s' * (faltam[c] > 1)})" if faltam[c] else " (acabou?)"  # noqa: E731
+            return ", ".join(luta.NOMES[c] + (f" {v}" if c == "exhaustion" else "") + quanto(c) for c, v in condicoes.items())
+
         monstros = [{k: v for k, v in b.combate.ficha(m, livro_de(b, m)).items() if k not in ("texto", "texto_mudado", "notas", "condicoes")}
-                    | {"pesa": [pesa(c) for c in b.combate.ficha(m, livro_de(b, m))["condicoes"]], "tipo": tipo_de(b.combate.ficha(m, livro_de(b, m))["texto"]), "defende": tem_defesa(b.combate.ficha(m, livro_de(b, m))["texto"]), "lembrete": (re.search(r"\*\*Regeneração:\*\*\s*(.+)", b.combate.ficha(m, livro_de(b, m))["texto"]) or ["", ""])[1], "marcas": [", ".join(luta.NOMES[c] + (f" {n}" if c == "exhaustion" else "") for c, n in quem.items()) for quem in m.get("condicoes", [])]}
+                    | {"pesa": [pesa(c) for c in b.combate.ficha(m, livro_de(b, m))["condicoes"]], "tipo": tipo_de(b.combate.ficha(m, livro_de(b, m))["texto"]), "defende": tem_defesa(b.combate.ficha(m, livro_de(b, m))["texto"]), "lembrete": (re.search(r"\*\*Regeneração:\*\*\s*(.+)", b.combate.ficha(m, livro_de(b, m))["texto"]) or ["", ""])[1], "marcas": [marca(tem, faltam) for tem, faltam in zip(m.get("condicoes", []), prazos[f"m:{m['nome']}"])], "prazos": prazos[f"m:{m['nome']}"]}
                     for m in b.combate.monstros]
         return web.json_response({
             "ligado": cliente.is_ready(), "canais": nomes_dos_canais(cliente), "fichas": fichas,
             "combate": {"aberto": b.combate.aberto, "rolado": b.combate.rolado, "vez": b.combate.vez, "rodada": b.combate.rodada,
-                        "ordem": [o["quem"] for o in b.ordem_do_combate()], "empates": b.empates_abertos(),
+                        "ordem": ordem, "vencidas": vencidas, "empates": b.empates_abertos(),
                         "desfazer": b.combate.desfazer[-1][0] if b.combate.desfazer else "", "monstros": monstros,
                         "jogadores": [{"chave": k, "nome": f.nome, "dentro": k in dentro, "total": rolados.get(k, [None])[0],
-                                         "pv": pv_de(b, f), "condicoes": b.combate.condicoes_de(k, f.versao), "morte": b.combate.morte_de(k, f.versao), "concentra": b.combate.concentra_de(k, f.versao),
+                                         "pv": pv_de(b, f), "condicoes": b.combate.condicoes_de(k, f.versao), "morte": b.combate.morte_de(k, f.versao), "concentra": b.combate.concentra_de(k, f.versao), "prazos": prazos[f"j:{k}"][0],
                                          "pesa": pesa(dict.fromkeys(f.condicoes, 1) | b.combate.condicoes_de(k, f.versao), f.exaustao)} for k, f in mesa.items()]},
             "testes": b.TESTES, "atributos": ATRIBUTOS, "pericias": {f"p:{k}": a for k, (_, a) in PERICIAS.items()}, "tipos": TIPOS, "danos": luta.TIPOS, "origens": luta.ORIGENS,
             "condicoes": [{"chave": k, "nome": n, "efeito": luta.EFEITOS[k]} for k, n in luta.NOMES.items()]})

@@ -1,16 +1,17 @@
 import { useState } from "react";
-import { Botao, Gravavel, turnoDe, useMesa, useRascunho } from "./comum.jsx";
+import { Botao, Gravavel, prazoDito, turnoDe, useMesa, useRascunho } from "./comum.jsx";
 
 /** Dano, cura e condições de um só: monstro ou personagem. id diz de quem é o que está digitado. ferir, mudarPv e marcar devolvem null se não deu certo. */
-export default function Sofrer({ id, pv, max, tipos, lista, condicoes, ferir, mudarPv, marcar, origens, defesas = {} }) {
+export default function Sofrer({ id, pv, max, tipos, lista, condicoes, ferir, mudarPv, marcar, origens, defesas = {}, prazos = {} }) {
   const [quanto, setQuanto] = useRascunho(`luta|quanto|${id}`, "");
   const [ultimo, setUltimo] = useRascunho(`luta|ultimo|${turnoDe(useMesa().estado.combate)}`, { tipo: "", origem: "comum" }); // o último golpe do turno: o segundo lobo na Bola de Fogo já vem com fogo
   const [escolhido, setTipo] = useRascunho(`luta|tipo|${id}`, null), tipo = escolhido ?? ultimo.tipo;
   const [veio, setOrigem] = useRascunho(`luta|veio|${id}`, null), origem = veio ?? ultimo.origem;
   const [segundo, setSegundo] = useRascunho(`luta|segundo|${id}`, null); // { quanto, tipo } quando o golpe tem dois tipos
   const [nova, setNova] = useRascunho(`luta|condicao|${id}`, "");
+  const [rodadas, setRodadas] = useRascunho(`luta|rodadas|${id}`, "");
   const [falha, setFalha] = useState("");
-  const parado = !max, temDefesa = Object.keys(defesas).length > 0;
+  const emLuta = useMesa().estado.combate.aberto, parado = !max, temDefesa = Object.keys(defesas).length > 0;
   const golpear = async () => {
     const partes = [{ quanto, tipo }, segundo].filter((p) => p?.quanto.trim()).map((p) => ({ ...p, quanto: p.quanto.trim() }));
     if (!partes.length) return setFalha("Escreva quanto de dano: um número, como 8, ou dados, como 2d6+3.");
@@ -23,7 +24,7 @@ export default function Sofrer({ id, pv, max, tipos, lista, condicoes, ferir, mu
     setFalha("");
     if (await mudarPv(Math.min(max, pv + q), setFalha)) setQuanto("");
   };
-  const porCondicao = async () => { if (nova && await marcar(nova, 1)) setNova(""); };
+  const porCondicao = async () => { if (nova && await marcar(nova, 1, Math.min(99, Math.max(0, Math.trunc(Number(rodadas)) || 0)))) { setNova(""); setRodadas(""); } };
   const Tipos = (props) => <select {...props}><option value="">sem tipo</option>{tipos.map((t) => <option key={t}>{t}</option>)}</select>;
   const enter = (acao) => (e) => { if (e.key === "Enter") { e.preventDefault(); acao(); } };
   return (
@@ -51,6 +52,7 @@ export default function Sofrer({ id, pv, max, tipos, lista, condicoes, ferir, mu
             <option value="">Escolher…</option>
             {lista.filter((c) => !(c.chave in condicoes)).map((c) => <option key={c.chave} value={c.chave}>{c.nome}{c.imune && " (imune)"}</option>)}
           </select></div>
+        {nova && emLuta && <div><label htmlFor="d-rodadas">Rodadas</label><input id="d-rodadas" type="number" className="iniciativa" min={1} max={99} placeholder="sem fim" title="1 minuto são 10 rodadas" value={rodadas} onChange={(e) => setRodadas(e.target.value)} onKeyDown={enter(porCondicao)} /></div>}
         <Botao disabled={!nova} acao={porCondicao}>Pôr condição</Botao>
       </div>
       <div className="marcas">
@@ -58,7 +60,7 @@ export default function Sofrer({ id, pv, max, tipos, lista, condicoes, ferir, mu
           const c = lista.find((x) => x.chave === k), cansaco = k === "exhaustion";
           return (
             <p key={k}>
-              <b>{c.nome}{cansaco && ` ${nivel}`}</b> {c.efeito}{" "}
+              <b>{c.nome}{cansaco && ` ${nivel}`}{prazoDito(prazos?.[k])}</b> {c.efeito}{" "}
               {cansaco && nivel < 6 && <Botao acao={() => marcar(k, nivel + 1)}>Subir nível</Botao>}
               {cansaco && nivel > 1 && <Botao acao={() => marcar(k, nivel - 1)}>Baixar nível</Botao>}
               <Botao acao={() => marcar(k, 0)}>Tirar</Botao>

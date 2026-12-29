@@ -9,6 +9,7 @@ export default function Area({ g, i, golpes, origem, feito, linhaDe }) {
   const { estado, fazer, alvo, alvoN } = useMesa(), { id, de, magia } = golpes;
   const [saiu, setSaiu] = useRascunho(`luta|area|${id}|${i}`, {}); // lugar: {passou, total, nota}
   const [marca, setMarca] = useRascunho(`luta|marca|${id}|${i}`, g.condicao ?? "");
+  const [rodadas, setRodadas] = useRascunho(`luta|area-rodadas|${id}|${i}`, "");
   const todos = participantes(estado), deMonstro = todos.some((x) => x.monstro && x.nome === de);
   const vivos = (p) => p.vidas.map(([pv], n) => ({ n, pv })).filter(({ pv }) => pv !== 0 || !p.monstro);
   const lados = [todos.filter((p) => !!p.monstro !== deMonstro), todos.filter((p) => !!p.monstro === deMonstro)].map((l) => l.filter((p) => !p.monstro || !p.vidas.length || vivos(p).length));
@@ -24,7 +25,7 @@ export default function Area({ g, i, golpes, origem, feito, linhaDe }) {
   const aplicar = async () => {
     const partes = g.danos.filter(([n]) => n > 0).map(([quanto, tipo]) => ({ quanto, tipo: estado.danos.includes(tipo) ? tipo : "" }));
     const quantos = `${atingidos.length} alvo${atingidos.length > 1 ? "s" : ""}`;
-    const r = await fazer("dano_area", { alvos: atingidos.map(({ p, n, r: { passou } }) => ({ quem: p.quem, n, passou })), partes, origem, metade: !!g.metade, ...(marca ? { condicao: marca } : {}) }, { para: "" });
+    const r = await fazer("dano_area", { alvos: atingidos.map(({ p, n, r: { passou } }) => ({ quem: p.quem, n, passou })), partes, origem, metade: !!g.metade, ...(marca ? { condicao: marca, rodadas: Math.min(99, Math.max(0, Math.trunc(Number(rodadas)) || 0)) } : {}) }, { para: "" });
     if (r) feito(onde, `${partes.length ? "dano" : estado.condicoes.find((c) => c.chave === marca).nome} em ${quantos}`); // o nome que o Desfazer usa
   };
   const umAlvo = (p, n, sozinho) => { // função, e não componente: assim o botão que espera não é trocado no meio
@@ -63,6 +64,7 @@ export default function Area({ g, i, golpes, origem, feito, linhaDe }) {
           {lados[1].length > 0 && <details open={noOutro || undefined}><summary>Pegou alguém do próprio lado?</summary>{listar(lados[1])}</details>}
           <div className="fecha">
             <label>Quem falhar fica <select id={`marca-${i}`} value={marca} onChange={(e) => setMarca(e.target.value)}><option value="">sem condição</option>{estado.condicoes.map((c) => <option key={c.chave} value={c.chave}>{c.nome}</option>)}</select></label>
+            {marca && <label>por <input type="number" className="iniciativa" min={1} max={99} placeholder="sem fim" title="1 minuto são 10 rodadas" aria-label="Por quantas rodadas" value={rodadas} onChange={(e) => setRodadas(e.target.value)} /> rodadas</label>}
             <Botao className="cheio" disabled={!atingidos.length || !serve} acao={aplicar}>{!atingidos.length ? "Aplicar" : `Aplicar em ${atingidos.length}`}</Botao>
           </div>
         </>

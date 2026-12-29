@@ -10,19 +10,20 @@ import Sofrer from "./Sofrer.jsx";
 function Criatura({ nome, ver }) {
   const { estado, alvoN: n, setAlvoN, agirCom } = useMesa();
   const { f, usar, gravar } = useMonstro(nome);
-  if (!f) return <p className="dica" role="status">Abrindo…</p>;
+  const m = estado.combate.monstros.find((x) => x.nome === nome);
+  if (!f || !m) return <p className="dica" role="status">Abrindo…</p>;
   if (!f.pv_maximo) return <><p>Sem PV nem CA, não dá para marcar dano.</p><button type="button" className="cheio" onClick={() => agirCom(`m:${nome}`, "Mudar")}>Pôr PV e CA</button></>;
   return (
     <>
       {f.pv.length > 1 && (
         <div className="alvos" role="group" aria-label="Qual do grupo">
-          {f.pv.map((p, k) => <button key={k} type="button" aria-pressed={k === n} onClick={() => setAlvoN(k)}><Vida pv={p} max={f.pv_maximo} numero={k + 1} />{f.marcas[k] && <small>{f.marcas[k]}</small>}</button>)}
+          {f.pv.map((p, k) => <button key={k} type="button" aria-pressed={k === n} onClick={() => setAlvoN(k)}><Vida pv={p} max={f.pv_maximo} numero={k + 1} />{m.marcas[k] && <small>{m.marcas[k]}</small>}</button>)}
         </div>
       )}
-      {ver ? <div className="md folha"><Texto>{f.texto}</Texto></div> : <Sofrer key={n} id={`m:${nome}|${n}`} pv={f.pv[n] ?? 0} max={f.pv_maximo} tipos={estado.danos} lista={f.lista_condicoes} condicoes={f.condicoes[n] ?? {}} origens={f.origens} defesas={f.defesas}
+      {ver ? <div className="md folha"><Texto>{f.texto}</Texto></div> : <Sofrer key={n} id={`m:${nome}|${n}`} pv={f.pv[n] ?? 0} max={f.pv_maximo} tipos={estado.danos} lista={f.lista_condicoes} condicoes={f.condicoes[n] ?? {}} prazos={m.prazos[n]} origens={f.origens} defesas={f.defesas}
         ferir={(partes, origem, falhou) => usar("monstro_dano", { quem: n, partes, origem }, "", falhou)}
         mudarPv={(v, falhou) => gravar({ pv: f.pv.map((p, k) => (k === n ? v : p)) }, falhou)}
-        marcar={(condicao, nivel) => usar("monstro_condicao", { quem: n, condicao, nivel })} />}
+        marcar={(condicao, nivel, rodadas = 0) => usar("monstro_condicao", { quem: n, condicao, nivel, rodadas })} />}
     </>
   );
 }
@@ -39,10 +40,10 @@ function Jogador({ chave, nome, ver }) {
     <>
       {j.pv[0] === 0 && <Morte nome={nome} morte={j.morte} />}
       <Concentra nome={nome} concentra={j.concentra} /><EtiquetaDeConcentracao nome={nome} concentra={j.concentra} />
-      {ver ? <FichaDoJogador f={estado.fichas.find((f) => f.chave === chave)} /> : <><Sofrer id={`j:${chave}`} pv={j.pv[0]} max={j.pv[1]} tipos={estado.danos} lista={estado.condicoes} condicoes={j.condicoes}
+      {ver ? <FichaDoJogador f={estado.fichas.find((f) => f.chave === chave)} /> : <><Sofrer id={`j:${chave}`} pv={j.pv[0]} max={j.pv[1]} tipos={estado.danos} lista={estado.condicoes} condicoes={j.condicoes} prazos={j.prazos}
         ferir={(partes, _, falhou) => sofrer("jogador_dano", { partes }, { falhou })}
         mudarPv={(pv, falhou) => sofrer("jogador_editar", { pv }, { quieto: true, falhou })}
-        marcar={(condicao, nivel) => sofrer("jogador_condicao", { condicao, nivel })} />
+        marcar={(condicao, nivel, rodadas = 0) => sofrer("jogador_condicao", { condicao, nivel, rodadas })} />
       <p className="dica">Vale só neste combate. A ficha no Ice5e não muda.</p></>}
     </>
   );
