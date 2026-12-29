@@ -811,3 +811,21 @@ def test_furtivo_e_furia_nao_sao_oferecidos_na_magia(cel, mesa):  # noqa: F811
     assert not any("Furtivo" in o["label"] for m in cel.menus for o in m["options"])
     cel.abrir().tocar("Atacar").escolher("Ataque Furtivo").atacar(bot.nome_da_magia("Fire Bolt"))
     assert "2d6 [" not in cel.publicos[-1]["embeds"][0]["description"] and "Ataque Furtivo não entrou" in cel.texto
+
+
+# --- repetir -----------------------------------------------------------------------
+def test_repetir_leva_vantagem_e_bencao_e_diz_isso_antes(cel):
+    cel.abrir().tocar("Atacar").escolher("Ataque Furtivo", "Bênção", "Inspiração").tocar("Vantagem").atacar("Rapieira")
+    assert "Repetir a última: Rapieira, com vantagem e Bênção" in cel.texto
+    cel.tocar("Repetir")
+    d = cel.publicos[-1]["embeds"][0]["description"]
+    assert "1d4 [" in d and "3d6 [" not in d and "1d8 [" not in d.partition("**Dano")[0] and "com vantagem" in d
+    assert "Repetir a última: Rapieira, com vantagem e Bênção" in cel.texto
+
+
+def test_repetir_nao_leva_valor_digitado(cel):
+    cel.abrir().tocar("Testar").escolher("Outro valor")
+    cel.escrever(acerto="100").escolher("Percepção")
+    assert "extra: 100" in cel.publicos[-1]["embeds"][0]["description"]
+    cel.tocar("Repetir")
+    assert len(cel.publicos) == 2 and "extra" not in cel.publicos[-1]["embeds"][0]["description"]

@@ -142,6 +142,11 @@ def _expressao(texto: str) -> str:
     return limpo
 
 
+def _de_sempre(soma: str) -> str:
+    """O que continua valendo na jogada seguinte. Furtivo é uma vez por turno, o dado do Bardo se gasta, e o valor digitado era daquela."""
+    return "".join(x for x in soma.split("o")[0] if x in "brm")
+
+
 def _juntar(*partes: str) -> str:
     texto = ""
     for p in filter(None, partes):
@@ -219,6 +224,16 @@ class Tela:
     def repetir(self, aqui: str) -> list[ui.Button]:
         nome = self.nome_da_ultima()
         return [self.botao(f"Repetir: {nome}", "rep", aqui, emoji="🔁")] if nome else []
+
+    def o_que_repete(self) -> str:
+        """A linha acima do Repetir, quando o botão não conta tudo."""
+        nome, (acao, _, modo) = self.nome_da_ultima(), (self.e.ultima.split("~") + ["", "", ""])[:3]
+        com = [{"v": "vantagem", "d": "desvantagem"}[modo[0]]] if modo[:1] in ("v", "d") else []
+        nomes = {"b": "Orientação" if acao == "tes" else "Bênção", "r": "Fúria", "m": next(map(self.b.nome_da_magia, self.marcas()), "")}
+        com += [nomes[x] for x in modo[1:] if nomes.get(x)]
+        if not nome or not com and len(f"Repetir: {nome}") <= CABE_NO_CELULAR:
+            return ""
+        return f"-# 🔁 Repetir a última: {nome}" + (f", com {' e '.join([', '.join(com[:-1])] * (len(com) > 1) + com[-1:])}" if com else "") + "."
 
     def virar(self, tela: str, pagina: int, quantas: int) -> list[ui.ActionRow]:
         if quantas < 2:
@@ -351,7 +366,8 @@ class Tela:
         if acao == "sal":
             return f"Salvaguarda de {ATRIBUTOS[alvo]}" if alvo in ATRIBUTOS else ""
         if acao == "cas":
-            return next((m["nome"] for m in self.magias() if codigo(m["valor"]) == alvo.split(".")[0]), "")
+            cod, _, usado = (alvo.split(".") + ["", ""])[:3]
+            return next((m["nome"] + f" ({usado}º nível)" * (inteiro(usado) > 0) for m in self.magias() if codigo(m["valor"]) == cod), "")
         return "Contra a morte" if acao == "mor" else ""
 
     # --- telas
@@ -360,6 +376,9 @@ class Tela:
         if parte not in TELAS or not self.f and parte not in ("ini", "reg", "r"):
             parte, resto = "ini", ""
         pecas = getattr(self, f"tela_{parte}")(*resto.split(".")[:3] if resto else ())
+        onde = next((i for i, p in enumerate(pecas) if isinstance(p, ui.ActionRow) and any(str(b.custom_id).startswith("f:rep:") for b in p.children)), None)
+        if onde is not None and (dito := self.o_que_repete()):
+            pecas.insert(onde, ui.TextDisplay(dito))
         textos = [p for p in pecas if isinstance(p, ui.TextDisplay)]
         sobra = 3950 - sum(len(p.content) for p in textos) - sum(len(t.content) for p in pecas if isinstance(p, ui.Section) for t in p.children)
         if sobra < 0:  # o Discord recusa a tela inteira por uma letra a mais
@@ -618,7 +637,7 @@ TELAS = {n.removeprefix("tela_") for n in vars(Tela) if n.startswith("tela_")}
 async def _rolar(t: Tela, comando, acao: str, alvo: str, tela: str, **campos) -> tuple[str, list]:
     j = Jogada(t.it, t.f)
     await comando(j, **campos)
-    return _rolou(t, j, tela, f"{acao}~{alvo}~{t.e.vantagem}{t.e.soma}")
+    return _rolou(t, j, tela, f"{acao}~{alvo}~{t.e.vantagem}{_de_sempre(t.e.soma)}")
 
 
 def _rolou(t: Tela, j: Jogada, tela: str, ultima: str) -> tuple[str, list]:
@@ -707,7 +726,7 @@ async def conjurar(t: Tela, alvo: str, _) -> tuple[str, list]:
         await b.atacar_com(j, arma=m["ataque"], magia=painel.lancada(m, usado), **_modo(t), acerto_extra=acerto, dano_extra=dano)
     else:
         await painel.conjurar(b, j, None, f.nome, m["valor"], rolagem=indice, secreto=t.e.secreto, no_nivel=usado)
-    saida = _rolou(t, j, f"m.{cod}.0.{usado}", "" if espaco else f"cas~{alvo}~{t.e.vantagem}{t.e.soma}")
+    saida = _rolou(t, j, f"m.{cod}.0.{usado}", "" if espaco else f"cas~{alvo}~{t.e.vantagem}{_de_sempre(t.e.soma)}")
     if dito:
         t.resultado += f"\n✨ {dito}"
         if len(m["rolagens"]) > (not m["ataque"]):
@@ -719,7 +738,7 @@ async def repetir(t: Tela, alvo: str, _) -> tuple[str, list]:
     acao, destino, modo = (t.e.ultima.split("~") + ["", ""])[:3]
     if acao not in ("atk", "tes", "sal", "mor", "cas") or not re.fullmatch(rf"[nvd]{_SOMA}", modo) or acao == "cas" and not re.fullmatch(r"\w+\.0\.\d\.\w+", destino):
         raise ErroDeFicha("Não sei mais qual foi a última jogada. Escolha de novo.")
-    t.e = replace(t.e, vantagem=modo[0], soma=modo[1:])
+    t.e = replace(t.e, vantagem=modo[0], soma=_de_sempre(modo[1:]))
     _, quadros = await ACOES[acao](t, destino, [])
     return alvo, quadros  # fica na tela em que a pessoa estava
 
