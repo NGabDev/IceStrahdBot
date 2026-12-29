@@ -85,3 +85,30 @@ def test_ficha_que_sobe_de_nivel_faz_festa_e_so_conta_se_a_pessoa_quiser(cel, me
     assert len(cel.publicos) == 1 and f"chegou ao nível {subiu.nivel}" in tudo_dito(cel) and "Contar para a mesa" not in cel.botoes
     cel.abrir().tocar("Ficha").tocar("Atualizar")
     assert "chegou ao nível" not in cel.texto  # atualizar de novo não repete a festa
+
+
+# --- ajuda e pausa ---------------------------------------------------------------------------
+def test_ajuda_explica_as_palavras_e_abre_a_regra(cel):  # noqa: F811
+    cel.abrir().tocar("Ajuda")
+    assert "CA" in cel.texto and "CD" in cel.texto
+    opcoes = [o["label"] for m in cel.menus for o in m["options"]]
+    assert "Concentração" in opcoes and "Reação" in opcoes
+    cel.escolher("Reação")
+    assert "(Reaction)" in cel.texto
+
+
+def test_pausa_avisa_a_mesa_sem_dizer_quem(cel, mesa):  # noqa: F811
+    historico = len(mesa.banco.linhas)
+    cel.abrir().tocar("Pausa")
+    assert "neste canal" in cel.texto and not cel.publicos
+    cel.tocar("Avisar a mesa")
+    dito = tudo_dito(cel)
+    assert len(cel.publicos) == 1 and "pausa" in dito.lower() and mesa.f.nome not in dito
+    assert len(mesa.banco.linhas) == historico
+
+
+def test_pausa_vai_direto_ao_canal_e_nunca_como_resposta(cel, mesa):  # noqa: F811
+    """A resposta a um toque mostra a mensagem de onde ela saiu: o canal comum não liga o aviso a ninguém."""
+    cel.abrir().tocar("Pausa").tocar("Avisar a mesa")
+    caminhos = [c for c, p in mesa.enviados if p and "pausa" in json.dumps(p, ensure_ascii=False).lower() and "callback" not in c and "@original" not in c]
+    assert caminhos == ["/channels/{channel_id}/messages"], caminhos

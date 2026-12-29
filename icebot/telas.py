@@ -27,7 +27,7 @@ ATAQUES_POR_PAGINA, ITENS_POR_PAGINA = 6, 12
 CABE_NO_CELULAR = 18  # letras de um botão
 VANTAGENS = {"n": 0, "v": 1, "d": -1}
 OUTRO_DADO = {"tes": "Orientação", "sal": "Bênção", "atk": "Bênção"}  # a magia que soma 1d4 em cada jogada (PDF 249 e 220)
-JOGADAS = {"atk", "tes", "sal", "mor", "ini", "cas", "rep", "pub", "esp", "uso", "des", "dev", "mai", "niv"}  # clique repetido em seguida não conta
+JOGADAS = {"atk", "tes", "sal", "mor", "ini", "cas", "rep", "pub", "esp", "uso", "des", "dev", "mai", "niv", "pau"}  # clique repetido em seguida não conta
 CINZA, AZUL, VERDE, VERMELHO = (discord.ButtonStyle.secondary, discord.ButtonStyle.primary, discord.ButtonStyle.success, discord.ButtonStyle.danger)
 LADRAO = "Thieves' Tools"  # abrir fechadura e desarmar armadilha pedem Destreza
 NOMES_DE_ROLAGEM = {"dano": "Dano", "cura": "Cura", "temporarios": "PV temporários"}
@@ -398,7 +398,7 @@ class Tela:
     # --- telas
     def montar(self, nome: str) -> ui.LayoutView:
         parte, _, resto = nome.partition(".")
-        if parte not in TELAS or not self.f and parte not in ("ini", "reg", "r"):
+        if parte not in TELAS or not self.f and parte not in ("ini", "reg", "r", "pau", "aju"):
             parte, resto = "ini", ""
         pecas = getattr(self, f"tela_{parte}")(*resto.split(".")[:3] if resto else ())
         onde = next((i for i, p in enumerate(pecas) if isinstance(p, ui.ActionRow) and any(str(b.custom_id).startswith("f:rep:") for b in p.children)), None)
@@ -458,7 +458,8 @@ class Tela:
                   ui.ActionRow(self.botao("Meu turno", "ir", "vez", emoji="🧭"), self.botao("Iniciativa", "ini", "ini", emoji="⚡"), self.botao("Itens", "ir", "ite.0", emoji="🎒"),
                                self.botao("Regras", "ir", "reg", emoji="📖"), self.botao("Ficha", "ir", "fic", emoji="📜"))]
         pecas += [ui.ActionRow(*r) for r in [self.repetir("ini") + [self.segredo("ini")] * self.e.secreto
-                                             + [self.botao("Atualizar", "upd", "", emoji="🔄")] * bool(b.links.de(self.chave))] if r]
+                                             + [self.botao("Atualizar", "upd", "", emoji="🔄")] * bool(b.links.de(self.chave))
+                                             + [self.botao("Ajuda", "ir", "aju", emoji="❔"), self.botao("Pausa", "ir", "pau", emoji="⏸️")]] if r]
         pecas += [ui.ActionRow(self.botao("Trocar personagem", "ir", "ini", emoji="🔄", quem="", ultima=""))] * bool(self.e.quem)
         return pecas + [ui.TextDisplay("-# Só você vê esta tela. As jogadas aparecem para a mesa, menos as secretas.")]
 
@@ -659,6 +660,25 @@ class Tela:
         return [*self.cabeca("📖 Regras", "Escolha um assunto, ou procure por palavra: regra, magia, arma, condição."),
                 self.menu("sel", "c", "Assuntos mais comuns", comuns), self.menu("sel", "e", "O que faz cada condição", estados),
                 ui.ActionRow(self.botao("Procurar", "mod", "reg", AZUL, "🔎"), self.voltar())]
+
+    def tela_aju(self, *_) -> list:
+        palavras = ("concentração", "reação", "ação bônus", "vantagem e desvantagem", "bônus de proficiência", "espaço de magia", "descanso curto",
+                    "descanso longo", "crítico", "pontos de vida temporários")
+        return [*self.cabeca("❔ Ajuda", "\n".join((
+                    "🧭 **Chegou a sua vez?** **Meu turno** mostra o que dá para fazer.",
+                    "⚔️ **Vai atacar?** Toque em **Atacar** e na arma. Saem o acerto e o dano; o Mestre diz se acertou.",
+                    "🎲 **O Mestre pediu um teste?** Perícia ou atributo: **Testar**. Resistir a algo: **Resistir**.",
+                    "✨ **Magia:** escolher só mostra. O espaço só é gasto quando você toca em **Usar**.",
+                    "🙈 **Rolar em segredo:** só você e o Mestre veem.",
+                    "", "**CA** é o número que o ataque precisa alcançar para acertar você.",
+                    "**CD** é o número que você precisa alcançar num teste."))),
+                self.menu("sel", "a", "O que quer dizer…", [(f"q.{p}", _frase(p), "", False) for p in palavras]),
+                ui.ActionRow(self.voltar(), self.botao("Regras", "ir", "reg", emoji="📖"), self.botao("Pausa", "ir", "pau", emoji="⏸️"))]
+
+    def tela_pau(self, *_) -> list:
+        return [*self.cabeca("⏸️ Pedir uma pausa", "Precisa parar um pouco, ou a cena passou do ponto para você? Eu aviso a mesa **sem dizer quem pediu**, e ninguém precisa explicar.\n"
+                             "-# O aviso sai neste canal. Se este canal é só seu, abra a `/ficha` no canal da mesa."),
+                ui.ActionRow(self.botao("Avisar a mesa", "pau", "", AZUL, "⏸️"), self.voltar())]
 
     def tela_r(self, qual="", pagina="0", *_) -> list:
         entradas = self.b.regras.entradas
@@ -925,6 +945,19 @@ def anotar_regra(t: Tela, qual: str) -> None:
         t.b.anotar(t.it, "consulta", f"📖 {t.b.regras.rotulo(t.b.regras.entradas[int(qual)])}", "", t.f)
 
 
+async def pausar(t: Tela, _, __) -> tuple[str, list]:
+    """Sem nome em lugar nenhum: nem no aviso, nem no histórico. Vai direto ao canal, porque a resposta a um toque mostra de onde ele saiu."""
+    try:
+        await t.it.client.get_partial_messageable(t.it.channel_id).send(embed=t.b.painel("⏸️ Pausa", (
+            "Alguém da mesa pediu para parar um pouco. Não é preciso explicar.\nRespirem, bebam uma água, e o Mestre retoma quando todos estiverem bem.")))
+    except FALHOU as erro:
+        log.warning("A pausa não chegou ao canal: %s", type(erro).__name__)
+        t.aviso = "⚠️ Não consegui avisar neste canal. Mande uma mensagem particular ao Mestre."
+        return "pau", []
+    t.aviso = "⏸️ Avisei a mesa, sem dizer quem pediu."
+    return "ini", []
+
+
 async def contar_nivel(t: Tela, alvo: str, _) -> tuple[str, list]:
     if alvo != str(t.f.nivel):
         raise ErroDeFicha("A sua ficha mudou de nível de novo. Abra a `/ficha`.")
@@ -1005,9 +1038,9 @@ async def colei(t: Tela, _, __) -> tuple[str, list]:
     return await _buscar(t, limpar(_escrito(t.it.data).get("endereco", "")), True)
 
 
-ACOES = {"atk": atacar, "tes": testar, "sal": resistir, "mor": morte, "ini": iniciativa, "cas": conjurar, "rep": repetir, "pub": publicar, "esp": devolver, "uso": usar, "ju": usar_pontos, "dev": devolver_uso, "mai": somar_depois, "niv": contar_nivel, "des": descansar,
+ACOES = {"atk": atacar, "tes": testar, "sal": resistir, "mor": morte, "ini": iniciativa, "cas": conjurar, "rep": repetir, "pub": publicar, "esp": devolver, "uso": usar, "ju": usar_pontos, "dev": devolver_uso, "mai": somar_depois, "niv": contar_nivel, "pau": pausar, "des": descansar,
          "ir": ir, "sel": escolher, "x": somar, "per": personagem, "cnd": condicao, "upd": atualizar, "jr": procurei, "jx": somei, "jl": colei}
-SEM_FICHA = {"ir", "sel", "pub", "per", "jr"}
+SEM_FICHA = {"ir", "sel", "pub", "per", "jr", "pau"}
 DEPOIS_DO_ERRO = {"atk": "atk.0", "tes": "tes", "sal": "res", "mor": "res", "cas": "mag", "esp": "esp", "uso": "hab", "ju": "hab", "dev": "des", "des": "des", "pub": "reg", "jr": "reg", "jl": "lin"}
 
 
