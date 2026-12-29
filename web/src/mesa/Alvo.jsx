@@ -1,8 +1,8 @@
-import { Botao, Campos, ComCerteza, Escudo, Texto, turnoDe, useMesa, useMonstro, useRascunho, Vida } from "./comum.jsx";
+import { Botao, ComCerteza, Escudo, Texto, turnoDe, useMesa, useMonstro, useRascunho, Vida } from "./comum.jsx";
 import Duelo from "./Duelo.jsx";
 import { participantes } from "./Faixa.jsx";
 import Morte from "./Morte.jsx";
-import { useFicha } from "./Personagem.jsx";
+import { Folha, useFicha } from "./Personagem.jsx";
 import Retrato from "./Retrato.jsx";
 import Sofrer from "./Sofrer.jsx";
 
@@ -28,7 +28,7 @@ function Criatura({ nome, ver }) {
 
 function FichaDoJogador({ f }) {
   const ficha = useFicha(f);
-  return ficha ? <div className="md campos"><Campos de={ficha.ficha} /></div> : <p className="dica" role="status">Abrindo a ficha…</p>;
+  return ficha ? <Folha f={f} ficha={ficha} /> : <p className="dica" role="status">Abrindo a ficha…</p>;
 }
 
 function Jogador({ chave, nome, ver }) {

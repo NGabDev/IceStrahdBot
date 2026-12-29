@@ -108,6 +108,27 @@ const PARTES = {
     await daMagia("Curar Ferimentos", ".botoes button");
     certo("aliado já escolhido continua escolhido", (await texto(".golpe")).includes("Em Zé"), await texto(".golpe"));
   },
+
+  async numeros() { // na luta, nenhuma aba mostra PV ou espaços diferentes do topo
+    await t.tela(1366, 768);
+    await comecar(BARDA);
+    await mandar("jogador_editar", { personagem: "Barda de Nome Comprido", pv: 7 });
+    await mandar("espacos", { personagem: "Barda de Nome Comprido", nivel: 1, restam: 1 });
+    await t.recarregar();
+    const max = (await t.estado()).combate.jogadores.find((j) => j.nome.startsWith("Barda")).pv[1];
+    const confere = async (onde, o_que) => { const lido = await texto(onde); certo(o_que, lido.includes(`PV 7/${max}`) && !lido.includes(`PV ${max}/${max}`) && lido.includes("1º: 1 de 4") && lido.includes("2º: 2 de 2"), lido.slice(0, 400)); };
+    await clicar("Ficha", ".lado-ator .abas button");
+    await confere(".lado-ator .campos", "aba Ficha de quem age");
+    await t.fotografar("numeros");
+    await mandar("combate_vez", { para: UM }); await t.recarregar();
+    await mirar("Barda"); await clicar("Ver ficha", ".lado-alvo button");
+    await confere(".lado-alvo .campos", "ficha do alvo");
+    await clicar("Fichas", ".menu button"); await clicar("Barda", ".lista button"); await clicar("Ficha", ".detalhe .abas button");
+    await confere(".detalhe .campos", "área Fichas");
+    await clicar("Visão geral", ".menu button");
+    const linha = await t.js(`[...document.querySelectorAll(".grupo-todo tbody tr")].find((l) => l.innerText.includes("Barda")).innerText.replace(/\\s+/g, " ")`);
+    certo("Visão geral", linha.includes(`7/${max}`) && linha.includes("1º: 1 de 4"), linha);
+  },
 };
 
 try {

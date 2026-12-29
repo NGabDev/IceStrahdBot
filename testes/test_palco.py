@@ -6,6 +6,7 @@ import pytest
 import bot
 from icebot.painel import golpes_de
 from test_bot import mesa  # noqa: F401 (mesa é fixture)
+from test_magias import maga  # noqa: F401 (maga é fixture)
 from test_painel import cli, ok  # noqa: F401 (cli é fixture)
 from test_vez import luta  # noqa: F401 (luta é fixture)
 
@@ -42,6 +43,14 @@ def test_estado_diz_o_tipo_da_criatura_para_escolher_o_desenho(luta):  # noqa: F
 def test_estado_avisa_quem_tem_defesa(luta):  # noqa: F811
     e = ok(luta("/api/estado"))
     assert {m["nome"]: m["defende"] for m in e["combate"]["monstros"]}["Vulto"] and "comum" in e["origens"]
+
+
+def test_a_tela_acha_na_ficha_os_numeros_que_mudam_na_luta(maga):  # noqa: F811
+    """Na luta, a tela troca os PV e os espaços do Ice5e pelos da Mesa (Folha, em Personagem.jsx). Mudou o texto da ficha, mude lá também."""
+    texto = "\n".join(v for _, v in ok(maga("/api/ficha?nome=ana"))["ficha"]["campos"])
+    assert len(re.findall(r"^PV \S+/\d+", texto, re.M)) == 1 and len(re.findall(r"^Espaços de magia: .*$", texto, re.M)) == 1
+    tela = (bot.RAIZ / "web/src/mesa/Personagem.jsx").read_text("utf-8")
+    assert r"/^PV \S+\/\d+/" in tela and "/^(Espaços de magia: ).*$/m" in tela
 
 
 def test_todo_desenho_pedido_existe():
