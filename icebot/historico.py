@@ -1,13 +1,14 @@
 """Histórico da mesa: uma linha JSON por rolagem, análise, consulta ou troca de ficha. Fica só neste PC."""
 import json
 import logging
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 TIPOS = {"rolagem": "🎲 Rolagens", "analise": "🔎 Análises", "ficha": "📜 Fichas", "consulta": "📖 Consultas",
          "mestre": "🧛 Mestre"}
 CAMPOS = {"quando", "tipo", "usuario", "nome", "ficha", "titulo", "texto"}
 log = logging.getLogger("icestrahdbot")
+BRASILIA = timezone(timedelta(hours=-3))  # o servidor da nuvem marca UTC
 
 
 class Historico:

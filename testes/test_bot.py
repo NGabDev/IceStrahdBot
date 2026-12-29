@@ -1,8 +1,11 @@
 import asyncio
 import copy
 import json
+import os
 import random
 import re
+import subprocess
+import sys
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
@@ -669,3 +672,16 @@ def test_quantos_ataques_o_jogador_tem(classe, nivel, traco, quantos):
     f.c["details"]["classes"] = [{"name": classe, "level": nivel}]
     f.c["traits"]["class"] = [{"name": "Extra Attack"}] * traco
     assert f.ataques == quantos
+
+
+@pytest.mark.parametrize("iso, esperado", [
+    ("2026-12-28T23:17:38.123Z", "28/12/2026 às 20:17"),
+    ("2026-12-29T01:30:00+00:00", "28/12/2026 às 22:30"),  # vira o dia
+    ("2026-12-28T23:17:38", "28/12/2026 às 20:17"),  # sem fuso: o Ice5e escreve em UTC
+    ("", "sem data"),
+])
+def test_hora_e_a_de_brasilia_em_qualquer_servidor(iso, esperado):
+    """O Vercel roda em UTC: a data da ficha saía 3 horas adiantada no site. Um processo à parte imita o servidor."""
+    r = subprocess.run([sys.executable, "-X", "utf8", "-c", f"import bot; print(bot.hora({iso!r}))"], capture_output=True, encoding="utf8",
+                       env={**os.environ, "TZ": "UTC0"}, cwd=Path(bot.__file__).parent)
+    assert r.stdout.strip() == esperado, r.stderr[-300:]

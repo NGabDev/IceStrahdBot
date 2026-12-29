@@ -10,7 +10,7 @@ import webbrowser
 from types import SimpleNamespace
 from collections import Counter
 from urllib.parse import quote
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 import discord
@@ -24,7 +24,7 @@ from icebot import condicoes as regras_de_condicao
 from icebot.condicoes import CONDICOES, Situacao
 from icebot.dados import ErroDeDado, rolar, rolar_d20
 from icebot.fichas import ATRIBUTOS, MAX_BYTES, PERICIAS, Arquivo, ErroDeFicha, Ficha, com_sinal, inteiro, normalizar
-from icebot.historico import TIPOS, Historico
+from icebot.historico import BRASILIA, TIPOS, Historico
 from icebot.monstros import Monstros, partes
 from icebot.regras import Regras
 
@@ -120,9 +120,10 @@ async def responder(it: discord.Interaction, tipo: str, e: discord.Embed, privad
 
 
 def hora(iso: str) -> str:
-    """Hora UTC do Ice5e no horário deste PC."""
+    """Hora UTC do Ice5e no horário de Brasília, em qualquer servidor."""
     try:
-        return datetime.fromisoformat(iso.replace("Z", "+00:00")).astimezone().strftime("%d/%m/%Y às %H:%M")
+        quando = datetime.fromisoformat(iso.replace("Z", "+00:00"))
+        return (quando if quando.tzinfo else quando.replace(tzinfo=timezone.utc)).astimezone(BRASILIA).strftime("%d/%m/%Y às %H:%M")
     except ValueError:
         return "sem data"
 

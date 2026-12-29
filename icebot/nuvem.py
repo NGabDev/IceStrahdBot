@@ -11,7 +11,7 @@ import re
 import tempfile
 import threading
 import time
-from datetime import datetime, timedelta, timezone
+from datetime import datetime
 from http.cookies import CookieError, SimpleCookie
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -28,13 +28,12 @@ from nacl.signing import VerifyKey
 import bot
 from icebot.combate import Combate
 from icebot.fichas import Arquivo, ErroDeFicha
-from icebot.historico import Historico
+from icebot.historico import BRASILIA, Historico
 from icebot.link import Links
 from icebot.painel import criar_app, quadro
 
 SO_QUEM_PEDIU = 64
 PACIENCIA = 2.0  # segundos desde o pedido: o Discord desiste aos 3
-BRASILIA = timezone(timedelta(hours=-3))  # o servidor fica nos EUA
 SEM_BANCO = {"type": 4, "data": {"content": "Não consegui abrir os dados da mesa agora. Tente de novo em instantes.", "flags": SO_QUEM_PEDIU}}
 CAMINHO = re.compile(r"config\.json|dados/(vinculos|links|combate|monstros_da_mesa)\.json|fichas/(versoes/[a-z0-9_]+/)?[\w-]+\.json")
 _estado = {"acordou_agora": True}
