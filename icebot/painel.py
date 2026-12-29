@@ -852,6 +852,8 @@ async def descanso_longo(b, it, _, quais):
                  + (f"\n⚠️ {', '.join(cansados)}: tire 1 nível de exaustão na ficha do Ice5e." if cansados else ""))
     await it.followup.send(embed=e, ephemeral=True)
     b.anotar(it, "mestre", e.title, e.description)
+    await it.publicar(embed=b.painel("🌙 Descanso longo", f"Descansaram: {', '.join(f.nome for f in fichas)}.\n"
+                                     "PV, espaços de magia e habilidades de descanso longo já voltaram na `/ficha`. Marque o descanso longo também no Ice5e."))
 
 
 async def combate_desfazer(b, it, _):
