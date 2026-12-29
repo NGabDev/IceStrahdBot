@@ -111,10 +111,12 @@ class Links:
             return {}
         return v if v.get("versao") == versao else {}
 
-    def acompanhar(self, chave: str, antiga: str, nova: str) -> None:
-        """A ficha mudou no meio da luta: o que já foi mandado nela continua mandado."""
+    def acompanhar(self, chave: str, antiga: str, nova: Ficha) -> None:
+        """A ficha mudou no meio da luta: o que já foi mandado nela continua mandado. O que ela traz de diferente disso é do jogador."""
         if v := self.mandado(chave, antiga):
-            self.anotar_mandado(chave, v | {"versao": nova})
+            foi, de_la = v.get("foi", []), nova.exaustao
+            self.anotar_mandado(chave, v | {"versao": nova.versao, "dele": [c for c in nova.condicoes if c not in foi],
+                                            "era": v.get("era", 0) if de_la in foi else de_la})
 
     def guardar(self, chave: str, url: str) -> None:
         """Os dois links têm a mesma cara: o que já está num lugar não entra no outro."""

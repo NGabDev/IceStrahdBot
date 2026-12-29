@@ -1,5 +1,6 @@
 """Link de escrita do Ice5e: o painel sugere PV e condições, e o jogador aceita na ficha dele. Usa um site de mentira, nunca o Ice5e."""
 import asyncio
+import copy
 import json
 from types import SimpleNamespace
 
@@ -30,7 +31,7 @@ def ice(monkeypatch):
     async def baixar(url):
         if visto["naficha"] is None:
             raise ErroDeLink("O Ice5e não respondeu agora.")
-        return Ficha(visto["naficha"])
+        return Ficha(copy.deepcopy(visto["naficha"]))
     monkeypatch.setattr(link, "mandar", mandar)
     monkeypatch.setattr(link, "baixar", baixar)
     return visto
@@ -312,3 +313,108 @@ def test_ficha_trocada_na_luta_por_qualquer_caminho_lembra_o_que_foi(cli, ice): 
     manda(cli)
     assert bot.trocar_ficha(Ficha(ana(pv=30) | {"exportedAt": "2030-01-01T00:00:00.000Z"}))
     assert "Nada novo" in manda(cli)
+
+
+# --- 6ª passagem do QA ---------------------------------------------------------------------
+class Jogador:
+    """Quem aceita os cartões no Ice5e de mentira e depois toca em Atualizar."""
+    def __init__(self, cli, ice):  # noqa: F811
+        self.cli, self.ice, self.n = cli, ice, 0
+        ligar(cli)
+        bot.links.guardar("ana", DADOS)
+        ice["naficha"] = ana()
+
+    def manda(self):
+        antes = len(self.ice["mandou"])
+        manda(self.cli)
+        return self.ice["mandou"][-1][1] if len(self.ice["mandou"]) > antes else None
+
+    def aceita(self, m):
+        c = self.ice["naficha"]["character"]
+        if "exhaustion" in m:
+            c["combat"]["exhaustion"] = m["exhaustion"]["to"]
+        if "currentHp" in m:
+            c["combat"]["hitPoints"]["current"] = m["currentHp"]["to"]
+        c["activeConditions"] = sorted((set(c["activeConditions"]) | set(m.get("addConditions", []))) - set(m.get("removeConditions", [])))
+
+    def atualiza(self):
+        self.n += 1
+        self.ice["naficha"]["exportedAt"] = f"2030-01-01T00:00:{self.n:02}.000Z"
+        ok(self.cli(("atualizar_todas", {})))
+
+    def tudo(self):
+        m = self.manda()
+        self.aceita(m)
+        self.atualiza()
+        return m
+
+
+def test_exaustao_tirada_nao_volta_no_envio_seguinte(cli, ice):  # noqa: F811
+    j = Jogador(cli, ice)
+    condicao(cli, "exhaustion", 2)
+    j.tudo()
+    condicao(cli, "exhaustion", 0)
+    m = j.manda()
+    assert m["exhaustion"] == {"from": 2, "to": 0} and j.manda() is None
+    j.aceita(m)
+    assert j.manda() is None
+
+
+def test_exaustao_em_dois_passos_volta_ao_zero(cli, ice):  # noqa: F811
+    j = Jogador(cli, ice)
+    condicao(cli, "exhaustion", 1)
+    j.tudo()
+    condicao(cli, "exhaustion", 2)
+    j.aceita(j.manda())
+    condicao(cli, "exhaustion", 0)
+    assert j.manda()["exhaustion"] == {"from": 2, "to": 0}
+
+
+def test_condicao_tirada_e_posta_de_novo_vai(cli, ice):  # noqa: F811
+    j = Jogador(cli, ice)
+    condicao(cli, "poisoned", 1)
+    j.tudo()
+    condicao(cli, "poisoned", 0)
+    j.aceita(j.manda())
+    condicao(cli, "poisoned", 1)
+    assert j.manda()["addConditions"] == ["poisoned"]
+
+
+def test_condicao_do_jogador_nunca_sai(cli, ice):  # noqa: F811
+    j = Jogador(cli, ice)
+    ice["naficha"]["character"]["activeConditions"] = ["prone"]
+    j.atualiza()
+    condicao(cli, "poisoned", 1)
+    j.tudo()
+    condicao(cli, "prone", 1)
+    condicao(cli, "prone", 0)
+    assert j.manda() is None
+
+
+def test_ficha_nova_de_quem_esta_fora_da_luta_vale(cli, ice):  # noqa: F811
+    j = Jogador(cli, ice)
+    ok(cli(("jogador_editar", {"personagem": "Ana", "pv": 22})))
+    j.manda()
+    ok(cli(("combate_encerrar", {})))
+    bot.abrir_combate([])
+    ice["naficha"] = ana(pv=35)
+    j.atualiza()
+    ok(cli(("combate_jogadores", {"quais": ["ana"]})))
+    assert bot.painel_web.pv_de(bot, bot.arquivo.fichas["ana"])[0] == 35 and j.manda() is None
+
+
+def test_sem_link_de_dados_o_valor_de_antes_e_o_ultimo_mandado(cli, ice):  # noqa: F811
+    ligar(cli)
+    ok(cli(("jogador_editar", {"personagem": "Ana", "pv": 22})))
+    manda(cli)
+    ok(cli(("jogador_editar", {"personagem": "Ana", "pv": 10})))
+    manda(cli)
+    assert ice["mandou"][1][1]["currentHp"] == {"from": 22, "to": 10}
+
+
+def test_cair_de_novo_pela_mao_do_mestre_zera_as_marcas(cli, ice):  # noqa: F811
+    ligar(cli)
+    ok(cli(("jogador_editar", {"personagem": "Ana", "pv": 0, "morte": [2, 2]})))
+    bot.combate.feridos["ana"]["pv"] = 20
+    ok(cli(("jogador_editar", {"personagem": "Ana", "pv": 0})))
+    assert bot.combate.feridos["ana"].get("morte", [0, 0]) == [0, 0]
