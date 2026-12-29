@@ -514,7 +514,7 @@ async def atacar_com(it, arma: str, vantagem: int = 0, duas_maos: bool = False, 
     lancada = magia
     ficha = minha_ficha(it)
     s = situacao(ficha, "ataque")
-    pesada = False
+    pesada, nota_da_magia = False, ""
     dano, tipo, avisos = None, "", []
     dano_extra, acerto_extra = dano_extra.strip(), acerto_extra.strip()
     arma = item["name"] if item else arma_digitada(ficha, arma)
@@ -524,6 +524,8 @@ async def atacar_com(it, arma: str, vantagem: int = 0, duas_maos: bool = False, 
         bonus = ficha.conjuracao[0]
         dano, tipo = ficha.magias_de_ataque[magia]
         arma, tipo = nome_da_magia(magia), traducao.dano(tipo)
+        if not lancada and (dita := next((m for m in painel_web.magias_de(sys.modules[__name__], ficha)["lista"] if m["valor"] == magia), None)):
+            nota_da_magia = painel_web.concentrar(sys.modules[__name__], ficha, dita)
         if lancada and lancada["dano"]:
             dano = lancada["dano"]
     elif not item and normalizar(arma) == "ataque magico" and ficha.conjuracao:
@@ -571,9 +573,9 @@ async def atacar_com(it, arma: str, vantagem: int = 0, duas_maos: bool = False, 
         linhas.append(f"-# São {feixes} feixes no seu nível, e este é um deles. Ataque de novo para cada um dos outros.")
     if vezes == 1 and not magia and dano and not outra_mao and ficha.tem_traco("Extra Attack", "class"):
         linhas.append("-# Você tem Ataque Extra: na ação Atacar, ataque de novo para o próximo golpe.")
-    linhas += [f"-# ⚠️ {a[0].upper()}{a[1:]}." for a in avisos] + ([lancada["nota"]] if lancada and lancada.get("nota") else [])
+    linhas += [f"-# ⚠️ {a[0].upper()}{a[1:]}." for a in avisos] + ([lancada["nota"]] if lancada and lancada.get("nota") else [nota_da_magia] if nota_da_magia else [])
     critico = any("💥" in li for li in linhas)
-    linhas += ["-# 🎬 Conte para a mesa como foi esse golpe."] * critico
+    linhas += ["-# 🎬 Conte para a mesa como foi esse golpe."] * (critico and not secreto)
     e = painel(f"⚔️ {ficha.nome}: {arma}", "\n".join(linhas))
     e.color = DOURADO if critico else e.color
     await responder(it, "rolagem", e, secreto)
