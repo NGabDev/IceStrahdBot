@@ -517,7 +517,7 @@ async def atacar_com(it, arma: str, vantagem: int = 0, duas_maos: bool = False, 
     lancada = magia
     ficha = minha_ficha(it)
     s = situacao(ficha, "ataque")
-    pesada, nota_da_magia = False, ""
+    pesada, nota_da_magia, concentra = False, "", None
     dano, tipo, avisos = None, "", []
     dano_extra, acerto_extra = dano_extra.strip(), acerto_extra.strip()
     arma = item["name"] if item else arma_digitada(ficha, arma)
@@ -528,7 +528,7 @@ async def atacar_com(it, arma: str, vantagem: int = 0, duas_maos: bool = False, 
         dano, tipo = ficha.magias_de_ataque[magia]
         arma, tipo = nome_da_magia(magia), traducao.dano(tipo)
         if not lancada and (dita := next((m for m in painel_web.magias_de(sys.modules[__name__], ficha)["lista"] if m["valor"] == magia), None)):
-            nota_da_magia = painel_web.concentrar(sys.modules[__name__], ficha, dita)
+            concentra = dita
         if lancada and lancada["dano"]:
             dano = lancada["dano"]
     elif not item and normalizar(arma) == "ataque magico" and ficha.conjuracao:
@@ -556,6 +556,8 @@ async def atacar_com(it, arma: str, vantagem: int = 0, duas_maos: bool = False, 
         rolar(acerto_extra, rng=random.Random())
     if pesada:
         s.desvantagens.append("arma pesada para quem é Pequeno")
+    if concentra:  # só depois de tudo conferido: um ataque recusado não acaba com a concentração de antes
+        nota_da_magia = painel_web.concentrar(sys.modules[__name__], ficha, concentra)
     nota = nota_de(s.desvantagens, vantagem, s.vantagens)
     avisos = [nota] * bool(nota) + s.avisos + avisos
     linhas = []
