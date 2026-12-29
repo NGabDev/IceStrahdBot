@@ -66,6 +66,7 @@ export default function Alvo({ golpes, feito, dispensar }) {
           {p.vidas.length === 1 && <Vida pv={p.vidas[0][0]} max={p.vidas[0][1]} />}</div>
         <Escudo ca={p.ca} />
       </div>
+      <button type="button" className="so-celular" onClick={() => document.querySelector(".lado-ator").scrollIntoView()}>Voltar a quem age</button>
       {golpes && <Duelo golpes={golpes} feito={feito} fechar={dispensar} />}
       {p.monstro ? <Criatura key={p.nome} nome={p.nome} ver={ver} /> : <Jogador key={alvo} chave={alvo.slice(2)} nome={p.nome} ver={ver} />}
       <div className="botoes pe">

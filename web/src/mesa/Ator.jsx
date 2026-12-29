@@ -7,7 +7,7 @@ import Retrato from "./Retrato.jsx";
 
 /** O lado esquerdo do palco: quem age. */
 export default function Ator() {
-  const { estado, ator, fazer } = useMesa(), c = estado.combate;
+  const { estado, ator, alvo, fazer } = useMesa(), c = estado.combate;
   const [aba, setAba] = useRascunho(`luta|aba|${turnoDe(c)}|${ator}`, "Ataques");
   const p = participantes(estado).find((x) => c.aberto && x.quem === ator), f = estado.fichas.find((x) => `j:${x.chave}` === ator);
   if (!p && !f) return <div className="convite"><h2>Nenhuma ficha guardada</h2><Enviar /></div>;
@@ -30,6 +30,7 @@ export default function Ator() {
         </div>
         <Escudo ca={de.ca} />
       </div>
+      {alvo && <button type="button" className="so-celular" onClick={() => document.querySelector(".lado-alvo").scrollIntoView()}>Alvo: {participantes(estado).find((x) => x.quem === alvo).nome}</button>}
       {p && f && p.vidas[0][0] === 0 && <Morte nome={p.nome} morte={p.morte} />}
       {m ? <Monstro nome={m.nome} aba={aba} setAba={setAba} /> : <Personagem f={f} aba={aba} setAba={setAba} />}
     </>

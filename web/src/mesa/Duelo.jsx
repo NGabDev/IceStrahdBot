@@ -1,11 +1,14 @@
+import { useEffect, useRef } from "react";
 import { Botao, useMesa, useRascunho, Vida } from "./comum.jsx";
 import { participantes } from "./Faixa.jsx";
 
 /** Compara o que saiu com a CA do alvo e aplica o dano com um clique. */
 export default function Duelo({ golpes, feito, fechar }) {
-  const { estado, fazer, ator, alvo, alvoN } = useMesa(), { id, lista, feitos } = golpes, todos = participantes(estado);
+  const { estado, fazer, ator, alvo, alvoN, mirar } = useMesa(), { id, lista, feitos } = golpes, todos = participantes(estado);
   const [origem, setOrigem] = useRascunho(`luta|origem|${id}`, lista[0].total === null ? "magia" : "comum");
   const p = todos.find((x) => x.quem === alvo);
+  const quadro = useRef(null); // o que saiu tem de estar à vista: no celular, os ataques ficam bem acima
+  useEffect(() => { quadro.current.scrollIntoView({ block: matchMedia("(max-width:860px)").matches ? "center" : "nearest" }); }, [id, alvo]);
   const temDefesa = p?.monstro?.defende;
   const lugar = (g, i, quem = alvo) => (g.total === null ? `${i} ${quem} ${quem?.startsWith("j:") ? 0 : alvoN}` : String(i)); // magia de área: cada alvo recebe a sua parte
   const jaFoi = (g, i, quem) => feitos.some((f) => f.onde === lugar(g, i, quem));
@@ -20,20 +23,19 @@ export default function Duelo({ golpes, feito, fechar }) {
     const r = p.monstro ? await fazer("monstro_dano", { qual: p.nome, quem: alvoN, partes, origem }, { para: "" }) : await fazer("jogador_dano", { personagem: p.nome, partes }, { para: "" });
     if (r) feito(lugar(g, i), r.mensagens[0].titulo.replace(/^\S+ (.+) sofre (\d+)$/, "$2 de dano em $1")); // o nome que o Desfazer usa
   };
-  const cura = lista.findIndex((g) => g.cura != null), aliados = todos.filter((x) => !x.monstro);
-  if (!p && cura >= 0 && aliados.length) return (
-    <div className="duelo" role="status">
-      <h2>Cura {lista[cura].cura}: em quem?</h2>
-      <div className="alvos">{aliados.map((x) => (
-        <Botao key={x.quem} disabled={jaFoi(lista[cura], cura, x.quem)} acao={() => curar(lista[cura], cura, x)}>{x.nome}<Vida pv={x.vidas[0][0]} max={x.vidas[0][1]} />{jaFoi(lista[cura], cura, x.quem) && <small>curado</small>}</Botao>
+  const cura = lista.findIndex((g) => g.cura != null), c = lista[cura], deMonstro = todos.some((x) => x.monstro && x.nome === golpes.de);
+  if (!p) return (
+    <div className="duelo" role="status" ref={quadro}>
+      <h2>{c ? `Cura ${c.cura}: em quem?` : "Em quem?"}</h2>
+      <div className="alvos">{todos.filter((x) => (c ? !x.monstro : !x.monstro === deMonstro && !x.caiu)).map((x) => (
+        <Botao key={x.quem} disabled={!!c && jaFoi(c, cura, x.quem)} acao={() => (c ? curar(c, cura, x) : mirar(x.quem))}>{x.nome}{x.vidas.length === 1 && <Vida pv={x.vidas[0][0]} max={x.vidas[0][1]} />}{c && jaFoi(c, cura, x.quem) && <small>curado</small>}</Botao>
       ))}</div>
-      <p className="dica">Um clique já cura. Para curar um monstro, clique nele na faixa de cima.</p>
+      <p className="dica">{c ? "Um clique já cura. Para curar um monstro, clique nele na faixa de cima." : "Escolha para ver se acertou e aplicar o dano. Os outros estão na faixa de cima."}</p>
       <button type="button" className="leve" onClick={fechar}>Dispensar</button>
     </div>
   );
-  if (!p) return <p className="duelo dica">Clique em alguém na faixa de cima para ver se acertou e aplicar o dano.</p>;
   return (
-    <div className="duelo" role="status">
+    <div className="duelo" role="status" ref={quadro}>
       {todos.find((x) => x.quem === ator)?.nome !== golpes.de && <p className="dica">Rolado por <b>{golpes.de}</b></p>}
       {lista.map((g, i) => {
         if (g.total === null) {

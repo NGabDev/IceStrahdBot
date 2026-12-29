@@ -119,7 +119,6 @@ export default function App() {
     if (!c.aberto) return agirCom(quem);
     if (quem !== alvo) setAlvoN(Math.max(0, c.monstros.find((m) => `m:${m.nome}` === quem)?.pv.findIndex((p) => p !== 0) ?? 0)); // do grupo, o primeiro de pé
     setAlvo(quem === alvo ? null : quem);
-    if (matchMedia("(max-width:860px)").matches) requestAnimationFrame(() => document.querySelector(".lado-alvo")?.scrollIntoView());
   };
   const vezAoAbrir = estado?.combate.vez;
   useEffect(() => { if (vezAoAbrir && !jaAbriu.current) agirCom(vezAoAbrir); if (estado) jaAbriu.current = true; }, [estado, vezAoAbrir, agirCom]); // página recarregada no meio da luta

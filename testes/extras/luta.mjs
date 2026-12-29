@@ -129,6 +129,36 @@ const PARTES = {
     const linha = await t.js(`[...document.querySelectorAll(".grupo-todo tbody tr")].find((l) => l.innerText.includes("Barda")).innerText.replace(/\\s+/g, " ")`);
     certo("Visão geral", linha.includes(`7/${max}`) && linha.includes("1º: 1 de 4"), linha);
   },
+
+  async celular() { // depois de rolar, o resultado está na tela, e dá para desfazer
+    await t.tela(390, 844);
+    await comecar(UM);
+    await mandar("monstro_editar", { qual: "3 lobos", pv: [200, 200, 200], pv_maximo: 200 });
+    await t.recarregar();
+    const descer = (onde) => t.js(`document.querySelector("${onde}").scrollIntoView({ block: "center" })`).then(() => pausa(200));
+    await mirar("3 lobos");
+    certo("mirar não tira a faixa da tela", await t.aVista(".faixa .carta.vez .nome"));
+    await t.fotografar("celular_mirou");
+    for (let i = 0; i < 6; i++) { await descer(".golpes button"); await clicar("", ".golpes button"); if ((await texto(".golpe")).includes("Aplicar")) break; }
+    certo("Acertou ou Errou aparece sem rolar", await t.aVista(".golpe strong"));
+    certo("com o Aplicar", await t.aVista(".golpe button"));
+    await t.fotografar("celular_rolou");
+    await clicar("Aplicar", ".golpe button");
+    const ferido = await pvDosLobos();
+    certo("existe Desfazer", ferido !== "200,200,200" && await t.aVista(`.turno [title^="Desfazer"]`), ferido);
+    await t.fotografar("celular_aplicou");
+    await clicar("Desfazer", ".turno button");
+    certo("e ele desfaz", await pvDosLobos() === "200,200,200", await pvDosLobos());
+    await clicar("Próximo turno", ".turno button"); await pausa(600);
+    certo("no turno seguinte, a faixa volta à tela", await t.aVista(".faixa .carta.vez .nome"));
+    await comecar(BARDA);
+    await clicar("Magias", ".abas button");
+    await daMagia("Mãos Flamejantes", ".botoes button");
+    certo("sem alvo, os inimigos aparecem ali mesmo", await t.aVista(".duelo .alvos button"), await texto(".duelo"));
+    await t.fotografar("celular_sem_alvo");
+    await clicar("3 lobos", ".duelo button");
+    certo("um toque escolhe o alvo e mostra o resultado", await t.aVista(".golpe button"), await texto(".golpe"));
+  },
 };
 
 try {
