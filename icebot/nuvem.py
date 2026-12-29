@@ -19,7 +19,7 @@ from urllib.parse import urlsplit
 import aiohttp
 import discord
 from aiohttp import web
-from discord.app_commands import AppCommandError, Namespace
+from discord.app_commands import AppCommandError
 from discord.http import Route
 from discord.webhook.async_ import AsyncWebhookAdapter, async_context
 from nacl.exceptions import BadSignatureError
@@ -27,7 +27,7 @@ from nacl.signing import VerifyKey
 
 import bot
 from icebot.combate import Combate
-from icebot.fichas import Arquivo, ErroDeFicha
+from icebot.fichas import Arquivo, Conflito
 from icebot.historico import BRASILIA, Historico
 from icebot.sessoes import Sessoes
 from icebot.link import Links
@@ -191,7 +191,7 @@ class Mesa:
             versao = self.banco.gravar(caminho, json.dumps(dados, ensure_ascii=False, indent=1), self.versoes.get(caminho))
             if versao is None:
                 self.versoes.clear()  # o próximo pedido relê tudo do banco
-                raise ErroDeFicha("Alguém mudou isso no mesmo instante. Tente de novo.")
+                raise Conflito("Alguém mudou isso no mesmo instante. Tente de novo.")
             if not caminho.startswith("fichas/versoes/"):
                 self.versoes[caminho] = versao
         self._no_disco(destino, dados)
@@ -220,6 +220,11 @@ class Mesa:
         saida, estado = Saida(), "acordando" if acordou_agora() else "acordado"
         async_context.set(saida)
         dados, inicio = pedido.get("data", {}), time.perf_counter()
+        ligacao = self.cliente._connection
+        if ligacao.user is None:  # sem ficar conectado, o bot só sabe quem ele é pelo pedido
+            ligacao.user = discord.ClientUser(state=ligacao, data={"id": pedido["application_id"], "username": "IceStrahdBot",
+                                                                   "discriminator": "0", "avatar": None})
+        it = discord.Interaction(data=pedido, state=ligacao)
         so_regras = pedido["type"] == 4 and dados.get("name") in ("regra", "regras") and self.cliente.guild_id_da_mesa
         try:
             if not so_regras:
@@ -238,38 +243,16 @@ class Mesa:
                 return None
             return SEM_BANCO
         banco = time.perf_counter() - inicio
-        ligacao = self.cliente._connection
-        if ligacao.user is None:  # sem ficar conectado, o bot só sabe quem ele é pelo pedido
-            ligacao.user = discord.ClientUser(state=ligacao, data={"id": pedido["application_id"], "username": "IceStrahdBot",
-                                                                   "discriminator": "0", "avatar": None})
-        it = discord.Interaction(data=pedido, state=ligacao)
         if pedido["type"] in (2, 4):
             try:
                 await self.arvore._call(it)
             except AppCommandError as erro:
                 await self.arvore.on_error(it, erro)
         else:
-            await self._painel(it, pedido)
+            await bot.clique(it, self.sincronizar)
         print(f"{pedido['type']} {dados.get('name') or dados.get('custom_id')}: {demora(pedido)} ms ({estado}), "
               f"dados {banco * 1000:.0f} ms", flush=True)
         return saida.guardada
-
-    async def _painel(self, it: discord.Interaction, pedido: dict) -> None:
-        """Botões e janelas do combate. O painel é montado de novo a cada clique, com o que está no banco."""
-        dados = pedido["data"]
-        if not await self.arvore.interaction_check(it):
-            return
-        if not it.permissions.manage_guild:
-            await it.response.send_message("Só o Mestre pode usar esse painel.", ephemeral=True)
-        elif pedido["type"] == 5 and dados["custom_id"] == "monstros":
-            await bot.JanelaMonstros()._scheduled_task(it, dados["components"], Namespace._get_resolved_items(it, dados.get("resolved", {})))
-        else:
-            painel = bot.PainelCombate()
-            item = next((i for i in painel.children if getattr(i, "custom_id", None) == dados.get("custom_id")), None)
-            if item and pedido["type"] == 3:
-                await painel._scheduled_task(item, it)
-            else:
-                await it.response.send_message("Este painel ficou velho. Abra outro com `/combate`.", ephemeral=True)
 
     # --- Mesa do Mestre, no navegador ------------------------------------------
     async def _conhecer_servidor(self) -> None:

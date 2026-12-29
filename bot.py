@@ -23,7 +23,7 @@ from icebot.combate import MAX_IGUAIS, Combate
 from icebot import condicoes as regras_de_condicao
 from icebot.condicoes import CONDICOES, Situacao
 from icebot.dados import ErroDeDado, rolar, rolar_d20
-from icebot.fichas import ATRIBUTOS, MAX_BYTES, PERICIAS, Arquivo, ErroDeFicha, Ficha, com_sinal, inteiro, normalizar
+from icebot.fichas import ATRIBUTOS, MAX_BYTES, PERICIAS, Arquivo, Conflito, ErroDeFicha, Ficha, com_sinal, inteiro, normalizar
 from icebot.historico import BRASILIA, TIPOS, Historico
 from icebot.monstros import Monstros, partes
 from icebot.sessoes import Sessoes
@@ -74,6 +74,40 @@ async def explicar_erro(it: discord.Interaction, erro: Exception) -> None:
         log.warning("Não consegui responder /%s", comando)
 
 
+async def clique(it: discord.Interaction, reler=None) -> None:
+    """Todo botão, menu e janela, no PC e na nuvem. Nada depende da memória: o painel de ontem continua valendo.
+
+    reler: na nuvem, busca de novo o que outra cópia do bot acabou de gravar, para tentar mais uma vez.
+    """
+    try:
+        if it.guild_id != it.client.guild_id_da_mesa:
+            raise app_commands.CheckFailure
+        try:
+            await _clique_do_combate(it)
+        except Conflito:
+            if not reler or it.response.is_done():  # se algo já apareceu, repetir faria em dobro
+                raise
+            await reler()
+            await _clique_do_combate(it)
+    except Exception as erro:
+        await explicar_erro(it, erro)
+
+
+async def _clique_do_combate(it: discord.Interaction) -> None:
+    dados = it.data
+    if not it.permissions.manage_guild:
+        await it.response.send_message("Só o Mestre pode usar esse painel.", ephemeral=True)
+    elif it.type is discord.InteractionType.modal_submit and dados["custom_id"] == "monstros":
+        await JanelaMonstros()._scheduled_task(it, dados["components"], app_commands.Namespace._get_resolved_items(it, dados.get("resolved", {})))
+    else:
+        quadro = PainelCombate()
+        item = next((i for i in quadro.children if getattr(i, "custom_id", None) == dados["custom_id"]), None)
+        if item and it.type is discord.InteractionType.component:
+            await quadro._scheduled_task(item, it)
+        else:
+            await it.response.send_message("Este painel ficou velho. Abra outro com `/combate`.", ephemeral=True)
+
+
 class Bot(discord.Client):
     def __init__(self, guild_id: int):
         super().__init__(intents=discord.Intents(guilds=True), allowed_mentions=discord.AllowedMentions.none())
@@ -94,6 +128,10 @@ class Bot(discord.Client):
         if self.painel:
             await self.painel.cleanup()
         await super().close()
+
+    async def on_interaction(self, it: discord.Interaction) -> None:
+        if it.type in (discord.InteractionType.component, discord.InteractionType.modal_submit):
+            await clique(it)
 
     async def on_ready(self) -> None:
         log.info("Ligado como %s, com %d fichas.", self.user, len(arquivo.fichas))
@@ -408,11 +446,13 @@ async def iniciativa_da_mesa(it: discord.Interaction, vantagem: int, inimigos: s
 
 async def iniciativa_de_um(it: discord.Interaction, ficha: Ficha, vantagem: int) -> None:
     r, nota = iniciativa_de(ficha, vantagem)
-    await responder(it, "rolagem", painel(f"🎲 {ficha.nome}: Iniciativa", f"# {r.total}\n{r.detalhe}" + (f"\n-# {nota}" if nota else "")), False, ficha)
     chave = normalizar(ficha.nome)
-    if it.permissions.manage_guild and combate.aberto and chave in no_combate():
+    valeu = it.permissions.manage_guild and combate.aberto and chave in no_combate()
+    if valeu:  # antes de mostrar: se não der para gravar, a mesa não vê um número que não vale
         combate.rolados[chave] = [r.total, r.detalhe + (" · " + nota.replace("\n-# ", " · ") if nota else "")]
         combate.gravar()
+    await responder(it, "rolagem", painel(f"🎲 {ficha.nome}: Iniciativa", f"# {r.total}\n{r.detalhe}" + (f"\n-# {nota}" if nota else "")), False, ficha)
+    if valeu:
         await it.followup.send(f"Esse número passou a valer para {ficha.nome} no combate montado.", ephemeral=True)
 
 
@@ -908,12 +948,15 @@ class JanelaMonstros(discord.ui.Modal, title="Adicionar monstros"):
                                  placeholder="3 lobos, Capanga +2, Vulto = vampiro (todos veem só o nome antes do =)")
 
     def __init__(self):
-        super().__init__(custom_id="monstros")  # nome fixo: no Vercel, quem recebe a resposta pode ser outra cópia do bot
+        super().__init__(custom_id="monstros")  # nome fixo: quem recebe a resposta pode ser outra cópia do bot
+        self.stop()
 
     async def on_submit(self, it: discord.Interaction) -> None:
         await entrar_monstros(it, self.quais.value)
 
     async def on_error(self, it: discord.Interaction, erro: Exception) -> None:
+        if isinstance(erro, Conflito):
+            raise erro  # clique() tenta de novo ou explica
         await explicar_erro(it, erro)
 
 
@@ -937,6 +980,7 @@ class PainelCombate(discord.ui.View):
             botao = discord.ui.Button(label=texto, style=cor, custom_id=chave)
             botao.callback = acao
             self.add_item(botao)
+        self.stop()  # parado, a biblioteca não guarda nem responde em dobro: quem responde é clique()
 
     async def escolher(self, it: discord.Interaction, chaves: list[str]) -> None:
         escolher_jogadores(chaves)
@@ -959,6 +1003,8 @@ class PainelCombate(discord.ui.View):
         await it.response.edit_message(embed=painel("⚔️ Combate encerrado", "Para montar outro, use `/combate`."), view=None)
 
     async def on_error(self, it: discord.Interaction, erro: Exception, item) -> None:
+        if isinstance(erro, Conflito):
+            raise erro
         await explicar_erro(it, erro)
 
 

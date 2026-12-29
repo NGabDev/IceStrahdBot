@@ -36,6 +36,10 @@ class ErroDeFicha(ValueError):
     """Problema na ficha; a mensagem vai para o usuário."""
 
 
+class Conflito(ErroDeFicha):
+    """Outra cópia do bot gravou no mesmo instante: dá para reler e tentar de novo."""
+
+
 def normalizar(texto) -> str:
     sem_acento = unicodedata.normalize("NFKD", str(texto)).encode("ascii", "ignore").decode()
     return re.sub(r"[^a-z0-9]+", " ", sem_acento.lower()).strip()
