@@ -249,13 +249,13 @@ class Tela:
 
     def somas(self, tela: str) -> list[tuple[str, str, str]]:
         """O que a mesa costuma somar. Só aparece o que serve aqui e o que o personagem tem."""
-        d, ataque = self.valores_das_somas(), _de_ataque(tela)
+        d, ataque, arma = self.valores_das_somas(), _de_ataque(tela), tela.startswith("atk")
         nome, para = ("Orientação", "No teste de perícia ou atributo") if tela == "tes" else ("Bênção", "No ataque" if ataque else "No teste de resistência")
         lista = [("b", f"{nome} ({d['b']})", para), ("i", f"Inspiração Bárdica ({d['i']})", "O dado que um Bardo deu a você")]
         if ataque:
-            if "f" in d:
-                lista.append(("f", f"Ataque Furtivo ({d['f']})", "No dano, uma vez por turno"))
-            if "r" in d:
+            if "f" in d and arma:
+                lista.append(("f", f"Ataque Furtivo ({d['f']})", "Arma de acuidade ou à distância, uma vez por turno"))
+            if "r" in d and arma:
                 lista.append(("r", f"Fúria (+{d['r']})", "No dano corpo a corpo que usa Força"))
             lista += [("m", f"{self.b.nome_da_magia(m)} ({d['m']})", "No dano, contra o alvo marcado") for m in self.marcas()[:1]]
         return lista
@@ -273,12 +273,22 @@ class Tela:
             d["r"] = str(2 + (n >= 9) + (n >= 16))
         return d
 
-    def extras(self) -> tuple[str, str]:
-        """(o que soma no d20, o que soma no dano)."""
+    def nao_entra(self, arma: dict | None) -> dict[str, str]:
+        """O que não vale com esta arma (None: magia), e por quê."""
+        a, nao = arma or {}, {}
+        longe, acuidade = a.get("isRanged"), a.get("isFinesse")
+        if not arma or not (longe or acuidade or "finesse" in normalizar(a.get("properties"))):
+            nao["f"] = "Ataque Furtivo não entrou: só vale com arma de acuidade ou à distância."
+        if not arma or longe or acuidade and self.f.mod("strength") < self.f.mod("dexterity"):
+            nao["r"] = "Fúria não entrou: só vale com arma corpo a corpo que usa Força."
+        return nao
+
+    def extras(self, *nao: str) -> tuple[str, str]:
+        """(o que soma no d20, o que soma no dano). nao: letras que não valem nesta jogada."""
         letras, _, digitado = self.e.soma.partition("o")
         acerto, _, dano = digitado.partition("_")
         d = self.valores_das_somas()
-        return _juntar(*(d[x] for x in "bi" if x in letras), acerto), _juntar(*(d[x] for x in "frm" if x in letras and x in d), dano)
+        return _juntar(*(d[x] for x in "bi" if x in letras), acerto), _juntar(*(d[x] for x in "frm" if x in letras and x in d and x not in nao), dano)
 
     # --- o que há na ficha
     def ataques(self) -> list[tuple[str, dict, str, str, str]]:
@@ -628,7 +638,9 @@ async def atacar(t: Tela, alvo: str, _) -> tuple[str, list]:
     n = next((i for i, a in enumerate(lista) if a[0] == alvo), None)
     if n is None:
         raise ErroDeFicha("Esse ataque não está mais na sua ficha. Escolha de novo.")
-    acerto, dano = t.extras()
+    nao = t.nao_entra(None if lista[n][3] == "magia" else t.f.arma(lista[n][1]["arma"]))
+    t.aviso = "\n".join(f"⚠️ {dito}" for letra, dito in nao.items() if letra in t.e.soma.split("o")[0])
+    acerto, dano = t.extras(*nao)
     # Rajada Mística: todos os feixes do nível saem no mesmo toque
     if magia := next((m for m in t.magias() if m["valor"] == lista[n][1]["arma"] and m["ataque"]), None):
         lista[n][1]["magia"] = painel.lancada(magia)
@@ -691,7 +703,7 @@ async def conjurar(t: Tela, alvo: str, _) -> tuple[str, list]:
         dito = painel.descontar(b, f, nivel, espaco, m["falta"])  # antes dos dados: se não der para gravar, nada foi rolado
     j = Jogada(t.it, f)
     if qual == "a" and m["ataque"]:
-        acerto, dano = t.extras()
+        acerto, dano = t.extras("f", "r")
         await b.atacar_com(j, arma=m["ataque"], magia=painel.lancada(m, usado), **_modo(t), acerto_extra=acerto, dano_extra=dano)
     else:
         await painel.conjurar(b, j, None, f.nome, m["valor"], rolagem=indice, secreto=t.e.secreto, no_nivel=usado)

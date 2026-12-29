@@ -13,7 +13,7 @@ from discord import app_commands
 
 import bot
 from celular import V2, Celular
-from icebot import nuvem, telas
+from icebot import nuvem, telas, traducao
 from icebot.fichas import Ficha, normalizar
 from test_cliques import intrometer, no_pc, pc  # noqa: F401 (pc é fixture)
 from test_nuvem import JOGADORA, MESA, MESTRE, OUTRO, clicar, mesa, usar  # noqa: F401 (mesa é fixture)
@@ -780,3 +780,34 @@ def test_pv_da_ficha_diz_de_quando_e_deixa_atualizar(cel, mesa):  # noqa: F811
     bot.combate.ferido(normalizar(mesa.f.nome), mesa.f.versao)
     bot.combate.mudar_pv(normalizar(mesa.f.nome), 9)
     assert "**9/38** PV" in cel.abrir().texto and "PV da ficha de" not in cel.texto  # este número é da mesa
+
+
+# --- fúria e furtivo só onde a regra deixa -----------------------------------------
+ARMAS = [{"name": "Rapier", "damage": "1d8", "isFinesse": True, "isProficient": True, "properties": "Finesse"},
+         {"name": "Longbow", "damage": "1d8", "isRanged": True, "isProficient": True, "properties": "Two-Handed"},
+         {"name": "Greataxe", "damage": "1d12", "isProficient": True, "properties": "Heavy, Two-Handed"}]
+
+
+@pytest.mark.parametrize("forca, arma, furtivo, furia", [
+    (10, "Rapieira", True, False), (18, "Rapieira", True, True), (18, "Arco Longo", True, False), (18, "Machado Grande", False, True)])
+def test_furia_e_furtivo_so_entram_na_arma_certa(cel, mesa, monkeypatch, forca, arma, furtivo, furia):  # noqa: F811
+    def muda(c):
+        c["details"].update(classes=[{"name": "Barbarian", "level": 1}, {"name": "Rogue", "level": 3}])
+        c["attributes"]["strength"]["score"], c["attributes"]["dexterity"]["score"] = forca, 14
+        c["combat"].update(weapons=ARMAS)
+    trocar(mesa, muda)
+    dado(monkeypatch, 10)
+    nome = next(traducao.item(a["name"]) for a in ARMAS if {"Rapieira": "Rapier", "Arco Longo": "Longbow", "Machado Grande": "Greataxe"}[arma] == a["name"])
+    cel.abrir().tocar("Atacar").escolher("Ataque Furtivo", "Fúria").atacar(nome)
+    dano = cel.publicos[-1]["embeds"][0]["description"].partition("**Dano")[2]
+    assert ("2d6 [" in dano) is furtivo and ("Ataque Furtivo não entrou" in cel.texto) is not furtivo
+    assert ("Fúria não entrou" in cel.texto) is not furia
+    assert ("acuidade" in cel.texto) is not furtivo and "não entrou" not in cel.publicos[-1]["embeds"][0]["description"]
+
+
+def test_furtivo_e_furia_nao_sao_oferecidos_na_magia(cel, mesa):  # noqa: F811
+    trocar(mesa, lambda c: (maga(c), c["details"]["classes"].append({"name": "Rogue", "level": 3})))
+    cel.abrir().tocar("Magias").escolher(bot.nome_da_magia("Fire Bolt"))
+    assert not any("Furtivo" in o["label"] for m in cel.menus for o in m["options"])
+    cel.abrir().tocar("Atacar").escolher("Ataque Furtivo").atacar(bot.nome_da_magia("Fire Bolt"))
+    assert "2d6 [" not in cel.publicos[-1]["embeds"][0]["description"] and "Ataque Furtivo não entrou" in cel.texto
