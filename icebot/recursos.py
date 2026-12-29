@@ -58,10 +58,15 @@ def _da_ficha(b, f) -> list[dict]:
         vistos.add(normalizar(nome))
         lista.append({"cod": b.telas.codigo(nome), "ingles": normalizar(nome), "nome": nome_de(b, f, grupo, nome)[0], "restam": numeros[0], "total": numeros[1],
                       "volta": r.get("recharge") if r.get("recharge") in VOLTA else "", "pontos": normalizar(nome) in EM_PONTOS})
-    return lista[:MAIS]
+    return lista
 
 
 def de(b, f) -> list[dict]:
+    """Os que cabem na tela."""
+    return todos(b, f)[:MAIS]
+
+
+def todos(b, f) -> list[dict]:
     """Os da ficha com o que já foi gasto aqui. Ficha exportada de novo volta a mandar."""
     usos = b.combate.usos_de(normalizar(f.nome), f.versao)
     return [r | {"restam": max(0, min(usos.get(r["cod"], r["restam"]), r["total"]))} for r in _da_ficha(b, f)]
@@ -86,8 +91,9 @@ def paginas(b, f) -> tuple[list[tuple[str, int]], list[str]]:
 
 def que_voltam(b, f, curto: bool) -> tuple[list[dict], dict[int, int]]:
     """(habilidades, {nível: espaços}) que o descanso devolve agora."""
-    gastos = [r for r in de(b, f) if r["restam"] < r["total"] and (r["volta"] == "short" or r["volta"] and not curto)]
+    gastos = [r for r in todos(b, f) if r["restam"] < r["total"] and (r["volta"] == "short" or r["volta"] and not curto)]
     classes = [c.get("name") for c in (f.c.get("details") or {}).get("classes") or [] if isinstance(c, dict)]
-    pacto = classes == ["Warlock"]  # Magia de Pacto volta no descanso curto; com duas classes, não dá para saber qual espaço é qual
-    espacos = {n: total for n, (restam, total) in b.painel_web.espacos_de(b, f).items() if restam < total} if pacto or not curto else {}
+    espacos = {n: total for n, (restam, total) in b.painel_web.espacos_de(b, f).items() if restam < total}
+    if curto:  # Magia de Pacto volta no descanso curto, e vai até o 5º nível; com duas classes, não dá para saber qual espaço é qual
+        espacos = {n: total for n, total in espacos.items() if n <= 5} if classes == ["Warlock"] else {}
     return gastos, espacos
