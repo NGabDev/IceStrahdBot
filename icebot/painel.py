@@ -17,7 +17,7 @@ from aiohttp import web
 
 from . import magias, luta
 from .analise import analisar, ca
-from .combate import CONFERE, _morte_certa
+from .combate import CONFERE, MAX_TEXTO, _morte_certa
 from .condicoes import CONDICOES, contra, situacao
 from .dados import ErroDeDado, rolar, rolar_d20
 from .fichas import ATRIBUTOS, MAX_BYTES, PERICIAS, ErroDeFicha, Ficha, inteiro, normalizar
@@ -152,6 +152,33 @@ async def monstro_editar(b, it, _, qual, **mudancas):
     if "pv" in mudancas:
         b.combate.lembrar(f"PV de {qual}", f"m:{b.combate.monstro(qual)['nome']}")
     b.combate.editar(qual, mudancas, livro_de(b, b.combate.monstro(qual)))
+
+
+async def monstro_guardar(b, it, _, nome, texto, antes="", apelidos=""):
+    outros = [a for a in (" ".join(p.split()) for p in apelidos.split(",")) if normalizar(a)][:20]
+    velho = b.monstros.achar(antes)["nome"] if antes else ""
+    da_mesa = normalizar(velho) in b.monstros.meus
+    novo = b.monstros.guardar(antes, nome, texto, outros)
+    if da_mesa and novo["nome"] != velho and any(m["de"] == velho for m in b.combate.monstros):
+        for m in b.combate.monstros:  # quem está na luta continua ligado à ficha
+            m["de"] = novo["nome"] if m["de"] == velho else m["de"]
+        b.combate.gravar()
+
+
+async def monstro_apagar(b, it, _, nome):
+    m = b.monstros.achar(nome)
+    if not b.monstros.do_livro(m["nome"]) and any(x["de"] == m["nome"] for x in b.combate.monstros):
+        raise ErroDeFicha("Esse monstro está no combate. Tire-o de lá ou encerre o combate antes de apagar.")
+    b.monstros.apagar(m["nome"])
+
+
+async def grupo_guardar(b, it, _, nome, quais):
+    b.ler_inimigos(quais, disfarce=True)  # recusa agora o que não entraria depois
+    b.monstros.guardar_grupo(" ".join(nome.split()), quais.strip())
+
+
+async def grupo_apagar(b, it, _, nome):
+    b.monstros.apagar_grupo(nome)
 
 
 def situacao_de(condicoes: dict, acao: str):
@@ -500,6 +527,10 @@ COMANDOS = {  # nome: (o que faz, {campo: (confere, obrigatório)})
     "combate_encerrar": (combate_encerrar, {}),
     "monstro_adicionar": (monstro_adicionar, {"quais": texto(1000, True)}),
     "monstro_remover": (direto("monstro_remover"), {"qual": NOME}),
+    "monstro_guardar": (monstro_guardar, {"antes": texto(100), "nome": (texto(60)[0], True), "texto": texto(MAX_TEXTO, True), "apelidos": texto(400)}),
+    "monstro_apagar": (monstro_apagar, {"nome": NOME}),
+    "grupo_guardar": (grupo_guardar, {"nome": texto(60, True), "quais": texto(1000, True)}),
+    "grupo_apagar": (grupo_apagar, {"nome": texto(60, True)}),
     "monstro_editar": (monstro_editar, {"qual": NOME} | dict.fromkeys(CONFERE, (lambda v: True, False))),  # quem confere é o combate
     "monstro_atacar": (monstro_atacar, {"qual": NOME, "golpe": (ate(99), True), "quem": (ate(19), False), "vantagem": VANTAGEM, "opcao": (ate(9), False)}),
     "monstro_iniciativa": (monstro_iniciativa, {"qual": NOME, "vantagem": VANTAGEM}),
@@ -652,6 +683,20 @@ def criar_app(b, cliente) -> web.Application:
             "defesas": {t: v for t, v in titulos.items() if v}, "tipos": luta.TIPOS, "origens": luta.ORIGENS,
             "lista_condicoes": [{"chave": k, "nome": n, "efeito": luta.EFEITOS[k], "imune": k in imune} for k, n in luta.NOMES.items()]})
 
+    async def monstros(_):
+        def numero(m, sigla):
+            achado = re.search(rf"\*\*{sigla}:\*\* *(\d+)", m["texto"])
+            return int(achado[1]) if achado else None
+        return web.json_response({"grupos": b.monstros.grupos, "monstros": [
+            {k: m[k] for k in ("nome", "en", "nd", "tipo")} | {"ca": numero(m, "CA"), "pv": numero(m, "PV"), "apelidos": b.monstros.apelidos_de(m),
+                                                               "da_mesa": normalizar(m["nome"]) in b.monstros.meus} for m in b.monstros.todos]})
+
+    async def monstro_guardado(pedido):
+        m = b.monstros.achar(pedido.query.get("nome", ""))
+        da_mesa = normalizar(m["nome"]) in b.monstros.meus
+        return web.json_response({k: m[k] for k in ("nome", "en", "nd", "tipo", "texto")} | {
+            "da_mesa": da_mesa, "troca_o_original": da_mesa and b.monstros.do_livro(m["nome"]), "apelidos": m.get("apelidos", []), "fonte": m.get("fonte", "")})
+
     async def sugestoes(pedido):
         tipo, q = pedido.query.get("tipo"), pedido.query.get("q", "")[:100]
         if tipo == "pessoa":
@@ -704,6 +749,8 @@ def criar_app(b, cliente) -> web.Application:
     app.router.add_get("/api/geral", geral)
     app.router.add_get("/api/ficha", ficha)
     app.router.add_get("/api/monstro", monstro)
+    app.router.add_get("/api/monstros", monstros)
+    app.router.add_get("/api/monstro_guardado", monstro_guardado)
     app.router.add_get("/api/sugestoes", sugestoes)
     app.router.add_get("/api/historico", historico)
     app.router.add_post("/api/comando", comando)

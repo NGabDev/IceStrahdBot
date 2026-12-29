@@ -3,6 +3,7 @@ import { createContext, Fragment, useCallback, useContext, useEffect, useRef, us
 export const Mesa = createContext(null);
 export const useMesa = () => useContext(Mesa);
 
+export const semAcento = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 export const sinal = (n) => (n < 0 ? "−" : "+") + Math.abs(n);
 export const guardar = (k, v) => { try { localStorage.setItem(k, v); } catch { /* sem memória, a tela funciona igual */ } };
 export const lembrar = (k) => { try { return localStorage.getItem(k) || ""; } catch { return ""; } };

@@ -6,6 +6,7 @@ import Barra from "./Barra.jsx";
 import Fichas from "./Fichas.jsx";
 import Geral from "./Geral.jsx";
 import Faixa, { participantes } from "./Faixa.jsx";
+import Monstros from "./Monstros.jsx";
 import Preparar from "./Preparar.jsx";
 import Registro from "./Registro.jsx";
 
@@ -20,7 +21,7 @@ async function entrarPeloLink() {
   const r = await fetch("/api?entrar", { method: "POST", headers: { "X-Painel": "1", "Content-Type": "application/json" }, body: JSON.stringify({ chave }) });
   if (!r.ok) throw Object.assign(new Error((await r.json()).erro), { codigo: r.status });
 }
-const AREAS = [["geral", "Visão geral"], ["combate", "Combate"], ["fichas", "Fichas"]];
+const AREAS = [["geral", "Visão geral"], ["combate", "Combate"], ["fichas", "Fichas"], ["monstros", "Monstros"]];
 const doEndereco = () => { const a = location.hash.slice(1); return AREAS.some(([k]) => k === a) ? a : ""; };
 const LONGOS = new Set(["regra", "monstro", "atualizar", "atualizar_todas", "link", "enviar"]); // resposta comprida: abre o livro sozinha
 let entrada; // uma vez só, mesmo que o React monte a tela de novo
@@ -185,7 +186,7 @@ export default function App() {
         <button type="button" onClick={sair}>Sair</button>
       </header>
       {area === "combate" && <Faixa />}
-      {area !== "combate" ? <div className={`meio ${noite ? "noite" : ""} ${livro ? "com-livro" : ""}`}>{area === "geral" ? <Geral {...{ irPara, abrirFicha }} /> : <Fichas aberta={ficha} abrir={setFicha} aba={abaDaFicha} setAba={setAbaDaFicha} />}{livro && gaveta}</div> : <main className={`${noite ? "noite" : ""} ${livro ? "com-livro" : ""}`}>
+      {area !== "combate" ? <div className={`meio ${noite ? "noite" : ""} ${livro ? "com-livro" : ""}`}>{area === "geral" ? <Geral {...{ irPara, abrirFicha }} /> : area === "monstros" ? <Monstros /> : <Fichas aberta={ficha} abrir={setFicha} aba={abaDaFicha} setAba={setAbaDaFicha} />}{livro && gaveta}</div> : <main className={`${noite ? "noite" : ""} ${livro ? "com-livro" : ""}`}>
         <section className={`palco lado-ator ${lado(ator)}`} aria-label="Quem age"><Ator key={ator + abaInicial} abaInicial={abaInicial} /></section>
         <section className={`palco lado-alvo ${preparando ? "neutro" : lado(mirado)}`} aria-label={preparando ? "Preparar o combate" : "Alvo"}>
           {preparando ? <Preparar fechar={c.rolado ? () => setMudando(false) : null} /> : <Alvo golpes={golpes} dispensar={() => setGolpes(null)} />}
