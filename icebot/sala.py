@@ -1,4 +1,19 @@
-"""O que a janelinha do Owlbear mostra. Os jogadores leem tudo o que sai daqui."""
+"""O que a janelinha do Owlbear mostra e o código que liga a sala dela ao bot. Os jogadores leem tudo o que sai daqui."""
+from pathlib import Path
+
+from .fichas import Arquivo, ler_textos
+
+
+class Sala:
+    """O código que vale agora. Só abre a ordem do combate: pode ficar guardado na sala do Owlbear, à vista dos jogadores."""
+
+    def __init__(self, arq: Path):
+        self.arq = Path(arq)
+        self.codigo = ler_textos(self.arq).get("codigo", "")  # arquivo estragado: é só pedir outro código
+
+    def guardar(self, codigo: str) -> None:
+        Arquivo._gravar(self.arq, {"codigo": codigo})
+        self.codigo = codigo
 
 
 def publica(combate, ordem: list[dict], mudou_ha: int) -> dict:

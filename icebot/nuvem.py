@@ -29,6 +29,7 @@ import bot
 from icebot.combate import Combate
 from icebot.fichas import Arquivo, Conflito
 from icebot.historico import BRASILIA, Historico
+from icebot.sala import Sala
 from icebot.sessoes import Sessoes
 from icebot.link import Links
 from icebot.painel import criar_app, quadro
@@ -37,7 +38,7 @@ SO_QUEM_PEDIU = 64
 TELA_V2 = 32768  # sem este sinal, o Discord recusa a tela da /ficha
 PACIENCIA = 2.0  # segundos desde o pedido: o Discord desiste aos 3
 SEM_BANCO = {"type": 4, "data": {"content": "Não consegui abrir os dados da mesa agora. Tente de novo em instantes.", "flags": SO_QUEM_PEDIU}}
-CAMINHO = re.compile(r"config\.json|dados/(vinculos|links|combate|monstros_da_mesa|sessoes)\.json|fichas/(versoes/[a-z0-9_]+/)?[\w-]+\.json")
+CAMINHO = re.compile(r"config\.json|dados/(vinculos|links|combate|monstros_da_mesa|sessoes|sala)\.json|fichas/(versoes/[a-z0-9_]+/)?[\w-]+\.json")
 _estado = {"acordou_agora": True}
 
 
@@ -149,7 +150,7 @@ class Mesa:
         self.cliente.guild_id_da_mesa = guild_id
         self.arvore = bot.Arvore(self.cliente)
         bot.registrar(self.arvore)
-        bot.endereco_do_painel = link_da_mesa
+        bot.endereco_do_painel, bot.codigo_da_sala = link_da_mesa, codigo_da_sala
         # um laço só, como no bot do PC: dois pedidos na mesma cópia não se atropelam
         self.laco = asyncio.new_event_loop()
         threading.Thread(target=self.laco.run_forever, daemon=True).start()
@@ -174,7 +175,7 @@ class Mesa:
         bot.historico = HistoricoNoBanco(self.banco)
         bot.arquivo = Arquivo(self.pasta / "fichas", self.pasta / "dados/vinculos.json")
         bot.monstros.usar(self.pasta / "dados/monstros_da_mesa.json")
-        bot.sessoes = Sessoes(self.pasta / "dados/sessoes.json")
+        bot.sessoes, bot.sala = Sessoes(self.pasta / "dados/sessoes.json"), Sala(self.pasta / "dados/sala.json")
         bot.links, bot.combate = Links(self.pasta / "dados/links.json"), Combate(self.pasta / "dados/combate.json")
 
     def fechar(self) -> None:
@@ -338,6 +339,7 @@ def regra(numero: str) -> dict | None:
 
 # --- entrada do Mestre -------------------------------------------------------------
 LEITURAS, SESSAO = {"sessoes", "estado", "geral", "monstros", "monstro_guardado", "ficha", "monstro", "sugestoes", "historico"}, 30 * 86400
+SALA = 180 * 86400
 
 
 def _selo(tipo: str, ate: str) -> str:
@@ -363,6 +365,19 @@ def link_da_mesa() -> str:
     # a chave vai depois do #, que o navegador não manda ao servidor: não fica em registro nenhum
     site = os.environ.get("VERCEL_PROJECT_PRODUCTION_URL", "ice-strahd-bot.vercel.app")
     return f"<https://{site}/mesa.html#chave={assinar('entrada', 300)}>\n-# O link vale 5 minutos e abre a mesa inteira: não passe adiante. Depois de entrar, o navegador fica lembrado por 30 dias."
+
+
+def codigo_da_sala(novo: bool = False) -> str:
+    """O código que liga a janelinha do Owlbear. Só vale o que está guardado: trocar cancela o antigo sem mexer no token do bot."""
+    atual, prazo = bot.sala.codigo, SALA
+    if vale("sala", atual):
+        if not novo:
+            return atual
+        # o prazo é o que torna um código diferente do outro: sempre maior, para um cancelado nunca voltar
+        prazo = max(SALA, int(atual.split(".")[0]) + 1 - int(time.time()))
+    codigo = assinar("sala", prazo)
+    bot.sala.guardar(codigo)
+    return codigo
 
 
 def _biscoito(valor: str, segundos: int) -> dict[str, str]:
