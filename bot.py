@@ -1,4 +1,5 @@
 """IceStrahdBot: fichas, dados, regras e inventário para os jogadores. Ligue com: python bot.py"""
+import asyncio
 import difflib
 import logging
 import os
@@ -17,17 +18,17 @@ import discord
 from discord import app_commands
 from dotenv import load_dotenv
 
-from icebot import link, painel as painel_web, telas, traducao
+from icebot import link, lote, painel as painel_web, telas, traducao
 from icebot.analise import NAO_CONFERIDO, analisar, ca
 from icebot.combate import MAX_IGUAIS, Combate
 from icebot import condicoes as regras_de_condicao
 from icebot.condicoes import CONDICOES, Situacao
-from icebot.dados import ErroDeDado, rolar, rolar_d20
+from icebot.dados import ErroDeDado, Fita, rolar, rolar_d20
 from icebot.fichas import ATRIBUTOS, MAX_BYTES, PERICIAS, Arquivo, Conflito, ErroDeFicha, Ficha, com_sinal, inteiro, normalizar
 from icebot.historico import BRASILIA, TIPOS, Historico
 from icebot.monstros import Monstros, partes
 from icebot.sessoes import Sessoes
-from icebot.regras import Regras
+from icebot.regras import Regras, limpo
 
 RAIZ = Path(__file__).resolve().parent
 ROXO = 0x8A12FF
@@ -70,33 +71,34 @@ async def explicar_erro(it: discord.Interaction, erro: Exception) -> None:
     enviar = it.followup.send if it.response.is_done() else it.response.send_message
     try:
         await enviar(texto, ephemeral=True)
-    except discord.HTTPException:  # o Discord já desistiu desta interação (passou de 3 segundos ou caiu a rede)
+    except telas.FALHOU:  # o Discord já desistiu desta interação (passou de 3 segundos ou caiu a rede)
         log.warning("Não consegui responder /%s", comando)
 
 
 async def clique(it: discord.Interaction, reler=None) -> None:
     """Todo botão, menu e janela, no PC e na nuvem. Nada depende da memória: o painel de ontem continua valendo.
 
-    reler: na nuvem, busca de novo o que outra cópia do bot acabou de gravar, para tentar mais uma vez.
+    reler: na nuvem, busca de novo o que outra cópia do bot acabou de gravar, para tentar mais duas vezes.
     """
-    nome = it.data["custom_id"]
+    nome, fita = it.data["custom_id"], Fita().usar()
     try:
         if it.guild_id != it.client.guild_id_da_mesa:
             raise app_commands.CheckFailure
-        fazer = _clique_da_ficha if nome.startswith(telas.PREFIXO) else _clique_do_combate
-        try:
-            await fazer(it)
-        except Conflito:
-            if not reler or it.response.is_done():  # se algo já apareceu, repetir faria em dobro
-                raise
-            await reler()
-            await fazer(it)
+        if telas.repetido(it):
+            return await it.response.defer()
+        for faltam in range(2 if reler else 0, -1, -1):
+            fita.de_novo()  # os dados que já caíram são os que valem
+            try:
+                if nome.startswith(telas.PREFIXO):
+                    return await telas.clique(sys.modules[__name__], it, faltam)
+                return await _clique_do_combate(it)
+            except Conflito:
+                lote.descartar()
+                if not faltam or it.response.is_done():  # se algo já apareceu, repetir faria em dobro
+                    raise
+                await reler()
     except Exception as erro:
         await explicar_erro(it, erro)
-
-
-async def _clique_da_ficha(it: discord.Interaction) -> None:
-    await telas.clique(sys.modules[__name__], it)
 
 
 async def _clique_do_combate(it: discord.Interaction) -> None:
@@ -346,7 +348,7 @@ async def cmd_salvaguarda(it: discord.Interaction, atributo: str, vantagem: int 
 @app_commands.choices(vantagem=VANTAGEM)
 async def cmd_morte(it: discord.Interaction, vantagem: int = 0, secreto: bool = False, extra: str = ""):
     ficha = minha_ficha(it)
-    exausto = ficha.exaustao >= 3
+    exausto = como_esta(ficha).exaustao >= 3
     soma = rolar(extra) if extra.strip() else None
     r = rolar_d20(0, somar_vantagem(vantagem, exausto), ficha.sortudo)
     total = r.total + (soma.total if soma else 0)
@@ -366,11 +368,12 @@ async def cmd_morte(it: discord.Interaction, vantagem: int = 0, secreto: bool = 
 
 
 def marcar_morte(ficha: Ficha, r, total: int) -> str:
-    """No combate e com 0 PV, o bot marca o teste contra a morte sozinho. Devolve a contagem, para mostrar."""
+    """Com 0 PV, o bot marca o teste contra a morte sozinho, no combate ou fora dele. Devolve a contagem, para mostrar."""
     chave = normalizar(ficha.nome)
-    if chave not in no_combate() or painel_web.pv_de(sys.modules[__name__], ficha)[0]:
+    if combate.aberto and chave not in combate.jogadores or painel_web.pv_de(sys.modules[__name__], ficha)[0] > 0:
         return ""
     combate.lembrar(f"teste contra a morte de {ficha.nome}", f"j:{chave}")
+    combate.ferido(chave, ficha.versao)  # diz de qual ficha é a marca: fora do combate, ficha nova manda
     if r.critico:
         combate.mudar_pv(chave, 1)
         return ""
@@ -394,12 +397,15 @@ def rolar_iniciativa(ficha: Ficha, vantagem: int = 0):
     return r, r.detalhe + (" · " + nota.replace("\n-# ", " · ") if nota else "")
 
 
-def situacao(ficha: Ficha, acao: str, atributo: str = "") -> Situacao:
-    """Junta as condições da ficha com as que o Mestre pôs neste combate."""
+def como_esta(ficha: Ficha) -> SimpleNamespace:
+    """condicoes e exaustao: as da ficha junto com as que o Mestre pôs."""
     postas = combate.condicoes_de(normalizar(ficha.nome), ficha.versao)
-    todas = SimpleNamespace(condicoes=sorted({*ficha.condicoes, *(c for c in postas if c != "exhaustion")}),
-                            exaustao=max(ficha.exaustao, postas.get("exhaustion", 0)))
-    return regras_de_condicao.situacao(todas, acao, atributo)
+    return SimpleNamespace(condicoes=sorted({*ficha.condicoes, *(c for c in postas if c != "exhaustion")}),
+                           exaustao=max(ficha.exaustao, postas.get("exhaustion", 0)))
+
+
+def situacao(ficha: Ficha, acao: str, atributo: str = "") -> Situacao:
+    return regras_de_condicao.situacao(como_esta(ficha), acao, atributo)
 
 
 def painel_da_ordem(ordem: list[tuple[int, bool, str, str]], decididos=()) -> discord.Embed:
@@ -507,22 +513,31 @@ async def cmd_iniciativa(it: discord.Interaction, vantagem: int = 0, quem: str =
 async def cmd_ataque(it: discord.Interaction, arma: str, vantagem: int = 0, duas_maos: bool = False,
                      dano_extra: str = "", secreto: bool = False, outra_mao: bool = False, acerto_extra: str = "",
                      vezes: app_commands.Range[int, 1, 5] = 1):
+    await atacar_com(it, arma, vantagem, duas_maos, dano_extra, secreto, outra_mao, acerto_extra, vezes)
+
+
+async def atacar_com(it, arma: str, vantagem: int = 0, duas_maos: bool = False, dano_extra: str = "", secreto: bool = False,
+                     outra_mao: bool = False, acerto_extra: str = "", vezes: int = 1, magia: dict | None = None, item: dict | None = None) -> None:
+    """item: a arma da ficha, quando o nome não basta (duas iguais, ou com nome de magia). magia: o que painel.lancada devolve, para a magia que gasta espaço sair com os dados e os raios do nível usado."""
+    lancada = magia
     ficha = minha_ficha(it)
     s = situacao(ficha, "ataque")
     pesada = False
     dano, tipo, avisos = None, "", []
     dano_extra, acerto_extra = dano_extra.strip(), acerto_extra.strip()
-    arma = arma_digitada(ficha, arma)
-    magia = next((m for m in ficha.magias_de_ataque
+    arma = item["name"] if item else arma_digitada(ficha, arma)
+    magia = None if item else next((m for m in ficha.magias_de_ataque
                   if normalizar(arma) in (normalizar(m), normalizar(nome_da_magia(m)))), None)
     if magia:
         bonus = ficha.conjuracao[0]
         dano, tipo = ficha.magias_de_ataque[magia]
         arma, tipo = nome_da_magia(magia), traducao.dano(tipo)
-    elif normalizar(arma) == "ataque magico" and ficha.conjuracao:
+        if lancada and lancada["dano"]:
+            dano = lancada["dano"]
+    elif not item and normalizar(arma) == "ataque magico" and ficha.conjuracao:
         bonus = ficha.conjuracao[0]
     else:
-        dados_arma = ficha.arma(arma) or next(
+        dados_arma = item or ficha.arma(arma) or next(
             (a for a in ficha.armas if normalizar(traducao.item(a["name"])) == normalizar(arma)), None)
         if not dados_arma:
             raise ErroDeFicha("Essa arma não está na sua ficha. As suas: " + ", ".join(nomes_de_ataque(ficha).values()) + ".")
@@ -534,6 +549,9 @@ async def cmd_ataque(it: discord.Interaction, arma: str, vantagem: int = 0, duas
         if ficha.quantidade(dados_arma) == 0:
             avisos.append("a quantidade desta arma na ficha é 0")
         arma, tipo = traducao.item(dados_arma["name"]), traducao.dano(dados_arma.get("damageType"))
+    cada = "ataque"
+    if lancada:
+        arma, vezes, cada = lancada["titulo"], max(vezes, lancada["vezes"]), lancada["cada"] or cada
     if dano_extra:
         dano = dano + ("" if dano_extra[:1] in "+-" else "+") + dano_extra if dano else dano_extra
         rolar(dano, rng=random.Random())  # se o texto estiver errado, avisa antes de rolar o ataque
@@ -547,7 +565,7 @@ async def cmd_ataque(it: discord.Interaction, arma: str, vantagem: int = 0, duas
     for n in range(1, vezes + 1):
         mais = rolar(acerto_extra) if acerto_extra else None
         r = rolar_d20(bonus, somar_vantagem(vantagem, *s.desvantagens, vantagens=s.vantagens), ficha.sortudo)
-        linhas += [f"**{n}º ataque**"] * (vezes > 1)
+        linhas += [f"**{n}º {cada}**"] * (vezes > 1)
         linhas += [f"**Ataque: {r.total + (mais.total if mais else 0)}**" + (" 💥 CRÍTICO" if r.critico else " 💀 1 natural, erra" if r.falha_critica else ""),
                    f"-# {r.detalhe}" + (f" · extra: {mais.detalhe}" if mais else "")]
         if dano and not r.falha_critica:
@@ -788,6 +806,9 @@ def ensaiar(f: Ficha) -> None:
     except Exception as erro:
         log.warning("Ficha recusada no ensaio: %s", f.nome, exc_info=erro)
         raise ErroDeFicha(f"A ficha de {f.nome} veio num formato que não sei ler. Continuo com a anterior.") from None
+    niveis = [inteiro(k["level"]) for k in f.classes if k.get("level") is not None]
+    if any(not 1 <= n <= 20 for n in niveis) or f.nivel > 20:  # bônus e dados sairiam sem sentido
+        raise ErroDeFicha(f"A ficha de {f.nome} diz um nível que não existe: ele vai de 1 a 20. Corrija no Ice5e. Continuo com a anterior.")
 
 
 # --- regras ---------------------------------------------------------------
@@ -819,7 +840,7 @@ def painel_regra(busca: str) -> discord.Embed | None:
     if not achados:
         return None
     e = regras.entradas[achados[0]]
-    p = painel(f"📖 {regras.rotulo(e)}", e["texto"])
+    p = painel(f"📖 {regras.rotulo(e)}", limpo(e["texto"]))
     if len(achados) > 1:
         p.add_field(name="Veja também", value="\n".join(regras.rotulo(regras.entradas[i]) for i in achados[1:]))
     livro = f"Livro do Jogador: PDF {', '.join(map(str, e['pdf']))} · " if e["pdf"] else ""
@@ -1217,7 +1238,7 @@ ESCOLHA_TIPO = [app_commands.Choice(name=v, value=k) for k, v in TIPOS.items()]
 @app_commands.describe(tipo="Mostra só um tipo", quantos="Quantos registros (até 30)")
 @app_commands.choices(tipo=[c for c in ESCOLHA_TIPO if c.value != "mestre"])
 async def cmd_historico(it: discord.Interaction, tipo: str = "", quantos: app_commands.Range[int, 1, 30] = 15):
-    entradas = historico.ler(quantos, usuario=it.user.id, tipo=tipo)
+    entradas = await asyncio.to_thread(historico.ler, quantos, usuario=it.user.id, tipo=tipo)
     await it.response.send_message(embed=quadro_historico("🕯️ Seu histórico", entradas, False), ephemeral=True)
 
 
@@ -1229,7 +1250,7 @@ async def mestre_historico(it: discord.Interaction, personagem: str = "", tipo: 
                            quantos: app_commands.Range[int, 1, 30] = 15):
     if personagem and not arquivo.buscar(personagem):
         raise ErroDeFicha("Não tenho ficha com esse nome.")
-    entradas = historico.ler(quantos, ficha=normalizar(personagem), tipo=tipo)
+    entradas = await asyncio.to_thread(historico.ler, quantos, ficha=normalizar(personagem), tipo=tipo)
     await it.response.send_message(embed=quadro_historico("🕯️ Histórico da mesa", entradas, True), ephemeral=True)
 
 

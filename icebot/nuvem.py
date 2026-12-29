@@ -26,17 +26,20 @@ from nacl.exceptions import BadSignatureError
 from nacl.signing import VerifyKey
 
 import bot
+from icebot.banco import TRAVA  # noqa: F401 (os testes imitam o banco com o mesmo prazo)
 from icebot.combate import Combate
-from icebot.fichas import Arquivo, Conflito
+from icebot.fichas import Arquivo, Conflito, ErroDeFicha, NaoGravou
 from icebot.historico import BRASILIA, Historico
 from icebot.sessoes import Sessoes
 from icebot.link import Links
+from icebot.lote import Lote, atual
 from icebot.painel import criar_app, quadro
 
 SO_QUEM_PEDIU = 64
 TELA_V2 = 32768  # sem este sinal, o Discord recusa a tela da /ficha
 PACIENCIA = 2.0  # segundos desde o pedido: o Discord desiste aos 3
 SEM_BANCO = {"type": 4, "data": {"content": "Não consegui abrir os dados da mesa agora. Tente de novo em instantes.", "flags": SO_QUEM_PEDIU}}
+CONFLITO = "Alguém mudou isso no mesmo instante. Tente de novo."
 CAMINHO = re.compile(r"config\.json|dados/(vinculos|links|combate|monstros_da_mesa|sessoes)\.json|fichas/(versoes/[a-z0-9_]+/)?[\w-]+\.json")
 _estado = {"acordou_agora": True}
 
@@ -62,32 +65,62 @@ def confere(publica: str, assinatura: str, quando: str, corpo: bytes) -> bool:
 
 
 # --- respostas -----------------------------------------------------------------
+FALHOU = bot.telas.FALHOU
+
+
 class Saida(AsyncWebhookAdapter):
     """Guarda a primeira resposta para devolver no próprio pedido, que é mais rápido.
 
     Se o comando avisa que vai demorar, ou manda uma segunda mensagem, a primeira precisa sair na hora, pela rede.
+    confirmar: grava o que o pedido mudou. Vem antes de qualquer resposta, para nada aparecer sem estar gravado.
     """
-    def __init__(self):
+    def __init__(self, confirmar):
         super().__init__()
         self.guardada, self._mandar, self.adiado = None, None, None
+        self.respondeu, self.recusada = False, None  # recusada: o erro, se o Discord já desistiu deste pedido
+        self._confirmar, self._vez = confirmar, asyncio.Lock()  # o aviso de espera e a resposta não podem sair juntos
 
     async def create_interaction_response(self, interaction_id, token, *, params, **resto):
-        if self.adiado:
-            await self.entregar(params.payload)
+        await self._confirmar()
+        async with self._vez:
+            if self.recusada:
+                raise self.recusada
+            if self.adiado:
+                await self.entregar(params.payload)
+                return {"interaction": {"id": str(interaction_id), "type": 2}}
+            self.respondeu, mandar = True, super().create_interaction_response
+            if params.payload["type"] in (5, 6):
+                return await mandar(interaction_id, token, params=params, **resto)
+            self.guardada, self._mandar = params.payload, lambda: mandar(interaction_id, token, params=params, **resto)
             return {"interaction": {"id": str(interaction_id), "type": 2}}
-        mandar = super().create_interaction_response
-        if params.payload["type"] in (5, 6):
-            return await mandar(interaction_id, token, params=params, **resto)
-        self.guardada, self._mandar = params.payload, lambda: mandar(interaction_id, token, params=params, **resto)
-        return {"interaction": {"id": str(interaction_id), "type": 2}}
+
+    async def dizer(self, resposta: dict) -> None:
+        """Uma resposta pronta, sem passar por comando nenhum."""
+        async with self._vez:
+            if self.adiado:
+                await self.entregar(resposta)
+            elif not self.recusada:
+                self.guardada, self.respondeu = resposta, True
+
+    async def viva(self) -> bool:
+        async with self._vez:
+            return not self.recusada
 
     async def adiar(self, pedido: dict, sessao) -> None:
-        """Mostra "pensando…" só para quem pediu, para o Discord esperar mais."""
-        tipo = 5 if pedido["type"] == 2 else 6
-        aviso = {"type": tipo, "data": {"flags": SO_QUEM_PEDIU}} if tipo == 5 else {"type": tipo}
-        await self.request(Route("POST", "/interactions/{webhook_id}/{webhook_token}/callback", webhook_id=int(pedido["id"]),
-                                 webhook_token=pedido["token"]), sessao, payload=aviso)
-        self.adiado = pedido, sessao
+        """O prazo do Discord está acabando: manda o que já está pronto ou mostra "pensando…" só para quem pediu."""
+        async with self._vez:
+            if self.guardada and self._mandar:
+                return await self._soltar()
+            if self.respondeu:
+                return
+            tipo = 5 if pedido["type"] == 2 else 6
+            aviso = {"type": tipo, "data": {"flags": SO_QUEM_PEDIU}} if tipo == 5 else {"type": tipo}
+            try:
+                await self.request(Route("POST", "/interactions/{webhook_id}/{webhook_token}/callback", webhook_id=int(pedido["id"]),
+                                         webhook_token=pedido["token"]), sessao, payload=aviso)
+                self.adiado = pedido, sessao
+            except FALHOU as erro:
+                self.recusada = erro
 
     async def entregar(self, resposta: dict) -> None:
         """Entrega a resposta depois do "pensando…"."""
@@ -107,18 +140,34 @@ class Saida(AsyncWebhookAdapter):
             await self.request(Route("DELETE", original, **ids), sessao)
         await self.request(Route("POST", base, **ids), sessao, payload=dados)
 
-    async def soltar(self) -> None:
-        if self.guardada:
-            self.guardada = None
+    async def _soltar(self) -> None:
+        self.guardada = None
+        try:
             await self._mandar()
+        except FALHOU as erro:
+            self.recusada = erro
+
+    async def soltar(self) -> None:
+        async with self._vez:
+            if self.guardada:
+                await self._soltar()
+            if self.recusada:
+                raise self.recusada
+
+    def _antes(self, mandar):
+        async def depois():
+            await self._confirmar()
+            await self.soltar()
+            return await mandar()
+        return depois()
 
     def execute_webhook(self, *args, **kwargs):
         mandar = super().execute_webhook
+        return self._antes(lambda: mandar(*args, **kwargs))
 
-        async def depois():
-            await self.soltar()
-            return await mandar(*args, **kwargs)
-        return depois()
+    def edit_original_interaction_response(self, *args, **kwargs):
+        mandar = super().edit_original_interaction_response
+        return self._antes(lambda: mandar(*args, **kwargs))
 
 
 # --- dados ---------------------------------------------------------------------
@@ -128,10 +177,13 @@ class HistoricoNoBanco(Historico):
         self.banco = banco
 
     def registrar(self, tipo, titulo, texto="", *, usuario=None, nome="", ficha="", secreto=False, origem="bot", quando="") -> None:
+        linha = {"quando": quando or datetime.now(BRASILIA).replace(tzinfo=None).isoformat(timespec="seconds"),
+                 "tipo": tipo, "usuario": usuario, "nome": nome, "ficha": ficha, "titulo": titulo,
+                 "texto": texto[:4000], "secreto": secreto, "origem": origem}
+        if lote := atual():
+            return lote.linhas.append(linha)
         try:
-            self.banco.anotar({"quando": quando or datetime.now(BRASILIA).replace(tzinfo=None).isoformat(timespec="seconds"),
-                               "tipo": tipo, "usuario": usuario, "nome": nome, "ficha": ficha, "titulo": titulo,
-                               "texto": texto[:4000], "secreto": secreto, "origem": origem})
+            self.banco.gravar([], [linha])
         except Exception as erro:  # o histórico não pode estragar a rolagem
             print("histórico não gravou:", type(erro).__name__, flush=True)
 
@@ -165,17 +217,32 @@ class Mesa:
         http._HTTPClient__session = aiohttp.ClientSession(connector=aiohttp.TCPConnector(force_close=True))
         http._global_over = asyncio.Event()
         http._global_over.set()
+        http.request = self._depois_de_gravar(http.request)
         http.token = os.environ.get("DISCORD_TOKEN", "").strip()
         self.cliente.procurar_pessoas = self._procurar_pessoas
         self._usar_esta()
 
-    def _usar_esta(self) -> None:
-        Arquivo._gravar = staticmethod(self.gravar)
+    def _depois_de_gravar(self, mandar):
+        async def request(*args, **kwargs):
+            await self.confirmar()
+            return await mandar(*args, **kwargs)
+        return request
+
+    def _usar_esta(self, caminhos=None) -> None:
+        """Põe na memória o que está gravado. caminhos: só o que depende deles."""
+        mudou = lambda *quais: caminhos is None or any(c in quais for c in caminhos)  # noqa: E731
+        Arquivo._gravar, dados = staticmethod(self.gravar), self.pasta / "dados"
         bot.historico = HistoricoNoBanco(self.banco)
-        bot.arquivo = Arquivo(self.pasta / "fichas", self.pasta / "dados/vinculos.json")
-        bot.monstros.usar(self.pasta / "dados/monstros_da_mesa.json")
-        bot.sessoes = Sessoes(self.pasta / "dados/sessoes.json")
-        bot.links, bot.combate = Links(self.pasta / "dados/links.json"), Combate(self.pasta / "dados/combate.json")
+        if mudou("dados/vinculos.json") or any(c.startswith("fichas/") for c in caminhos):
+            bot.arquivo = Arquivo(self.pasta / "fichas", dados / "vinculos.json")
+        if mudou("dados/monstros_da_mesa.json"):
+            bot.monstros.usar(dados / "monstros_da_mesa.json")
+        if mudou("dados/sessoes.json"):
+            bot.sessoes = Sessoes(dados / "sessoes.json")
+        if mudou("dados/links.json"):
+            bot.links = Links(dados / "links.json")
+        if mudou("dados/combate.json"):
+            bot.combate = Combate(dados / "combate.json")
 
     def fechar(self) -> None:
         self._rodar(self._desligar())
@@ -187,20 +254,59 @@ class Mesa:
         await self.cliente.http._HTTPClient__session.close()
 
     def gravar(self, destino: Path, dados) -> None:
-        """Entra no lugar da gravação em disco do bot: primeiro o banco, depois a cópia local."""
+        """Entra no lugar da gravação em disco do bot. Dentro de um pedido, espera para ir tudo junto."""
         caminho = Path(destino).relative_to(self.pasta).as_posix()
-        if not caminho.endswith(".bak"):
-            versao = self.banco.gravar(caminho, json.dumps(dados, ensure_ascii=False, indent=1), self.versoes.get(caminho))
-            if versao is None:
-                self.versoes.clear()  # o próximo pedido relê tudo do banco
-                raise Conflito("Alguém mudou isso no mesmo instante. Tente de novo.")
-            if not caminho.startswith("fichas/versoes/"):
-                self.versoes[caminho] = versao
-        self._no_disco(destino, dados)
+        if caminho.endswith(".bak"):  # quem guarda a cópia de segurança é o banco
+            return
+        versao, lote = self.versoes.get(caminho), atual()
+        if lote is None:
+            arquivos = {caminho: (destino, dados, versao)}
+            return self._gravado(arquivos, self.banco.gravar(self._em_texto(arquivos), []))
+        if caminho in lote.arquivos and lote.arquivos[caminho][2] != versao:  # outra cópia mudou no meio do pedido
+            raise Conflito(CONFLITO)
+        lote.arquivos[caminho] = destino, dados, versao
 
-    async def sincronizar(self) -> None:
+    @staticmethod
+    def _em_texto(arquivos: dict[str, tuple]) -> list[tuple]:
+        return [(c, json.dumps(dados, ensure_ascii=False, indent=1), versao) for c, (_, dados, versao) in arquivos.items()]
+
+    def _gravado(self, arquivos: dict[str, tuple], novas: list[int] | None) -> None:
+        """O banco respondeu: agora sim, vale na memória. novas=None: outra cópia gravou antes."""
+        if novas is None:
+            for c in arquivos:
+                self.versoes.pop(c, None)  # o próximo pedido relê do banco
+            raise Conflito(CONFLITO)
+        for (caminho, (destino, dados, _)), nova in zip(arquivos.items(), novas):
+            if caminho.startswith("fichas/versoes/"):
+                continue
+            if nova > self.versoes.get(caminho, 0):  # outro pedido pode já ter lido uma mais nova
+                self._no_disco(destino, dados)
+                self.versoes[caminho] = nova
+        self._usar_esta(arquivos)
+
+    async def confirmar(self) -> None:
+        if (lote := atual()) and lote.arquivos:
+            await self.despejar(lote)
+
+    async def despejar(self, lote: Lote) -> None:
+        """Grava tudo o que o pedido mudou, e o histórico, numa ida ao banco e sem parar os outros jogadores."""
+        arquivos, linhas = lote.tirar()
+        if not arquivos and not linhas:
+            return
+        try:
+            novas = await asyncio.to_thread(self.banco.gravar, self._em_texto(arquivos), linhas)
+        except Exception as erro:  # a mensagem do erro pode trazer o endereço do banco
+            print("não gravou:", type(erro).__name__, flush=True)
+            if arquivos:
+                raise NaoGravou from None
+            return  # o histórico não pode estragar a rolagem
+        self._gravado(arquivos, novas)
+
+    async def sincronizar(self, toque: tuple[str, str] | None = None) -> bool:
+        """Lê o que mudou no banco. toque: (nome, pedido) a reservar na mesma ida; False se outra cópia já ficou com ele."""
         # em outra linha de execução, para o Discord poder ser avisado enquanto o banco acorda
-        lidos = await asyncio.to_thread(self.banco.mudancas, dict(self.versoes))
+        meu, lidos = (await asyncio.to_thread(self.banco.tomar, *toque, dict(self.versoes)) if toque
+                      else (True, await asyncio.to_thread(self.banco.mudancas, dict(self.versoes))))
         novos = [n for n in lidos if n[1] > self.versoes.get(n[0], 0)]  # outro pedido pode ter gravado durante a leitura
         for caminho, versao, texto in novos:
             alvo = self.pasta / caminho
@@ -211,7 +317,8 @@ class Mesa:
             if caminho == "config.json":
                 self.cliente.guild_id_da_mesa = int(json.loads(texto)["guild_id"])
         if novos:
-            self._usar_esta()
+            self._usar_esta([n[0] for n in novos])
+        return meu
 
     # --- pedidos ---------------------------------------------------------------
     def atender(self, pedido: dict) -> dict | None:
@@ -219,9 +326,10 @@ class Mesa:
         return {"type": 1} if pedido["type"] == 1 else self._rodar(self._atender(pedido))
 
     async def _atender(self, pedido: dict) -> dict | None:
-        saida, estado = Saida(), "acordando" if acordou_agora() else "acordado"
+        lote = Lote(self._usar_esta).usar()
+        saida, estado = Saida(self.confirmar), "acordando" if acordou_agora() else "acordado"
         async_context.set(saida)
-        dados, inicio = pedido.get("data", {}), time.perf_counter()
+        dados = pedido.get("data", {})
         ligacao = self.cliente._connection
         if ligacao.user is None:  # sem ficar conectado, o bot só sabe quem ele é pelo pedido
             ligacao.user = discord.ClientUser(state=ligacao, data={"id": pedido["application_id"], "username": "IceStrahdBot",
@@ -230,24 +338,33 @@ class Mesa:
         if pedido["type"] == 3 and (janela := bot.telas.janela(dados)):
             await it.response.send_modal(janela)  # não depende da mesa, e não abriria depois do aviso de espera
             return saida.guardada
+        inicio, tempo = time.perf_counter(), {}
+        trabalho = asyncio.ensure_future(self._responder(it, pedido, saida, lote, tempo))
+        if pedido["type"] != 4:  # ler, rolar, gravar: tudo conta para o prazo do Discord
+            await asyncio.wait([trabalho], timeout=max(0.0, PACIENCIA - demora(pedido) / 1000))
+            if not trabalho.done():
+                estado += ", com aviso de espera"
+                await saida.adiar(pedido, self.cliente.http._HTTPClient__session)
+        await trabalho
+        print(f"{pedido['type']} {dados.get('name') or dados.get('custom_id')}: {demora(pedido)} ms ({estado}), "
+              f"dados {(tempo.get('leu', inicio) - inicio) * 1000:.0f} ms", flush=True)
+        return saida.guardada
+
+    async def _responder(self, it: discord.Interaction, pedido: dict, saida: Saida, lote: Lote, tempo: dict) -> None:
+        dados = pedido.get("data", {})
         so_regras = pedido["type"] == 4 and dados.get("name") in ("regra", "regras") and self.cliente.guild_id_da_mesa
+        toque = (nome, str(pedido["id"])) if (nome := bot.telas.toque(pedido)) else None
         try:
-            if not so_regras:
-                leitura = asyncio.ensure_future(self.sincronizar())
-                await asyncio.wait([leitura], timeout=None if pedido["type"] == 4 else max(0.0, PACIENCIA - demora(pedido) / 1000))
-                if not leitura.done():
-                    estado += ", com aviso de espera"
-                    await saida.adiar(pedido, self.cliente.http._HTTPClient__session)
-                await leitura
+            if not so_regras and not await self.sincronizar(toque):  # antes de qualquer dado
+                return await saida.dizer({"type": 6})
         except Exception as erro:  # a mensagem do erro pode trazer o endereço do banco
             print("banco não abriu:", type(erro).__name__, flush=True)
-            if pedido["type"] == 4:
-                return {"type": 8, "data": {"choices": []}}
-            if saida.adiado:
-                await saida.entregar(SEM_BANCO)
-                return None
-            return SEM_BANCO
-        banco = time.perf_counter() - inicio
+            return await saida.dizer({"type": 8, "data": {"choices": []}} if pedido["type"] == 4 else SEM_BANCO)
+        tempo["leu"] = time.perf_counter()
+        if not await saida.viva():  # o Discord desistiu antes de começar: rolar agora seria uma jogada que ninguém vê
+            if toque:
+                await asyncio.to_thread(self.banco.largar, *toque)
+            return
         antiga = next((o for o in dados.get("options", []) if o.get("type") == 1), None) if pedido["type"] == 2 and dados.get("name") == "ficha" else None
         if antiga:
             await bot.ficha_antiga(it, antiga)
@@ -258,9 +375,10 @@ class Mesa:
                 await self.arvore.on_error(it, erro)
         else:
             await bot.clique(it, self.sincronizar)
-        print(f"{pedido['type']} {dados.get('name') or dados.get('custom_id')}: {demora(pedido)} ms ({estado}), "
-              f"dados {banco * 1000:.0f} ms", flush=True)
-        return saida.guardada
+        try:
+            await self.despejar(lote)
+        except ErroDeFicha as erro:  # mudou algo depois de responder, e não gravou
+            await bot.explicar_erro(it, erro)
 
     # --- Mesa do Mestre, no navegador ------------------------------------------
     async def _conhecer_servidor(self) -> None:
@@ -289,6 +407,21 @@ class Mesa:
     def painel(self, rota: str, filtros: dict[str, str], corpo: bytes | None) -> tuple[int, dict | list]:
         return self._rodar(self._painel_web(rota, filtros, corpo))
 
+    @web.middleware
+    async def _num_lote(self, pedido: web.Request, handler):
+        """Cada pedido da Mesa também grava tudo junto. Se der erro, nada do que ele mudou vale."""
+        lote = Lote(self._usar_esta).usar()
+        try:
+            resposta = await handler(pedido)
+        except Exception:
+            linhas = lote.linhas
+            lote.descartar()
+            lote.linhas = linhas
+            await self.despejar(lote)
+            raise
+        await self.despejar(lote)
+        return resposta
+
     async def _painel_web(self, rota: str, filtros: dict[str, str], corpo: bytes | None) -> tuple[int, dict | list]:
         """Repassa ao mesmo servidor do painel do PC, que aqui só escuta dentro desta cópia."""
         try:
@@ -298,7 +431,9 @@ class Mesa:
             return 503, {"erro": SEM_BANCO["data"]["content"]}
         await self._conhecer_servidor()
         if not self._corredor:
-            self._corredor = web.AppRunner(criar_app(bot, self.cliente), access_log=None)
+            app = criar_app(bot, self.cliente)
+            app.middlewares.append(self._num_lote)
+            self._corredor = web.AppRunner(app, access_log=None)
             await self._corredor.setup()
             await web.TCPSite(self._corredor, "127.0.0.1", 0).start()
             self._porta = self._corredor.addresses[0][1]

@@ -1,6 +1,7 @@
 """O bot no Vercel: o Discord chama um endereço nosso, e o mesmo código do bot.py responde, com um banco no lugar dos arquivos."""
 import http.client
 import json
+import secrets
 import threading
 import time
 from http.server import ThreadingHTTPServer
@@ -22,21 +23,32 @@ TOKEN = "segredo-de-teste"
 class BancoFalso:
     """As mesmas regras do banco de verdade, na memória."""
     def __init__(self):
-        self.arquivos, self.linhas, self.leituras = {}, [], 0
+        self.arquivos, self.linhas, self.leituras, self.toques, self.trava = {}, [], 0, {}, threading.Lock()
 
     def mudancas(self, versoes):
         self.leituras += 1
         return [(c, v, t) for c, (v, t) in self.arquivos.items() if versoes.get(c) != v and not c.startswith("fichas/versoes/")]
 
-    def gravar(self, caminho, texto, versao):
-        atual = self.arquivos.get(caminho, (None,))[0]
-        if atual != versao and not caminho.startswith("fichas/versoes/"):
-            return None
-        self.arquivos[caminho] = ((atual or 0) + 1, texto)
-        return self.arquivos[caminho][0]
+    def tomar(self, chave, dono, versoes):
+        with self.trava:
+            de, quando = self.toques.get(chave, (dono, 0))
+            meu = de == dono or time.time() - quando > nuvem.TRAVA
+            if meu:
+                self.toques[chave] = dono, time.time()
+        return meu, self.mudancas(versoes)
 
-    def anotar(self, linha):
-        self.linhas.append(linha)
+    def largar(self, chave, dono):
+        if self.toques.get(chave, ("",))[0] == dono:
+            del self.toques[chave]
+
+    def gravar(self, arquivos, linhas=()):
+        """Tudo ou nada, como no banco de verdade."""
+        atual = {c: self.arquivos.get(c, (None,))[0] for c, _, _ in arquivos}
+        if any(atual[c] != v and not c.startswith("fichas/versoes/") for c, _, v in arquivos):
+            return None
+        self.arquivos |= {c: ((atual[c] or 0) + 1, t) for c, t, _ in arquivos}
+        self.linhas += linhas
+        return [self.arquivos[c][0] for c, _, _ in arquivos]
 
     def ler_historico(self, quantos, usuario, ficha, tipo):
         return [e for e in reversed(self.linhas) if (usuario is None or str(e["usuario"]) == str(usuario))
@@ -79,13 +91,14 @@ def mesa(monkeypatch, tmp_path):
                 "content": "", "timestamp": "2026-12-28T00:00:00+00:00", "edited_timestamp": None, "tts": False,
                 "mention_everyone": False, "mentions": [], "mention_roles": [], "attachments": [], "embeds": [], "pinned": False, "type": 0}
     monkeypatch.setattr(nuvem.AsyncWebhookAdapter, "request", lambda self, *a, **k: rede(*a, **k))
+    m.cliente.http.request = lambda rota, json=None, **_: rede(rota, payload=json)  # o que o bot manda sem ser resposta a um toque
     m.f, m.g = f, g
     yield m
     m.fechar()
 
 
 def pedido(tipo, dados, quem=JOGADORA, servidor=MESA, **extra):
-    return {"type": tipo, "id": str(int(time.time() * 1000 - 1420070400000) << 22), "token": "t", "version": 1, "application_id": "8",
+    return {"type": tipo, "id": str((int(time.time() * 1000 - 1420070400000) << 22) + secrets.randbelow(1 << 22)), "token": "t", "version": 1, "application_id": "8",
             "guild_id": str(servidor), "attachment_size_limit": 1, "channel": {"id": "5", "type": 0, "name": "x", "position": 0},
             "member": {"user": {"id": str(quem), "username": "p", "discriminator": "0", "avatar": None}, "roles": [],
                        "joined_at": "2026-01-01T00:00:00+00:00", "deaf": False, "mute": False, "flags": 0,

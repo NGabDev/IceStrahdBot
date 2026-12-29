@@ -40,6 +40,12 @@ class Conflito(ErroDeFicha):
     """Outra cópia do bot gravou no mesmo instante: dá para reler e tentar de novo."""
 
 
+class NaoGravou(ErroDeFicha):
+    """O banco não respondeu na hora de gravar. A mudança não vale."""
+    def __init__(self):
+        super().__init__("Não consegui gravar, então nada mudou. Tente de novo em instantes.")
+
+
 def normalizar(texto) -> str:
     sem_acento = unicodedata.normalize("NFKD", str(texto)).encode("ascii", "ignore").decode()
     return re.sub(r"[^a-z0-9]+", " ", sem_acento.lower()).strip()

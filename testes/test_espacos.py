@@ -36,9 +36,9 @@ def test_conjurar_gasta_um_e_desfazer_devolve(usa):
     assert espacos(usa)[0] == [1, 2, 3, 2]
 
 
-def test_espaco_maior_gasta_o_maior_e_lembra_da_regra(usa):
+def test_espaco_maior_gasta_o_maior_e_rola_mais(usa):
     r = magia(usa, espaco=2)
-    assert [e[1] for e in espacos(usa)] == [2, 0] and "2º" in texto(r) and "some" in texto(r)
+    assert [e[1] for e in espacos(usa)] == [2, 0] and "2º" in texto(r) and "4d6" in texto(r)
 
 
 def test_sem_espaco_avisa_e_deixa(usa):

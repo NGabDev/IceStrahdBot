@@ -1,15 +1,36 @@
 """Rolagem de dados. Não sabe nada de Discord nem de fichas."""
 import random
 import re
+from contextvars import ContextVar
 from dataclasses import dataclass
 
 MAX_DADOS = 100
 MAX_LADOS = 1000
+_fita: ContextVar["Fita | None"] = ContextVar("fita", default=None)
 _TERMO = re.compile(r"([+-]?)(?:(\d*)d(\d+)(?:k(h|l)?(\d+))?|(\d+))")
 
 
 class ErroDeDado(ValueError):
     """Expressão que o bot não entende; a mensagem vai para o usuário."""
+
+
+class Fita:
+    """Guarda os dados que caíram num pedido. Se ele precisar ser refeito, caem os mesmos: ninguém rola duas vezes."""
+    def __init__(self):
+        self.cairam, self.onde = [], 0
+
+    def usar(self) -> "Fita":
+        _fita.set(self)
+        return self
+
+    def de_novo(self) -> None:
+        self.onde = 0
+
+    def randint(self, menor: int, maior: int) -> int:
+        if self.onde == len(self.cairam) or self.cairam[self.onde][0] != (menor, maior):
+            self.cairam[self.onde:] = [((menor, maior), random.randint(menor, maior))]
+        self.onde += 1
+        return self.cairam[self.onde - 1][1]
 
 
 @dataclass
@@ -18,11 +39,12 @@ class Rolagem:
     detalhe: str
 
 
-def rolar(expressao: str, critico: bool = False, rng=random) -> Rolagem:
+def rolar(expressao: str, critico: bool = False, rng=None) -> Rolagem:
     """Rola "2d6+3", "1d20-1", "4d6k3" (fica com os 3 maiores) ou "2d20kl1" (o menor).
 
     critico=True dobra a quantidade de dados, mas não os bônus fixos.
     """
+    rng = rng or _fita.get() or random
     texto = expressao.lower().replace(" ", "")
     if not texto or len(texto) > 100:
         raise ErroDeDado("Escreva algo como `2d6+3`.")
@@ -74,8 +96,9 @@ class D20:
         return self.natural == 1
 
 
-def rolar_d20(bonus: int, vantagem: int = 0, sortudo: bool = False, rng=random) -> D20:
+def rolar_d20(bonus: int, vantagem: int = 0, sortudo: bool = False, rng=None) -> D20:
     """vantagem: 1 vantagem, -1 desvantagem, 0 normal. sortudo: traço Lucky do Pequenino."""
+    rng = rng or _fita.get() or random
     dados = [rng.randint(1, 20) for _ in range(2 if vantagem else 1)]
     nota = ""
     if sortudo and 1 in dados:  # o traço rola de novo um único dado

@@ -65,6 +65,8 @@ class Pedido:
         try:
             await self.canal.send(texto or None, embed=embed)
             self.enviado = True
+        except ErroDeFicha:  # não gravou: então não está feito
+            raise
         except Exception as erro:  # os dados já rolaram: o resultado tem de aparecer no painel de qualquer jeito
             log.warning("O painel não conseguiu escrever no canal: %s", type(erro).__name__)
             self.aviso = "Está feito, mas não consegui mandar para o canal do Discord."
@@ -392,29 +394,39 @@ def conferir_espaco(b, f: Ficha, magia: str, espaco: int) -> int:
     return nivel
 
 
-def descontar(b, f: Ficha, nivel: int, espaco: int) -> str:
-    """Gasta o espaço e diz como ficou. Sem espaço, avisa e deixa: quem decide é o Mestre."""
+def descontar(b, f: Ficha, nivel: int, espaco: int, falta: str = "") -> str:
+    """Gasta o espaço e diz como ficou. Sem espaço, avisa e deixa: quem decide é o Mestre. falta: o que magias.ler não soube calcular."""
     restam, total = espacos_de(b, f)[espaco]
     if restam:
         b.combate.mudar_espaco(normalizar(f.nome), f.versao, espaco, restam - 1, f"magia de {f.nome}")
         dito = f"Gastou um espaço de {espaco}º nível: resta {restam - 1} de {total}."
     else:
         dito = f"⚠️ Sem espaço de {espaco}º nível. A magia saiu mesmo assim, e nada foi descontado."
-    if espaco > nivel:
-        dito += f"\nA magia é de {nivel}º nível: some o que a regra dela diz para níveis superiores."
+    if espaco > nivel and falta:
+        dito += f"\nA magia é de {nivel}º nível: " + ("some o que a regra dela diz para níveis superiores." if falta == "dados" else "veja na regra dela o que muda num nível maior.")
     return dito
 
 
-async def gastar(b, it, f: Ficha, nivel: int, espaco: int) -> None:
-    await it.followup.send(descontar(b, f, nivel, espaco), ephemeral=True)
+async def gastar(b, it, f: Ficha, nivel: int, espaco: int, falta: str = "") -> None:
+    await it.followup.send(descontar(b, f, nivel, espaco, falta), ephemeral=True)
+
+
+def lancada(m: dict, espaco: int = 0) -> dict:
+    """A magia no espaço usado: {titulo, rolagens, vezes, cada, dano (do ataque)}. m vem de magias_de."""
+    nivel = max(m["nivel"], espaco) if m["nivel"] else 0
+    como, do_ataque = magias.no_espaco(m, nivel), magias.no_espaco(m | {"rolagens": m.get("do_ataque", [])}, nivel)["rolagens"]
+    return como | {"dano": do_ataque[0]["dados"] if nivel > m["nivel"] and m["sobe"] and do_ataque else "","titulo": m["nome"] + (f" ({nivel}º nível)" if nivel else ""), "cada": m["cada"]}
 
 
 async def atacar(b, it, _, personagem, magia="", espaco=0, **k):
     f = it.ficha = b.achar(personagem)
     nivel = conferir_espaco(b, f, magia, espaco) if espaco else 0
-    await b.cmd_ataque.callback(it, **k)
+    m = next((m for m in magias_de(b, f)["lista"] if m["valor"] == magia), None)
+    if m:
+        k["magia"] = lancada(m, espaco)
+    await b.atacar_com(it, **k)
     if espaco:
-        await gastar(b, it, f, nivel, espaco)
+        await gastar(b, it, f, nivel, espaco, m["falta"])
 
 
 async def espacos(b, it, _, personagem, nivel, restam):
@@ -438,7 +450,7 @@ def magias_de(b, f: Ficha) -> dict:
         pede_ataque = f.conjuracao and re.search(r"ataque (?:de magia|mágico)", texto_, re.I)
         ataque = nome if nome in de_ataque else "Ataque mágico" if pede_ataque else ""
         if ataque == nome:
-            lida["rolagens"] = []  # o botão de atacar já rola o dano
+            lida |= {"rolagens": [], "do_ataque": lida["rolagens"]}  # o botão de atacar já rola o dano
         lista.append(lida | {"valor": nome, "nome": b.nome_da_magia(nome), "nivel": nivel, "texto": texto_, "ataque": ataque,
                              "preparada": not nivel or bool(m.get("prepared") or m.get("alwaysPrepared")), "ritual": m.get("ritual") is True,
                              "concentracao": m.get("concentration") is True})
@@ -447,30 +459,39 @@ def magias_de(b, f: Ficha) -> dict:
     return {"ataque": ataque, "cd": cd, "espacos": [[n, *v] for n, v in espacos_de(b, f).items()], "lista": lista}
 
 
-async def conjurar(b, it, _, personagem, magia, rolagem=0, secreto=False, espaco=0):
+async def conjurar(b, it, _, personagem, magia, rolagem=0, secreto=False, espaco=0, no_nivel=0):
+    """no_nivel: mais um dado de uma magia já lançada nesse nível, sem gastar outro espaço."""
     f = b.achar(personagem)
     todas = magias_de(b, f)
     m = next((m for m in todas["lista"] if m["valor"] == magia), None)
     if not m or rolagem and rolagem >= len(m["rolagens"]):
         raise ErroDeFicha("Essa magia não está mais na ficha. Abra o personagem de novo.")
     nivel = conferir_espaco(b, f, magia, espaco) if espaco else 0
-    linhas, chave = [], normalizar(f.nome)
+    como, linhas, chave = lancada(m, espaco or no_nivel), [], normalizar(f.nome)
     antes = b.combate.concentra_de(chave, f.versao)
     if m["concentracao"]:
         b.combate.concentrar(chave, f.versao, f.nome, m["nome"])
     if m["salva"]:
-        linhas.append(f"**Teste de resistência: {m['salva']}" + (f", CD {todas['cd']}" if todas["cd"] else "") + "**" + (" · passou: metade" if m["metade"] else ""))
-    if m["rolagens"]:
-        r = m["rolagens"][rolagem]
-        d = rolar(r["dados"])
-        total = max(0, d.total)
-        linhas += [{"dano": f"**Dano: {total}** de {r['tipo']}", "cura": f"**Cura: {total} PV**", "temporarios": f"**PV temporários: {total}**"}.get(r["para"], f"# {total}"),
-                   f"-# {d.detalhe}"]
+        linhas.append(f"**Teste de resistência: {m['salva']}" + (f", CD {todas['cd']}" if todas["cd"] else "") + "**")
+    if como["rolagens"]:
+        r, vezes = como["rolagens"][rolagem], 1 if m["ataque"] else como["vezes"]  # cada raio que ataca acerta ou erra por si
+        d = [rolar(r["dados"]) for _ in range(vezes)]
+        total = max(0, sum(x.total for x in d))
+        if r["para"] == "dano" and m["salva"] and m["metade"]:
+            linhas.append(f"**Falhou: {total}** de {r['tipo']} · **Passou: {total // 2}**")
+        else:
+            linhas.append({"dano": f"**Dano: {total}** de {r['tipo']}", "cura": f"**Cura: {total} PV**",
+                           "temporarios": f"**PV temporários: {total}**"}.get(r["para"], f"# {total}"))
+        if r["para"] == "outro" and (frase := magias.sobre(m["texto"], m["rolagens"][rolagem]["dados"], r["dados"])):
+            linhas.append(frase)  # um número sozinho não diz nada a quem está lendo
+        linhas.append(f"-# {vezes} {m['cada']}s: {' + '.join(str(x.total) for x in d)} = {total}" if vezes > 1 else f"-# {d[0].detalhe}")
+    if not linhas:
+        linhas = ["Lançou a magia."] + [f"-# {m['texto'].split(chr(10))[0].strip('* ')}"] * bool(m["texto"])
     if m["concentracao"]:
         linhas.append("-# Concentração" + (f" · a de {antes['magia']} acabou" if antes and antes["magia"] != m["nome"] else ""))
-    await b.responder(it, "rolagem", b.painel(f"✨ {f.nome}: {m['nome']}", "\n".join(linhas)), secreto)
+    await b.responder(it, "rolagem", b.painel(f"✨ {f.nome}: {como['titulo']}", "\n".join(linhas)), secreto)
     if espaco:
-        await gastar(b, it, f, nivel, espaco)
+        await gastar(b, it, f, nivel, espaco, m["falta"])
 
 
 async def concentracao(b, it, _, personagem, como, vantagem=0, extra=""):
@@ -519,6 +540,8 @@ def golpes_de(texto: str, magia: bool = False) -> list[dict]:
             if not golpes:  # magia sem ataque nem teste, como Mísseis Mágicos
                 golpes.append({"total": None, "critico": False, "falha": False, "danos": [], "efeito": "", "direto": True})
             golpes[-1]["danos"] = ([[int(n), t] for n, t in re.findall(r"(\d+) de ([^+=]+?)(?= \+| =|$)", m[1])] or [[int(m[1]), (m[2] or "").strip()]])
+        elif golpes and (m := re.match(r"\*\*Falhou: (\d+)\*\* de (.+?) · \*\*Passou: \d+\*\*", linha)):
+            golpes[-1] |= {"danos": [[int(m[1]), m[2]]], "metade": True}
         elif golpes and linha.startswith("**Se acertar:** "):
             golpes[-1]["efeito"] = linha[16:]
         elif golpes and linha.startswith("**Se falhar:** "):
@@ -946,7 +969,7 @@ def criar_app(b, cliente) -> web.Application:
         quantos, tipo = pedido.query.get("quantos", "30"), pedido.query.get("tipo", "")
         if not re.fullmatch(r"\d{1,4}", quantos, re.ASCII) or tipo and tipo not in TIPOS:
             raise ErroDeFicha("Não entendi esse filtro do histórico.")
-        achados = b.historico.ler(int(quantos), ficha=normalizar(pedido.query.get("ficha", "")), tipo=tipo)
+        achados = await asyncio.to_thread(b.historico.ler, int(quantos), ficha=normalizar(pedido.query.get("ficha", "")), tipo=tipo)
         return web.json_response([{k: e.get(k) for k in ("quando", "tipo", "nome", "titulo", "secreto")}
                                   | {"texto": await nomes.trocar(str(e["texto"]))} for e in achados])
 

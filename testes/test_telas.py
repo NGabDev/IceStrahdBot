@@ -2,17 +2,19 @@
 import copy
 import json
 import random
+import re
 import time
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
 
+import aiohttp
 import discord
 import pytest
 from discord import app_commands
 
 import bot
-from celular import V2, Celular
-from icebot import nuvem, telas
+from celular import V2, Celular, tudo
+from icebot import nuvem, regras, telas, traducao
 from icebot.fichas import Ficha, normalizar
 from test_cliques import intrometer, no_pc, pc  # noqa: F401 (pc é fixture)
 from test_nuvem import JOGADORA, MESA, MESTRE, OUTRO, clicar, mesa, usar  # noqa: F401 (mesa é fixture)
@@ -133,11 +135,9 @@ def test_resultado_fica_na_tela_e_repetir_rola_de_novo_igual(cel):
 
 
 def test_secreto_nao_vai_para_a_mesa_mas_fica_no_historico(cel, mesa):  # noqa: F811
-    cel.abrir().tocar("Resistir").tocar("Todos veem").tocar("Destreza")
+    cel.abrir().tocar("Resistir").tocar("Rolar em segredo").tocar("Destreza")
     assert not cel.publicos and "Salvaguarda de Destreza" in cel.texto
     assert mesa.banco.linhas[-1]["secreto"] is True and mesa.banco.linhas[-1]["usuario"] == JOGADORA
-    cel.tocar("Força")  # continua secreto, à vista
-    assert not cel.publicos
 
 
 def test_historico_fica_no_nome_do_jogador(cel, mesa):  # noqa: F811
@@ -157,14 +157,14 @@ def test_somar_furtivo_e_bencao_sem_digitar(cel):
 
 
 def test_outro_valor_abre_janela_e_entra_na_jogada(cel):
-    cel.abrir().tocar("Testar").escolher("Outro valor")
+    cel.abrir().tocar("Testar").tocar("Outro valor")
     assert cel.janela and len(cel.janela["components"]) == 1
     cel.escrever(acerto="1d8 + 2").escolher("Percepção")
     assert "extra: 1d8 [" in cel.publicos[-1]["embeds"][0]["description"]
 
 
 def test_outro_valor_no_ataque_soma_no_dano(cel):
-    cel.abrir().tocar("Atacar").escolher("Outro valor", "Bênção")
+    cel.abrir().tocar("Atacar").escolher("Bênção").tocar("Outro valor")
     cel.escrever(acerto="", dano="100").atacar("Rapieira")
     d = cel.publicos[-1]["embeds"][0]["description"]
     assert "1d4 [" in d and ("+ 100" in d or "erra" in d)
@@ -172,7 +172,7 @@ def test_outro_valor_no_ataque_soma_no_dano(cel):
 
 @pytest.mark.parametrize("ruim", ["abacaxi", "1d", "999d999", "1d4:x", "1d6+1d6+1d6+1d6"])
 def test_outro_valor_errado_explica_e_nao_rola(cel, ruim):
-    cel.abrir().tocar("Testar").escolher("Outro valor")
+    cel.abrir().tocar("Testar").tocar("Outro valor")
     cel.escrever(acerto=ruim)
     assert "⚠️" in cel.texto and not cel.publicos and "Voltar" in cel.botoes
 
@@ -234,7 +234,8 @@ def test_clique_duplo_na_magia_gasta_um_espaco_so(cel, mesa, monkeypatch):  # no
     nome = cel.botao("1º")["custom_id"]
     cel.clicar(nome).clicar(nome)
     assert len(cel.publicos) == 1
-    telas.recentes.clear()  # como se o segundo clique caísse em outra cópia do bot, ou viesse amanhã
+    telas.recentes.clear()
+    mesa.banco.toques.clear()  # como se o segundo clique viesse amanhã
     cel.clicar(nome)
     assert len(cel.publicos) == 1 and bot.painel_web.espacos_de(bot, f)[1] == (1, 2) and "mudaram" in cel.texto
 
@@ -487,14 +488,56 @@ def test_janelas_abrem_sem_esperar_o_banco(cel, mesa, monkeypatch):  # noqa: F81
     assert cel.tocar("Procurar").janela
 
 
-def test_resultado_nao_se_perde_se_o_canal_recusar(cel, mesa, monkeypatch):  # noqa: F811
-    cel.abrir().tocar("Resistir")
+def cai(erro, *trechos):
+    """A rede de mentira, recusando os caminhos que têm um destes trechos."""
+    boa = nuvem.AsyncWebhookAdapter.request
 
-    async def recusa(*a, **k):
-        raise discord.HTTPException(SimpleNamespace(status=403, reason="x"), "sem permissão")
-    monkeypatch.setattr(nuvem.AsyncWebhookAdapter, "execute_webhook", recusa)
+    async def rede(self, rota, *a, **k):
+        if any(t in f"{rota.method} {rota.path}" for t in trechos):
+            raise erro
+        return await boa(self, rota, *a, **k)
+    return rede
+
+
+RECUSAS = [discord.HTTPException(SimpleNamespace(status=403, reason="x"), "sem permissão"), aiohttp.ClientConnectionError("caiu"), TimeoutError()]
+
+
+@pytest.mark.parametrize("erro", RECUSAS, ids=["recusou", "rede", "demorou"])
+def test_se_a_resposta_falhar_a_jogada_vai_direto_ao_canal(cel, mesa, monkeypatch, erro):  # noqa: F811
+    cel.abrir().tocar("Resistir")
+    monkeypatch.setattr(nuvem.AsyncWebhookAdapter, "request", cai(erro, "POST /webhooks"))
     cel.tocar("Força")
-    assert "Salvaguarda de Força" in cel.texto and "não consegui mostrar" in cel.texto
+    assert "Salvaguarda de Força" in cel.texto and "não consegui" not in cel.texto and len(cel.publicos) == 1 and not cel.particulares
+    assert mesa.enviados[-1][0] == "/channels/{channel_id}/messages"
+
+
+@pytest.mark.parametrize("erro", RECUSAS, ids=["recusou", "rede", "demorou"])
+def test_resultado_nao_se_perde_se_o_canal_recusar(cel, mesa, monkeypatch, erro):  # noqa: F811
+    async def recusa(*a, **k):
+        raise erro
+    cel.abrir().tocar("Resistir")
+    monkeypatch.setattr(nuvem.AsyncWebhookAdapter, "request", cai(erro, "POST /webhooks"))
+    monkeypatch.setattr(mesa.cliente.http, "request", recusa)
+    cel.tocar("Força")
+    assert "Salvaguarda de Força" in cel.texto and "não consegui mostrar" in cel.texto and not cel.particulares
+    assert "Não apareceu" in mesa.banco.linhas[-1]["titulo"] and mesa.banco.linhas[-1]["texto"] == mesa.banco.linhas[-2]["texto"]
+    cel.tocar("Voltar").tocar("Regras").escolher("Agarrar").tocar("Mostrar")
+    assert "não consegui mostrar" in cel.texto.lower() and "jogada valeu" not in cel.texto and "Não apareceu" not in mesa.banco.linhas[-1]["titulo"]
+
+
+@pytest.mark.parametrize("canal", [True, False])
+def test_discord_recusa_ate_a_primeira_resposta(cel, mesa, monkeypatch, canal):  # noqa: F811
+    """Passou dos 3 segundos: a tela não muda, e a magia gastou. A jogada aparece no canal ou fica marcada no histórico."""
+    trocar(mesa, maga)
+    cel.abrir().tocar("Magias").escolher(bot.nome_da_magia("Magic Missile"))
+    erro = discord.NotFound(SimpleNamespace(status=404, reason="x"), {"code": 10062, "message": "Unknown interaction"})
+    monkeypatch.setattr(nuvem.AsyncWebhookAdapter, "request", cai(erro, "/callback", "/webhooks"))
+    if not canal:
+        async def recusa(*a, **k):
+            raise erro
+        monkeypatch.setattr(mesa.cliente.http, "request", recusa)
+    cel.tocar("1º")
+    assert len(cel.publicos) == canal and ("Não apareceu" in mesa.banco.linhas[-1]["titulo"]) == (not canal)
 
 
 # --- registro antigo ----------------------------------------------------------------
@@ -526,9 +569,9 @@ def test_cada_tela_so_oferece_o_que_a_regra_permite(cel, mesa):  # noqa: F811
     def ofertas(tela):
         cel.abrir().tocar(tela)
         return [o["label"] for o in cel.menus[0]["options"]]
-    assert ofertas("Atacar") == ["Bênção (1d4)", "Inspiração Bárdica (1d6)", "Ataque Furtivo (2d6)", "Fúria (+2)", "Outro valor…"]
-    assert ofertas("Testar") == ["Orientação (1d4)", "Inspiração Bárdica (1d6)", "Outro valor…"]
-    assert ofertas("Resistir") == ["Bênção (1d4)", "Inspiração Bárdica (1d6)", "Outro valor…"]
+    assert ofertas("Atacar") == ["Bênção (1d4)", "Inspiração Bárdica (1d6)", "Ataque Furtivo (2d6)", "Fúria (+2)"]
+    assert ofertas("Testar") == ["Orientação (1d4)", "Inspiração Bárdica (1d6)"]
+    assert ofertas("Resistir") == ["Bênção (1d4)", "Inspiração Bárdica (1d6)"]
 
 
 def test_bencao_entra_no_acerto_e_nunca_no_dano(cel):
@@ -567,12 +610,12 @@ def test_magia_de_ataque_com_nivel_nao_sai_de_graca_pela_tela_de_atacar(cel, mes
 
 def test_secreto_esquecido_ligado_fica_a_vista_em_toda_tela(cel, mesa):  # noqa: F811
     trocar(mesa, maga)
-    cel.abrir().tocar("Resistir").tocar("Todos veem").tocar("Voltar")
-    assert "Secreto ligado" in cel.texto and "Secreto" in cel.botoes
+    cel.abrir().tocar("Resistir").tocar("Rolar em segredo").tocar("Voltar")
+    assert "Em segredo, só" in cel.texto and "Em segredo" in cel.botoes
     cel.tocar("Magias")
-    assert "Secreto ligado" in cel.texto
-    cel.escolher(bot.nome_da_magia("Sleep")).tocar("Secreto").tocar("Sem gastar")
-    assert "Secreto ligado" not in cel.texto and len(cel.publicos) == 1
+    assert "Em segredo, só" in cel.texto
+    cel.escolher(bot.nome_da_magia("Sleep")).tocar("Em segredo").tocar("Sem gastar")
+    assert "Em segredo, só" not in cel.texto and len(cel.publicos) == 1
 
 
 def test_da_tela_de_dentro_da_para_ir_ao_inicio(cel, mesa):  # noqa: F811
@@ -602,3 +645,330 @@ def test_personagem_que_saiu_da_mesa_nao_vira_o_do_mestre(mesa):  # noqa: F811
     cel = Celular(mesa, MESTRE).abrir()
     cel.clicar("f:sal:n0..abcdef..:strength")
     assert not cel.publicos and "não está mais na mesa" in cel.texto
+
+
+# --- magia num espaço maior ------------------------------------------------------
+def maga_forte(c):
+    """Conjuradora de 5º nível, com espaços de 1º a 3º."""
+    maga(c)
+    c["details"]["classes"][0] |= {"name": "Warlock", "level": 5}
+    c["magic"]["spellSlots"] = {f"level{n}": {"max": 2, "remaining": 2} for n in (1, 2, 3)}
+    c["magic"]["spells"] += [{"name": n, "level": nivel, "prepared": True} for n, nivel in
+                             (("Eldritch Blast", 0), ("Scorching Ray", 2), ("Melf's Acid Arrow", 2), ("Bless", 1), ("Guiding Bolt", 1), ("Flame Strike", 1))]
+
+
+def test_missil_num_espaco_maior_rola_todos_os_dardos(cel, mesa):  # noqa: F811
+    trocar(mesa, maga_forte)
+    cel.abrir().tocar("Magias").escolher("Mísseis Mágicos").tocar("Usar 3º")
+    titulo, texto = so_resultado(cel.publicos[-1])
+    assert "(3º nível)" in titulo and "5 dardos: " in texto and texto.count(" + ") == 4
+    assert "some o que" not in cel.texto and "Falta rolar" not in cel.texto and "1 de 2" in cel.texto
+    cel.abrir().tocar("Magias").escolher("Mísseis Mágicos").tocar("Sem gastar")
+    assert "3 dardos: " in so_resultado(cel.publicos[-1])[1]
+
+
+def test_falhou_e_passou_na_tela_da_ficha(cel, mesa):  # noqa: F811
+    trocar(mesa, maga_forte)
+    cel.abrir().tocar("Magias").escolher("Mãos Flamejantes").tocar("Usar 2º")
+    assert "Falhou: " in cel.texto and "Passou: " in cel.texto and "4d6" in cel.texto
+
+
+def test_o_outro_dado_da_magia_sai_no_nivel_que_foi_usado(cel, mesa):  # noqa: F811
+    trocar(mesa, maga_forte)
+    nome = bot.nome_da_magia("Melf's Acid Arrow")
+    cel.abrir().tocar("Magias").escolher(nome).tocar("Usar 3º")
+    assert any("3d4" in b for b in cel.botoes), list(cel.botoes)
+    gastos = cel.texto.count("○")
+    cel.tocar(next(b for b in cel.botoes if "3d4" in b))
+    titulo, texto = so_resultado(cel.publicos[-1])
+    assert "(3º nível)" in titulo and "3d4" in texto and cel.texto.count("○") == gastos
+
+
+def test_raios_e_feixes_saem_todos_num_toque(cel, mesa):  # noqa: F811
+    trocar(mesa, maga_forte)
+    cel.abrir().tocar("Magias").escolher(bot.nome_da_magia("Scorching Ray")).tocar("Usar 3º")
+    assert so_resultado(cel.publicos[-1])[1].count("**Ataque:") == 4
+    cel.abrir().tocar("Magias").escolher(bot.nome_da_magia("Eldritch Blast")).tocar("Usar")
+    texto = so_resultado(cel.publicos[-1])[1]
+    assert texto.count("**Ataque:") == 2 and "2º feixe" in texto and "Ataque de novo" not in texto
+
+
+@pytest.mark.parametrize("nome, dito", [("Flame Strike", "some o que a regra"), ("Bless", "veja na regra")])
+def test_o_que_o_leitor_nao_sabe_continua_com_aviso(cel, mesa, nome, dito):  # noqa: F811
+    trocar(mesa, maga_forte)
+    cel.abrir().tocar("Magias").escolher(bot.nome_da_magia(nome)).tocar("Usar 2º")
+    assert dito in cel.texto
+
+
+# --- o que o Mestre marcou -------------------------------------------------------
+def marcar(mesa, **o_que):  # noqa: F811
+    """Como o painel do Mestre faz, fora ou dentro de uma luta."""
+    chave = normalizar(mesa.f.nome)
+    bot.combate.ferido(chave, mesa.f.versao)
+    for qual, nivel in o_que.items():
+        bot.combate.condicao_de_jogador(chave, qual, nivel)
+
+
+def test_condicao_posta_pelo_mestre_aparece_na_ficha_do_jogador(cel, mesa):  # noqa: F811
+    marcar(mesa, stunned=1, restrained=1)
+    cel.abrir()
+    assert "Você está: **impedido, atordoado**" in cel.texto and {"Atordoado", "Impedido"} <= set(cel.botoes)
+    cel.tocar("Resistir")
+    assert "**Força e Destreza** · atordoado: falha automaticamente" in cel.texto
+    assert "**Destreza** · desvantagem: impedido" in cel.texto and "**Sabedoria**" not in cel.texto
+
+
+def test_exaustao_posta_pelo_mestre_corta_o_pv_maximo(cel, mesa):  # noqa: F811
+    marcar(mesa, exhaustion=4)
+    cel.abrir()
+    assert "**19/19** PV" in cel.texto and "exaustão 4" in cel.texto and "Exaustão" in cel.botoes
+    marcar(mesa, exhaustion=3)
+    assert "**Todos** · desvantagem: exaustão" in cel.abrir().tocar("Resistir").texto
+    cel.tocar("morte")
+    assert "exaustão" in cel.publicos[-1]["embeds"][0]["description"]  # a do Mestre vale também contra a morte
+
+
+# --- 0 PV ------------------------------------------------------------------------
+def dado(monkeypatch, valor):
+    monkeypatch.setattr(bot, "rolar_d20", lambda bonus, *_, **__: SimpleNamespace(
+        total=valor + bonus, detalhe=f"d20 [{valor}]", critico=valor == 20, falha_critica=valor == 1))
+
+
+def test_zero_pv_conta_os_testes_contra_a_morte_fora_do_combate(cel, mesa, monkeypatch):  # noqa: F811
+    trocar(mesa, lambda c: c["combat"]["hitPoints"].update(current=0))
+    cel.abrir()
+    assert "Você está inconsciente: na sua vez, toque em **Contra a morte**" in cel.texto
+    assert "Sucessos ○○○ · Falhas ○○○" in cel.texto
+    dado(monkeypatch, 12)
+    cel.tocar("morte")
+    assert "Sucessos ●○○ · Falhas ○○○" in cel.texto
+    dado(monkeypatch, 1)
+    cel.tocar("morte")
+    assert "Sucessos ●○○ · Falhas ●●○" in cel.texto
+    assert "Sucessos ●○○ · Falhas ●●○" in cel.abrir().texto  # ficou guardado
+    assert "Atacar" in cel.botoes and list(cel.botoes).index("Contra a morte") < list(cel.botoes).index("Atacar")
+    dado(monkeypatch, 5)
+    cel.tocar("morte")
+    assert "Três falhas" in cel.texto and "Contra a morte" not in cel.botoes
+
+
+def test_estavel_e_vinte_natural(cel, mesa, monkeypatch):  # noqa: F811
+    trocar(mesa, lambda c: c["combat"]["hitPoints"].update(current=0))
+    dado(monkeypatch, 15)
+    cel.abrir().tocar("morte").tocar("morte").tocar("morte")
+    assert "Você está estável" in cel.texto and "Contra a morte" not in cel.botoes
+    bot.combate.marcar_morte(normalizar(mesa.f.nome), [0, 0])
+    dado(monkeypatch, 20)
+    cel.abrir().tocar("morte")
+    assert "**1/38** PV" in cel.texto and "inconsciente" not in cel.texto.split("Contra")[0].split("teste contra")[0]
+    assert "**1/38** PV" in cel.abrir().texto
+
+
+def test_quem_esta_de_pe_nao_marca_teste_contra_a_morte(cel, mesa, monkeypatch):  # noqa: F811
+    dado(monkeypatch, 12)
+    cel.abrir().tocar("Resistir").tocar("morte")
+    assert "Marcado" not in cel.texto and not bot.combate.feridos
+
+
+# --- PV com data -----------------------------------------------------------------
+def test_pv_da_ficha_diz_de_quando_e_deixa_atualizar(cel, mesa):  # noqa: F811
+    cel.abrir()
+    assert f"PV da ficha de {bot.hora(mesa.f.exportada)}" in cel.texto and "Atualizar" not in cel.botoes
+    bot.links.guardar(normalizar(mesa.f.nome), "https://sheet.ice5e.com/abcdefgh1234.json")
+    assert "Atualizar" in cel.abrir().botoes
+    bot.combate.ferido(normalizar(mesa.f.nome), mesa.f.versao)
+    bot.combate.mudar_pv(normalizar(mesa.f.nome), 9)
+    assert "**9/38** PV" in cel.abrir().texto and "PV da ficha de" not in cel.texto  # este número é da mesa
+
+
+# --- fúria e furtivo só onde a regra deixa -----------------------------------------
+ARMAS = [{"name": "Rapier", "damage": "1d8", "isFinesse": True, "isProficient": True, "properties": "Finesse"},
+         {"name": "Longbow", "damage": "1d8", "isRanged": True, "isProficient": True, "properties": "Two-Handed"},
+         {"name": "Greataxe", "damage": "1d12", "isProficient": True, "properties": "Heavy, Two-Handed"}]
+
+
+@pytest.mark.parametrize("forca, arma, furtivo, furia", [
+    (10, "Rapieira", True, False), (18, "Rapieira", True, True), (18, "Arco Longo", True, False), (18, "Machado Grande", False, True)])
+def test_furia_e_furtivo_so_entram_na_arma_certa(cel, mesa, monkeypatch, forca, arma, furtivo, furia):  # noqa: F811
+    def muda(c):
+        c["details"].update(classes=[{"name": "Barbarian", "level": 1}, {"name": "Rogue", "level": 3}])
+        c["attributes"]["strength"]["score"], c["attributes"]["dexterity"]["score"] = forca, 14
+        c["combat"].update(weapons=ARMAS)
+    trocar(mesa, muda)
+    dado(monkeypatch, 10)
+    nome = next(traducao.item(a["name"]) for a in ARMAS if {"Rapieira": "Rapier", "Arco Longo": "Longbow", "Machado Grande": "Greataxe"}[arma] == a["name"])
+    cel.abrir().tocar("Atacar").escolher("Ataque Furtivo", "Fúria").atacar(nome)
+    dano = cel.publicos[-1]["embeds"][0]["description"].partition("**Dano")[2]
+    assert ("2d6 [" in dano) is furtivo and ("Ataque Furtivo não entrou" in cel.texto) is not furtivo
+    assert ("Fúria não entrou" in cel.texto) is not furia
+    assert ("acuidade" in cel.texto) is not furtivo and "não entrou" not in cel.publicos[-1]["embeds"][0]["description"]
+
+
+def test_furtivo_e_furia_nao_sao_oferecidos_na_magia(cel, mesa):  # noqa: F811
+    trocar(mesa, lambda c: (maga(c), c["details"]["classes"].append({"name": "Rogue", "level": 3})))
+    cel.abrir().tocar("Magias").escolher(bot.nome_da_magia("Fire Bolt"))
+    assert not any("Furtivo" in o["label"] for m in cel.menus for o in m["options"])
+    cel.abrir().tocar("Atacar").escolher("Ataque Furtivo").atacar(bot.nome_da_magia("Fire Bolt"))
+    assert "2d6 [" not in cel.publicos[-1]["embeds"][0]["description"] and "Ataque Furtivo não entrou" in cel.texto
+
+
+# --- repetir -----------------------------------------------------------------------
+def test_repetir_leva_vantagem_e_bencao_e_diz_isso_antes(cel):
+    cel.abrir().tocar("Atacar").escolher("Ataque Furtivo", "Bênção", "Inspiração").tocar("Vantagem").atacar("Rapieira")
+    assert "Repetir a última: Rapieira, com vantagem e Bênção" in cel.texto
+    cel.tocar("Repetir")
+    d = cel.publicos[-1]["embeds"][0]["description"]
+    assert "1d4 [" in d and "3d6 [" not in d and "1d8 [" not in d.partition("**Dano")[0] and "com vantagem" in d
+    assert "Repetir a última: Rapieira, com vantagem e Bênção" in cel.texto
+
+
+def test_repetir_nao_leva_valor_digitado(cel):
+    cel.abrir().tocar("Testar").tocar("Outro valor")
+    cel.escrever(acerto="100").escolher("Percepção")
+    assert "extra: 100" in cel.publicos[-1]["embeds"][0]["description"]
+    cel.tocar("Repetir")
+    assert len(cel.publicos) == 2 and "extra" not in cel.publicos[-1]["embeds"][0]["description"]
+
+
+# --- em segredo ----------------------------------------------------------------------
+def test_segredo_vale_para_uma_jogada_so(cel, mesa):  # noqa: F811
+    cel.abrir().tocar("Resistir")
+    assert cel.botao("Rolar em segredo")["style"] == 2
+    cel.tocar("Rolar em segredo")
+    assert cel.botao("Em segredo")["style"] == 1 and "só na próxima jogada" in cel.texto
+    cel.tocar("Destreza")
+    assert not cel.publicos and mesa.banco.linhas[-1]["secreto"] is True and "Rolar em segredo" in cel.botoes
+    cel.tocar("Força")
+    assert len(cel.publicos) == 1
+
+
+def test_iniciativa_avisa_antes_que_todos_veem(cel, mesa):  # noqa: F811
+    aviso = "A iniciativa aparece sempre para a mesa toda"
+    cel.abrir().tocar("Testar")
+    assert aviso not in cel.texto
+    assert aviso in cel.tocar("Rolar em segredo").texto
+    assert aviso in cel.tocar("Voltar").texto  # no Início, onde fica o botão
+    cel.tocar("Iniciativa")
+    assert len(cel.publicos) == 1 and "Em segredo" in cel.botoes  # não gastou o segredo
+    cel.abrir().tocar("Testar").escolher("Orientação")
+    assert aviso in cel.texto and "não entra nela" in cel.texto
+
+
+# --- usar de novo ----------------------------------------------------------------------
+def test_depois_de_usar_a_magia_o_botao_fica_cinza(cel, mesa):  # noqa: F811
+    trocar(mesa, maga)
+    cel.abrir().tocar("Magias").escolher("Mísseis Mágicos").tocar("Usar 1º")
+    assert "1 de 2" in cel.texto and cel.botao("Usar de novo 1º")["style"] == 2 and not any(b.startswith("Usar 1º") for b in cel.botoes)
+    cel.tocar("Usar de novo 1º")
+    assert "0 de 2" in cel.texto and cel.botao("Usar de novo 1º")["disabled"]
+    cel.tocar("Ler a magia")
+    assert "Usar 1º (0 de 2)" in cel.botoes
+
+
+# --- o texto que a pessoa lê -------------------------------------------------------------
+def test_regra_sem_sobras_da_tabela(cel):
+    """A base foi feita de tabelas: "Em uma linha:" e "PDF:" eram colunas. A página do livro continua no pé."""
+    i = next(i for i, e in enumerate(bot.regras.entradas) if "Em uma linha:" in e["texto"])
+    for texto in (cel.abrir().clicar(f"f:ir:n0....:r.{i}.0").texto, bot.painel_regra(f"#{i}").description):
+        assert "Em uma linha" not in texto and "; PDF:" not in texto and "**Esquivar:** ataques contra você" in texto
+    assert "Livro do Jogador: PDF" in cel.texto
+
+
+def test_nenhuma_pagina_mostra_sobra_nem_perde_texto():
+    for i, e in enumerate(bot.regras.entradas):
+        limpo = regras.limpo(e["texto"])
+        assert not re.search(r"Em uma linha:|\bPDF: ?\d", limpo), e["nome"]
+        assert ";;" not in limpo and ":** ;" not in limpo and len(limpo) > 0.5 * len(e["texto"]), e["nome"]
+        if "Em uma linha:" not in e["texto"] and "PDF: " not in e["texto"]:
+            assert limpo == e["texto"], e["nome"]
+
+
+def test_sono_diz_o_que_o_numero_e(cel, mesa):  # noqa: F811
+    trocar(mesa, maga_forte)
+    cel.abrir().tocar("Magias").escolher(bot.nome_da_magia("Sleep")).tocar("Usar 2º")
+    _, texto = so_resultado(cel.publicos[-1])
+    assert "O total é quantos PV de criaturas a magia afeta" in texto and "7d8 [" in texto and "5d8" not in texto
+
+
+def test_magia_sem_dado_nao_chega_vazia_na_mesa(cel, mesa):  # noqa: F811
+    trocar(mesa, lambda c: (maga(c), c["magic"]["spells"].extend([{"name": "Shield", "level": 1, "prepared": True}, {"name": "Magia Inventada", "level": 1, "prepared": True}])))
+    cel.abrir().tocar("Magias").escolher(bot.nome_da_magia("Shield")).tocar("Usar 1º")
+    assert "Lançou a magia" in so_resultado(cel.publicos[-1])[1] and "Abjuração" in so_resultado(cel.publicos[-1])[1]
+    cel.abrir().tocar("Magias").escolher("Magia Inventada").tocar("Usar 1º")
+    assert so_resultado(cel.publicos[-1])[1] == "Lançou a magia."
+
+
+# --- outro valor, nomes repetidos e fichas estranhas --------------------------------------
+def test_outro_valor_reabre_quantas_vezes_quiser_e_guarda_a_bencao(cel):
+    cel.abrir().tocar("Resistir").escolher("Bênção").tocar("Outro valor")
+    assert cel.janela  # fechou sem escrever: o mesmo botão abre de novo, e a Bênção continua
+    cel.tocar("Outro valor")
+    cel.escrever(acerto="2")
+    assert cel.botao("Outro: 2")["style"] == 1
+    cel.tocar("Outro: 2")
+    assert cel.janela["components"][0]["components"][0]["value"] == "2"
+    cel.escrever(acerto="3").tocar("Destreza")
+    d = cel.publicos[-1]["embeds"][0]["description"]
+    assert "1d4 [" in d and "+ 3" in d and "Outro valor" in cel.botoes
+
+
+def test_outro_valor_vazio_tira_o_que_estava(cel):
+    cel.abrir().tocar("Resistir").tocar("Outro valor").escrever(acerto="50").tocar("Outro: 50").escrever(acerto="").tocar("Destreza")
+    assert "50" not in cel.publicos[-1]["embeds"][0]["description"]
+
+
+def test_mexer_no_menu_nao_apaga_o_valor_digitado(cel):
+    cel.abrir().tocar("Resistir").tocar("Outro valor").escrever(acerto="50").escolher("Bênção")
+    assert "Outro: 50" in cel.botoes
+
+
+@pytest.mark.parametrize("atributo, botao", [("Destreza", "Repetir: Destreza"), ("Inteligência", "Repetir: INT"), ("Constituição", "Repetir: CON")])
+def test_repetir_com_nome_curto_do_atributo(cel, atributo, botao):
+    cel.abrir().tocar("Resistir").tocar(atributo)
+    assert botao in cel.botoes and f"Repetir a última: Salvaguarda de {atributo}" in cel.texto
+
+
+def test_arma_com_nome_de_magia_e_a_arma(cel, mesa):  # noqa: F811
+    trocar(mesa, lambda c: (maga(c), c["combat"].update(weapons=[{"name": "Fire Bolt", "damage": "1d4", "damageType": "Piercing", "isProficient": True},
+                                                                 {"name": "Magic Missile", "damage": "1d6", "damageType": "Piercing"}])))
+    cel.abrir().tocar("Atacar")
+    assert cel.texto.count("Dano 1d4") == 1 and cel.texto.count("Dano 1d10") == 1  # as duas estão na lista
+    assert "Abrir magia" not in cel.botoes
+    cel.clicar(next(p["accessory"]["custom_id"] for p in tudo(cel.pecas) if p["type"] == 9 and "Dano 1d4" in p["components"][0]["content"]))
+    assert "1d4 [" in cel.texto or "erra" in cel.texto
+    cel.clicar(next(p["accessory"]["custom_id"] for p in tudo(cel.pecas) if p["type"] == 9 and "Dano 1d10" in p["components"][0]["content"]))
+    assert "1d10 [" in cel.texto or "2d10 [" in cel.texto or "erra" in cel.texto
+
+
+def test_duas_armas_de_mesmo_nome_e_bonus_diferente(cel, mesa, monkeypatch):  # noqa: F811
+    espada = {"name": "Longsword", "damage": "1d8", "isProficient": True, "damageType": "Slashing"}
+    trocar(mesa, lambda c: c["combat"].update(weapons=[espada, espada | {"magicBonus": 2}, dict(espada)]))
+    cel.abrir().tocar("Atacar")
+    linhas = [p for p in tudo(cel.pecas) if p["type"] == 9]
+    assert len(linhas) == 2  # a cópia idêntica não aparece de novo
+    dado(monkeypatch, 10)
+    totais = [int(re.search(r"Ataque: (\d+)", so_resultado(cel.clicar(p["accessory"]["custom_id"]).publicos[-1])[1])[1]) for p in linhas]
+    assert totais[1] == totais[0] + 2
+
+
+def test_espaco_negativo_vale_zero(cel, mesa):  # noqa: F811
+    trocar(mesa, lambda c: (maga(c), c["magic"]["spellSlots"]["level1"].update(remaining=-3)))
+    cel.abrir().tocar("Magias")
+    assert "○○ 0 de 2" in cel.texto and "-3" not in cel.dito()
+
+
+def test_nome_de_botao_cabe_sempre(cel, mesa):  # noqa: F811
+    trocar(mesa, maga_forte)
+    cheio = "v1.bifrmo1d4+1d4_2d8+1d10.abcdef.999.cas~abcdef.0.9.a~vbrmxxxxxxxxxxxxxxxxxxx"
+    assert telas._ESTADO.fullmatch(cheio)
+    for alvo in ("m.%s.3.9" % telas.codigo("Magic Missile"), "atk.0", "tes", "res", "ini", "mag"):
+        cel.abrir().clicar(f"f:ir:{cheio}:{alvo}")  # o celular de teste recusa nome acima de 100
+        assert "Algo deu errado" not in cel.dito()
+
+
+@pytest.mark.parametrize("nivel", [0, -1, 21, 999, 10 ** 9])
+def test_nivel_absurdo_e_recusado_no_ensaio(mesa, nivel):  # noqa: F811
+    d = copy.deepcopy(mesa.f.dados)
+    d["character"]["details"]["classes"][0]["level"] = nivel
+    with pytest.raises(bot.ErroDeFicha):
+        bot.ensaiar(Ficha(d))

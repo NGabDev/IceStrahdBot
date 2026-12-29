@@ -132,6 +132,7 @@ while time.time() < fim and not falhas:
                 contas["janela"] += 1
             if sorte.random() < 0.05:  # painel aberto há muito tempo: o mesmo toque de novo
                 telas.recentes.clear()
+                banco.toques.clear()
             assert "Algo deu errado" not in cel.dito(), "erro sem explicação"
             assert len(cel.particulares) == particulares, cel.particulares[-1]  # tudo é dito na própria tela
             if ":n1." in p["custom_id"] or ":v1." in p["custom_id"] or ":d1." in p["custom_id"]:
