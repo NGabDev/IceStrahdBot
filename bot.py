@@ -720,6 +720,8 @@ async def buscar_pelo_link(it: discord.Interaction, chave: str, url: str) -> tup
         return "Já tenho uma versão mais nova que essa.", painel_analise(antes)
     if nova.c != antes.c:
         arquivo.salvar(nova)
+        if combate.aberto and chave in combate.jogadores:
+            links.acompanhar(chave, antes.versao, nova.versao)
         anotar_troca(nova, "Buscada pelo link de dados", it)
     else:
         nova.versao = antes.versao  # os espaços de magia já gastos continuam gastos
@@ -739,7 +741,10 @@ async def cadastrar_link(it: discord.Interaction, f: Ficha, endereco: str) -> No
 
 
 def guardar_escrita(it: discord.Interaction, f: Ficha, endereco: str) -> None:
-    links.guardar(f"escrita|{normalizar(f.nome)}", link.limpar(endereco))
+    url, chave = link.limpar(endereco), normalizar(f.nome)
+    if any(url in (links.de(k), links.escrita(k)) for k in arquivo.fichas if k != chave):  # os PV iriam para outra pessoa
+        raise ErroDeFicha("Esse link já está em outra ficha. Copie o do seu personagem.")
+    links.guardar(f"escrita|{chave}", url)
     anotar(it, "ficha", f"Link de escrita: {f.nome}", "Link cadastrado.", f)
 
 
