@@ -340,6 +340,8 @@ async def cmd_salvaguarda(it: discord.Interaction, atributo: str, vantagem: int 
 @app_commands.choices(vantagem=VANTAGEM)
 async def cmd_morte(it: discord.Interaction, vantagem: int = 0, secreto: bool = False, extra: str = ""):
     ficha = minha_ficha(it)
+    if combate.testou_agora(normalizar(ficha.nome)):
+        raise ErroDeFicha("Você já fez o teste contra a morte nesta rodada. É um por turno: espere a sua próxima vez.")
     exausto = como_esta(ficha).exaustao >= 3
     soma = rolar(extra) if extra.strip() else None
     r = rolar_d20(0, somar_vantagem(vantagem, exausto), ficha.sortudo)
@@ -375,6 +377,7 @@ def marcar_morte(ficha: Ficha, r, total: int) -> str:
     else:
         ruins = min(3, ruins + 1 + r.falha_critica)
     combate.marcar_morte(chave, [bons, ruins])
+    combate.marcar_teste(chave)
     conta = f"\n**Marcado:** {bons} de 3 sucessos, {ruins} de 3 falhas."
     return conta + (" **A terceira falha.** Agora é com o Mestre." if ruins == 3 else " **Está estável.**" if bons == 3 else "")
 

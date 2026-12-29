@@ -142,6 +142,8 @@ class Combate:
                 del v["morte"]
             if not isinstance(v.get("versao", ""), str):
                 del v["versao"]
+            if "testou" in v and not _de_ate(v["testou"], 1, 9999):
+                del v["testou"]
             if "temp" in v and not _de_ate(v["temp"], 0, 9999):
                 del v["temp"]
             if not _concentra_certa(v.get("concentra")):
@@ -166,6 +168,7 @@ class Combate:
         if self.aberto:
             for k, v in self.feridos.items():
                 v["versao"] = (versoes or {}).get(k, "")
+                v.pop("testou", None)
             antes = copy.deepcopy({k: getattr(self, k) for k in DO_COMBATE})
             passos = self.desfazer
             self._zerar()
@@ -247,11 +250,21 @@ class Combate:
         abalar(self.feridos[chave], 0, pv)
         if pv:  # recuperou PV: as marcas do teste contra a morte zeram
             self.feridos[chave].pop("morte", None)
+            self.feridos[chave].pop("testou", None)
         self.gravar()
 
     def morte_de(self, chave: str, versao: str) -> list[int]:
         """[sucessos, falhas] do teste contra a morte. Só vale com 0 PV."""
         return list(self.estado_de(chave, versao).get("morte", [0, 0]))
+
+    def testou_agora(self, chave: str) -> bool:
+        """O teste contra a morte é um por turno (PDF 198). Sem a vez correndo, não dá para saber."""
+        return bool(self.aberto and self.vez) and self.feridos.get(chave, {}).get("testou") == self.rodada
+
+    def marcar_teste(self, chave: str) -> None:
+        if self.aberto and self.vez and chave in self.feridos:
+            self.feridos[chave]["testou"] = self.rodada
+            self.gravar()
 
     def marcar_morte(self, chave: str, morte: list[int]) -> None:
         if not _morte_certa(morte):

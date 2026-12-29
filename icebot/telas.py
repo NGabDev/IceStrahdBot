@@ -396,7 +396,7 @@ class Tela:
         if acao == "cas":
             cod, _, usado = (alvo.split(".") + ["", ""])[:3]
             return next((m["nome"] + f" ({usado}º nível)" * (inteiro(usado) > 0) for m in self.magias() if codigo(m["valor"]) == cod), "")
-        return "Contra a morte" if acao == "mor" else ""
+        return "Contra a morte" if acao == "mor" and not self.b.combate.testou_agora(self.chave) else ""
 
     # --- telas
     def montar(self, nome: str) -> ui.LayoutView:
@@ -436,6 +436,7 @@ class Tela:
             linhas.append("💀 **Três falhas.** Fale com o Mestre." if ruins >= 3 else "🕯️ **Você está estável**, e continua inconsciente até recuperar PV." if bons >= 3
                           else "⚰️ Você está inconsciente: na sua vez, toque em **Contra a morte**.")
             linhas.append(f"Sucessos {_bolinhas(bons, 3)} · Falhas {_bolinhas(ruins, 3)}")
+                          else "⚰️ Você está inconsciente, e já fez o teste desta rodada. Espere a sua próxima vez." if b.combate.testou_agora(self.chave)
             linhas += ["-# Se alguém curar você, a contagem zera e você acorda."] * (max(bons, ruins) < 3)
         estado = [CONDICOES[c] for c in esta.condicoes] + [f"exaustão {esta.exaustao}" + " (PV máximo pela metade)" * (esta.exaustao >= 4)] * bool(esta.exaustao)
         linhas += [f"🩸 Você está: **{', '.join(estado)}**"] * bool(estado)
@@ -449,7 +450,7 @@ class Tela:
         explicar = [("exaustao", "exaustão")] * bool(esta.exaustao) + [(c, CONDICOES[c]) for c in esta.condicoes]
         pecas += self.linhas([self.botao(_frase(nome), "cnd", c, emoji="❔") for c, nome in explicar[:5]])
         if agora <= 0 and max(bons, ruins) < 3:
-            pecas.append(ui.ActionRow(self.botao("Contra a morte", "mor", "ini", VERMELHO, "⚰️"), self.botao("Como funciona", "sel", "morte", emoji="❔")))
+            pecas.append(ui.ActionRow(self.botao("Contra a morte", "mor", "ini", VERMELHO, "⚰️", apagado=b.combate.testou_agora(self.chave)), self.botao("Como funciona", "sel", "morte", emoji="❔")))
         azul = AZUL if agora > 0 else CINZA  # com 0 PV, nada compete com o teste
         tem_magia = any(isinstance(m, dict) and m.get("name") for m in (f.c.get("magic") or {}).get("spells") or [])
         pecas += [*self.antes_da_iniciativa(), ui.ActionRow(self.botao("Atacar", "ir", "atk.0", azul, "⚔️"), self.botao("Testar", "ir", "tes", azul, "🎲"),
@@ -527,7 +528,7 @@ class Tela:
         avisos = [f"**{'Todos' if len(nomes) == len(ATRIBUTOS) else ' e '.join([', '.join(nomes[:-1])] * (len(nomes) > 1) + nomes[-1:])}** · {a}" for a, nomes in pesa.items()]
         texto = "Teste de resistência, também chamado de salvaguarda. Toque no atributo que o Mestre pediu." + "".join(f"\n⚠️ {a}." for a in avisos)
         return [*self.cabeca("🛡️ Resistir", texto), *self.barra("res"), ui.ActionRow(*botoes[:3]), ui.ActionRow(*botoes[3:]),
-                ui.ActionRow(self.botao("Contra a morte", "mor", "res", VERMELHO, "⚰️")), self.pe("res")]
+                ui.ActionRow(self.botao("Contra a morte", "mor", "res", VERMELHO, "⚰️", apagado=self.b.combate.testou_agora(self.chave))), self.pe("res")]
 
     def tela_mag(self, *_) -> list:
         f, espacos, lista = self.f, self.espacos(), self.magias()
