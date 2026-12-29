@@ -54,6 +54,8 @@ try {
   const escolher = async (nome, valor) => { await daMagia(nome, `(() => { const s = a.querySelector("select"); Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set.call(s, "${valor}"); s.dispatchEvent(new Event("change", { bubbles: true })); })()`); await pausa(300); };
   const espacoDe = (nome) => daMagia(nome, `a.querySelector("select")?.value`);
   for (let i = 0; i < 12 && !await js(`document.querySelector(".lado-ator h2")?.textContent.includes("Barda")`); i++) await clicar("Próximo turno");
+  const golpes = await js(`document.querySelector(".golpes").textContent`);
+  certo("em Ataques, só o que não gasta espaço", golpes.includes("Raio de Fogo") && !golpes.includes("Raio Adoecente"), golpes);
   await clicar("Magias", ".abas button");
   certo("começa com o que está na ficha", await restam() === "3 de 4,2 de 2", await restam());
   await botaoDe("Mísseis Mágicos", "Rolar");

@@ -28,6 +28,8 @@ function Rolar({ ficha, aba }) {
     const saiu = await rolar("ataque", { personagem: ficha.nome, arma, dano_extra: dano, acerto_extra: extra, duas_maos: duas, outra_mao: outra });
     if (saiu) { setOutra(false); setQual((q) => Math.min(q + 1, total)); }
   };
+  const gastam = new Set(ficha.magias.lista.filter((m) => m.nivel && m.ataque === m.valor).map((m) => m.valor)); // estas pedem um espaço: só na aba Magias
+  const armas = ficha.armas.filter((a) => !gastam.has(a.valor));
   const sigla = (a) => estado.atributos[a].slice(0, 3).toUpperCase();
   const pericias = Object.entries(estado.testes).filter(([k]) => k.startsWith("p:"));
   return (
@@ -39,7 +41,8 @@ function Rolar({ ficha, aba }) {
       </div>
       {aba === "Ataques" ? <>
       <Pesa ataca={estado.combate.jogadores.find((j) => j.chave === ficha.chave && j.dentro)?.pesa.ataca} />
-      {ficha.armas.length ? <div className="golpes">{ficha.armas.map((a) => <Botao key={a.valor} acao={() => atacar(a.valor)}><b>{a.nome}</b><span>{sinal(a.acerto)}{a.dano && ` · ${a.dano}`}</span></Botao>)}</div> : <p className="dica">Nenhuma arma na ficha.</p>}
+      {armas.length ? <div className="golpes">{armas.map((a) => <Botao key={a.valor} acao={() => atacar(a.valor)}><b>{a.nome}</b><span>{sinal(a.acerto)}{a.dano && ` · ${a.dano}`}</span></Botao>)}</div> : <p className="dica">Nenhuma arma na ficha.</p>}
+      {gastam.size > 0 && <p className="dica">Ataques de magia que gastam espaço ficam na aba <b>Magias</b>.</p>}
       <details>
         <summary>Opções do ataque</summary>
         <div className="opcoes">
