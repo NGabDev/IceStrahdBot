@@ -264,6 +264,22 @@ const PARTES = {
     if (!await t.valor("d-tipo") && await t.valor("d-tipo") !== "") await mirar("Vulto");
     certo("no turno seguinte, volta para sem tipo", await t.valor("d-tipo") === "", await t.valor("d-tipo"));
   },
+
+  async faixa() { // doze na ordem cabem no notebook, com nome legível e a vida de cada um do grupo
+    await comecar(BARDA, "3 lobos, Vulto = espectro, dragão vermelho jovem, vampiro, 4 goblins, esqueleto, zumbi, 2 ogros");
+    await mandar("monstro_editar", { qual: "4 goblins", pv: [7, 5, 0, 2] }); await t.recarregar();
+    const cabem = () => t.js(`(() => { const l = document.querySelector(".faixa ol").getBoundingClientRect(); return [...document.querySelectorAll(".carta")].filter((c) => { const r = c.getBoundingClientRect(); return r.left >= l.left - 1 && r.right <= l.right + 1; }).length; })()`);
+    for (const [largura, altura, quantas] of [[1366, 768, 12], [1366, 650, 12], [1920, 1080, 12], [1024, 768, 8], [390, 844, 2]]) {
+      await t.tela(largura, altura); await pausa(500);
+      const n = await cabem();
+      certo(`${largura}x${altura}: cabem ${quantas} cartas`, n >= quantas, n);
+      certo("nome inteiro e com letra de 16 ou mais", await t.js(`[...document.querySelectorAll(".carta .nome")].every((n) => n.scrollHeight <= n.clientHeight + 2 && n.scrollWidth <= n.clientWidth + 1 && parseFloat(getComputedStyle(n).fontSize) >= 16)`));
+      if (largura > 860) certo("e o primeiro ataque ainda aparece inteiro", await t.aVista(".golpes button"));
+      await t.fotografar("faixa");
+    }
+    const goblins = await t.js(`[...document.querySelectorAll(".carta")].find((c) => c.innerText.includes("goblins")).innerText.replace(/\\s+/g, " ")`);
+    certo("a vida de cada goblin em número", /7 5 0 2/.test(goblins), goblins);
+  },
 };
 
 try {

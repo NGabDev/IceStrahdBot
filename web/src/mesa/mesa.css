@@ -73,8 +73,8 @@ header button{border-color:transparent}
 /* a faixa de retratos */
 .faixa{display:flex;align-items:flex-end;gap:14px;padding:4px 20px 0}
 .rodada{align-self:center;text-align:center;font-size:16px;flex:none}.rodada b{display:block;font-size:62px;line-height:.85}
-.faixa>:is(ol,ul){list-style:none;display:flex;gap:9px;align-items:stretch;overflow-x:auto;padding:6px 3px 0;flex:0 1 auto;scrollbar-color:var(--cru) var(--preto);scrollbar-width:thin}
-.carta{flex:0 0 122px;min-width:0;position:relative;padding-bottom:9px;--lado:var(--mostarda)}
+.faixa>:is(ol,ul){list-style:none;display:flex;gap:7px;align-items:stretch;overflow-x:auto;padding:6px 3px 0;flex:0 1 auto;scrollbar-color:var(--cru) var(--preto);scrollbar-width:thin}
+.carta{flex:0 1 auto;width:122px;min-width:82px;container-type:inline-size;position:relative;padding-bottom:9px;--lado:var(--mostarda)}
 .carta.inimigo{--lado:var(--vermelhao)}
 .carta .abre{display:block;width:100%;border:0;padding:0;background:none;color:var(--cru);text-align:left;font-size:16px}
 .quadro{display:block;position:relative;height:88px;background:var(--lado);color:var(--preto);clip-path:var(--goiva);overflow:hidden}
@@ -85,9 +85,9 @@ header button{border-color:transparent}
 .selo{position:absolute;right:0;bottom:0;background:var(--preto);color:var(--lado);font-weight:700;font-size:15px;padding:0 8px}
 .carta .nome{display:block;font:400 19px/1.1 var(--titulo);margin:5px 0 4px;overflow-wrap:anywhere}
 .carta .pv{--tinta:var(--lado);--papel:var(--preto);gap:6px}.carta .pv .barra{height:9px;border-width:1.5px}.carta .pv .nums{font-size:17px}
-.grupinho{display:flex;gap:4px}.grupinho .pv{flex:1}.grupinho .barra{min-width:0}
+.grupinho{display:flex;gap:4px}.grupinho .pv{flex:1;min-width:0;flex-direction:column;align-items:stretch;gap:2px;text-align:center}.grupinho .barra{flex:none;min-width:0}.carta .grupinho .nums{font-size:15px}
 .carta small{display:block;font-size:15px}.carta small.cond{background:none;color:var(--lado);padding:0;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.carta.vez{flex-basis:172px;background:var(--lado)}.carta.vez .abre{padding:0 10px}
+.carta.vez{width:172px;min-width:118px;background:var(--lado)}.carta.vez .abre{padding:0 10px}
 .carta.vez .abre,.carta.vez small.cond{color:var(--preto)}.carta.vez .nome{font-weight:900;font-size:23px}
 .carta.vez .quadro{height:112px;margin:0 -10px;clip-path:none}.carta.vez .quadro .retrato{height:140px}
 .carta.vez .pv{--tinta:var(--preto);--papel:var(--lado)}
@@ -194,6 +194,8 @@ dialog{border:0;background:var(--cru);--papel:var(--cru);--tinta:var(--preto);co
 dialog::backdrop{background:#000b}dialog h2{font-size:46px}dialog ol{padding-left:22px}dialog li{margin-bottom:6px}
 .porta{max-width:560px;margin:14vh auto;padding:0 24px}.porta h1{font-size:72px;margin-bottom:14px}.porta p{margin-bottom:10px}
 
+@container(max-width:112px){.carta .nome{font-size:16px}.carta .pv .nums{font-size:15px}.carta .pv{gap:4px}.carta .pv .barra{min-width:16px}.carta .ini{font-size:21px;padding:2px 7px 4px 5px}.selo{font-size:14px;padding:0 5px}}
+@container(max-width:150px){.carta.vez .nome{font-size:18px}}
 @container(max-width:640px){.atributos{grid-template-columns:repeat(3,1fr)}.talha{width:92px;height:92px}.lado-ator .escudo{width:62px;height:72px}.lado-ator .escudo b{font-size:33px}}
 @media(max-width:1250px){footer.barra{grid-template-columns:auto minmax(0,1fr) auto;gap:8px 14px}.dados{width:316px}.dado{width:36px;height:36px}.proximo{min-width:200px}.proximo span{font-size:25px}}
 /* tela baixa (notebook, tablet deitado): o topo vira uma tira, para o primeiro ataque e o resultado aparecerem sem rolar */
