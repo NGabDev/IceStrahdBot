@@ -4,7 +4,7 @@ import Pesa from "./Pesa.jsx";
 import { Abas, AtaqueDoTurno, Botao, Campos, ComCerteza, Grupo, pedir, sinal, Texto, useBusca, useMesa, useRascunho, VANTAGENS } from "./comum.jsx";
 
 export const DE_FICHA = ["Conferência", "Ficha", "Itens", "Ajustes"]; // na área Fichas, longe da luta
-const ABAS = ["Ataques", "Magias", "Testes", "Ficha", "Itens", "Conferência", "Ajustes"];
+const ABAS = ["Ataques", "Magias", "Testes", "Ficha", "Mais"], MAIS = ["Itens", "Conferência", "Ajustes"]; // na luta, o que quase não se usa fica atrás de Mais
 
 function Rolar({ ficha, aba }) {
   const { estado, fazer } = useMesa();
@@ -33,26 +33,25 @@ function Rolar({ ficha, aba }) {
   const armas = ficha.armas.filter((a) => !gastam.has(a.valor));
   const sigla = (a) => estado.atributos[a].slice(0, 3).toUpperCase();
   const pericias = Object.entries(estado.testes).filter(([k]) => k.startsWith("p:"));
+  const somar = <div><label htmlFor="extra">Somar no d20</label><input id="extra" maxLength={200} placeholder="1d4 ou 2" value={extra} onChange={(e) => setExtra(e.target.value)} /></div>;
   return (
     <>
       <div className="opcoes">
         {aba === "Ataques" && <AtaqueDoTurno total={total} qual={qual} mudar={setQual} mais={() => setMais(mais + 1)} />}
         <div><label>Próxima rolagem</label><Grupo rotulo="Vantagem" opcoes={VANTAGENS} valor={vantagem} mudar={setVantagem} /></div>
-        <div><label htmlFor="extra">Somar no d20</label><input id="extra" maxLength={200} placeholder="1d4 ou 2" value={extra} onChange={(e) => setExtra(e.target.value)} /></div>
+        {aba !== "Ataques" && somar}
       </div>
       {aba === "Ataques" ? <>
       <Pesa ataca={estado.combate.jogadores.find((j) => j.chave === ficha.chave && j.dentro)?.pesa.ataca} />
       {armas.length ? <div className="golpes">{armas.map((a) => <Botao key={a.valor} acao={() => atacar(a.valor)}><b>{a.nome}</b><span>{sinal(a.acerto)}{a.dano && ` · ${a.dano}`}</span></Botao>)}</div> : <p className="dica">Nenhuma arma na ficha.</p>}
+      <div className="opcoes">
+        {somar}
+        <div><label htmlFor="dano-extra">Somar no dano</label><input id="dano-extra" maxLength={200} placeholder="1d6" value={dano} onChange={(e) => setDano(e.target.value)} /></div>
+        <label className="marca"><input type="checkbox" checked={duas} onChange={(e) => setDuas(e.target.checked)} />Duas mãos</label>
+        <label className="marca"><input type="checkbox" checked={outra} onChange={(e) => setOutra(e.target.checked)} />Segunda arma leve</label>
+      </div>
       {gastam.size > 0 && <p className="dica">Ataques de magia que gastam espaço ficam na aba <b>Magias</b>.</p>}
-      <details>
-        <summary>Opções do ataque</summary>
-        <div className="opcoes">
-          <div><label htmlFor="dano-extra">Somar no dano</label><input id="dano-extra" maxLength={200} placeholder="1d6" value={dano} onChange={(e) => setDano(e.target.value)} /></div>
-          <label className="marca"><input type="checkbox" checked={duas} onChange={(e) => setDuas(e.target.checked)} />Duas mãos</label>
-          <label className="marca"><input type="checkbox" checked={outra} onChange={(e) => setOutra(e.target.checked)} />Segunda arma leve</label>
-        </div>
-      </details>
-        <div className="botoes"><Botao acao={() => doPersonagem("morte")}>Teste contra a morte</Botao></div>
+      <div className="botoes"><Botao acao={() => doPersonagem("morte")}>Teste contra a morte</Botao></div>
       </> : <>
       <div className="atributos">
         {Object.entries(estado.atributos).map(([k, nome]) => (
@@ -181,10 +180,11 @@ export function useFicha(f) {
 
 export default function Personagem({ f, aba, setAba, abas = ABAS }) {
   const [escolhas, setEscolhas] = useEscolhas(f.chave, f.espacos), ficha = useFicha(f);
-  const atual = abas.includes(aba) ? aba : abas[0];
+  const naLuta = abas === ABAS, atual = (naLuta ? [...ABAS, ...MAIS] : abas).includes(aba) ? aba : abas[0];
   return (
     <>
-      <Abas nomes={abas} atual={atual} mudar={setAba} />
+      <Abas nomes={abas} atual={naLuta && MAIS.includes(atual) ? "Mais" : atual} mudar={(a) => setAba(a === "Mais" ? MAIS[0] : a)} />
+      {naLuta && MAIS.includes(atual) && <Abas nomes={MAIS} atual={atual} mudar={setAba} />}
       {!ficha ? <p className="dica" role="status">Abrindo a ficha…</p> : (
         <>
           {(atual === "Ataques" || atual === "Testes") && <Rolar ficha={ficha} aba={atual} />}

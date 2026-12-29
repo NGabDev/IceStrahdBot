@@ -62,7 +62,7 @@ export default function Faixa() {
     <nav className="faixa" aria-label="Ordem do combate">
       {c.vez && <p className="rodada"><span>Rodada</span><b>{c.rodada}</b></p>}
       <Lista>{todos.map((p, i) => <Carta key={p.quem} p={p} anterior={c.rolado ? todos[i - 1] : null} />)}</Lista>
-      <div className="pilha"><button type="button" className="mais" aria-label="Monstros e jogadores" aria-pressed={preparando} onClick={preparar}><b aria-hidden="true">+</b><span>Monstros e jogadores</span></button>
+      <div className="pilha"><button type="button" className="mais" title="Monstros e jogadores" aria-label="Monstros e jogadores" aria-pressed={preparando} onClick={preparar}><b aria-hidden="true">+</b><span>Monstros e jogadores</span></button>
         <ComCerteza className="fim" pergunta="Acabou mesmo?" rotulo="Encerrar combate" acao={() => fazer("combate_encerrar")}>Encerrar</ComCerteza></div>
     </nav>
   );

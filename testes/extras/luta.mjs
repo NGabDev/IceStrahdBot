@@ -62,6 +62,30 @@ const PARTES = {
     await clicar("Desfazer", ".turno button");
     certo("e volta se for desfeito", (await texto(".golpe")).includes("Aplicar") && await pvDosLobos() === "11,11,11", await texto(".golpe"));
   },
+  async ataques() { // no notebook e no tablet deitado, o primeiro ataque aparece inteiro sem rolar
+    const DRAGAO = "m:dragão vermelho jovem";
+    for (const [vez, caso] of [[BARDA, "jogador"], [DRAGAO, "monstro"], [LOBOS, "grupo"], [BARDA, "condicoes"]]) {
+      await comecar(vez, "3 lobos, dragão vermelho jovem, Vulto = espectro, vampiro");
+      if (caso === "condicoes") { // o aviso do que pesa no ataque também ocupa lugar
+        await mandar("jogador_condicao", { personagem: "Barda de Nome Comprido", condicao: "poisoned", nivel: 1 });
+        await mandar("monstro_condicao", { qual: "3 lobos", quem: 0, condicao: "prone", nivel: 1 });
+        await t.recarregar();
+      }
+      for (const [largura, altura] of [[1366, 650], [1366, 768], [1024, 768]]) {
+        await t.tela(largura, altura);
+        certo(`${largura}x${altura}, ${caso}: o primeiro ataque aparece inteiro`, await t.aVista(".golpes button"));
+        if (caso === "condicoes") { if (await texto(".lado-alvo h2") !== "3 lobos") await mirar("3 lobos"); certo("mesmo com o aviso das condições", await t.aVista(".golpes button") && await t.aVista(".pesa")); }
+        await t.fotografar(`ataques_${caso}`);
+      }
+    }
+    await t.tela(1024, 768);
+    for (const [aba, tem] of [["Itens", "#filtro"], ["Conferência", ".md"], ["Ajustes", "#arquivo"]]) {
+      await clicar("Mais", ".abas button");
+      await clicar(aba, ".abas button");
+      certo(`${aba} continua a dois cliques`, await t.js(`!!document.querySelector(".lado-ator ${tem}")`));
+    }
+    await t.fotografar("mais");
+  },
 };
 
 try {

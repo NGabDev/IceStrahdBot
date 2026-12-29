@@ -15,7 +15,6 @@ function Ataques({ f, usar }) {
   );
   return (
     <>
-      {f.multiplos && <p className="multiplos"><b>Ataques Múltiplos:</b> {f.multiplos.replace(/\*/g, "")}</p>}
       <div className="opcoes">
         {f.pv.length > 1 && <div><label>Quem ataca</label><Grupo rotulo="Quem ataca" opcoes={f.pv.map((p, k) => [k, `${k + 1}º`, p === 0])} valor={n} mudar={(k) => { setN(k); setQual(0); }} /></div>}
         {f.ataques > 1 && <AtaqueDoTurno total={f.ataques} qual={qual} mudar={setQual} />}
@@ -23,6 +22,7 @@ function Ataques({ f, usar }) {
       </div>
       <Pesa ataca={estado.combate.monstros.find((m) => m.nome === f.nome)?.pesa[n]?.ataca} />
       <div className="golpes">{f.golpes.flatMap((g, i) => [golpe(g, i, 0, g.nome), ...g.outros.map((o, k) => golpe(g, i, k + 1, `${g.nome} (${o.quando || "outro dano"})`))])}</div>
+      {f.multiplos && <p className="multiplos"><b>Ataques Múltiplos:</b> {f.multiplos.replace(/\*/g, "")}</p>}
     </>
   );
 }

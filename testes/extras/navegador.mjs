@@ -36,10 +36,10 @@ export async function abrir(link, pasta) {
   /** Inteiro na tela, sem nada por cima e sem precisar rolar. */
   const aVista = (onde) => js(`(() => { const e = document.querySelector(${J(onde)}); if (!e) return false; const r = e.getBoundingClientRect();
     return [[8, 6], [r.width - 8, 6], [8, r.height - 6], [r.width - 8, r.height - 6]].every(([x, y]) => e.contains(document.elementFromPoint(r.left + x, r.top + y))); })()`);
-  /** Foto da tela, com a medida de texto fraco, botão pequeno e texto cortado. Só o detalhe do Desfazer pode ser cortado. */
+  /** Foto da tela, com a medida de texto fraco, botão pequeno e texto cortado. */
   const fotografar = async (nome, medir = true) => {
     const { w, h } = await js("({ w: innerWidth, h: innerHeight })");
-    if (medir) { const r = JSON.parse(await js(medidor)), falhas = [r.estouraDeLado && "estoura de lado", ...r.fraco, ...r.pequeno, ...r.semNome, ...r.cortado].filter((x) => x && !/^small\. "(magia|PV|\d+ de dano)/.test(x)); certo(`${w}x${h} ${nome}: legível`, !falhas.length, falhas.join(" | ")); }
+    if (medir) { const r = JSON.parse(await js(medidor)), falhas = [r.estouraDeLado && "estoura de lado", ...r.fraco, ...r.pequeno, ...r.semNome, ...r.cortado].filter(Boolean); certo(`${w}x${h} ${nome}: legível`, !falhas.length, falhas.join(" | ")); }
     writeFileSync(join(pasta, `${nome}_${w}x${h}.png`), Buffer.from((await cdp("Page.captureScreenshot")).data, "base64"));
   };
   /** Prepara a mesa sem clicar: o mesmo pedido que a tela faz. */

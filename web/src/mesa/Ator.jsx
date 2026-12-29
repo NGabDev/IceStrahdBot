@@ -13,6 +13,7 @@ export default function Ator() {
   if (!p && !f) return <div className="convite"><h2>Nenhuma ficha guardada</h2><Enviar /></div>;
   const de = p ?? { ...f, vidas: [f.pv], marcas: marcasDe(f, null, estado) }, vez = c.vez === ator, m = p?.monstro;
   const cura = Number(/(\d+) PV/.exec(m?.lembrete)?.[1]), ferido = cura > 0 && m.pv.some((x) => x > 0 && x < m.pv_maximo);
+  const resumo = f ? `${f.resumo} · ${f.jogador ? `joga: ${f.jogador}` : "sem jogador"}` : m.pv_maximo ? m.de : "sem ficha";
   const regenerar = () => fazer("monstro_editar", { qual: m.nome, pv: m.pv.map((x) => (x > 0 ? Math.min(m.pv_maximo, x + cura) : 0)) }, { quieto: true });
   return (
     <>
@@ -22,7 +23,7 @@ export default function Ator() {
         <div className="quem">
           <small aria-live="polite">{vez ? "É a vez de" : c.vez ? "Agindo fora da vez" : m ? "Monstro" : "Ficha de"}</small>
           <h2>{de.nome}</h2>
-          <p>{f ? `${f.resumo} · ${f.jogador ? `joga: ${f.jogador}` : "sem jogador"}` : m.pv_maximo ? m.de : "sem ficha"}</p>
+          <p title={resumo}>{resumo}</p>
           {de.vidas.length === 1 && <Vida pv={de.vidas[0][0]} max={de.vidas[0][1]} />}
           {de.marcas.map((x) => <span className="cond" key={x}>{x}</span>)}
           {vez && ferido && <button type="button" title={m.lembrete} onClick={regenerar}>Regeneração: curar {cura}</button>}

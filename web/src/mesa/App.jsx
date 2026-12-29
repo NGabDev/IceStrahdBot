@@ -182,7 +182,7 @@ export default function App() {
       <header>
         <h1>Mesa do Mestre</h1>
         <nav className="menu" aria-label="Áreas do painel">{AREAS.map(([k, nome]) => <button key={k} type="button" aria-current={area === k ? "page" : undefined} onClick={() => irPara(k)}>{nome}</button>)}</nav>
-        <p role="status" className={`situacao ${estado.ligado && !situacao ? "ligado" : ""}`} title={estado.ligado ? "Ligado ao Discord" : "O Discord não respondeu"}>{situacao || (estado.ligado ? <span className="some">Ligado ao Discord</span> : "Sem Discord")}</p>
+        <p role="status" className={`situacao ${estado.ligado && !situacao ? "ligado" : ""}`} title={estado.ligado ? "Ligado ao Discord" : "O Discord não respondeu"}>{situacao || (estado.ligado ? <span className="some">Ligado ao Discord</span> : <span className="sem-discord">Sem Discord</span>)}</p>
         <label htmlFor="canal" className="some">Rolagens vão para</label>
         <select id="canal" className={publico ? "publico" : ""} value={publico ? canal : ""} onChange={(e) => { setCanal(e.target.value); guardar("canal", e.target.value); }}>
           <option value="">Rolagens: só aqui</option>

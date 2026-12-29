@@ -46,7 +46,7 @@ export function useEscolhas(chave, espacos) {
 export default function Magias({ ficha, espacos, escolhas, setEscolhas }) {
   const { fazer } = useMesa(), { lista, cd, ataque } = ficha.magias;
   const [vantagem, setVantagem] = useState(0);
-  if (!lista.length) return <p className="dica">Nenhuma magia nesta ficha. Se deveria ter, confira no Ice5e e atualize em <b>Ajustes</b>.</p>;
+  if (!lista.length) return <p className="dica">Nenhuma magia nesta ficha. Se deveria ter, confira no Ice5e e atualize em <b>Mais</b>, <b>Ajustes</b>.</p>;
   const espacoDe = (m) => !m.nivel ? 0 : escolhas[m.valor]?.espaco ?? (m.ritual && !m.preparada ? 0 : espacos.find(([n]) => n >= m.nivel)?.[0] ?? 0);
   const escolher = (m, espaco, saiu = false) => setEscolhas((e) => ({ ...e, [m.valor]: { espaco, saiu } }));
   // vários dados da mesma conjuração (raios, dardos, ataque e depois dano) gastam um espaço só

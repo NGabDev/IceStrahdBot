@@ -82,6 +82,7 @@ try {
   certo("sem espaço avisa e deixa", await restam() === "0 de 4,2 de 2" && await js(`[...document.querySelectorAll(".alerta")].filter((p) => p.textContent.includes("Sem espaço")).length === 1`), await restam());
   certo("ritual não preparado não gasta", await espacoDe("Detectar Magia") === "0");
   for (const [largura, altura] of [[390, 844], [1366, 768]]) await fotografar("acabou", largura, altura);
+  await clicar("Mais", ".abas button");
   await clicar("Ajustes", ".abas button");
   certo("avisa antes de atualizar a ficha", await js(`document.querySelector(".ajuste .alerta")?.textContent.includes("restam 0 de 4")`));
   await fotografar("ajustes", 1366, 768);
