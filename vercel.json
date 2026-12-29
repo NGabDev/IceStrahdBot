@@ -9,7 +9,7 @@
   ],
   "functions": {
     "api/index.py": {
-      "excludeFiles": "{web/**,testes/**,docs/**,banco/**,ferramentas/**,fichas/**,.venv/**}"
+      "excludeFiles": "{web/**,testes/**,docs/**,banco/**,ferramentas/**,fichas/**,.venv/**,dados/regras.json,requirements-dev.txt}"
     }
   },
   "headers": [

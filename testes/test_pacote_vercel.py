@@ -1,8 +1,11 @@
 """O que vai para o Vercel: liga lá com o que é enviado, e diz quanto demorou para acordar."""
+import json
 import os
 import re
+import shutil
 import subprocess
 import sys
+from fnmatch import fnmatch
 
 from test_bot import RAIZ
 
@@ -27,3 +30,31 @@ def test_ao_acordar_conta_quanto_demorou_e_mais_nada():
 
 def test_no_pc_nao_escreve_a_linha():
     assert "acordou" not in ligar(RAIZ)
+
+
+# --- o que é enviado -----------------------------------------------------------
+def test_o_servidor_nao_instala_o_que_so_serve_para_testar():
+    """O Vercel instala o requirements.txt da raiz (e, antes dele, os "frozen"). O requirements-dev.txt é só do PC."""
+    servidor, pc = ((RAIZ / n).read_text("utf-8").split() for n in ("requirements.txt", "requirements-dev.txt"))
+    assert not [p for p in servidor if p.startswith("pytest")]
+    assert "\n".join(pc).startswith("-r\nrequirements.txt") and [p for p in pc if p.startswith("pytest")]
+    assert not [n for n in ("requirements.frozen.txt", "requirements-frozen.txt", "pyproject.toml", "Pipfile", "uv.lock") if (RAIZ / n).exists()]
+
+
+def enviados() -> list[str]:
+    """Os arquivos do Git, menos o que o vercel.json e o .vercelignore deixam de fora."""
+    fora = json.loads((RAIZ / "vercel.json").read_text("utf-8"))["functions"]["api/index.py"]["excludeFiles"].strip("{}").split(",")
+    fora = [f.removesuffix("/**") for f in fora] + (RAIZ / ".vercelignore").read_text("utf-8").split()
+    todos = subprocess.run(["git", "ls-files"], cwd=RAIZ, capture_output=True, text=True, encoding="utf-8", check=True).stdout.splitlines()
+    return [a for a in todos if not any(fnmatch(a, f) or a.startswith(f + "/") for f in fora) and (RAIZ / a).exists()]
+
+
+def test_so_vai_o_necessario_e_ele_basta_para_responder(tmp_path):
+    lista = enviados()
+    assert not [a for a in lista if a.startswith(("testes/", "docs/", "banco/", "web/", "ferramentas/")) or a in ("dados/regras.json", "requirements-dev.txt")]
+    for a in lista:
+        (tmp_path / a).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(RAIZ / a, tmp_path / a)
+    saida = ligar(tmp_path, "from icebot import nuvem\nachado = nuvem.buscar('agarrar')['achados'][0]\n"
+                            "print('serviu', achado['nome'], bool(nuvem.regra(achado['id'])['texto']), len(nuvem.buscar('')['achados']))", VERCEL="1")
+    assert "serviu Agarrar" in saida and saida.rstrip().endswith("True 10")

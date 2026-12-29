@@ -9,7 +9,7 @@ Bot de Discord para mesas de D&D 5e (2014) que usam fichas do Ice5e. Ele rola da
 
 O bot fica online enquanto o programa estiver rodando. Para desligar, use Ctrl+C.
 
-Em outro computador, antes: `python -m venv .venv`, depois `.venv\Scripts\pip install -r requirements.txt`, e copie `.env.example` para `.env`.
+Em outro computador, antes: `python -m venv .venv`, depois `.venv\Scripts\pip install -r requirements.txt` (para rodar também os testes, `requirements-dev.txt`), e copie `.env.example` para `.env`.
 
 ## Primeira vez no servidor
 
