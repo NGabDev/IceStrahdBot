@@ -3,15 +3,18 @@ import json
 import os
 import sys
 import threading
+import time
 from http.server import BaseHTTPRequestHandler
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+_inicio, _processador = time.perf_counter(), time.process_time()
 
 if os.environ.get("VERCEL"):  # vem antes dos outros módulos, que levam mais de um segundo para carregar
     from icebot.banco import aquecer
     threading.Thread(target=aquecer, daemon=True).start()
+_com_banco = time.perf_counter()
 
 from icebot import nuvem  # noqa: E402
 
@@ -71,4 +74,8 @@ class handler(BaseHTTPRequestHandler):
 
 
 if os.environ.get("VERCEL"):  # deixa a mesa montada antes do primeiro comando
+    # só números. Muito tempo e pouco processador: a demora é ler os arquivos, não calcular
+    _fim = time.perf_counter()
+    print(f"acordou: {(_fim - _inicio) * 1000:.0f} ms carregando (banco {(_com_banco - _inicio) * 1000:.0f}, bot {(_fim - _com_banco) * 1000:.0f}), "
+          f"{(time.process_time() - _processador) * 1000:.0f} ms de processador", flush=True)
     threading.Thread(target=nuvem.mesa, daemon=True).start()

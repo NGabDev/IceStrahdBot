@@ -12,7 +12,7 @@ SALVAGUARDAS = {
 }
 # avisos do Ice5e que não são pendência de verdade
 AVISOS_IGNORADOS = {"review-features", "learn-spells", "choose-lineage-abilities"}
-NAO_CONFERIDO = ("atributos (compra de pontos), quantidade de perícias e idiomas, magias, equipamento inicial, "
+NAO_CONFERIDO = ("atributos (compra de pontos), quantidade de perícias e idiomas, escolha das magias, equipamento inicial, "
                  "limite da mochila e contadores de recursos")
 # SRD 5.1: dado de vida e atributo de conjuração (o Artífice não está lá, então não é conferido)
 DADO_DE_VIDA = {"Barbarian": "d12", "Bard": "d8", "Cleric": "d8", "Druid": "d8", "Fighter": "d10", "Monk": "d8", "Paladin": "d10",
@@ -23,6 +23,7 @@ MARCIAIS = {"Barbarian", "Fighter", "Paladin", "Ranger"}  # têm proficiência c
 MOEDAS = {"copper": "cobre", "silver": "prata", "electrum": "electro", "gold": "ouro", "platinum": "platina"}
 # nível em que cada classe de 2014 escolhe a subclasse; as outras escolhem no 3º
 NIVEL_SUBCLASSE = {"Cleric": 1, "Sorcerer": 1, "Warlock": 1, "Druid": 2, "Wizard": 2}
+CONJURA_NO_NIVEL = {"Paladin": 2, "Ranger": 2}  # as outras classes de CONJURA_COM conjuram desde o 1º (PDF 84 e 91)
 INVOCACOES = {2: 2, 5: 3, 7: 4, 9: 5, 12: 6, 15: 7, 18: 8}  # nível de Bruxo: quantas invocações
 
 
@@ -100,6 +101,15 @@ def escolhas_faltando(f: Ficha) -> list[str]:
     return faltam
 
 
+def sem_magias(f: Ficha) -> list[str]:
+    """Classe que já conjura, com a lista de magias vazia. O Ice5e deixa dispensar o aviso, e ninguém percebe."""
+    lista = (f.c.get("magic") or {}).get("spells") or []
+    if any(isinstance(m, dict) and inteiro(m.get("level")) for m in lista):
+        return []
+    return [f"Não há nenhuma magia de 1º nível ou maior na ficha, e {traducao.classe(k['name'])} de nível {inteiro(k.get('level'))} já conjura."
+            for k in f.classes if k.get("name") in CONJURA_COM and inteiro(k.get("level")) >= CONJURA_NO_NIVEL.get(k["name"], 1)]
+
+
 def numeros_estranhos(f: Ficha) -> tuple[list[str], list[str]]:
     """Enganos de digitação: valores que a ficha aceita, mas que não combinam com a classe. (corrigir, confirmar)"""
     corrigir, confirmar = [], []
@@ -173,7 +183,7 @@ def analisar(f: Ficha) -> tuple[list[str], list[str]]:
     corrigir += escolhas_faltando(f)
     mais_corrigir, mais_confirmar = numeros_estranhos(f)
     corrigir += mais_corrigir
-    confirmar += mais_confirmar
+    confirmar += mais_confirmar + sem_magias(f)
     for a in f.armas:
         if a.get("abilityOverride") in ATRIBUTOS:
             confirmar.append(f"{traducao.item(a['name'])} está com {ATRIBUTOS[a['abilityOverride']]} fixada no Ice5e. "

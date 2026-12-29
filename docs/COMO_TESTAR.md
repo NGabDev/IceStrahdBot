@@ -17,6 +17,8 @@ Texto de documento, comentário e correção de ortografia não precisam de test
 
 ## Comandos
 
+Em computador novo, antes: `.venv\Scripts\pip install -r requirements-dev.txt`. Ele traz o que o bot usa e o `pytest`. O Vercel instala só o `requirements.txt`: biblioteca que serve só para testar não entra nele.
+
 | Quando | Comando | Tempo |
 |---|---|---|
 | A cada commit | `.venv\Scripts\python testes/rodar.py` | uns 20 segundos |

@@ -685,3 +685,23 @@ def test_hora_e_a_de_brasilia_em_qualquer_servidor(iso, esperado):
     r = subprocess.run([sys.executable, "-X", "utf8", "-c", f"import bot; print(bot.hora({iso!r}))"], capture_output=True, encoding="utf8",
                        env={**os.environ, "TZ": "UTC0"}, cwd=Path(bot.__file__).parent)
     assert r.stdout.strip() == esperado, r.stderr[-300:]
+
+
+@pytest.mark.parametrize("classe,nivel,magias,avisa", [
+    ("Ranger", 2, [], True), ("Paladin", 2, [], True), ("Wizard", 1, [], True), ("Ranger", 1, [], False), ("Paladin", 1, [], False),
+    ("Fighter", 5, [], False), ("Ranger", 2, [("Hunter's Mark", 1)], False), ("Warlock", 1, [("Eldritch Blast", 0)], True)])
+def test_conjurador_sem_magia_nenhuma_e_avisado(classe, nivel, magias, avisa):
+    """Visto numa ficha de verdade: a classe já conjurava, e a lista de magias estava vazia."""
+    d = dados_ficha()
+    d["character"]["details"]["classes"] = [{"name": classe, "level": nivel, "hitDie": "d8", "isStartingClass": True}]
+    d["character"]["magic"] = {"spells": [{"name": n, "level": v} for n, v in magias]}
+    corrigir, confirmar = analisar(Ficha(d))
+    assert any("magia de 1º nível" in t for t in confirmar) == avisa and not any("magia de 1º nível" in t for t in corrigir)
+
+
+def test_magias_estragadas_nao_derrubam_a_conferencia():
+    for ruim in (None, [], {"spells": None}, {"spells": ["x", None, {"level": "a"}]}):
+        d = dados_ficha()
+        d["character"]["details"]["classes"][0].update(name="Wizard")
+        d["character"]["magic"] = ruim
+        analisar(Ficha(d))

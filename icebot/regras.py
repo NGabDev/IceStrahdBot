@@ -62,7 +62,23 @@ PT = {
     "Chain Mail": "cota de malha", "Scale Mail": "brunea", "Rope, hempen": "corda",
 }
 
+# A primeira página dos assuntos que o /regra mostra antes de alguém digitar. Já vem achada: logo depois de acordar, buscar os dez
+# levava 0,27 s com o jogador esperando. É pelo nome, e não pelo número, para nunca abrir a página errada se a base mudar.
+PRIMEIRAS = {
+    "ações em combate": "Ações em combate e ação improvisada (Actions in Combat)",
+    "ataque de oportunidade": "Ataque de oportunidade (Opportunity Attack)",
+    "vantagem e desvantagem": "Vantagem e desvantagem (Advantage and Disadvantage)",
+    "agarrar": "Agarrar e disputas em combate (Grappling, Contests in Combat)",
+    "esconder": "Esconder (Hide)",
+    "teste de morte": "Testes de resistência contra a morte (Death Saving Throws)",
+    "descanso curto": "Descanso curto (Short Rest)",
+    "descanso longo": "Descanso longo (Long Rest)",
+    "concentração": "Concentração (Concentration)",
+    "cobertura": "Cobertura (Cover)",
+}
 
+
+@lru_cache(maxsize=20_000)  # a base tem umas 9 mil palavras diferentes, repetidas mais de 150 mil vezes
 def raiz(p: str) -> str:
     """Forma simples para igualar plural e gênero: poções/poção, envenenados/envenenado."""
     if len(p) < 4:
@@ -127,11 +143,15 @@ class Regras:
             grupos = (e["_titulos"], e["_jeitos"], e["_apelidos"])
             e["_exato"] = grupos
             e["_raiz"] = tuple([frase(t) for t in g] for g in grupos)
+            for campo in ("_exato", "_raiz"):  # todos os nomes num texto só, para descartar a página de uma vez
+                e[f"{campo}_junto"] = "\n".join(t for g in e[campo] for t in g)
             titulo, jeito, apelido = ({p for t in g for p in t.split()} for g in e["_raiz"])
             e["_palavras"] = (titulo | jeito, apelido, {raiz(p) for p in e["_texto"].split()})
             vistas.update(titulo | jeito | apelido)
         self._peso = {p: 1 + math.log(len(self.entradas) / n) for p, n in vistas.items()}
         self._vocabulario = [p for p in vistas if len(p) > 3]
+        numeros = {e["nome"]: i for i, e in reversed(list(enumerate(self.entradas)))}
+        self._primeiras = {normalizar(a): numeros[nome] for a, nome in PRIMEIRAS.items() if nome in numeros}
         # a mesma busca se repete a cada letra digitada e entre jogadores
         self._guardadas = lru_cache(maxsize=2000)(self._buscar)
 
@@ -142,6 +162,8 @@ class Regras:
 
     @staticmethod
     def _nota(e: dict, q: str, campo: str) -> int:
+        if q not in e[f"{campo}_junto"]:  # toda nota abaixo exige a consulta dentro de algum nome
+            return 0
         preferida = e["origem"] != "srd"
         # em nota igual: condição primeiro, depois a página conferida
         extra = 10 if e["tipo"] == "Condição" else 5 if preferida and e["tipo"] != "Errata" else 0
@@ -186,7 +208,10 @@ class Regras:
 
     def buscar(self, consulta: str, limite: int = 25) -> list[int]:
         """Índices das entradas, da mais para a menos parecida. Aceita frase, plural e erro leve de digitação."""
-        return list(self._guardadas(normalizar(consulta[:200]))[:limite])
+        q = normalizar(consulta[:200])
+        if limite == 1 and q in self._primeiras:
+            return [self._primeiras[q]]
+        return list(self._guardadas(q)[:limite])
 
     def _buscar(self, q: str) -> list[int]:
         if not q or CAMPANHA & set(q.split()) or any(f in q for f in FRASES_CAMPANHA):
