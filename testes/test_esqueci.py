@@ -8,7 +8,13 @@ import bot
 from icebot import dados, telas
 from celular import Celular
 from test_nuvem import MESTRE, mesa, usar  # noqa: F401 (mesa é fixture)
-from test_telas import cel  # noqa: F401 (fixture)
+from test_telas import cel, trocar  # noqa: F401 (cel é fixture)
+
+
+def com_raio_guia(c):
+    c["details"]["classes"] = [{"name": "Cleric", "level": 2, "hitDie": "d8", "isStartingClass": True}]
+    c["magic"] = {"spellcastingAbility": "wisdom", "spellSlots": {"level1": {"max": 3, "remaining": 3}},
+                  "spells": [{"name": n, "level": 1, "prepared": True} for n in ("Guiding Bolt", "Cure Wounds")]}
 
 
 def cai(monkeypatch, valor):
@@ -87,3 +93,21 @@ def test_20_em_pericia_nao_promete_nada(cel, monkeypatch):  # noqa: F811
     cai(monkeypatch, 20)
     cel.abrir().tocar("Testar").escolher("Furtividade")
     assert titulo(cel)["color"] != bot.DOURADO and "CRÍTICO" not in json.dumps(titulo(cel), ensure_ascii=False)
+
+
+def test_magia_que_ataca_tambem_oferece_bencao(cel, mesa, monkeypatch):  # noqa: F811
+    trocar(mesa, com_raio_guia)
+    cai(monkeypatch, 9)
+    cel.abrir().tocar("Magias").escolher("Raio Guia")
+    cel.tocar("Atacar") if any("Atacar" in b for b in cel.botoes) else cel.tocar("1º")
+    antes = int(re.search(r"Ataque: (\d+)", titulo(cel)["description"])[1])
+    cai(monkeypatch, 3)
+    cel.tocar("Somar Bênção")
+    assert f"# {antes + 3}" in titulo(cel)["description"] and "Magias" in cel.texto and len(cel.publicos) == 2
+
+
+def test_dano_e_cura_de_magia_nao_oferecem_bencao(cel, mesa):  # noqa: F811
+    trocar(mesa, com_raio_guia)
+    cel.abrir().tocar("Magias").escolher("Curar Ferimentos")
+    cel.tocar("1º")
+    assert cel.publicos and not [b for b in cel.botoes if "Somar" in b and "ção" in b]

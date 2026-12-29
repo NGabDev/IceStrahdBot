@@ -409,7 +409,7 @@ class Tela:
             pecas.insert(onde, ui.TextDisplay(dito))
         if self.esqueci and self.resultado:
             onde = next(i for i, p in enumerate(pecas) if isinstance(p, ui.TextDisplay) and p.content == self.resultado[:1100].strip())
-            pecas.insert(onde + 1, ui.ActionRow(self.botao(f"Somar {OUTRO_DADO[self.esqueci[0]]}", "mai", f"{'.'.join(map(str, self.esqueci))}.{parte if parte in ('tes', 'res', 'atk') else 'ini'}", emoji="➕")))
+            pecas.insert(onde + 1, ui.ActionRow(self.botao(f"Somar {OUTRO_DADO[self.esqueci[0]]}", "mai", f"{'.'.join(map(str, self.esqueci))}.{'mag' if parte == 'm' else parte if parte in ('tes', 'res', 'atk') else 'ini'}", emoji="➕")))
         textos = [p for p in pecas if isinstance(p, ui.TextDisplay)]
         sobra = 3950 - sum(len(p.content) for p in textos) - sum(len(t.content) for p in pecas if isinstance(p, ui.Section) for t in p.children)
         if sobra < 0:  # o Discord recusa a tela inteira por uma letra a mais
@@ -745,7 +745,7 @@ def _o_que_faltou(t: Tela, j: Jogada, acao: str) -> tuple | None:
 
 
 async def somar_depois(t: Tela, alvo: str, _) -> tuple[str, list]:
-    m = re.fullmatch(r"(tes|sal|atk)\.(-?\d{1,3})\.([01])\.(tes|res|atk|ini)", alvo, re.ASCII)
+    m = re.fullmatch(r"(tes|sal|atk)\.(-?\d{1,3})\.([01])\.(tes|res|atk|mag|ini)", alvo, re.ASCII)
     if not m:
         raise ErroDeFicha(TELA_ANTIGA)
     nome, r, j = OUTRO_DADO[m[1]], rolar("1d4"), Jogada(t.it, t.f)
@@ -840,13 +840,15 @@ async def conjurar(t: Tela, alvo: str, _) -> tuple[str, list]:
         if not restam or str(restam) != restavam:
             raise ErroDeFicha("Os seus espaços de magia mudaram desde que esta tela abriu. Nada foi gasto agora: confira e toque de novo.")
         dito = painel.descontar(b, f, nivel, espaco, m["falta"])  # antes dos dados: se não der para gravar, nada foi rolado
-    j = Jogada(t.it, f)
+    j, faltou = Jogada(t.it, f), None
     if qual == "a" and m["ataque"]:
         acerto, dano = t.extras("f", "r")
         await b.atacar_com(j, arma=m["ataque"], magia=painel.lancada(m, usado) | {"nota": painel.concentrar(b, f, m)}, **_modo(t), acerto_extra=acerto, dano_extra=dano)
+        faltou = _o_que_faltou(t, j, "atk")
     else:
         await painel.conjurar(b, j, None, f.nome, m["valor"], rolagem=indice, secreto=t.e.secreto, no_nivel=usado)
     saida = _rolou(t, j, f"m.{cod}.0.{usado}", "" if espaco else f"cas~{alvo}~{t.e.vantagem}{_de_sempre(t.e.soma)}")
+    t.esqueci = faltou
     if dito:
         t.resultado += f"\n✨ {dito}"
         t.gastou = espaco
