@@ -951,6 +951,12 @@ def test_duas_armas_de_mesmo_nome_e_bonus_diferente(cel, mesa, monkeypatch):  # 
     assert totais[1] == totais[0] + 2
 
 
+def test_espaco_negativo_vale_zero(cel, mesa):  # noqa: F811
+    trocar(mesa, lambda c: (maga(c), c["magic"]["spellSlots"]["level1"].update(remaining=-3)))
+    cel.abrir().tocar("Magias")
+    assert "○○ 0 de 2" in cel.texto and "-3" not in cel.dito()
+
+
 def test_nome_de_botao_cabe_sempre(cel, mesa):  # noqa: F811
     trocar(mesa, maga_forte)
     cheio = "v1.bifrmo1d4+1d4_2d8+1d10.abcdef.999.cas~abcdef.0.9.a~vbrmxxxxxxxxxxxxxxxxxxx"

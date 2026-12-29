@@ -234,7 +234,7 @@ class Combate:
         """{nível: (restam, total)}: os da ficha com o que a Mesa gastou. Ficha exportada de novo volta a mandar."""
         gasto = self.gastos.get(chave, {})
         restam = gasto["restam"] if gasto.get("versao") == versao else {}
-        return {n: (min(restam.get(str(n), r), total), total) for n, (r, total) in da_ficha.items()}
+        return {n: (max(0, min(restam.get(str(n), r), total)), total) for n, (r, total) in da_ficha.items()}
 
     def mudar_espaco(self, chave: str, versao: str, nivel: int, restam: int, o_que: str) -> None:
         self.mudar_espacos(chave, versao, {nivel: restam}, o_que)
