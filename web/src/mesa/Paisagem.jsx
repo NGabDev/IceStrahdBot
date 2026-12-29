@@ -9,24 +9,24 @@ const pinheiros = (y, quantos, alto, semente) => Array.from({ length: quantos },
   const x = ((i * 97.3 + semente * 53) % 1400) - 15, a = alto * (0.6 + ((i * 37 + semente) % 10) / 16), l = (f) => arredonda(a * f);
   return `M${arredonda(x)} ${arredonda(y + ((i * 13) % 18) - a)}l${l(0.13)} ${l(0.36)}h${l(-0.05)}l${l(0.11)} ${l(0.32)}h${l(-0.06)}l${l(0.12)} ${l(0.34)}h${l(-0.5)}l${l(0.12)} ${l(-0.34)}h${l(-0.06)}l${l(0.11)} ${l(-0.32)}h${l(-0.05)}z`;
 }).join("");
-const LONGE = morro(212, 24, 1), MATA = pinheiros(278, 30, 96, 3), PERTO = morro(276, 12, 2.2), CHAO = morro(338, 6, 4);
+const LONGE = morro(276, 18, 1), MATA = pinheiros(326, 30, 104, 3), PERTO = morro(322, 10, 2.2), CHAO = morro(364, 5, 4);
 
 export default function Paisagem() {
   return (
     <div className="paisagem" aria-hidden="true">
-      <svg viewBox="0 0 1366 400" preserveAspectRatio="xMidYMid slice">
+      <svg viewBox="0 0 1366 400" preserveAspectRatio="xMidYMax slice">
         <defs>
           <linearGradient id="p-ceu" x2="0" y2="1"><stop className="ceu-a" /><stop offset=".6" className="ceu-b" /></linearGradient>
           <linearGradient id="p-nevoa" x2="0" y2="1"><stop className="ceu-b" stopOpacity="0" /><stop offset="1" className="ceu-b" /></linearGradient>
         </defs>
         <rect width="1366" height="400" fill="url(#p-ceu)" />
-        <circle className="lua" cx="1010" cy="128" r="46" />
-        <path className="castelo" d="M610 214l18-34 10 12v-58l13-34 13 34v44h14v-86l17-46 17 46v72h16v-34l12-30 12 30v52l22 14 14 40z" />
+        <circle className="lua" cx="1010" cy="212" r="52" />
+        <path className="castelo" transform="translate(0 72)" d="M610 214l18-34 10 12v-58l13-34 13 34v44h14v-86l17-46 17 46v72h16v-34l12-30 12 30v52l22 14 14 40z" />
         <path className="longe" d={LONGE} />
-        <rect y="180" width="1366" height="120" fill="url(#p-nevoa)" />
+        <rect y="250" width="1366" height="90" fill="url(#p-nevoa)" />
         <path className="mata" d={MATA} />
         <path className="perto" d={PERTO} />
-        <rect y="262" width="1366" height="80" fill="url(#p-nevoa)" />
+        <rect y="306" width="1366" height="60" fill="url(#p-nevoa)" />
         <path className="chao" d={CHAO} />
       </svg>
     </div>

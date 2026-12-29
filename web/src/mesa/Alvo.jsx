@@ -55,7 +55,7 @@ export default function Alvo({ golpes, feito, dispensar }) {
   const [ver, setVer] = useRascunho(`luta|ver|${turnoDe(c)}|${alvo}`, false); // a ficha de quem apanha, sem tirar quem age do outro lado
   if (!p) return (
     <div className="convite">
-      {golpes ? <Duelo golpes={golpes} feito={feito} fechar={dispensar} /> : <><h2>Em quem?</h2><p>Clique em alguém na cena. Aqui você vê se o golpe acertou, dá dano, cura e põe condições.</p></>}
+      {golpes ? <Duelo golpes={golpes} feito={feito} fechar={dispensar} /> : <><h2 className="pergunta">Em quem?</h2><p>Clique em alguém na cena. Aqui você vê se o golpe acertou, dá dano, cura e põe condições.</p></>}
     </div>
   );
   return (
