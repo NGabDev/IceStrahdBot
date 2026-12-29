@@ -261,8 +261,7 @@ class Ficha:
                    for k, v in (magia.get("spellSlots") or {}).items()
                    if re.fullmatch(r"level\d", k) and isinstance(v, dict) and inteiro(v.get("max"))}
         pacto = magia.get("pactMagic") or {}
-        if inteiro(pacto.get("slotsMax")):
-            n = inteiro(pacto.get("slotLevel"), 1)
+        if inteiro(pacto.get("slotsMax")) and 1 <= (n := inteiro(pacto.get("slotLevel"), 1)) <= 9:
             restam, total = achados.get(n, (0, 0))
             achados[n] = restam + inteiro(pacto.get("slotsRemaining")), total + inteiro(pacto.get("slotsMax"))
         return dict(sorted(achados.items()))

@@ -130,10 +130,10 @@ def clicar(m, qual, tipo=2, valores=(), quem=MESTRE):
     return m.atender(pedido(3, {"custom_id": qual, "component_type": tipo, "values": list(valores)}, quem, message=msg))
 
 
-def toque_de(acao):
+def toque_de(acao, alvo=""):
     """O nome que esse botão do /combate tem agora."""
     texto = json.dumps([bot.tela_combate.Tela(bot).montar(t).to_components() for t in ("ini", "gente", "fim")])
-    return re.search(rf'"(c:{acao}:[^"]*)"', texto)[1]
+    return re.search(rf'"(c:{acao}:[^"]*{alvo})"', texto)[1]
 
 
 def janela(m, texto, **extra):

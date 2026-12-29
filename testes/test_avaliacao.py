@@ -25,7 +25,7 @@ def test_jogador_perde_pv_no_combate_e_a_ficha_nao_muda(luta):  # noqa: F811
     assert "38 → **32 PV**" in texto(r) and jogador(luta)["pv"] == [32, 38]
     assert ok(luta("/api/estado"))["fichas"][0]["pv"] == [38, 38]
     assert Combate(bot.combate.arq).feridos["ana"]["pv"] == 32
-    assert "teste contra a morte" in texto(ok(luta(("jogador_dano", dano("99"))))) and jogador(luta)["pv"] == [0, 38]
+    assert "teste contra a morte" in texto(ok(luta(("jogador_dano", dano("40"))))) and jogador(luta)["pv"] == [0, 38]
     ok(luta(("jogador_editar", {"personagem": "Ana", "pv": 12})))
     assert jogador(luta)["pv"] == [12, 38]
     ok(luta(("combate_encerrar", {})))
@@ -125,3 +125,14 @@ def test_empate_decidido_para_de_ser_cobrado(luta):  # noqa: F811
     ok(luta(("combate_empate", {"quem": "m:Capanga"})))
     assert ok(luta("/api/estado"))["combate"]["empates"] == []
     assert "Empate" not in texto(ok(luta(("combate_rolar", {}))))
+
+
+# --- morte instantânea (PDF 198): sobra dano igual ou maior que o PV máximo
+def test_dano_que_mata_na_hora_nao_manda_testar(luta):  # noqa: F811
+    dito = texto(ok(luta(("jogador_dano", dano("76")))))  # 38 de 38: sobram 38
+    assert "morre na hora" in dito and "teste contra a morte" not in dito
+
+
+def test_um_de_dano_a_menos_nao_mata(luta):  # noqa: F811
+    dito = texto(ok(luta(("jogador_dano", dano("75")))))
+    assert "morre na hora" not in dito and "teste contra a morte" in dito

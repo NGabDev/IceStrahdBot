@@ -571,7 +571,7 @@ async def atacar_com(it, arma: str, vantagem: int = 0, duas_maos: bool = False, 
         linhas.append(f"-# São {feixes} feixes no seu nível, e este é um deles. Ataque de novo para cada um dos outros.")
     if vezes == 1 and not magia and dano and not outra_mao and ficha.tem_traco("Extra Attack", "class"):
         linhas.append("-# Você tem Ataque Extra: na ação Atacar, ataque de novo para o próximo golpe.")
-    linhas += [f"-# ⚠️ {a[0].upper()}{a[1:]}." for a in avisos]
+    linhas += [f"-# ⚠️ {a[0].upper()}{a[1:]}." for a in avisos] + ([lancada["nota"]] if lancada and lancada.get("nota") else [])
     critico = any("💥" in li for li in linhas)
     linhas += ["-# 🎬 Conte para a mesa como foi esse golpe."] * critico
     e = painel(f"⚔️ {ficha.nome}: {arma}", "\n".join(linhas))
@@ -805,6 +805,9 @@ def ensaiar(f: Ficha) -> None:
     niveis = [inteiro(k["level"]) for k in f.classes if k.get("level") is not None]
     if any(not 1 <= n <= 20 for n in niveis) or f.nivel > 20:  # bônus e dados sairiam sem sentido
         raise ErroDeFicha(f"A ficha de {f.nome} diz um nível que não existe: ele vai de 1 a 20. Corrija no Ice5e. Continuo com a anterior.")
+    pacto = (f.c.get("magic") or {}).get("pactMagic") or {}
+    if inteiro(pacto.get("slotsMax")) and not 1 <= inteiro(pacto.get("slotLevel"), 1) <= 9:
+        raise ErroDeFicha(f"Na ficha de {f.nome}, a Magia de Pacto está num nível que não existe: ele vai de 1 a 9. Corrija no Ice5e. Continuo com a anterior.")
     for m in (f.c.get("magic") or {}).get("spells") or []:
         if isinstance(m, dict) and m.get("level") is not None and not 0 <= inteiro(m["level"]) <= 9:
             raise ErroDeFicha(f"Na ficha de {f.nome}, a magia {str(m.get('name'))[:60]} está num nível que não existe: ele vai de 0 (truque) a 9. Corrija no Ice5e. Continuo com a anterior.")

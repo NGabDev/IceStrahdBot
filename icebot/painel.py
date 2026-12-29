@@ -419,12 +419,22 @@ def lancada(m: dict, espaco: int = 0) -> dict:
     return como | {"dano": do_ataque[0]["dados"] if nivel > m["nivel"] and m["sobe"] and do_ataque else "","titulo": m["nome"] + (f" ({nivel}º nível)" if nivel else ""), "cada": m["cada"]}
 
 
+def concentrar(b, f: Ficha, m: dict) -> str:
+    """Começa a concentração desta magia, se ela pedir, e devolve o que dizer."""
+    if not m["concentracao"]:
+        return ""
+    chave = normalizar(f.nome)
+    antes = (b.combate.concentra_de(chave, f.versao) or {}).get("magia", m["nome"])
+    b.combate.concentrar(chave, f.versao, f.nome, m["nome"])
+    return "-# Concentração" + (f" · a de {antes} acabou" if antes != m["nome"] else "")
+
+
 async def atacar(b, it, _, personagem, magia="", espaco=0, **k):
     f = it.ficha = b.achar(personagem)
     nivel = conferir_espaco(b, f, magia, espaco) if espaco else 0
     m = next((m for m in magias_de(b, f)["lista"] if m["valor"] == magia), None)
     if m:
-        k["magia"] = lancada(m, espaco)
+        k["magia"] = lancada(m, espaco) | {"nota": concentrar(b, f, m)}
     await b.atacar_com(it, **k)
     if espaco:
         await gastar(b, it, f, nivel, espaco, m["falta"])
@@ -468,10 +478,7 @@ async def conjurar(b, it, _, personagem, magia, rolagem=0, secreto=False, espaco
     if not m or rolagem and rolagem >= len(m["rolagens"]):
         raise ErroDeFicha("Essa magia não está mais na ficha. Abra o personagem de novo.")
     nivel = conferir_espaco(b, f, magia, espaco) if espaco else 0
-    como, linhas, chave = lancada(m, espaco or no_nivel), [], normalizar(f.nome)
-    antes = b.combate.concentra_de(chave, f.versao)
-    if m["concentracao"]:
-        b.combate.concentrar(chave, f.versao, f.nome, m["nome"])
+    como, linhas, nota = lancada(m, espaco or no_nivel), [], concentrar(b, f, m)
     if m["salva"]:
         linhas.append(f"**Teste de resistência: {m['salva']}" + (f", CD {todas['cd']}" if todas["cd"] else "") + "**")
     if como["rolagens"]:
@@ -488,8 +495,7 @@ async def conjurar(b, it, _, personagem, magia, rolagem=0, secreto=False, espaco
         linhas.append(f"-# {vezes} {m['cada']}s: {' + '.join(str(x.total) for x in d)} = {total}" if vezes > 1 else f"-# {d[0].detalhe}")
     if not linhas:
         linhas = ["Lançou a magia."] + [f"-# {m['texto'].split(chr(10))[0].strip('* ')}"] * bool(m["texto"])
-    if m["concentracao"]:
-        linhas.append("-# Concentração" + (f" · a de {antes['magia']} acabou" if antes and antes["magia"] != m["nome"] else ""))
+    linhas += [nota] * bool(nota)
     await b.responder(it, "rolagem", b.painel(f"✨ {f.nome}: {como['titulo']}", "\n".join(linhas)), secreto)
     if espaco:
         await gastar(b, it, f, nivel, espaco, m["falta"])
@@ -563,6 +569,12 @@ def pv_de(b, f: Ficha) -> list[int]:
     return [inteiro((f.combate.get("hitPoints") or {}).get("current")) if ferido is None else ferido, f.pv_maximo]
 
 
+def mata_na_hora(b, f: Ficha, antes: int, soma: int) -> str:
+    """PDF 198: chegar a 0 PV e ainda sobrar dano igual ou maior que o PV máximo."""
+    maximo = f.pv_maximo // 2 if b.como_esta(f).exaustao >= 4 else f.pv_maximo
+    return f"Sobram {soma - antes} de dano, e o PV máximo é {maximo}: pela regra, morre na hora (PDF 198)." if maximo and soma - antes >= maximo else ""
+
+
 async def jogador_dano(b, it, _, personagem, partes):
     f = b.achar(personagem)
     chave, antes = normalizar(f.nome), pv_de(b, f)[0]
@@ -579,10 +591,11 @@ async def jogador_dano(b, it, _, personagem, partes):
         bons, ruins = b.combate.morte_de(chave, f.versao)
         b.combate.marcar_morte(chave, [bons, min(3, ruins + 1)])
     linhas = [f"{r.total} de {tipo or 'dano sem tipo'}" + (f"\n-# {r.detalhe}" if "d" in r.detalhe else "") for r, tipo in contas]
-    linhas.append(f"PV: {antes} → **{depois} PV**" + (". Na próxima vez, faz o teste contra a morte." if not depois else ""))
+    morte = mata_na_hora(b, f, antes, soma)
+    linhas.append(f"PV: {antes} → **{depois} PV**" + (". Na próxima vez, faz o teste contra a morte." if not depois and not morte else ""))
+    linhas += [f"💀 {morte}"] * bool(morte)
     if caido:
-        linhas.append(f"Já estava com 0 PV: marquei **1 falha** no teste contra a morte ({min(3, ruins + 1)} de 3). Se foi acerto crítico, são 2: marque a outra."
-                      + (" O dano chega ao PV máximo: morte na hora." if soma >= f.pv_maximo else ""))
+        linhas.append(f"Já estava com 0 PV: marquei **1 falha** no teste contra a morte ({min(3, ruins + 1)} de 3). Se foi acerto crítico, são 2: marque a outra.")
     if concentra:
         linhas.append(concentra)
     e = b.painel(f"🩸 {f.nome} sofre {soma}", "\n".join(linhas))
@@ -624,6 +637,8 @@ async def dano_area(b, it, _, alvos, partes, origem, metade=False, condicao="", 
             if antes == 0 and soma:  # PDF 198: dano com 0 PV é uma falha
                 ruins = min(3, ruins + 1)
                 notas.append(f"já estava com 0 PV: marquei 1 falha contra a morte ({ruins} de 3)")
+            if morte := mata_na_hora(b, f, antes, soma):
+                notas.append(morte)
             if not depois and (bons or ruins):
                 novo["morte"] = [bons, ruins]
         if pega:

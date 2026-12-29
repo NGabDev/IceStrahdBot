@@ -50,6 +50,24 @@ def curto(nome: str) -> str:
     return re.sub(r" d\d+$|, \d+ usos?$", "", nome.split(" (")[0].split(":")[0])
 
 
+def tempo(texto: str) -> str:
+    """Quanto custa lançar: "ação", "ação bônus" ou "reação". Vazio: leva mais que um turno, ou a página não diz."""
+    m = re.search(r"(?:· |\*\*Tempo:\*\* )1 (ação bônus|ação|reação)\b", "\n".join(texto.split("\n")[:6]))  # algumas páginas começam com a errata
+    return m[1] if m else ""
+
+
+def lancavel(m: dict, espacos: dict) -> int | None:
+    """O menor espaço que ainda dá para gastar nesta magia. 0: truque. None: não dá agora."""
+    if not m["preparada"]:
+        return None
+    return min((n for n, (restam, _) in espacos.items() if n >= m["nivel"] and restam > 0), default=None) if m["nivel"] else 0
+
+
+def parado(b, f) -> bool:
+    esta = b.como_esta(f)
+    return bool(PARADO & set(esta.condicoes)) or esta.exaustao >= 5
+
+
 def do_turno(b, f) -> dict[str, list[tuple[str, int]]]:
     """{tipo: [(nome, página)]}: o que este personagem tem, além das ações que todos têm."""
     achados = {"acao": [], "bonus": [], "reacao": [], "junto": []}
@@ -64,9 +82,9 @@ def do_turno(b, f) -> dict[str, list[tuple[str, int]]]:
     onde = {e["texto"]: i for i, e in enumerate(b.regras.entradas) if e["tipo"] == "Magia"}
     espacos = painel.espacos_de(b, f)
     for m in painel.magias_de(b, f)["lista"]:
-        tempo = re.search(r"· 1 (ação bônus|reação)\b", m["texto"].partition("\n")[0])
-        if tempo and m["preparada"] and m["texto"] in onde and (not m["nivel"] or any(n >= m["nivel"] and restam > 0 for n, (restam, _) in espacos.items())):
-            achados["bonus" if "bônus" in tempo[1] else "reacao"].append((f"✨ {m['nome']}", onde[m["texto"]]))
+        custa = {"ação bônus": "bonus", "reação": "reacao"}.get(tempo(m["texto"]))
+        if custa and m["texto"] in onde and lancavel(m, espacos) is not None:
+            achados[custa].append((f"✨ {m['nome']}", onde[m["texto"]]))
     return achados
 
 
@@ -100,10 +118,14 @@ def cartao(t) -> list:
     esta, pv = b.como_esta(f), painel.pv_de(b, f)[0]
     if pv <= 0 and f.pv_maximo:
         bons, ruins = c.morte_de(t.chave, f.versao)
-        return [*t.cabeca("🧭 Meu turno", f"{dizer}\n⚰️ Você está com 0 PV: no começo da sua vez, faça o teste contra a morte."),
+        agora = ("💀 Três falhas. Fale com o Mestre." if ruins >= 3 else "🕯️ Você está estável, e continua inconsciente até recuperar PV." if bons >= 3
+                 else "⚰️ Você está com 0 PV: no começo da sua vez, faça o teste contra a morte.")
+        return [*t.cabeca("🧭 Meu turno", f"{dizer}\n{agora}"),
                 ui.ActionRow(*[t.botao("Contra a morte", "mor", "vez", t.b.telas.VERMELHO, "⚰️")] * (max(bons, ruins) < 3), *fim, t.voltar())]
-    if parado := [CONDICOES[x] for x in esta.condicoes if x in INCAPAZ]:
-        return [*t.cabeca("🧭 Meu turno", f"{dizer}\n🚫 Você está com: {', '.join(parado)}. Nesta vez, **não pode agir nem reagir**."), ui.ActionRow(*fim, t.voltar())]
+    if esta.exaustao >= 6:
+        return [*t.cabeca("🧭 Meu turno", f"{dizer}\n💀 Exaustão 6. Fale com o Mestre."), ui.ActionRow(*fim, t.voltar())]
+    if incapaz := [CONDICOES[x] for x in esta.condicoes if x in INCAPAZ]:
+        return [*t.cabeca("🧭 Meu turno", f"{dizer}\n🚫 Você está com: {', '.join(incapaz)}. Nesta vez, **não pode agir nem reagir**."), ui.ActionRow(*fim, t.voltar())]
 
     tem, entradas = do_turno(b, f), b.regras.entradas
     gerais = [(curto(entradas[i]["nome"]), i) for i in map(lambda n: pagina(b, n), ACOES) if i is not None]
@@ -122,7 +144,8 @@ def cartao(t) -> list:
     cor = t.b.telas.AZUL
     return [*t.cabeca("🧭 Meu turno", dizer), ui.TextDisplay("\n".join(filter(None, textos))),
             ui.ActionRow(t.botao("Atacar", "ir", "atk.0", cor, "⚔️"), *[t.botao("Magias", "ir", "mag", cor, "✨")] * magias, *fim),
-            t.menu("sel", "t", "Como funciona cada uma?", [(f"r.{i}.0", n, d, False) for i, (n, d) in ler.items()]),
+            *[t.menu("sel", f"t{i}", "Como funciona cada uma?" if not i else "Como funciona? (mais)", [(f"r.{p}.0", n, d, False) for p, (n, d) in list(ler.items())[i:i + 25]])
+              for i in range(0, min(len(ler), 75), 25)],
             ui.ActionRow(t.botao("Me dê uma ideia", "ir", "nao", emoji="🤔"), t.voltar())]
 
 
@@ -146,27 +169,43 @@ def _por_ataque(t) -> list[tuple[float, str]]:
     return sorted(lista, key=lambda x: -x[0])
 
 
+def _de_magia(t, para: str) -> tuple[float, str, str] | None:
+    """(valor médio, nome, o que gasta) da melhor magia que cabe neste turno. Dano sem ataque nem resistência costuma cair em quem lança."""
+    espacos, achadas = painel.espacos_de(t.b, t.f), []
+    for m in t.magias():
+        custa, espaco = tempo(m["texto"]), lancavel(m, espacos)
+        if not custa or custa == "reação" or not espaco or para == "dano" and not (m["ataque"] or m["salva"] or m["valor"] == "Magic Missile"):
+            continue
+        como = painel.lancada(m, espaco)
+        for r in como["rolagens"]:
+            if r["para"] == para:
+                gasta = f"gasta um espaço de {espaco}º nível" + (" e a ação bônus" if custa == "ação bônus" else "")
+                achadas.append((media(r["dados"]) * como["vezes"], m["nome"], gasta))
+    return max(achadas, default=None)
+
+
 def sugestoes(t) -> list[str]:
-    b, f = t.b, t.f
-    (pv, maximo), espacos, tem = painel.pv_de(b, f), painel.espacos_de(b, f), do_turno(b, f)
-    livre = lambda m: not m["nivel"] or any(n >= m["nivel"] and r > 0 for n, (r, _) in espacos.items())  # noqa: E731
-    magias = [m for m in t.magias() if m["preparada"] and livre(m)]
-    ideias = []
+    (pv, maximo), tem, ideias = painel.pv_de(t.b, t.f), do_turno(t.b, t.f), []
     if pv <= maximo / 2:
-        ideias.append(f"🛡️ **Proteja-se.** Você está com {pv} de {maximo} PV. Esquivar dificulta os ataques contra você; Desengajar deixa você recuar sem levar ataque.")
-        cura = next((m["nome"] for m in magias if any(r["para"] == "cura" for r in m["rolagens"])), "")
-        cura = cura or next((n for lista in tem.values() for n, _ in lista if n.startswith(("Cura pelas Mãos", "Retomar o Fôlego")) and "(0 de" not in n), "")
-        ideias += [f"💚 **{cura}.** Recupera PV."] * bool(cura)
-    dano = max(((media(r["dados"]) * m["vezes"], m) for m in magias if m["nivel"] for r in m["rolagens"] if r["para"] == "dano"), key=lambda x: x[0], default=None)
-    ataques = _por_ataque(t)
+        if not parado(t.b, t.f):  # sem andar, Esquivar não vale e não dá para recuar
+            ideias.append(f"🛡️ **Proteja-se.** Você está com {pv} de {maximo} PV. Esquivar dificulta os ataques contra você; Desengajar deixa você recuar sem levar ataque.")
+        if cura := _de_magia(t, "cura"):
+            ideias.append(f"💚 **{cura[1]}.** Recupera {_conta(cura[0])} PV em média e {cura[2]}.")
+        elif traco := next((n for lista in tem.values() for n, _ in lista if n.startswith(("Cura pelas Mãos", "Retomar o Fôlego")) and "(0 de" not in n), ""):
+            ideias.append(f"💚 **{traco}.** Recupera PV.")
+    dano, ataques = _de_magia(t, "dano"), _por_ataque(t)
     if ataques:
-        vezes = f", e você faz {f.ataques} ataques" if f.ataques > 1 else ""
-        ideias.append(f"⚔️ **Ataque com {ataques[0][1]}.** Quando acerta, causa {round(ataques[0][0])} de dano em média{vezes}.")
+        vezes = f", e você faz {t.f.ataques} ataques" if t.f.ataques > 1 else ""
+        ideias.append(f"⚔️ **Ataque com {ataques[0][1]}.** Quando acerta, causa {_conta(ataques[0][0])} de dano em média{vezes}.")
     if dano and dano[0] > (ataques[0][0] if ataques else 0):
-        ideias.append(f"✨ **{dano[1]['nome']}.** Causa {round(dano[0])} de dano em média e gasta um espaço de {dano[1]['nivel']}º nível.")
+        ideias.append(f"✨ **{dano[1]}.** Causa {_conta(dano[0])} de dano em média e {dano[2]}.")
     if len(ideias) < 2:
         ideias.append("🤝 **Ajudar.** Dá vantagem a um aliado: numa tarefa, ou no primeiro ataque contra um inimigo a até 5 pés de você.")
     return ideias[:3]
+
+
+def _conta(valor: float) -> int:
+    return int(valor + 0.5)
 
 
 def tela_nao(t) -> list:

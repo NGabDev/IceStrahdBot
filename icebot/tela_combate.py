@@ -52,6 +52,9 @@ class Tela:
     def marca_dos_monstros(self) -> str:
         return codigo("|".join(m["nome"] for m in self.c.monstros))
 
+    def marca_de_quem_joga(self) -> str:
+        return codigo("|".join(sorted(self.c.jogadores)))
+
     def marca_do_desfazer(self) -> str:
         return codigo(json.dumps(self.c.desfazer))
 
@@ -114,7 +117,7 @@ class Tela:
                             f"**Jogadores: {len(dentro)} de {len(mesa)}**", " · ".join(nomes) or "Ninguém.",
                             f"**Monstros{f': {len(bichos)}' if bichos else ''}**", " · ".join(bichos) or "Nenhum ainda.")
         if mesa:
-            pecas.append(self.menu("jog", "", "Quem joga hoje?", [(codigo(k), f.nome, "", k in c.jogadores) for k, f in mesa.items()], 0, min(len(mesa), CABE)))
+            pecas.append(self.menu("jog", self.marca_de_quem_joga(), "Quem joga hoje?", [(codigo(k), f.nome, "", k in c.jogadores) for k, f in mesa.items()], 0, min(len(mesa), CABE)))
         if grupos := self.b.monstros.grupos[-CABE:]:
             pecas.append(self.menu("gru", self.marca_dos_monstros(), "Entrar com um grupo pronto", [(codigo(g["nome"]), g["nome"] or "Sem nome", g["quais"], False) for g in grupos]))
         if c.monstros:
@@ -150,7 +153,7 @@ class Tela:
         pecas += self.empates(ordem)
         onde = next((i for i, o in enumerate(ordem) if o["quem"] == c.vez), -1)
         if outros := ordem[onde + 1:] + ordem[:max(onde, 0)]:  # quem vem logo depois aparece primeiro
-            pecas.append(self.menu("dar", "", "Dar a vez a…", [(codigo(o["quem"]), o["nome"], "Caiu" if o["caiu"] else "", False) for o in outros]))
+            pecas.append(self.menu("dar", self.marca(), "Dar a vez a…" + " (os 25 próximos)" * (len(outros) > 25), [(codigo(o["quem"]), o["nome"], "Caiu" if o["caiu"] else "", False) for o in outros]))
         pecas.append(ui.ActionRow(self.botao("Monstros", "mod", alvo="ini", emoji="➕"), self.botao("Quem está na luta", "ir", alvo="gente", emoji="👥"),
                                   *[self.rolar("Rolar quem falta")] * bool(faltam), self.botao("Encerrar", "ir", alvo="fim", emoji="🏁")))
         return pecas + self.rodape()
@@ -204,10 +207,11 @@ def vez(t: Tela, marca, alvo, _):
     if alvo not in ("1", "-1"):
         raise ErroDeFicha(MUDOU)
     t.c.passar(t.b.ordem_do_combate(), int(alvo))
-    return "ini", [tela_vez.aviso(t.b)] if alvo == "1" else []
+    return "ini", [tela_vez.aviso(t.b)]  # voltar também chama: quem terminou sem querer precisa do botão de novo
 
 
-def dar(t: Tela, _, __, valores):
+def dar(t: Tela, marca, _, valores):
+    _conferir(t, marca, t.marca())
     ordem = t.b.ordem_do_combate()
     t.c.dar_a_vez(ordem, _achado([(o["quem"], o["quem"]) for o in ordem], _um(valores), "Essa pessoa não está mais na ordem."))
     return "ini", [tela_vez.aviso(t.b)]
@@ -227,8 +231,9 @@ def rolar(t: Tela, marca, *_):
 
 def desfazer(t: Tela, marca, *_):
     _conferir(t, marca, t.marca_do_desfazer())
+    antes = t.c.vez if t.c.aberto else None
     t.aviso = f"↩️ Desfeito: {_limpo(t.c.voltar_atras(), 200)}."
-    return "ini", []
+    return "ini", _se_mudou_a_vez(t, antes) if t.c.aberto and t.c.rolado else []
 
 
 def encerrar(t: Tela, marca, *_):
@@ -245,7 +250,8 @@ def _se_mudou_a_vez(t: Tela, antes: str | None) -> list[dict]:
     return [tela_vez.aviso(t.b)] if t.c.vez and t.c.vez != antes else []
 
 
-def jogadores(t: Tela, _, __, valores):
+def jogadores(t: Tela, marca, _, valores):
+    _conferir(t, marca, t.marca_de_quem_joga())
     mesa = list(t.b.fichas_da_mesa())
     escondidos = [k for k in mesa[CABE:] if k in t.c.jogadores]  # o menu não mostra, então não pode tirar
     antes = t.c.vez

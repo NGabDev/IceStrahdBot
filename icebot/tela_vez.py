@@ -96,7 +96,17 @@ async def clique(b, it, faltam: int = 0) -> None:
     except telas.FALHOU as queda:
         telas.log.warning("O aviso antigo não mudou: %s", type(queda).__name__)
     if not erro:
-        await dizer(it, [aviso(b)])
+        if await dizer(it, [aviso(b)]):
+            return
+        depois = next((o["nome"] for o in b.ordem_do_combate() if o["quem"] == b.combate.vez), "")
+        falha = f"⚠️ A sua vez terminou, mas não consegui avisar a mesa. Diga em voz alta: agora é {discord.utils.escape_markdown(depois)}."
+        try:
+            if do_cartao:
+                t.aviso = falha
+                return await it.edit_original_response(view=t.montar("ini"), allowed_mentions=telas.NINGUEM)
+            await it.followup.send(falha, ephemeral=True)
+        except telas.FALHOU as queda:
+            telas.log.warning("Nem o aviso particular chegou: %s", type(queda).__name__)
     elif not do_cartao:
         await it.followup.send(erro, ephemeral=True)
 

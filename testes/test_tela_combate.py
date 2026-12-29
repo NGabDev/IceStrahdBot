@@ -152,7 +152,7 @@ def test_proximo_e_voltar(cel, grupo, monkeypatch):
     lutar(cel, monkeypatch).tocar("Começar").tocar("Próximo")
     assert guardado(grupo)["vez"] == "j:bia" and len(cel.publicos) == 2
     cel.tocar("Voltar a vez")
-    assert guardado(grupo)["vez"].startswith("j:") and guardado(grupo)["vez"] != "j:bia" and len(cel.publicos) == 2  # voltar não avisa a mesa
+    assert guardado(grupo)["vez"].startswith("j:") and guardado(grupo)["vez"] != "j:bia" and len(cel.publicos) == 3  # a mesa sabe de quem é a vez de novo
     cel.tocar("Voltar a vez")
     assert "começo do combate" in cel.texto and guardado(grupo)["rodada"] == 1
 

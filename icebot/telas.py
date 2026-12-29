@@ -803,7 +803,7 @@ async def conjurar(t: Tela, alvo: str, _) -> tuple[str, list]:
     j = Jogada(t.it, f)
     if qual == "a" and m["ataque"]:
         acerto, dano = t.extras("f", "r")
-        await b.atacar_com(j, arma=m["ataque"], magia=painel.lancada(m, usado), **_modo(t), acerto_extra=acerto, dano_extra=dano)
+        await b.atacar_com(j, arma=m["ataque"], magia=painel.lancada(m, usado) | {"nota": painel.concentrar(b, f, m)}, **_modo(t), acerto_extra=acerto, dano_extra=dano)
     else:
         await painel.conjurar(b, j, None, f.nome, m["valor"], rolagem=indice, secreto=t.e.secreto, no_nivel=usado)
     saida = _rolou(t, j, f"m.{cod}.0.{usado}", "" if espaco else f"cas~{alvo}~{t.e.vantagem}{_de_sempre(t.e.soma)}")
