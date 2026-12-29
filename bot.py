@@ -33,6 +33,7 @@ from icebot.regras import Regras, limpo
 
 RAIZ = Path(__file__).resolve().parent
 ROXO = 0x8A12FF
+DOURADO = 0xE0A526  # só o 20 natural de um ataque
 log = logging.getLogger("icestrahdbot")
 
 arquivo = Arquivo(RAIZ / "fichas", RAIZ / "dados" / "vinculos.json")
@@ -571,7 +572,11 @@ async def atacar_com(it, arma: str, vantagem: int = 0, duas_maos: bool = False, 
     if vezes == 1 and not magia and dano and not outra_mao and ficha.tem_traco("Extra Attack", "class"):
         linhas.append("-# Você tem Ataque Extra: na ação Atacar, ataque de novo para o próximo golpe.")
     linhas += [f"-# ⚠️ {a[0].upper()}{a[1:]}." for a in avisos]
-    await responder(it, "rolagem", painel(f"⚔️ {ficha.nome}: {arma}", "\n".join(linhas)), secreto)
+    critico = any("💥" in li for li in linhas)
+    linhas += ["-# 🎬 Conte para a mesa como foi esse golpe."] * critico
+    e = painel(f"⚔️ {ficha.nome}: {arma}", "\n".join(linhas))
+    e.color = DOURADO if critico else e.color
+    await responder(it, "rolagem", e, secreto)
 
 
 # --- ficha ----------------------------------------------------------------

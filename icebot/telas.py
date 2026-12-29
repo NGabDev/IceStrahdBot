@@ -26,7 +26,8 @@ PREFIXO, ROXO = "f:", 0x8A12FF
 ATAQUES_POR_PAGINA, ITENS_POR_PAGINA = 6, 12
 CABE_NO_CELULAR = 18  # letras de um botão
 VANTAGENS = {"n": 0, "v": 1, "d": -1}
-JOGADAS = {"atk", "tes", "sal", "mor", "ini", "cas", "rep", "pub", "esp", "uso", "des", "dev"}  # clique repetido em seguida não conta
+OUTRO_DADO = {"tes": "Orientação", "sal": "Bênção", "atk": "Bênção"}  # a magia que soma 1d4 em cada jogada (PDF 249 e 220)
+JOGADAS = {"atk", "tes", "sal", "mor", "ini", "cas", "rep", "pub", "esp", "uso", "des", "dev", "mai"}  # clique repetido em seguida não conta
 CINZA, AZUL, VERDE, VERMELHO = (discord.ButtonStyle.secondary, discord.ButtonStyle.primary, discord.ButtonStyle.success, discord.ButtonStyle.danger)
 LADRAO = "Thieves' Tools"  # abrir fechadura e desarmar armadilha pedem Destreza
 NOMES_DE_ROLAGEM = {"dano": "Dano", "cura": "Cura", "temporarios": "PV temporários"}
@@ -207,6 +208,7 @@ class Tela:
             self.f = b.arquivo.do_jogador(it.user.id)
         self.aviso = self.resultado = ""
         self.vejam: list[int] = []
+        self.esqueci = None  # (jogada, total, secreto): ainda dá para somar o dado esquecido
         self.gastou = 0  # nível do espaço que a jogada de agora gastou
 
     @property
@@ -401,6 +403,9 @@ class Tela:
         onde = next((i for i, p in enumerate(pecas) if isinstance(p, ui.ActionRow) and any(str(b.custom_id).startswith("f:rep:") for b in p.children)), None)
         if onde is not None and (dito := self.o_que_repete()):
             pecas.insert(onde, ui.TextDisplay(dito))
+        if self.esqueci and self.resultado:
+            onde = next(i for i, p in enumerate(pecas) if isinstance(p, ui.TextDisplay) and p.content == self.resultado[:1100].strip())
+            pecas.insert(onde + 1, ui.ActionRow(self.botao(f"Somar {OUTRO_DADO[self.esqueci[0]]}", "mai", f"{'.'.join(map(str, self.esqueci))}.{parte if parte in ('tes', 'res', 'atk') else 'ini'}", emoji="➕")))
         textos = [p for p in pecas if isinstance(p, ui.TextDisplay)]
         sobra = 3950 - sum(len(p.content) for p in textos) - sum(len(t.content) for p in pecas if isinstance(p, ui.Section) for t in p.children)
         if sobra < 0:  # o Discord recusa a tela inteira por uma letra a mais
@@ -697,8 +702,28 @@ async def _rolar(t: Tela, comando, acao: str, alvo: str, tela: str, **campos) ->
     return _rolou(t, j, tela, f"{acao}~{alvo}~{t.e.vantagem}{_de_sempre(t.e.soma)}")
 
 
+def _o_que_faltou(t: Tela, j: Jogada, acao: str) -> tuple | None:
+    """(jogada, total, secreto), se ainda dá para somar o dado esquecido sem rolar o d20 de novo."""
+    if acao not in OUTRO_DADO or "b" in t.e.soma.split("o")[0] or len(j.quadros) != 1:
+        return None
+    totais = re.findall(r"^(?:# |\*\*Ataque: )(-?\d{1,3})(?:\*\*)?(.*)$", j.quadros[0].description or "", re.M)
+    return (acao, int(totais[0][0]), int(t.e.secreto)) if len(totais) == 1 and not totais[0][1] else None  # 20 ou 1 natural: o dado não muda nada
+
+
+async def somar_depois(t: Tela, alvo: str, _) -> tuple[str, list]:
+    m = re.fullmatch(r"(tes|sal|atk)\.(-?\d{1,3})\.([01])\.(tes|res|atk|ini)", alvo, re.ASCII)
+    if not m:
+        raise ErroDeFicha(TELA_ANTIGA)
+    nome, r, j = OUTRO_DADO[m[1]], rolar("1d4"), Jogada(t.it, t.f)
+    t.e = replace(t.e, secreto=m[3] == "1")
+    ultima = t.nome_da_ultima()
+    await t.b.responder(j, "rolagem", t.b.painel(f"➕ {t.f.nome} soma {nome}" + (f": {ultima}" if ultima else ""),
+                                                 f"# {int(m[2]) + r.total}\n{'Ataque: ' if m[1] == 'atk' else ''}era {m[2]}, + {r.detalhe}"), t.e.secreto, t.f)
+    return _rolou(t, j, m[4], t.e.ultima)
+
+
 def _rolou(t: Tela, j: Jogada, tela: str, ultima: str) -> tuple[str, list]:
-    secreto = t.e.secreto
+    secreto, t.esqueci = t.e.secreto, _o_que_faltou(t, j, ultima.split("~")[0]) if j.quadros and not j.quadros[0].title.startswith(("➕", "💪")) else None
     t.resultado = "\n".join([f"**{q.title}**\n{q.description}" for q in j.quadros] + j.recados)
     # vantagem ou segredo esquecido ligado estraga o turno seguinte
     t.e = replace(t.e, vantagem="n", soma="", secreto=False, ultima=ultima if len(ultima) <= 40 else "")
@@ -958,7 +983,7 @@ async def colei(t: Tela, _, __) -> tuple[str, list]:
     return await _buscar(t, limpar(_escrito(t.it.data).get("endereco", "")), True)
 
 
-ACOES = {"atk": atacar, "tes": testar, "sal": resistir, "mor": morte, "ini": iniciativa, "cas": conjurar, "rep": repetir, "pub": publicar, "esp": devolver, "uso": usar, "ju": usar_pontos, "dev": devolver_uso, "des": descansar,
+ACOES = {"atk": atacar, "tes": testar, "sal": resistir, "mor": morte, "ini": iniciativa, "cas": conjurar, "rep": repetir, "pub": publicar, "esp": devolver, "uso": usar, "ju": usar_pontos, "dev": devolver_uso, "mai": somar_depois, "des": descansar,
          "ir": ir, "sel": escolher, "x": somar, "per": personagem, "cnd": condicao, "upd": atualizar, "jr": procurei, "jx": somei, "jl": colei}
 SEM_FICHA = {"ir", "sel", "pub", "per", "jr"}
 DEPOIS_DO_ERRO = {"atk": "atk.0", "tes": "tes", "sal": "res", "mor": "res", "cas": "mag", "esp": "esp", "uso": "hab", "ju": "hab", "dev": "des", "des": "des", "pub": "reg", "jr": "reg", "jl": "lin"}
