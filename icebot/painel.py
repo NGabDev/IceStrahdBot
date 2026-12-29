@@ -45,7 +45,7 @@ class Pedido:
         self.permissions = SimpleNamespace(manage_guild=True)
         self.response = SimpleNamespace(send_message=self._mandar, defer=self._esperar, is_done=lambda: False)
         self.followup = SimpleNamespace(send=self._mandar)
-        self.mensagens, self.enviado, self.aviso = [], False, ""
+        self.mensagens, self.enviado, self.aviso, self.testes = [], False, "", []
 
     async def _esperar(self, **_) -> None:
         pass
@@ -90,6 +90,20 @@ def ate(maior: int):
 def partes_certas(v) -> bool:
     return isinstance(v, list) and 1 <= len(v) <= 6 and all(
         isinstance(p, dict) and p.keys() == {"quanto", "tipo"} and isinstance(p["quanto"], str) and p["tipo"] in ("", *luta.TIPOS) for p in v)
+
+
+def alvos_certos(campos: dict, tipos: str):
+    """[{"quem": "m:3 lobos", "n": 0}]: de 1 a 60, sem repetir. tipos: que começos de "quem" valem."""
+    def confere(v) -> bool:
+        return (isinstance(v, list) and 1 <= len(v) <= 60 and all(
+            isinstance(a, dict) and a.keys() == {"quem", "n", *campos} and isinstance(a["quem"], str) and 3 <= len(a["quem"]) <= 120 and a["quem"][0] in tipos and a["quem"][1] == ":"
+            and ate(19)(a["n"]) and all(type(a[k]) is t for k, t in campos.items()) for a in v) and len({(a["quem"], a["n"]) for a in v}) == len(v))
+    return confere
+
+
+def dano_certo(v) -> bool:
+    return isinstance(v, list) and len(v) <= 6 and all(
+        isinstance(p, dict) and p.keys() == {"quanto", "tipo"} and ate(9999)(p["quanto"]) and p["tipo"] in ("", *luta.TIPOS) for p in v)
 
 
 LIGA = (lambda v: isinstance(v, bool), False)
@@ -201,9 +215,9 @@ def do_caderno(lista: str, apagar: bool = False):
     return ir
 
 
-def situacao_de(condicoes: dict, acao: str):
+def situacao_de(condicoes: dict, acao: str, atributo: str = ""):
     """O mesmo cálculo das fichas dos jogadores, com as condições do monstro."""
-    return situacao(SimpleNamespace(condicoes=[c for c in condicoes if c != "exhaustion"], exaustao=condicoes.get("exhaustion", 0)), acao)
+    return situacao(SimpleNamespace(condicoes=[c for c in condicoes if c != "exhaustion"], exaustao=condicoes.get("exhaustion", 0)), acao, atributo)
 
 
 def aberto(b, qual: str, quem: int = 0) -> tuple[dict, str]:
@@ -237,6 +251,52 @@ async def monstro_atacar(b, it, _, qual, golpe, quem=0, vantagem=0, opcao=0):
         linhas.append(f"**Se acertar:** {g['efeito']}")
     await it.publicar(embed=b.painel(f"⚔️ {nome} ataca", "\n".join(mesa)))  # nome do golpe e bônus entregariam o que ele é
     e = b.painel(f"⚔️ {nome}: {g['nome']}", "\n".join(linhas))
+    await it.followup.send(embed=e, ephemeral=True)
+    b.anotar(it, "rolagem", e.title, e.description, secreto=True)
+
+
+async def monstro_acao(b, it, _, qual, acao, quem=0):
+    """Sopro, olhar, presença: rola o dano uma vez, e o quadro reparte entre os alvos."""
+    f, nome = aberto(b, qual, quem)
+    lista = luta.acoes_com_teste(f["texto"])
+    if acao >= len(lista):
+        raise ErroDeFicha("Essa ação não está mais na ficha. Abra o monstro de novo.")
+    a = lista[acao]
+    rolados = [(rolar(dados), tipo) for dados, tipo in a["danos"]]
+    dano = "**Dano: " + " + ".join(f"{max(0, d.total)} de {tipo}" for d, tipo in rolados) + "**"
+    linhas = [f"**Teste de resistência: {ATRIBUTOS[a['atributo']]}, CD {a['cd']}**" + (" · passou: metade" if a["metade"] else "")]
+    if rolados:
+        linhas += [dano, *(f"-# {d.detalhe}" for d, _ in rolados)]
+    if a["efeito"]:
+        linhas.append(f"**Se falhar:** {a['efeito']}")
+    # nome da ação e CD entregariam o que ele é
+    await it.publicar(embed=b.painel(f"⚔️ {nome} age", f"Façam um teste de resistência de **{ATRIBUTOS[a['atributo']]}**." + (f"\n{dano}" if rolados else "")))
+    e = b.painel(f"⚔️ {nome}: {a['nome']}", "\n".join(linhas))
+    await it.followup.send(embed=e, ephemeral=True)
+    b.anotar(it, "rolagem", e.title, e.description, secreto=True)
+
+
+async def monstros_testar(b, it, _, alvos, atributo, cd=None, vantagem=0, magia=False):
+    """Um d20 para cada alvo, com o bônus da ficha e o que as condições mudam. Só o Mestre vê."""
+    abertos = [(a, *aberto(b, a["quem"][2:], a["n"])) for a in alvos]  # um alvo errado recusa tudo, antes de rolar
+    it.testes, linhas = [], []
+    for a, f, nome in abertos:
+        bonus = luta.bonus_de(f["texto"], atributo, "salvaguarda")
+        if bonus is None:
+            it.testes.append(a | {"total": None, "passou": None, "nota": "A ficha dele não tem os atributos: role o dado e escolha à mão."})
+            linhas.append(f"**{nome}:** sem atributos na ficha")
+            continue
+        s = situacao_de(f["condicoes"][a["n"]], "salvaguarda", atributo)
+        if magia and "**Resistência à Magia" in f["texto"]:
+            s.vantagens.append("Resistência à Magia")
+        r = rolar_d20(bonus, b.somar_vantagem(vantagem, *s.desvantagens, vantagens=s.vantagens))
+        passou = None if cd is None else r.total >= cd and not s.avisos  # o único aviso numa salvaguarda é o de falha automática
+        nota = b.notas_da(s, vantagem)
+        if passou is False and "**Resistência Lendária" in f["texto"]:
+            nota = "\n-# ".join(filter(None, [nota, "Tem Resistência Lendária: você pode escolher que ele passe."]))
+        it.testes.append(a | {"total": r.total, "passou": passou, "nota": nota.replace("\n-# ", " ")})
+        linhas.append(f"**{nome}: {r.total}**" + ("" if passou is None else " passou" if passou else " falhou") + f"\n-# {r.detalhe}" + (f"\n-# {nota}" if nota else ""))
+    e = b.painel(f"🎲 Teste de {ATRIBUTOS[atributo]}" + (f", CD {cd}" if cd is not None else ""), "\n".join(linhas))
     await it.followup.send(embed=e, ephemeral=True)
     b.anotar(it, "rolagem", e.title, e.description, secreto=True)
 
@@ -431,6 +491,8 @@ def golpes_de(texto: str, magia: bool = False) -> list[dict]:
             golpes[-1]["danos"] = ([[int(n), t] for n, t in re.findall(r"(\d+) de ([^+=]+?)(?= \+| =|$)", m[1])] or [[int(m[1]), (m[2] or "").strip()]])
         elif golpes and linha.startswith("**Se acertar:** "):
             golpes[-1]["efeito"] = linha[16:]
+        elif golpes and linha.startswith("**Se falhar:** "):
+            golpes[-1] |= {"efeito": linha[15:], "condicao": luta.condicao_em(linha[15:])}
     return golpes
 
 
@@ -468,6 +530,53 @@ async def jogador_dano(b, it, _, personagem, partes):
                       + (" O dano chega ao PV máximo: morte na hora." if soma >= f.pv_maximo else ""))
     e = b.painel(f"🩸 {f.nome} sofre {soma}", "\n".join(linhas))
     await it.followup.send(embed=e, ephemeral=True)
+    b.anotar(it, "mestre", e.title, e.description)
+
+
+async def dano_area(b, it, _, alvos, partes, origem, metade=False, condicao=""):
+    """O mesmo dano em vários alvos, com um Desfazer só. Quem passou sofre metade ou nada, e não recebe a condição."""
+    if not partes and not condicao:
+        raise ErroDeFicha("Falta dizer o dano ou a condição.")
+    novos, linhas, total = {}, [], 0
+    for a in alvos:  # nada muda até todos os alvos estarem certos
+        contas = [(p["quanto"] // (2 if a["passou"] else 1), p["tipo"]) for p in partes if metade or not a["passou"]]
+        pega = condicao if not a["passou"] else ""
+        if a["quem"][0] == "m":
+            f, nome = aberto(b, a["quem"][2:], a["n"])
+            if not f["pv_maximo"]:
+                raise ErroDeFicha(f"Preencha antes o **PV máximo** de **{f['nome']}**.")
+            novo = novos.setdefault(a["quem"], {"pv": list(f["pv"]), "condicoes": [dict(c) for c in f["condicoes"]]})
+            tem, antes = novo["condicoes"][a["n"]], novo["pv"][a["n"]]
+            entra = [luta.sofrer(f["texto"], n, tipo, origem, tem) for n, tipo in contas]
+            soma, notas = sum(n for n, _ in entra), [por_que for _, por_que in entra if por_que]
+            novo["pv"][a["n"]] = depois = max(0, antes - soma)
+            if pega and pega in luta.imune_a(f["texto"], tem):
+                pega = notas.append(f"imune a {luta.NOMES[pega]}") or ""
+        else:
+            f = next((f for k, f in b.arquivo.fichas.items() if k == a["quem"][2:]), None)
+            if not f or a["quem"][2:] not in b.combate.jogadores:
+                raise ErroDeFicha("Um dos alvos não está mais no combate. Confira a lista.")
+            nome, chave, notas = f.nome, a["quem"][2:], []
+            tem, antes = dict(b.combate.condicoes_de(chave, f.versao)), pv_de(b, f)[0]
+            soma = sum(n for n, _ in contas)
+            depois = max(0, antes - soma)
+            novo = novos[a["quem"]] = {"pv": depois, "condicoes": tem, "versao": f.versao}
+            bons, ruins = b.combate.morte_de(chave, f.versao)
+            if antes == 0 and soma:  # PDF 198: dano com 0 PV é uma falha
+                ruins = min(3, ruins + 1)
+                notas.append(f"já estava com 0 PV: marquei 1 falha contra a morte ({ruins} de 3)")
+            if not depois and (bons or ruins):
+                novo["morte"] = [bons, ruins]
+        if pega:
+            tem.setdefault(pega, 1)
+            notas.append(f"agora está {luta.NOMES[pega]}")
+        total += soma
+        linhas.append(f"**{nome}:** {'passou' if a['passou'] else 'falhou'}" + (f", sofre **{soma}** · PV: {antes} → **{depois}**" if partes else "") + (" 💀" if soma and not depois else "")
+                      + (f"\n-# {'; '.join(notas)}" if notas else ""))
+    quantos = f"{len(alvos)} alvo" + "s" * (len(alvos) > 1)
+    b.combate.mudar_varios(f"dano em {quantos}" if partes else f"{luta.NOMES[condicao]} em {quantos}", novos)
+    e = b.painel(f"🩸 {quantos[0].upper()}{quantos[1:]}" + (f": {total} de dano ao todo" if partes else f": {luta.NOMES[condicao]}"), "\n".join(linhas))
+    await it.followup.send(embed=e, ephemeral=True)  # a resistência é segredo do Mestre
     b.anotar(it, "mestre", e.title, e.description)
 
 
@@ -591,6 +700,10 @@ COMANDOS = {  # nome: (o que faz, {campo: (confere, obrigatório)})
     "grupo_apagar": (grupo_apagar, {"nome": texto(60, True)}),
     "monstro_editar": (monstro_editar, {"qual": NOME} | dict.fromkeys(CONFERE, (lambda v: True, False))),  # quem confere é o combate
     "monstro_atacar": (monstro_atacar, {"qual": NOME, "golpe": (ate(99), True), "quem": (ate(19), False), "vantagem": VANTAGEM, "opcao": (ate(9), False)}),
+    "monstro_acao": (monstro_acao, {"qual": NOME, "acao": (ate(99), True), "quem": (ate(19), False)}),
+    "monstros_testar": (monstros_testar, {"alvos": (alvos_certos({}, "m"), True), "atributo": um_de(ATRIBUTOS, True), "cd": (ate(99), False), "vantagem": VANTAGEM, "magia": LIGA}),
+    "dano_area": (dano_area, {"alvos": (alvos_certos({"passou": bool}, "mj"), True), "partes": (dano_certo, True), "origem": um_de(luta.ORIGENS, True),
+                              "metade": LIGA, "condicao": um_de(luta.NOMES)}),
     "monstro_iniciativa": (monstro_iniciativa, {"qual": NOME, "vantagem": VANTAGEM}),
     "monstro_dano": (monstro_dano, {"qual": NOME, "quem": (ate(19), False), "origem": um_de(luta.ORIGENS, True), "partes": (partes_certas, True)}),
     "monstro_condicao": (monstro_condicao, {"qual": NOME, "quem": (ate(19), False), "condicao": um_de(luta.NOMES, True), "nivel": (ate(6), True)}),
@@ -738,7 +851,7 @@ def criar_app(b, cliente) -> web.Application:
         titulos = {t: luta.campo(f["texto"], t) for t in ("Vulnerável a", "Resistente a", "Imune a", "Imune às condições")}
         imune = luta.imune_a(f["texto"])
         return web.json_response(f | {
-            "golpes": luta.golpes(f["texto"]), "multiplos": luta.multiplos(f["texto"]), "ataques": luta.quantos_ataques(f["texto"]),
+            "golpes": luta.golpes(f["texto"]), "multiplos": luta.multiplos(f["texto"]), "ataques": luta.quantos_ataques(f["texto"]), "acoes": luta.acoes_com_teste(f["texto"]),
             "defesas": {t: v for t, v in titulos.items() if v}, "tipos": luta.TIPOS, "origens": luta.ORIGENS,
             "lista_condicoes": [{"chave": k, "nome": n, "efeito": luta.EFEITOS[k], "imune": k in imune} for k, n in luta.NOMES.items()]})
 
@@ -800,8 +913,8 @@ def criar_app(b, cliente) -> web.Application:
         await fazer(b, it, cliente, **campos)
         for m in it.mensagens:
             m["texto"] = await nomes.trocar(m["texto"])
-        return web.json_response({"mensagens": it.mensagens, "enviado": it.enviado, "aviso": it.aviso,
-                                  "golpes": golpes_de("\n".join(m["texto"] for m in it.mensagens), corpo["comando"] == "magia") if corpo["comando"] in ("ataque", "monstro_atacar", "magia") else []})
+        return web.json_response({"mensagens": it.mensagens, "enviado": it.enviado, "aviso": it.aviso, "testes": it.testes,
+                                  "golpes": golpes_de("\n".join(m["texto"] for m in it.mensagens), corpo["comando"] == "magia") if corpo["comando"] in ("ataque", "monstro_atacar", "monstro_acao", "magia") else []})
 
     app = web.Application(middlewares=[porteiro], client_max_size=2 * MAX_BYTES + 100_000)
     app.on_response_prepare.append(_cabecalhos)
