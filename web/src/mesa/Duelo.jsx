@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import Area from "./Area.jsx";
 import { Botao, useMesa, useRascunho, Vida } from "./comum.jsx";
 import { participantes } from "./Faixa.jsx";
 
@@ -18,13 +19,14 @@ export default function Duelo({ golpes, feito, fechar }) {
       : await fazer("jogador_editar", { personagem: p.nome, pv: novo }, { para: "", quieto: true });
     if (r) feito(lugar(g, i, p.quem), `PV de ${p.nome}`);
   };
-  const aplicar = async (g, i, metade) => {
-    const partes = g.danos.map(([n, tipo]) => [metade ? Math.floor(n / 2) : n, tipo]).filter(([n]) => n > 0).map(([n, tipo]) => ({ quanto: String(n), tipo: estado.danos.includes(tipo) ? tipo : "" }));
+  const aplicar = async (g, i) => {
+    const partes = g.danos.filter(([n]) => n > 0).map(([n, tipo]) => ({ quanto: String(n), tipo: estado.danos.includes(tipo) ? tipo : "" }));
     const r = p.monstro ? await fazer("monstro_dano", { qual: p.nome, quem: alvoN, partes, origem }, { para: "" }) : await fazer("jogador_dano", { personagem: p.nome, partes }, { para: "" });
     if (r) feito(lugar(g, i), r.mensagens[0].titulo.replace(/^\S+ (.+) sofre (\d+)$/, "$2 de dano em $1")); // o nome que o Desfazer usa
   };
   const cura = lista.findIndex((g) => g.cura != null), c = lista[cura], deMonstro = todos.some((x) => x.monstro && x.nome === golpes.de);
-  if (!p) return (
+  const linhaDe = (g) => g.danos.map(([n, t]) => `${n}${t && ` de ${t}`}`).join(" + "), soArea = lista.every((g) => g.salva);
+  if (!p && !soArea) return (
     <div className="duelo" role="status" ref={quadro}>
       <h2>{c ? `Cura ${c.cura}: em quem?` : "Em quem?"}</h2>
       <div className="alvos">{todos.filter((x) => (c ? !x.monstro : !x.monstro === deMonstro && !x.caiu)).map((x) => (
@@ -38,16 +40,16 @@ export default function Duelo({ golpes, feito, fechar }) {
     <div className="duelo" role="status" ref={quadro}>
       {todos.find((x) => x.quem === ator)?.nome !== golpes.de && <p className="dica">Rolado por <b>{golpes.de}</b></p>}
       {lista.map((g, i) => {
+        if (g.salva) return <Area key={i} g={g} i={i} golpes={golpes} origem={origem} feito={feito} linhaDe={linhaDe} />;
         if (g.total === null) {
           const de = g.danos.map(([, t]) => t && ` de ${t}`).join(""), n = g.danos.reduce((s, [x]) => s + x, 0);
           return (
             <div key={i} className="golpe">
-              <strong>{g.cura != null ? `Cura ${g.cura}` : g.salva ? `${g.salva}${g.cd ? ` CD ${g.cd}` : ""}` : `Dano ${n}`}</strong>
-              <span>{g.salva ? "Quem testa é " : "Em "}{p.nome}{p.vidas.length > 1 && ` (${alvoN + 1}º)`}</span>
+              <strong>{g.cura != null ? `Cura ${g.cura}` : `Dano ${n}`}</strong>
+              <span>Em {p.nome}{p.vidas.length > 1 && ` (${alvoN + 1}º)`}</span>
               {jaFoi(g, i) ? <span>{g.cura != null ? "curado" : "dano aplicado"}</span>
                 : g.cura != null ? p.vidas.length > 0 && <Botao className="cheio" acao={() => curar(g, i, p)}>Curar {g.cura}</Botao>
-                : n > 0 && <><Botao className="cheio" acao={() => aplicar(g, i)}>{g.salva ? "Falhou: aplicar" : "Aplicar"} {n}{de}</Botao>
-                  {g.metade && n > 1 && <Botao acao={() => aplicar(g, i, true)}>Passou: aplicar {Math.floor(n / 2)}</Botao>}</>}
+                : n > 0 && <Botao className="cheio" acao={() => aplicar(g, i)}>Aplicar {n}{de}</Botao>}
             </div>
           );
         }
@@ -56,12 +58,12 @@ export default function Duelo({ golpes, feito, fechar }) {
           <div key={i} className={`golpe ${p.ca == null && !g.critico && !g.falha ? "" : acertou ? "acertou" : "errou"}`}>
             <strong>{g.critico ? "Crítico!" : g.falha ? "1 natural" : p.ca == null ? "E a CA?" : acertou ? "Acertou" : "Errou"}</strong>
             <span>{g.total} contra CA {p.ca ?? "?"} de {p.nome}{p.vidas.length > 1 && ` (${alvoN + 1}º)`}</span>
-            {jaFoi(g, i) ? <span>dano aplicado</span> : dano > 0 && <Botao className={acertou ? "cheio" : ""} acao={() => aplicar(g, i)}>{acertou ? "" : "Mesmo assim, "}{acertou ? "Aplicar" : "aplicar"} {g.danos.map(([n, t]) => `${n}${t && ` de ${t}`}`).join(" + ")}</Botao>}
+            {jaFoi(g, i) ? <span>dano aplicado</span> : dano > 0 && <Botao className={acertou ? "cheio" : ""} acao={() => aplicar(g, i)}>{acertou ? "" : "Mesmo assim, "}{acertou ? "Aplicar" : "aplicar"} {linhaDe(g)}</Botao>}
             {g.efeito && (acertou || p.ca == null) && <p className="efeito"><b>Agora:</b> {g.efeito.replace(/\*\*/g, "")}</p>}
           </div>
         );
       })}
-      {temDefesa && lista.some((g) => g.danos.length) && <label className="origem">Este alvo tem defesas. O golpe veio de{" "}
+      {(temDefesa || lista.some((g) => g.salva) && todos.some((x) => x.monstro?.defende)) && lista.some((g) => g.danos.length) && <label className="origem">{temDefesa ? "Este alvo tem defesas." : "Há alvos com defesas."} O golpe veio de{" "}
         <select value={origem} onChange={(e) => setOrigem(e.target.value)}>{Object.entries(estado.origens).map(([k, nome]) => <option key={k} value={k}>{nome}</option>)}</select></label>}
       <button type="button" className="leve" onClick={fechar}>Dispensar</button>
     </div>

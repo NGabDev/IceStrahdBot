@@ -24,6 +24,24 @@ const daMagia = async (nome, botao) => { await t.js(`[...document.querySelectorA
 const pvDosLobos = async () => (await t.estado()).combate.monstros.find((m) => m.nome === "3 lobos").pv.join();
 
 const PARTES = {
+  async area() { // Mãos Flamejantes em 4 alvos: poucos cliques, cada um com o seu teste, e um Desfazer só
+    await t.tela(1366, 768);
+    await comecar(BARDA);
+    await clicar("Magias", ".abas button");
+    await daMagia("Mãos Flamejantes", ".botoes button");
+    certo("não pergunta em quem: já mostra a lista", (await texto(".area")).includes("Marque quem foi atingido"), await texto(".lado-alvo, .palco"));
+    await clicar("Rolar os testes de 3 lobos", ".area button");
+    await clicar("Rolar o teste de Vulto", ".area button");
+    certo("cada um com o total que tirou", (await t.js(`document.querySelectorAll(".area-alvos small b").length`)) === 4, await texto(".area"));
+    await t.fotografar("area");
+    await clicar("Aplicar em 4", ".area button");
+    certo("três cliques ferem os quatro", !(await pvDosLobos()).includes("11"), await pvDosLobos());
+    await clicar("Desfazer", ".turno button");
+    certo("um Desfazer volta todos", await pvDosLobos() === "11,11,11", await pvDosLobos());
+    await t.tela(390, 844);
+    await t.js(`document.querySelector(".area").scrollIntoView()`);
+    await t.fotografar("area");
+  },
   async pendente() { // abrir a ficha do alvo e voltar não perde o dano que falta aplicar
     await t.tela(1366, 768);
     await comecar(BARDA);
@@ -44,15 +62,13 @@ const PARTES = {
     await mirar("3 lobos");
     certo("e o dano continua lá", await texto(".golpe") === antes, await texto(".golpe"));
     await clicar("Falhou", ".golpe button");
+    await clicar("Aplicar em 1", ".golpe button");
     certo("dá para aplicar", await pvDosLobos() === "0,11,11", await pvDosLobos());
     await clicar("Visão geral", ".menu button");
     await clicar("Combate", ".menu button");
-    certo("quem já recebeu não recebe de novo", (await texto(".golpe")).includes("dano aplicado"), await texto(".golpe"));
+    certo("quem já recebeu não recebe de novo", (await texto(".golpe")).includes("Feito: dano em 1 alvo"), await texto(".golpe"));
     await clicar("Desfazer", ".turno button");
     certo("desfazer devolve o botão de aplicar", (await texto(".golpe")).includes("Falhou"), await texto(".golpe"));
-    await clicar("Passou", ".golpe button");
-    await clicar("2º", ".alvos button");
-    certo("o outro lobo ainda pode receber", (await texto(".golpe")).includes("Falhou"), await texto(".golpe"));
     await clicar("Próximo turno", ".turno button");
     certo("no turno seguinte o quadro some", !await texto(".golpe"), await texto(".golpe"));
     await comecar(UM);

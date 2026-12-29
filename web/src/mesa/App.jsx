@@ -79,7 +79,7 @@ export default function App() {
       const r = await pedir("comando", { corpo: { comando, campos, canal: para } });
       if (!quieto && r.mensagens.length) por({ r, comando, campos });
       if (quieto) setResultados((l) => (l[0]?.erro ? l.slice(1) : l)); // deu certo: o erro de antes não fica na tela
-      if (r.golpes.length) setGolpes({ id: ++numero.current, lista: r.golpes, de: campos.personagem ?? campos.qual, turno: turnoDe(JSON.parse(bruto.current).combate), feitos: [] });
+      if (r.golpes.length) setGolpes({ id: ++numero.current, lista: r.golpes, de: campos.personagem ?? campos.qual, magia: comando === "magia", turno: turnoDe(JSON.parse(bruto.current).combate), feitos: [] });
       if (r.golpes.some((g) => g.cura != null)) setAlvo((a) => (a?.startsWith(campos.personagem ? "m:" : "j:") ? null : a)); // o inimigo do último ataque não recebe a cura
       const desfeito = comando === "combate_desfazer" && /^Desfeito: (.+)\.$/.exec(r.mensagens[0].texto)?.[1];
       if (desfeito) setGolpes((g) => { const i = g ? g.feitos.findLastIndex((f) => f.rotulo === desfeito) : -1; return i < 0 ? g : { ...g, feitos: g.feitos.toSpliced(i, 1) }; }); // volta a oferecer o Aplicar
