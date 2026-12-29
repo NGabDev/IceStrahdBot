@@ -366,11 +366,12 @@ async def cmd_morte(it: discord.Interaction, vantagem: int = 0, secreto: bool = 
 
 
 def marcar_morte(ficha: Ficha, r, total: int) -> str:
-    """No combate e com 0 PV, o bot marca o teste contra a morte sozinho. Devolve a contagem, para mostrar."""
+    """Com 0 PV, o bot marca o teste contra a morte sozinho, no combate ou fora dele. Devolve a contagem, para mostrar."""
     chave = normalizar(ficha.nome)
-    if chave not in no_combate() or painel_web.pv_de(sys.modules[__name__], ficha)[0]:
+    if combate.aberto and chave not in combate.jogadores or painel_web.pv_de(sys.modules[__name__], ficha)[0] > 0:
         return ""
     combate.lembrar(f"teste contra a morte de {ficha.nome}", f"j:{chave}")
+    combate.ferido(chave, ficha.versao)  # diz de qual ficha é a marca: fora do combate, ficha nova manda
     if r.critico:
         combate.mudar_pv(chave, 1)
         return ""

@@ -374,6 +374,11 @@ class Tela:
         linhas = ["▶️ **É a sua vez!**"] * (b.combate.aberto and b.combate.rolado and b.combate.vez == f"j:{self.chave}")
         linhas += [b.resumo(f), f"❤️ {'▰' * cheias}{'▱' * (8 - cheias)} **{agora}/{maximo}** PV" + (f" (+{temporarios} temporários)" if temporarios > 0 else ""),
                    f"🛡️ CA {ca(f)} · ⚡ Iniciativa {com_sinal(f.iniciativa)} · 👁️ Percepção passiva {painel.passiva(f)}"]
+        bons, ruins = b.combate.morte_de(self.chave, f.versao)
+        if agora <= 0:
+            linhas.append("💀 **Três falhas.** Fale com o Mestre." if ruins >= 3 else "🕯️ **Você está estável**, e continua inconsciente até recuperar PV." if bons >= 3
+                          else "⚰️ Você está inconsciente: na sua vez, toque em **Contra a morte**.")
+            linhas.append(f"Sucessos {'●' * bons}{'○' * (3 - bons)} · Falhas {'●' * ruins}{'○' * (3 - ruins)}")
         estado = [CONDICOES[c] for c in esta.condicoes] + [f"exaustão {esta.exaustao}" + " (PV máximo pela metade)" * (esta.exaustao >= 4)] * bool(esta.exaustao)
         linhas += [f"🩸 Você está: **{', '.join(estado)}**"] * bool(estado)
         espacos = self.espacos()
@@ -382,7 +387,7 @@ class Tela:
         pecas = self.cabeca(f"🧛 {discord.utils.escape_markdown(f.nome)}", "\n".join(linhas))
         explicar = [("exaustao", "exaustão")] * bool(esta.exaustao) + [(c, CONDICOES[c]) for c in esta.condicoes]
         pecas += self.linhas([self.botao(_frase(nome), "cnd", c, emoji="❔") for c, nome in explicar[:5]])
-        if agora <= 0:
+        if agora <= 0 and max(bons, ruins) < 3:
             pecas.append(ui.ActionRow(self.botao("Contra a morte", "mor", "ini", VERMELHO, "⚰️")))
         tem_magia = any(isinstance(m, dict) and m.get("name") for m in (f.c.get("magic") or {}).get("spells") or [])
         pecas += [ui.ActionRow(self.botao("Atacar", "ir", "atk.0", AZUL, "⚔️"), self.botao("Testar", "ir", "tes", AZUL, "🎲"),

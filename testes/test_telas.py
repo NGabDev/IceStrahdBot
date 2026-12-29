@@ -727,3 +727,45 @@ def test_exaustao_posta_pelo_mestre_corta_o_pv_maximo(cel, mesa):  # noqa: F811
     assert "**Todos** · desvantagem: exaustão" in cel.abrir().tocar("Resistir").texto
     cel.tocar("morte")
     assert "exaustão" in cel.publicos[-1]["embeds"][0]["description"]  # a do Mestre vale também contra a morte
+
+
+# --- 0 PV ------------------------------------------------------------------------
+def dado(monkeypatch, valor):
+    monkeypatch.setattr(bot, "rolar_d20", lambda bonus, *_, **__: SimpleNamespace(
+        total=valor + bonus, detalhe=f"d20 [{valor}]", critico=valor == 20, falha_critica=valor == 1))
+
+
+def test_zero_pv_conta_os_testes_contra_a_morte_fora_do_combate(cel, mesa, monkeypatch):  # noqa: F811
+    trocar(mesa, lambda c: c["combat"]["hitPoints"].update(current=0))
+    cel.abrir()
+    assert "Você está inconsciente: na sua vez, toque em **Contra a morte**" in cel.texto
+    assert "Sucessos ○○○ · Falhas ○○○" in cel.texto
+    dado(monkeypatch, 12)
+    cel.tocar("morte")
+    assert "Sucessos ●○○ · Falhas ○○○" in cel.texto
+    dado(monkeypatch, 1)
+    cel.tocar("morte")
+    assert "Sucessos ●○○ · Falhas ●●○" in cel.texto
+    assert "Sucessos ●○○ · Falhas ●●○" in cel.abrir().texto  # ficou guardado
+    assert "Atacar" in cel.botoes and list(cel.botoes).index("Contra a morte") < list(cel.botoes).index("Atacar")
+    dado(monkeypatch, 5)
+    cel.tocar("morte")
+    assert "Três falhas" in cel.texto and "Contra a morte" not in cel.botoes
+
+
+def test_estavel_e_vinte_natural(cel, mesa, monkeypatch):  # noqa: F811
+    trocar(mesa, lambda c: c["combat"]["hitPoints"].update(current=0))
+    dado(monkeypatch, 15)
+    cel.abrir().tocar("morte").tocar("morte").tocar("morte")
+    assert "Você está estável" in cel.texto and "Contra a morte" not in cel.botoes
+    bot.combate.marcar_morte(normalizar(mesa.f.nome), [0, 0])
+    dado(monkeypatch, 20)
+    cel.abrir().tocar("morte")
+    assert "**1/38** PV" in cel.texto and "inconsciente" not in cel.texto.split("Contra")[0].split("teste contra")[0]
+    assert "**1/38** PV" in cel.abrir().texto
+
+
+def test_quem_esta_de_pe_nao_marca_teste_contra_a_morte(cel, mesa, monkeypatch):  # noqa: F811
+    dado(monkeypatch, 12)
+    cel.abrir().tocar("Resistir").tocar("morte")
+    assert "Marcado" not in cel.texto and not bot.combate.feridos
