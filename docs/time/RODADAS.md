@@ -52,3 +52,19 @@
 - **`/ficha`:** o Dev parou no meio dos 19 consertos. Conferir o último commit e continuar a lista. **Não publicar antes disso.**
 - **Nada foi publicado.** No ar continua ce3a66c.
 - **Retomar assim:** 1) terminar os 19 consertos e o QA conferir de novo; 2) juntar `vida` e `motor` em `time-autonomo`; 3) `rodar.py --tudo`; 4) cópia do banco, publicar e registrar os comandos; 5) seguir o BACKLOG (A6, M3, M1, habilidades, `/combate`).
+
+## Rodada 10 · até 06:15
+- Junto num ramo só (`time-autonomo`): `/ficha`, Mesa, motor e velocidade, Owlbear, `/combate` com botões, aviso da vez com **Meu turno** e **Terminei**, **Habilidades** com usos e descanso, somar depois o dado esquecido, crítico dourado.
+- **QA, segunda passagem:** 18 de 19 achados antigos fechados e 11 novos. Todos os 11 consertados, com teste que falhava antes (`testes/test_qa2.py`): a sugestão oferecia magia que não cabe num turno; magia de ataque não avisava a troca de concentração; dano que mata na hora mandava fazer teste de morte; voltar a vez não chamava ninguém.
+- Bateria completa: 1731 de 1731. Roteiros de clique no navegador sem erro.
+
+## Rodada 11 · 06:18, primeira publicação
+- Cópia do banco guardada fora do repositório antes de publicar. Busca por dado privado nos commits da noite: só exemplos inventados.
+- **No ar: 51c01c2** (antes: ce3a66c). Comandos registrados. Conferido no ar: páginas, cabeçalhos, busca e recusa de pedido sem assinatura.
+- **Testado no Discord de verdade**, no canal de teste, só abrindo telas: `/ficha`, escolher personagem, Meu turno, Me dê uma ideia, Habilidades e Voltar. Nenhum dado foi rolado nem gasto.
+- O uso real mostrou o que a imitação não mostrava: "Fighting Style" e "Spellcasting" em inglês, como se não houvesse página. Havia, com a classe no nome. Corrigido.
+
+## Rodada 12 · 06:28
+- Quem joga ganhou: tela de 0 PV sem nada competindo com o teste; "O +5 do ataque é +3 de Destreza e +2 de proficiência", só para quem rolou; festa ao subir de nível, contada à mesa só se a pessoa quiser; **Ajuda**; e **Pausa** sem dizer quem pediu (item 11).
+- Dúvida resolvida do jeito mais simples: "jogadas recentes" ficou de fora. **Repetir** já cobre a última, e a arma está a dois toques; guardar três exigiria mais uma ida ao banco a cada tela.
+- Em andamento, em cópias separadas: QA, terceira passagem; Dev da Mesa nos itens 10 e 12; Designer no item 7.
