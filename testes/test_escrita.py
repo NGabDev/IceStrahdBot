@@ -156,3 +156,23 @@ def test_nao_confunde_os_dois_links(cli, ice):  # noqa: F811
     assert status == 400 and "link de dados" in r["erro"] and bot.links.escrita("ana") is None
     with pytest.raises(ErroDeFicha):
         link.limpar("https://golpe.com/x.json")
+
+
+def test_so_a_condicao_mudou_entao_os_pv_nao_vao(cli, ice):  # noqa: F811
+    """O jogador mexeu nos PV lá depois da última busca: a Mesa não pode mandar os de antes."""
+    ligar(cli)
+    bot.links.guardar("ana", DADOS)
+    ice["naficha"] = ana(pv=30)
+    ok(cli(("jogador_condicao", {"personagem": "Ana", "condicao": "prone", "nivel": 1})))
+    manda(cli)
+    assert ice["mandou"][0][1].keys() == {"addConditions", "note"}
+
+
+def test_link_de_escrita_colado_no_lugar_do_de_dados(monkeypatch):
+    async def ir():
+        app = web.Application()
+        app.router.add_post("/x.json", lambda r: web.json_response({}))
+        async with TestServer(app) as s:
+            await link.baixar(str(s.make_url("/x.json")))
+    with pytest.raises(ErroDeLink, match="de escrita"):
+        asyncio.run(ir())

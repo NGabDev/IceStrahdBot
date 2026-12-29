@@ -856,8 +856,8 @@ def mudanca_de(b, f: Ficha, la: Ficha) -> tuple[dict, dict, list[str]]:
     aqui, antes = b.combate.estado_de(chave, f.versao), b.links.mandado(chave, f.versao)
     postas = b.combate.condicoes_de(chave, f.versao)
     vida = la.combate.get("hitPoints") or {}
-    campos = [("currentHp", "PV", "pv" in aqui, inteiro(vida.get("current")), pv_de(b, f)[0]),
-              ("temporaryHp", "PV temporários", "temp" in aqui, inteiro(vida.get("temporary")), temporarios_de(b, f)),
+    campos = [("currentHp", "PV", aqui.get("pv") is not None, inteiro(vida.get("current")), pv_de(b, f)[0]),
+              ("temporaryHp", "PV temporários", aqui.get("temp") is not None, inteiro(vida.get("temporary")), temporarios_de(b, f)),
               ("exhaustion", "Exaustão", "exhaustion" in postas, la.exaustao, b.como_esta(f).exaustao)]
     muda, mandado, dito = {}, {"versao": f.versao}, []
     for campo, nome, mexeu, de, para in campos:
