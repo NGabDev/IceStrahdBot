@@ -409,6 +409,7 @@ const PARTES = {
   },
 };
 
+for (const nome of so) certo(`existe a parte "${nome}"`, nome in PARTES); // nome errado não pode passar sem testar nada
 try {
   for (const [nome, parte] of Object.entries(PARTES)) if (!so.length || so.includes(nome)) {
     console.log(`\n${nome}`);
