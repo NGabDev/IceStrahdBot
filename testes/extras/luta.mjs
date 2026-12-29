@@ -172,7 +172,7 @@ const PARTES = {
     await clicar("Vantagem", ".lado-ator .grupo button");
     await sair("Combate");
     await confere("dano, tipo, condição e o que somar", luta);
-    certo("a vantagem marcada", await texto('.lado-ator .grupo [aria-pressed="true"]:not([aria-pressed="false"] ~ [aria-pressed="true"])') !== "" && await t.js(`[...document.querySelectorAll(".lado-ator .grupo [aria-pressed=true]")].some((b) => b.innerText === "Vantagem")`));
+    certo("a vantagem marcada", await t.js(`[...document.querySelectorAll(".lado-ator .grupo [aria-pressed=true]")].some((b) => b.innerText === "Vantagem")`));
     await mirar("Zé");
     await confere("outro alvo começa limpo", { "d-quanto": "", "d-tipo": "", "d-cond": "" });
     await mirar("Vulto");
@@ -219,6 +219,11 @@ const PARTES = {
     await t.js(`dispatchEvent(new Event("visibilitychange"))`); await pausa(500);
     await mirar("Vulto");
     await confere("a luta seguinte não herda nada", { "d-quanto": "", "d-tipo": "" });
+
+    await mandar("combate_vez", { para: BARDA }); await t.recarregar();
+    await clicar("Magias", ".abas button"); await clicar("Vantagem", ".lado-ator .grupo button");
+    await sair("Combate");
+    certo("a vantagem da aba Magias", await t.js(`[...document.querySelectorAll(".lado-ator .grupo [aria-pressed=true]")].some((b) => b.innerText === "Vantagem")`), await texto(".lado-ator .abas"));
   },
 
   async somar() { // o que se soma no dano sai depois de um acerto, a não ser que se mande manter

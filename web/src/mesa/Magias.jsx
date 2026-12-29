@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { Botao, Grupo, porRascunho, sinal, Texto, turnoDe, useMesa, useRascunho, VANTAGENS } from "./comum.jsx";
 
 const rotulo = (r) => ({ dano: `Rolar ${r.dados} (${r.tipo})`, cura: `Curar ${r.dados}`, temporarios: `${r.dados} PV temporários` })[r.para] ?? `Rolar ${r.dados}`;
@@ -44,8 +44,8 @@ export function useEscolhas(chave, espacos) {
 }
 
 export default function Magias({ ficha, espacos, escolhas, setEscolhas }) {
-  const { fazer } = useMesa(), { lista, cd, ataque } = ficha.magias;
-  const [vantagem, setVantagem] = useState(0);
+  const { estado, fazer } = useMesa(), { lista, cd, ataque } = ficha.magias;
+  const [vantagem, setVantagem] = useRascunho(`luta|vantagem-magia|${turnoDe(estado.combate)}|${ficha.chave}`, 0);
   if (!lista.length) return <p className="dica">Nenhuma magia nesta ficha. Se deveria ter, confira no Ice5e e atualize em <b>Mais</b>, <b>Ajustes</b>.</p>;
   const espacoDe = (m) => !m.nivel ? 0 : escolhas[m.valor]?.espaco ?? (m.ritual && !m.preparada ? 0 : espacos.find(([n]) => n >= m.nivel)?.[0] ?? 0);
   const escolher = (m, espaco, saiu = false) => setEscolhas((e) => ({ ...e, [m.valor]: { espaco, saiu } }));
