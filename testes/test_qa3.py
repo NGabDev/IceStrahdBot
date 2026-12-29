@@ -153,3 +153,15 @@ def test_turno_rapido_que_mata_na_hora_marca_as_falhas(luta, monkeypatch):
         c["combat"]["hitPoints"].update(current=1, maximum=6)
     cli = luta(fraca)  # noqa: F811
     assert "morre na hora" in rapido(cli, monkeypatch, 15) and jogador(cli)["morte"] == [0, 3]
+
+
+# --- sair da exaustão 4 não cura (PDF 292: o que cai é o máximo)
+def test_sair_da_exaustao_4_nao_devolve_pv(luta):
+    cli = luta(lambda c: None)  # noqa: F811
+    exausta = lambda n: ("jogador_condicao", {"personagem": "Ana", "condicao": "exhaustion", "nivel": n})  # noqa: E731
+    ok(cli(exausta(4)))
+    assert jogador(cli)["pv"] == [19, 19]
+    ok(cli(("jogador_editar", {"personagem": "Ana", "pv": 30}), exausta(3)))
+    assert jogador(cli)["pv"] == [19, 38]
+    ok(cli(("combate_desfazer", {}), ("combate_desfazer", {}), ("combate_desfazer", {})))
+    assert jogador(cli)["pv"] == [38, 38]

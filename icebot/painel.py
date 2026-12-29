@@ -803,6 +803,9 @@ async def jogador_condicao(b, it, _, personagem, condicao, nivel, rodadas=0):
     b.combate.lembrar(f"{dita} em {f.nome}", f"j:{normalizar(f.nome)}")
     if nivel:
         b.combate.marcar_prazo(f"j:{normalizar(f.nome)}", 0, condicao, rodadas)
+    if condicao == "exhaustion" and (nivel >= 4) != (b.como_esta(f).exaustao >= 4) and f.pv_maximo:
+        # entrar na exaustão 4 corta os PV de verdade: sair dela devolve o máximo, e não a vida (PDF 292)
+        b.combate.ferido(normalizar(f.nome), f.versao)["pv"] = min(pv_de(b, f)[0], f.pv_maximo // 2)
     b.combate.condicao_de_jogador(normalizar(f.nome), condicao, nivel)
     if nivel:
         await it.followup.send(embed=b.painel(f"{f.nome}: {dita}" + (f" {nivel}" if condicao == "exhaustion" else ""), luta.EFEITOS[condicao]
