@@ -376,7 +376,7 @@ def marcar_morte(ficha: Ficha, r, total: int) -> str:
         ruins = min(3, ruins + 1 + r.falha_critica)
     combate.marcar_morte(chave, [bons, ruins])
     conta = f"\n**Marcado:** {bons} de 3 sucessos, {ruins} de 3 falhas."
-    return conta + (" **Morreu.**" if ruins == 3 else " **Está estável.**" if bons == 3 else "")
+    return conta + (" **A terceira falha.** Agora é com o Mestre." if ruins == 3 else " **Está estável.**" if bons == 3 else "")
 
 
 def iniciativa_de(ficha: Ficha, vantagem: int = 0):

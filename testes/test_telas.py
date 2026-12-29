@@ -738,14 +738,14 @@ def test_zero_pv_conta_os_testes_contra_a_morte_fora_do_combate(cel, mesa, monke
     trocar(mesa, lambda c: c["combat"]["hitPoints"].update(current=0))
     cel.abrir()
     assert "Você está inconsciente: na sua vez, toque em **Contra a morte**" in cel.texto
-    assert "Sucessos ○○○ · Falhas ○○○" in cel.texto
+    assert "Sucessos ○○○ 0 de 3 · Falhas ○○○ 0 de 3" in cel.texto
     dado(monkeypatch, 12)
     cel.tocar("morte")
-    assert "Sucessos ●○○ · Falhas ○○○" in cel.texto
+    assert "Sucessos ●○○ 1 de 3 · Falhas ○○○ 0 de 3" in cel.texto
     dado(monkeypatch, 1)
     cel.tocar("morte")
-    assert "Sucessos ●○○ · Falhas ●●○" in cel.texto
-    assert "Sucessos ●○○ · Falhas ●●○" in cel.abrir().texto  # ficou guardado
+    assert "Sucessos ●○○ 1 de 3 · Falhas ●●○ 2 de 3" in cel.texto
+    assert "Sucessos ●○○ 1 de 3 · Falhas ●●○ 2 de 3" in cel.abrir().texto  # ficou guardado
     assert "Atacar" in cel.botoes and list(cel.botoes).index("Contra a morte") < list(cel.botoes).index("Atacar")
     dado(monkeypatch, 5)
     cel.tocar("morte")

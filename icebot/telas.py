@@ -434,7 +434,8 @@ class Tela:
         if agora <= 0:
             linhas.append("💀 **Três falhas.** Fale com o Mestre." if ruins >= 3 else "🕯️ **Você está estável**, e continua inconsciente até recuperar PV." if bons >= 3
                           else "⚰️ Você está inconsciente: na sua vez, toque em **Contra a morte**.")
-            linhas.append(f"Sucessos {'●' * bons}{'○' * (3 - bons)} · Falhas {'●' * ruins}{'○' * (3 - ruins)}")
+            linhas.append(f"Sucessos {_bolinhas(bons, 3)} · Falhas {_bolinhas(ruins, 3)}")
+            linhas += ["-# Se alguém curar você, a contagem zera e você acorda."] * (max(bons, ruins) < 3)
         estado = [CONDICOES[c] for c in esta.condicoes] + [f"exaustão {esta.exaustao}" + " (PV máximo pela metade)" * (esta.exaustao >= 4)] * bool(esta.exaustao)
         linhas += [f"🩸 Você está: **{', '.join(estado)}**"] * bool(estado)
         if b.combate.estado_de(self.chave, f.versao).get("pv") is None:  # senão, quem manda é o número da mesa
@@ -447,11 +448,12 @@ class Tela:
         explicar = [("exaustao", "exaustão")] * bool(esta.exaustao) + [(c, CONDICOES[c]) for c in esta.condicoes]
         pecas += self.linhas([self.botao(_frase(nome), "cnd", c, emoji="❔") for c, nome in explicar[:5]])
         if agora <= 0 and max(bons, ruins) < 3:
-            pecas.append(ui.ActionRow(self.botao("Contra a morte", "mor", "ini", VERMELHO, "⚰️")))
+            pecas.append(ui.ActionRow(self.botao("Contra a morte", "mor", "ini", VERMELHO, "⚰️"), self.botao("Como funciona", "sel", "morte", emoji="❔")))
+        azul = AZUL if agora > 0 else CINZA  # com 0 PV, nada compete com o teste
         tem_magia = any(isinstance(m, dict) and m.get("name") for m in (f.c.get("magic") or {}).get("spells") or [])
-        pecas += [*self.antes_da_iniciativa(), ui.ActionRow(self.botao("Atacar", "ir", "atk.0", AZUL, "⚔️"), self.botao("Testar", "ir", "tes", AZUL, "🎲"),
-                               self.botao("Resistir", "ir", "res", AZUL, "🛡️"), *[self.botao("Magias", "ir", "mag", AZUL, "✨")] * tem_magia,
-                               self.botao("Habilidades", "ir", "hab", AZUL, "💪")),
+        pecas += [*self.antes_da_iniciativa(), ui.ActionRow(self.botao("Atacar", "ir", "atk.0", azul, "⚔️"), self.botao("Testar", "ir", "tes", azul, "🎲"),
+                               self.botao("Resistir", "ir", "res", azul, "🛡️"), *[self.botao("Magias", "ir", "mag", azul, "✨")] * tem_magia,
+                               self.botao("Habilidades", "ir", "hab", azul, "💪")),
                   ui.ActionRow(self.botao("Meu turno", "ir", "vez", emoji="🧭"), self.botao("Iniciativa", "ini", "ini", emoji="⚡"), self.botao("Itens", "ir", "ite.0", emoji="🎒"),
                                self.botao("Regras", "ir", "reg", emoji="📖"), self.botao("Ficha", "ir", "fic", emoji="📜"))]
         pecas += [ui.ActionRow(*r) for r in [self.repetir("ini") + [self.segredo("ini")] * self.e.secreto
@@ -900,8 +902,8 @@ async def ir(t: Tela, alvo: str, _) -> tuple[str, list]:
     return alvo, []
 
 
-async def escolher(t: Tela, _, valores: list) -> tuple[str, list]:
-    qual = str(valores[0]) if valores else "ini"
+async def escolher(t: Tela, alvo: str, valores: list) -> tuple[str, list]:
+    qual = str(valores[0]) if valores else "q.teste de morte" if alvo == "morte" else "ini"
     if qual.startswith("q."):
         return procurar(t, qual[2:])
     if qual.startswith("r."):
