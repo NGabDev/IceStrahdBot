@@ -381,6 +381,8 @@ class Tela:
             linhas.append(f"Sucessos {'●' * bons}{'○' * (3 - bons)} · Falhas {'●' * ruins}{'○' * (3 - ruins)}")
         estado = [CONDICOES[c] for c in esta.condicoes] + [f"exaustão {esta.exaustao}" + " (PV máximo pela metade)" * (esta.exaustao >= 4)] * bool(esta.exaustao)
         linhas += [f"🩸 Você está: **{', '.join(estado)}**"] * bool(estado)
+        if b.combate.estado_de(self.chave, f.versao).get("pv") is None:  # senão, quem manda é o número da mesa
+            linhas.append(f"-# PV da ficha de {b.hora(f.exportada)}.")
         espacos = self.espacos()
         linhas += ["✨ Espaços de magia: " + " · ".join(f"{n}º {_bolinhas(*v)}" for n, v in espacos.items())] * bool(espacos)
         linhas += ["-# Você está jogando por este personagem, como Mestre."] * bool(self.e.quem)
@@ -393,7 +395,8 @@ class Tela:
         pecas += [ui.ActionRow(self.botao("Atacar", "ir", "atk.0", AZUL, "⚔️"), self.botao("Testar", "ir", "tes", AZUL, "🎲"),
                                self.botao("Resistir", "ir", "res", AZUL, "🛡️"), *[self.botao("Magias", "ir", "mag", AZUL, "✨")] * tem_magia),
                   ui.ActionRow(self.botao("Iniciativa", "ini", "ini", emoji="⚡"), self.botao("Itens", "ir", "ite.0", emoji="🎒"),
-                               self.botao("Regras", "ir", "reg", emoji="📖"), self.botao("Ficha", "ir", "fic", emoji="📜"))]
+                               self.botao("Regras", "ir", "reg", emoji="📖"), self.botao("Ficha", "ir", "fic", emoji="📜"),
+                               *[self.botao("Atualizar", "upd", "", emoji="🔄")] * bool(b.links.de(self.chave)))]
         pecas += [ui.ActionRow(*r) for r in [self.repetir("ini") + [self.segredo("ini")] * self.e.secreto] if r]
         pecas += [ui.ActionRow(self.botao("Trocar personagem", "ir", "ini", emoji="🔄", quem="", ultima=""))] * bool(self.e.quem)
         return pecas + [ui.TextDisplay("-# Só você vê esta tela. As jogadas aparecem para a mesa, menos as secretas.")]

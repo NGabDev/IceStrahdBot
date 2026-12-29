@@ -769,3 +769,14 @@ def test_quem_esta_de_pe_nao_marca_teste_contra_a_morte(cel, mesa, monkeypatch):
     dado(monkeypatch, 12)
     cel.abrir().tocar("Resistir").tocar("morte")
     assert "Marcado" not in cel.texto and not bot.combate.feridos
+
+
+# --- PV com data -----------------------------------------------------------------
+def test_pv_da_ficha_diz_de_quando_e_deixa_atualizar(cel, mesa):  # noqa: F811
+    cel.abrir()
+    assert f"PV da ficha de {bot.hora(mesa.f.exportada)}" in cel.texto and "Atualizar" not in cel.botoes
+    bot.links.guardar(normalizar(mesa.f.nome), "https://sheet.ice5e.com/abcdefgh1234.json")
+    assert "Atualizar" in cel.abrir().botoes
+    bot.combate.ferido(normalizar(mesa.f.nome), mesa.f.versao)
+    bot.combate.mudar_pv(normalizar(mesa.f.nome), 9)
+    assert "**9/38** PV" in cel.abrir().texto and "PV da ficha de" not in cel.texto  # este número é da mesa
