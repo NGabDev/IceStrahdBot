@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Botao, ComCerteza, Gravavel, Texto, useMesa, useRascunho } from "./comum.jsx";
+import { useEffect, useState } from "react";
+import { Botao, ComCerteza, Gravavel, pedir, Texto, useMesa, useRascunho } from "./comum.jsx";
 import Retrato from "./Retrato.jsx";
 
 const Iniciativa = ({ nome, valor, gravar }) => <Gravavel numero className="iniciativa" min={-30} max={99} aria-label={`Iniciativa de ${nome}`} title="Iniciativa" placeholder="d20" valor={valor} gravar={gravar} />;
@@ -10,6 +10,8 @@ export default function Preparar({ fechar }) {
   const [novos, setNovos] = useRascunho("luta|novos", "");
   const [falha, setFalha] = useState("");
   const [indo, setIndo] = useState("");
+  const [grupos, setGrupos] = useState([]);
+  useEffect(() => { let vale = true; pedir("monstros").then((r) => vale && setGrupos(r.grupos ?? []), () => {}); return () => { vale = false; }; }, []); // sem eles, dá para escrever
   if (!c.aberto) return (
     <div className="convite">
       <h2>Vai ter briga?</h2>
@@ -24,6 +26,13 @@ export default function Preparar({ fechar }) {
     if (!novos.trim()) return setFalha("Escreva quem entra, como 3 lobos ou Capanga +2.");
     setIndo("monstros"); setFalha("");
     if (await fazer("monstro_adicionar", { quais: novos }, { falhou: setFalha })) setNovos("");
+    setIndo("");
+  };
+  const porGrupo = async (nome) => {
+    const g = grupos.find((x) => x.nome === nome);
+    if (!g || indo) return;
+    setIndo("monstros"); setFalha("");
+    await fazer("monstro_adicionar", { quais: g.quais }, { falhou: setFalha });
     setIndo("");
   };
   const trocar = async (chave, entra) => {
@@ -46,6 +55,8 @@ export default function Preparar({ fechar }) {
         })}
         {dentro.length > 0 && <p className="dica">Alguém rolou o dado de verdade? Escreva o total. Quem ficar em branco, a Mesa rola.</p>}
       </fieldset>
+      {grupos.length > 0 && <div className="grupos-prontos"><label htmlFor="grupo-pronto">Pôr um grupo pronto</label>
+        <select id="grupo-pronto" value="" disabled={!!indo} onChange={(e) => porGrupo(e.target.value)}><option value="">Escolha o grupo</option>{grupos.map((g) => <option key={g.nome} value={g.nome}>{g.nome}</option>)}</select></div>}
       <form autoComplete="off" onSubmit={adicionar}>
         <label htmlFor="monstros">Adicionar monstros</label>
         <div className="junto">

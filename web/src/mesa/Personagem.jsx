@@ -198,7 +198,7 @@ export function useFicha(f) {
 
 /** A ficha como o jogador a vê no Ice5e, mas com os PV e os espaços que valem agora na Mesa. */
 export function Folha({ f, ficha }) {
-  const { estado: { combate: c } } = useMesa(), [pv, max] = c.aberto && c.jogadores.find((j) => j.chave === f.chave && j.dentro)?.pv || f.pv;
+  const { estado: { combate: c } } = useMesa(), [pv, max] = c.jogadores.find((j) => j.chave === f.chave)?.pv ?? f.pv;
   const espacos = f.espacos.map(([n, restam, total]) => `${n}º: ${restam} de ${total}`).join(", ");
   const campos = ficha.ficha.campos.map(([nome, valor]) => [nome, valor.replace(/^PV \S+\/\d+/, `PV ${pv}/${max}`).replace(/^(Espaços de magia: ).*$/m, (_, t) => t + espacos)]);
   return <><div className="md campos"><Campos de={{ campos }} /></div><p className="dica">{ficha.ficha.rodape}. Os PV e os espaços de magia são os da Mesa, agora.</p></>;

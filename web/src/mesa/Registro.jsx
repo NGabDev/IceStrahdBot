@@ -47,7 +47,7 @@ export function Historico() {
         <article className="md" key={e.quando + i}>
           <h3>{semEmoji(e.titulo)}</h3>
           {e.texto.length > 260 ? <details><summary>Ver tudo</summary><Texto>{e.texto}</Texto></details> : <Texto>{e.texto}</Texto>}
-          <p className="miudo">{`${e.quando.slice(8, 10)}/${e.quando.slice(5, 7)} ${e.quando.slice(11, 16)}`}{e.nome && ` · ${e.nome}`}{e.secreto && " · só você viu"}</p>
+          <p className="miudo">{`${e.quando.slice(8, 10)}/${e.quando.slice(5, 7)} ${e.quando.slice(11, 16)}`}{e.nome && ` · ${e.nome}`}{e.secreto && " · só você e quem rolou"}</p>
         </article>
       ))}
       {linhas?.length >= quantos && quantos < 9000 && <button type="button" onClick={() => setQuantos(quantos + 200)}>Ver mais antigos</button>}

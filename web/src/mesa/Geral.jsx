@@ -17,11 +17,11 @@ function pendencias(f, g, agora) {
 }
 
 function Situacao({ irPara }) {
-  const { estado } = useMesa(), c = estado.combate, vez = c.aberto && participantes(estado).find((p) => p.quem === c.vez);
+  const { estado, fazer } = useMesa(), c = estado.combate, vez = c.aberto && participantes(estado).find((p) => p.quem === c.vez);
   return (
     <div className="chamada">
       <p>{!c.aberto ? "Nenhum combate agora." : vez ? <>Combate na rodada <b>{c.rodada}</b>, vez de <b>{vez.nome}</b>.</> : c.rolado ? "Iniciativa rolada. Falta começar o combate." : "Combate montado. Falta rolar a iniciativa."}</p>
-      <Botao className="cheio" acao={() => irPara("combate")}>{c.aberto ? "Voltar ao combate" : "Montar combate"}</Botao>
+      <Botao className="cheio" acao={async () => { if (c.aberto || await fazer("combate_montar", {}, { quieto: true })) irPara("combate"); }}>{c.aberto ? "Voltar ao combate" : "Montar combate"}</Botao>
     </div>
   );
 }

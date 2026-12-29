@@ -44,7 +44,7 @@ function Jogador({ chave, nome, ver }) {
         ferir={(partes, _, falhou) => sofrer("jogador_dano", { partes }, { falhou })}
         mudarPv={(pv, falhou) => sofrer("jogador_editar", { pv }, { quieto: true, falhou })}
         marcar={(condicao, nivel, rodadas = 0) => sofrer("jogador_condicao", { condicao, nivel, rodadas })} />
-      <p className="dica">Vale só neste combate. A ficha no Ice5e não muda.</p></>}
+      <p className="dica">Continua até você tirar. A ficha no Ice5e não muda.</p></>}
     </>
   );
 }

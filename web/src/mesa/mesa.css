@@ -228,6 +228,7 @@ dialog::backdrop{background:#000b}dialog h2{font-size:46px}dialog ol{padding-lef
 }
 @media(max-width:860px){
   #raiz{height:auto}main{display:block}
+  main:has(.preparar){display:flex;flex-direction:column}main:has(.preparar) .lado-alvo{order:-1}main:has(.preparar) .palco{flex:none}
   .palco,.lado-alvo,.lado-ator{overflow:visible;margin:0;padding:18px 18px 26px;clip-path:none;overflow-x:clip}
   footer.barra{position:sticky;bottom:0;background:var(--preto);grid-template-columns:minmax(0,1fr) auto;z-index:2;padding:7px 12px}
   .dados{display:none}.placar{min-height:56px;gap:10px}.placar>b{font-size:44px}.placar .md{max-height:2.6em;overflow:hidden}
