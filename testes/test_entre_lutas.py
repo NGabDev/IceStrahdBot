@@ -150,3 +150,12 @@ def test_passo_de_desfazer_estragado_nao_derruba(tmp_path, ruim):
     except bot.ErroDeFicha:
         pass
     assert isinstance(c.monstros, list) and isinstance(c.feridos, dict) and isinstance(c.gastos, dict)
+
+
+def test_descanso_longo_avisa_a_mesa_o_que_marcar_na_ficha(cli):  # noqa: F811
+    enviar = cli.discord.canal.send
+    ok(cli(("descanso_longo", {"quais": ["ana"]})))
+    assert not enviar.called  # rolagens só aqui
+    ok(cli(("descanso_longo", {"quais": ["ana"]}, {"canal": "77"})))
+    dito = enviar.call_args.kwargs["embed"].description
+    assert enviar.call_count == 1 and "Ana" in dito and "Ice5e" in dito and "/ficha" in dito and "exaust" not in dito

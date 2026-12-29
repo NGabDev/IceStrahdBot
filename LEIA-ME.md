@@ -83,7 +83,7 @@ Com o bot ligado, abra **http://127.0.0.1:47116** no navegador deste PC. Com **F
 
 ## Atualizar uma ficha
 
-1. **Uma vez só:** a pessoa dona da ficha abre o Ice5e em Compartilhar > Avançado, liga o **Link de dados** (Data link), copia o endereço e cola em `/ficha` > **Ficha** > **Link do Ice5e**. O Mestre também pode cadastrar com `/mestre link`.
+1. **Uma vez só:** a pessoa dona da ficha abre o Ice5e em Compartilhar > Ferramentas, liga o **Link de dados** (Data link), copia o endereço e cola em `/ficha` > **Ficha** > **Link do Ice5e**. O Mestre também pode cadastrar com `/mestre link`.
 2. **Sempre que mudar algo:** `/ficha` > **Ficha** > **Atualizar** busca, confere e troca na hora. As versões anteriores ficam em `fichas/versoes/`.
 
 Quem tem o endereço lê a ficha: não poste no canal. Para cancelar, desligue no Ice5e. `/mestre fichas` marca com 🔗 quem já tem link.

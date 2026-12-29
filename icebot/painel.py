@@ -414,10 +414,6 @@ def descontar(b, f: Ficha, nivel: int, espaco: int, falta: str = "") -> str:
     return dito
 
 
-async def gastar(b, it, f: Ficha, nivel: int, espaco: int, falta: str = "") -> None:
-    await it.followup.send(descontar(b, f, nivel, espaco, falta), ephemeral=True)
-
-
 def lancada(m: dict, espaco: int = 0) -> dict:
     """A magia no espaço usado: {titulo, rolagens, vezes, cada, dano (do ataque)}. m vem de magias_de."""
     nivel = max(m["nivel"], espaco) if m["nivel"] else 0
@@ -441,9 +437,11 @@ async def atacar(b, it, _, personagem, magia="", espaco=0, **k):
     m = next((m for m in magias_de(b, f)["lista"] if m["valor"] == magia), None)
     if m:
         k["magia"] = lancada(m, espaco) | {"nota": concentrar(b, f, m)}
+    # na nuvem, antes de falar: a mesa só vê o que ficou guardado, e um ataque recusado descarta tudo. No PC nada descarta: só depois de valer
+    antes = descontar(b, f, nivel, espaco, m["falta"]) if espaco and lote.atual() else ""
     await b.atacar_com(it, **k)
     if espaco:
-        await gastar(b, it, f, nivel, espaco, m["falta"])
+        await it.followup.send(antes or descontar(b, f, nivel, espaco, m["falta"]), ephemeral=True)
 
 
 async def espacos(b, it, _, personagem, nivel, restam):
@@ -509,9 +507,10 @@ async def conjurar(b, it, _, personagem, magia, rolagem=0, secreto=False, espaco
     if not linhas:
         linhas = ["Lançou a magia."] + [f"-# {m['texto'].split(chr(10))[0].strip('* ')}"] * bool(m["texto"])
     linhas += [nota] * bool(nota)
+    gasto = descontar(b, f, nivel, espaco, m["falta"]) if espaco else ""  # antes de falar: a mesa só vê o que ficou guardado
     await b.responder(it, "rolagem", b.painel(f"✨ {f.nome}: {como['titulo']}", "\n".join(linhas)), secreto)
-    if espaco:
-        await gastar(b, it, f, nivel, espaco, m["falta"])
+    if gasto:
+        await it.followup.send(gasto, ephemeral=True)
 
 
 async def concentracao(b, it, _, personagem, como, vantagem=0, extra=""):
@@ -811,6 +810,8 @@ async def jogador_editar(b, it, _, personagem, pv=None, morte=None, **k):
     if morte is not None:
         b.combate.marcar_morte(normalizar(f.nome), morte)
     if pv is not None:
+        if morte is None and not pv and pv_de(b, f)[0] and any(b.combate.morte_de(normalizar(f.nome), f.versao)):
+            b.combate.marcar_morte(normalizar(f.nome), [0, 0])  # é outra queda
         b.combate.mudar_pv(normalizar(f.nome), pv)
 
 
@@ -852,6 +853,8 @@ async def descanso_longo(b, it, _, quais):
                  + (f"\n⚠️ {', '.join(cansados)}: tire 1 nível de exaustão na ficha do Ice5e." if cansados else ""))
     await it.followup.send(embed=e, ephemeral=True)
     b.anotar(it, "mestre", e.title, e.description)
+    await it.publicar(embed=b.painel("🌙 Descanso longo", f"Descansaram: {', '.join(f.nome for f in fichas)}.\n"
+                                     "PV, espaços de magia e habilidades de descanso longo já voltaram na `/ficha`. Marque o descanso longo também no Ice5e."))
 
 
 async def combate_desfazer(b, it, _):
@@ -876,29 +879,29 @@ def mudanca_de(b, f: Ficha, la: Ficha) -> tuple[dict, dict, list[str]]:
     chave = normalizar(f.nome)
     aqui, antes = b.combate.estado_de(chave, f.versao), b.links.mandado(chave, f.versao)
     postas, vida, vida_la = aqui.get("condicoes", {}), f.combate.get("hitPoints") or {}, la.combate.get("hitPoints") or {}
-    # a exaustão que a ficha já traz pode ser a que saiu daqui: aí vale a de antes do primeiro envio
-    era = antes.get("era", f.exaustao) if f.exaustao == antes.get("exhaustion") else f.exaustao
+    # a ficha daqui pode já trazer o que saiu da Mesa: era e dele são a exaustão e as condições que o próprio jogador marcou
+    era, dele, ja = antes.get("era", f.exaustao), antes.get("dele", f.condicoes), set(antes.get("condicoes", []))
     campos = [("currentHp", "PV", aqui.get("pv") is not None, inteiro(vida.get("current")), inteiro(vida_la.get("current")), pv_de(b, f)[0]),
               ("temporaryHp", "PV temporários", aqui.get("temp") is not None, inteiro(vida.get("temporary")), inteiro(vida_la.get("temporary")), temporarios_de(b, f)),
               ("exhaustion", "Exaustão", "exhaustion" in postas, era, la.exaustao, max(era, postas.get("exhaustion", 0)))]
-    muda, mandado, dito = {}, {"versao": f.versao, "era": era}, []
+    muda, mandado, dito = {}, {"versao": f.versao, "era": era, "dele": dele}, []
     for campo, nome, mexeu, na_ficha, de, para in campos:
         teto = 6 if campo == "exhaustion" else 9999
-        ultimo, de, para = (max(0, min(teto, n)) for n in (antes.get(campo, na_ficha), de, para))
+        ultimo, de, para = (max(0, min(teto, n)) for n in (antes.get(campo, na_ficha), antes.get(campo, de) if la is f else de, para))
         if mexeu or campo in antes:
             if para != ultimo and (de != para or campo in antes):  # voltou ao que era: desfaz a sugestão que espera lá
                 muda[campo] = {"from": de, "to": para}
                 dito.append(f"{nome}: {de} → {para}")
             mandado[campo] = para
-    ja = set(antes.get("condicoes", []))
-    postas = {c for c in postas if c != "exhaustion"} - (set(f.condicoes) - ja)
-    if poe := sorted(postas - ja - set(la.condicoes)):
+    postas = {c for c in postas if c != "exhaustion"} - set(dele)
+    if poe := sorted(postas - ja - (set() if la is f else set(la.condicoes))):
         muda["addConditions"] = poe
         dito.append("Põe: " + ", ".join(luta.NOMES[c] for c in poe))
     if tira := sorted(ja - postas):
         muda["removeConditions"] = tira
         dito.append("Tira: " + ", ".join(luta.NOMES[c] for c in tira))
     mandado["condicoes"] = sorted(postas & (ja | set(poe)))
+    mandado["foi"] = [*{*antes.get("foi", []), *poe, *([mandado["exhaustion"]] if "exhaustion" in muda else [])}]
     return muda, mandado, dito
 
 

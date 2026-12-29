@@ -32,7 +32,7 @@ CINZA, AZUL, VERDE, VERMELHO = (discord.ButtonStyle.secondary, discord.ButtonSty
 LADRAO = "Thieves' Tools"  # abrir fechadura e desarmar armadilha pedem Destreza
 NOMES_DE_ROLAGEM = {"dano": "Dano", "cura": "Cura", "temporarios": "PV temporários"}
 TELA_ANTIGA = "Este botão é de uma tela antiga. Use `/ficha` para abrir outra."
-SEM_LINK = ("É uma vez só:\n1. No Ice5e, abra a sua ficha > **Compartilhar** > **Avançado** e ligue o **Link de dados** (Data link).\n"
+SEM_LINK = ("É uma vez só:\n1. No Ice5e, abra a sua ficha > **Compartilhar** > **Ferramentas** e ligue o **Link de dados** (Data link).\n"
             "2. Copie o endereço e toque em **Colar o link**.\n\nDepois disso, o botão **Atualizar** busca a sua ficha na hora.\n"
             "-# Não poste o link no canal: quem tem o endereço lê a sua ficha.")
 ESCRITA = ("**Quer que os PV da luta cheguem sozinhos à sua ficha?** No Ice5e, em **Compartilhar** > **Ferramentas** (Tools), ligue o **Link de escrita** (Write link) e cole aqui. "

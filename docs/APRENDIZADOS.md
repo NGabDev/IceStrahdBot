@@ -178,3 +178,5 @@ Referências (só ideias, nenhum código copiado): dnd-battle-tracker, dnd-chara
 - **Os dois links do Ice5e têm o mesmo formato de endereço.** Só dá para saber qual é pelo uso: o de dados responde 405 a um POST.
 - **Para mandar, o valor de antes tem de ser o da ficha de agora.** O bot lê o link de dados sem guardar: guardar trocaria a versão e apagaria o que a luta anotou.
 - **Há duas `mesa` nos testes:** a de `test_nuvem` e a de `test_bot`. No mesmo arquivo, uma esconde a outra.
+
+- **"Código 0" não prova que o teste rodou.** Em 29/12, as partes de `luta.mjs` foram passadas juntas, entre aspas: nenhuma existia com aquele nome, nada foi testado, e a saída foi "sem erro". Agora parte desconhecida é falha. Confira sempre quantas verificações saíram.

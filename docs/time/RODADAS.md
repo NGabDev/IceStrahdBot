@@ -95,3 +95,13 @@
 - **Dano:** quem estava estável volta a testar do zero (PDF 198 e 199); quem se curou não cai com as marcas velhas; petrificado sofre metade também na área e no turno rápido.
 - O link de escrita de uma ficha não entra em outra.
 - Quem ignora um cartão não recebe o mesmo valor de novo: o bot não sabe se a pessoa ignorou ou aceitou e depois mudou. Um valor novo vai normalmente.
+
+## Rodada 17 (29/12, 10h45): segunda conferência do QA e teste de verdade no Ice5e
+
+- O QA achou que a exaustão tirada podia voltar no envio seguinte. Agora o bot guarda o que era do próprio jogador, e só isso serve de base. De 400 sequências sorteadas, sobraram 4 com um cartão que não muda nada ("23 → 23").
+- O espaço de magia é gravado antes de a mesa ver a magia. Quem está fora da luta e atualiza a ficha passa a valer pela ficha nova.
+- **Teste de verdade, com um personagem de teste e autorização do Mestre:** PV, caído e exaustão foram como cartão, foram aceitos, a ficha foi atualizada, e o segundo envio desfez tudo. O link foi desligado no fim. Saiu deste PC, e não do Vercel.
+- No Ice5e, a aba dos links agora se chama **Ferramentas**, e não Avançado: todos os passo a passo foram trocados.
+- O descanso longo avisa a mesa, quando há um canal escolhido.
+
+**Ficou para depois:** repetir de propósito um cartão que o jogador ignorou; e, no teste de concentração rolado pela Mesa, a rolagem ainda aparece antes de gravar.
