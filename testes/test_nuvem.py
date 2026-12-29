@@ -91,6 +91,7 @@ def mesa(monkeypatch, tmp_path):
                 "content": "", "timestamp": "2026-12-28T00:00:00+00:00", "edited_timestamp": None, "tts": False,
                 "mention_everyone": False, "mentions": [], "mention_roles": [], "attachments": [], "embeds": [], "pinned": False, "type": 0}
     monkeypatch.setattr(nuvem.AsyncWebhookAdapter, "request", lambda self, *a, **k: rede(*a, **k))
+    m.cliente.http.request = lambda rota, json=None, **_: rede(rota, payload=json)  # o que o bot manda sem ser resposta a um toque
     m.f, m.g = f, g
     yield m
     m.fechar()

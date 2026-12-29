@@ -65,7 +65,7 @@ def confere(publica: str, assinatura: str, quando: str, corpo: bytes) -> bool:
 
 
 # --- respostas -----------------------------------------------------------------
-FALHOU = (discord.HTTPException, aiohttp.ClientError, asyncio.TimeoutError, OSError)  # o Discord recusou, ou a rede caiu
+FALHOU = bot.telas.FALHOU
 
 
 class Saida(AsyncWebhookAdapter):

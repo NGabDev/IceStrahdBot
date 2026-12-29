@@ -9,6 +9,7 @@ import time
 from dataclasses import dataclass, replace
 from hashlib import blake2s
 
+import aiohttp
 import discord
 from discord import ui
 
@@ -32,6 +33,7 @@ TELA_ANTIGA = "Este botão é de uma tela antiga. Use `/ficha` para abrir outra.
 SEM_LINK = ("É uma vez só:\n1. No Ice5e, abra a sua ficha > **Compartilhar** > **Avançado** e ligue o **Link de dados** (Data link).\n"
             "2. Copie o endereço e toque em **Colar o link**.\n\nDepois disso, o botão **Atualizar** busca a sua ficha na hora.\n"
             "-# Não poste o link no canal: quem tem o endereço lê a sua ficha.")
+FALHOU = (discord.HTTPException, aiohttp.ClientError, OSError)  # o Discord recusou, demorou demais, ou a rede caiu
 NINGUEM = discord.AllowedMentions.none()  # num texto da tela, uma menção escrita na ficha avisaria a pessoa
 recentes: dict[tuple, float] = {}  # (pessoa, toque): quando. Só para o dedo que bate duas vezes nesta cópia; entre cópias, é o banco
 
@@ -844,7 +846,10 @@ def _depois_do_erro(t: Tela, partes: list[str]) -> ui.LayoutView:
 
 async def _mostrar(it, view: ui.LayoutView) -> None:
     mostrar = it.edit_original_response if it.response.is_done() else it.response.edit_message
-    await mostrar(view=view, allowed_mentions=NINGUEM)
+    try:
+        await mostrar(view=view, allowed_mentions=NINGUEM)
+    except FALHOU as erro:  # passou do prazo ou caiu a rede: a jogada ainda precisa chegar à mesa
+        log.warning("A tela não chegou: %s", type(erro).__name__)
 
 
 async def clique(b, it, faltam: int = 0) -> None:
@@ -852,7 +857,7 @@ async def clique(b, it, faltam: int = 0) -> None:
     dados, nome = it.data, it.data["custom_id"]
     if j := janela(dados):
         return await it.response.send_modal(j)
-    partes, t, quadros = nome.split(":", 3), Tela(b, it, Estado()), []
+    partes, t, quadros, tela = nome.split(":", 3), Tela(b, it, Estado()), [], ""
     try:
         if len(partes) != 4 or partes[1] not in ACOES:
             raise ErroDeFicha(TELA_ANTIGA)
@@ -873,10 +878,26 @@ async def clique(b, it, faltam: int = 0) -> None:
         t.f = Tela(b, it, t.e).f  # a ficha que está mesmo gravada
         t.aviso, t.resultado, quadros, t.e = f"⚠️ {erro}", "", [], t.e.depois(t.e.jogada)  # nada foi rolado: tocar de novo vale
         await _mostrar(it, _depois_do_erro(t, partes))
-    try:
-        for q in quadros:
-            await it.followup.send(embed=q)
-    except discord.HTTPException as erro:
-        log.warning("Rolagem não chegou ao canal: %s", type(erro).__name__)
+    if quadros:
+        await _mandar_para_a_mesa(t, tela, quadros, partes[1])
+
+
+async def _mandar_para_a_mesa(t: Tela, tela: str, quadros: list, acao: str) -> None:
+    """Os dados já caíram: se a resposta comum falhar, vai direto ao canal; se nem isso der, a tela e o histórico dizem."""
+    it, fila = t.it, list(quadros)
+    canal = lambda **k: it.client.get_partial_messageable(it.channel_id).send(**k)  # noqa: E731
+    for mandar in (it.followup.send, canal):
+        try:
+            while fila:
+                await mandar(embed=fila[0])
+                fila.pop(0)
+            return
+        except FALHOU as erro:
+            log.warning("Não chegou ao canal: %s", type(erro).__name__)
+    if acao == "pub":
+        t.aviso = "⚠️ Não consegui mostrar esta regra para a mesa. Tente de novo."
+    else:
         t.aviso = "⚠️ A jogada valeu, mas não consegui mostrar para a mesa. Diga o resultado em voz alta."
-        await it.edit_original_response(view=t.montar(tela), allowed_mentions=NINGUEM)
+        for q in fila:
+            t.b.anotar(it, "rolagem", f"⚠️ Não apareceu no Discord: {q.title}", q.description or "", t.f)
+    await _mostrar(it, t.montar(tela))

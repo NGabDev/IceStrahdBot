@@ -6,6 +6,7 @@ import time
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
 
+import aiohttp
 import discord
 import pytest
 from discord import app_commands
@@ -488,14 +489,56 @@ def test_janelas_abrem_sem_esperar_o_banco(cel, mesa, monkeypatch):  # noqa: F81
     assert cel.tocar("Procurar").janela
 
 
-def test_resultado_nao_se_perde_se_o_canal_recusar(cel, mesa, monkeypatch):  # noqa: F811
-    cel.abrir().tocar("Resistir")
+def cai(erro, *trechos):
+    """A rede de mentira, recusando os caminhos que têm um destes trechos."""
+    boa = nuvem.AsyncWebhookAdapter.request
 
-    async def recusa(*a, **k):
-        raise discord.HTTPException(SimpleNamespace(status=403, reason="x"), "sem permissão")
-    monkeypatch.setattr(nuvem.AsyncWebhookAdapter, "execute_webhook", recusa)
+    async def rede(self, rota, *a, **k):
+        if any(t in f"{rota.method} {rota.path}" for t in trechos):
+            raise erro
+        return await boa(self, rota, *a, **k)
+    return rede
+
+
+RECUSAS = [discord.HTTPException(SimpleNamespace(status=403, reason="x"), "sem permissão"), aiohttp.ClientConnectionError("caiu"), TimeoutError()]
+
+
+@pytest.mark.parametrize("erro", RECUSAS, ids=["recusou", "rede", "demorou"])
+def test_se_a_resposta_falhar_a_jogada_vai_direto_ao_canal(cel, mesa, monkeypatch, erro):  # noqa: F811
+    cel.abrir().tocar("Resistir")
+    monkeypatch.setattr(nuvem.AsyncWebhookAdapter, "request", cai(erro, "POST /webhooks"))
     cel.tocar("Força")
-    assert "Salvaguarda de Força" in cel.texto and "não consegui mostrar" in cel.texto
+    assert "Salvaguarda de Força" in cel.texto and "não consegui" not in cel.texto and len(cel.publicos) == 1 and not cel.particulares
+    assert mesa.enviados[-1][0] == "/channels/{channel_id}/messages"
+
+
+@pytest.mark.parametrize("erro", RECUSAS, ids=["recusou", "rede", "demorou"])
+def test_resultado_nao_se_perde_se_o_canal_recusar(cel, mesa, monkeypatch, erro):  # noqa: F811
+    async def recusa(*a, **k):
+        raise erro
+    cel.abrir().tocar("Resistir")
+    monkeypatch.setattr(nuvem.AsyncWebhookAdapter, "request", cai(erro, "POST /webhooks"))
+    monkeypatch.setattr(mesa.cliente.http, "request", recusa)
+    cel.tocar("Força")
+    assert "Salvaguarda de Força" in cel.texto and "não consegui mostrar" in cel.texto and not cel.particulares
+    assert "Não apareceu" in mesa.banco.linhas[-1]["titulo"] and mesa.banco.linhas[-1]["texto"] == mesa.banco.linhas[-2]["texto"]
+    cel.tocar("Voltar").tocar("Regras").escolher("Agarrar").tocar("Mostrar")
+    assert "não consegui mostrar" in cel.texto.lower() and "jogada valeu" not in cel.texto and "Não apareceu" not in mesa.banco.linhas[-1]["titulo"]
+
+
+@pytest.mark.parametrize("canal", [True, False])
+def test_discord_recusa_ate_a_primeira_resposta(cel, mesa, monkeypatch, canal):  # noqa: F811
+    """Passou dos 3 segundos: a tela não muda, e a magia gastou. A jogada aparece no canal ou fica marcada no histórico."""
+    trocar(mesa, maga)
+    cel.abrir().tocar("Magias").escolher(bot.nome_da_magia("Magic Missile"))
+    erro = discord.NotFound(SimpleNamespace(status=404, reason="x"), {"code": 10062, "message": "Unknown interaction"})
+    monkeypatch.setattr(nuvem.AsyncWebhookAdapter, "request", cai(erro, "/callback", "/webhooks"))
+    if not canal:
+        async def recusa(*a, **k):
+            raise erro
+        monkeypatch.setattr(mesa.cliente.http, "request", recusa)
+    cel.tocar("1º")
+    assert len(cel.publicos) == canal and ("Não apareceu" in mesa.banco.linhas[-1]["titulo"]) == (not canal)
 
 
 # --- registro antigo ----------------------------------------------------------------

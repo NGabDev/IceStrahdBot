@@ -71,7 +71,7 @@ async def explicar_erro(it: discord.Interaction, erro: Exception) -> None:
     enviar = it.followup.send if it.response.is_done() else it.response.send_message
     try:
         await enviar(texto, ephemeral=True)
-    except discord.HTTPException:  # o Discord já desistiu desta interação (passou de 3 segundos ou caiu a rede)
+    except telas.FALHOU:  # o Discord já desistiu desta interação (passou de 3 segundos ou caiu a rede)
         log.warning("Não consegui responder /%s", comando)
 
 
