@@ -244,7 +244,7 @@ class Tela:
     def cabeca(self, titulo: str, texto: str = "") -> list:
         partes = [ui.TextDisplay(f"## {titulo}" + (f"\n{texto}" if texto else ""))]
         if self.e.secreto and self.f:  # ligado numa tela, vale em todas: não pode ficar escondido
-            partes.append(ui.TextDisplay("🙈 Secreto ligado: só você e o Mestre veem as jogadas."))
+            partes.append(ui.TextDisplay("🙈 **Em segredo, só na próxima jogada:** só você e o Mestre veem."))
         return partes + [ui.TextDisplay(t[:1100].strip()) for t in (self.aviso, self.resultado) if t]
 
     def barra(self, tela: str) -> list:
@@ -260,7 +260,13 @@ class Tela:
 
     def segredo(self, tela: str) -> ui.Button:
         ligado = self.e.secreto
-        return self.botao("Secreto" if ligado else "Todos veem", "ir", tela, AZUL if ligado else CINZA, "🙈" if ligado else "👁️", secreto=not ligado)
+        return self.botao("Em segredo" if ligado else "Rolar em segredo", "ir", tela, AZUL if ligado else CINZA, "🙈", secreto=not ligado)
+
+    def antes_da_iniciativa(self) -> list[ui.TextDisplay]:
+        """Nas telas que têm o botão dela: depois de rolar, o aviso chega tarde."""
+        if not self.e.secreto and not self.e.soma:
+            return []
+        return [ui.TextDisplay("-# ⚡ A iniciativa aparece sempre para a mesa toda" + (", e o que você somou não entra nela." if self.e.soma else "."))]
 
     def somas(self, tela: str) -> list[tuple[str, str, str]]:
         """O que a mesa costuma somar. Só aparece o que serve aqui e o que o personagem tem."""
@@ -421,7 +427,7 @@ class Tela:
         if agora <= 0 and max(bons, ruins) < 3:
             pecas.append(ui.ActionRow(self.botao("Contra a morte", "mor", "ini", VERMELHO, "⚰️")))
         tem_magia = any(isinstance(m, dict) and m.get("name") for m in (f.c.get("magic") or {}).get("spells") or [])
-        pecas += [ui.ActionRow(self.botao("Atacar", "ir", "atk.0", AZUL, "⚔️"), self.botao("Testar", "ir", "tes", AZUL, "🎲"),
+        pecas += [*self.antes_da_iniciativa(), ui.ActionRow(self.botao("Atacar", "ir", "atk.0", AZUL, "⚔️"), self.botao("Testar", "ir", "tes", AZUL, "🎲"),
                                self.botao("Resistir", "ir", "res", AZUL, "🛡️"), *[self.botao("Magias", "ir", "mag", AZUL, "✨")] * tem_magia),
                   ui.ActionRow(self.botao("Iniciativa", "ini", "ini", emoji="⚡"), self.botao("Itens", "ir", "ite.0", emoji="🎒"),
                                self.botao("Regras", "ir", "reg", emoji="📖"), self.botao("Ficha", "ir", "fic", emoji="📜"),
@@ -466,7 +472,7 @@ class Tela:
         outros += [(f"f-{codigo(t)}", f"{traducao.item(t)[:80]} {com_sinal(n + (f.mod('dexterity') if t == LADRAO else 0))}",
                     "Ferramenta · Destreza" if t == LADRAO else "Ferramenta · some o atributo que o Mestre pedir", False) for t, n in list(f.ferramentas.items())[:18]]
         return [*self.cabeca("🎲 Testar", "Escolha o que o Mestre pediu. As suas melhores perícias vêm primeiro."), *self.barra("tes"),
-                self.menu("tes", "p", "Escolha a perícia", opcoes), self.menu("tes", "a", "Atributo, iniciativa ou ferramenta", outros), self.pe("tes")]
+                *self.antes_da_iniciativa(), self.menu("tes", "p", "Escolha a perícia", opcoes), self.menu("tes", "a", "Atributo, iniciativa ou ferramenta", outros), self.pe("tes")]
 
     def tela_fer(self, cod="", *_) -> list:
         f = self.f
@@ -643,8 +649,8 @@ async def _rolar(t: Tela, comando, acao: str, alvo: str, tela: str, **campos) ->
 def _rolou(t: Tela, j: Jogada, tela: str, ultima: str) -> tuple[str, list]:
     secreto = t.e.secreto
     t.resultado = "\n".join([f"**{q.title}**\n{q.description}" for q in j.quadros] + j.recados)
-    # vantagem esquecida ligada estraga o turno seguinte
-    t.e = replace(t.e, vantagem="n", soma="", ultima=ultima if len(ultima) <= 40 else "")
+    # vantagem ou segredo esquecido ligado estraga o turno seguinte
+    t.e = replace(t.e, vantagem="n", soma="", secreto=False, ultima=ultima if len(ultima) <= 40 else "")
     return tela, [] if secreto else j.quadros  # secreto: já está na tela, e o Mestre vê no histórico
 
 
@@ -699,8 +705,6 @@ async def morte(t: Tela, alvo: str, _) -> tuple[str, list]:
 
 async def iniciativa(t: Tela, alvo: str, _) -> tuple[str, list]:
     antes, tela = t.e, "tes" if alvo == "tes" else "ini"
-    if antes.secreto or antes.soma:
-        t.aviso = "-# A iniciativa aparece sempre para a mesa toda, e o menu “Somar” não entra nela."
     t.e = replace(antes, secreto=False)
     tela, quadros = await _rolar(t, t.b.iniciativa_de_um, "ini", alvo, tela, ficha=t.f, vantagem=VANTAGENS[antes.vantagem])
     t.e = replace(t.e, secreto=antes.secreto, ultima=antes.ultima)

@@ -134,11 +134,9 @@ def test_resultado_fica_na_tela_e_repetir_rola_de_novo_igual(cel):
 
 
 def test_secreto_nao_vai_para_a_mesa_mas_fica_no_historico(cel, mesa):  # noqa: F811
-    cel.abrir().tocar("Resistir").tocar("Todos veem").tocar("Destreza")
+    cel.abrir().tocar("Resistir").tocar("Rolar em segredo").tocar("Destreza")
     assert not cel.publicos and "Salvaguarda de Destreza" in cel.texto
     assert mesa.banco.linhas[-1]["secreto"] is True and mesa.banco.linhas[-1]["usuario"] == JOGADORA
-    cel.tocar("Força")  # continua secreto, à vista
-    assert not cel.publicos
 
 
 def test_historico_fica_no_nome_do_jogador(cel, mesa):  # noqa: F811
@@ -611,12 +609,12 @@ def test_magia_de_ataque_com_nivel_nao_sai_de_graca_pela_tela_de_atacar(cel, mes
 
 def test_secreto_esquecido_ligado_fica_a_vista_em_toda_tela(cel, mesa):  # noqa: F811
     trocar(mesa, maga)
-    cel.abrir().tocar("Resistir").tocar("Todos veem").tocar("Voltar")
-    assert "Secreto ligado" in cel.texto and "Secreto" in cel.botoes
+    cel.abrir().tocar("Resistir").tocar("Rolar em segredo").tocar("Voltar")
+    assert "Em segredo, só" in cel.texto and "Em segredo" in cel.botoes
     cel.tocar("Magias")
-    assert "Secreto ligado" in cel.texto
-    cel.escolher(bot.nome_da_magia("Sleep")).tocar("Secreto").tocar("Sem gastar")
-    assert "Secreto ligado" not in cel.texto and len(cel.publicos) == 1
+    assert "Em segredo, só" in cel.texto
+    cel.escolher(bot.nome_da_magia("Sleep")).tocar("Em segredo").tocar("Sem gastar")
+    assert "Em segredo, só" not in cel.texto and len(cel.publicos) == 1
 
 
 def test_da_tela_de_dentro_da_para_ir_ao_inicio(cel, mesa):  # noqa: F811
@@ -829,3 +827,27 @@ def test_repetir_nao_leva_valor_digitado(cel):
     assert "extra: 100" in cel.publicos[-1]["embeds"][0]["description"]
     cel.tocar("Repetir")
     assert len(cel.publicos) == 2 and "extra" not in cel.publicos[-1]["embeds"][0]["description"]
+
+
+# --- em segredo ----------------------------------------------------------------------
+def test_segredo_vale_para_uma_jogada_so(cel, mesa):  # noqa: F811
+    cel.abrir().tocar("Resistir")
+    assert cel.botao("Rolar em segredo")["style"] == 2
+    cel.tocar("Rolar em segredo")
+    assert cel.botao("Em segredo")["style"] == 1 and "só na próxima jogada" in cel.texto
+    cel.tocar("Destreza")
+    assert not cel.publicos and mesa.banco.linhas[-1]["secreto"] is True and "Rolar em segredo" in cel.botoes
+    cel.tocar("Força")
+    assert len(cel.publicos) == 1
+
+
+def test_iniciativa_avisa_antes_que_todos_veem(cel, mesa):  # noqa: F811
+    aviso = "A iniciativa aparece sempre para a mesa toda"
+    cel.abrir().tocar("Testar")
+    assert aviso not in cel.texto
+    assert aviso in cel.tocar("Rolar em segredo").texto
+    assert aviso in cel.tocar("Voltar").texto  # no Início, onde fica o botão
+    cel.tocar("Iniciativa")
+    assert len(cel.publicos) == 1 and "Em segredo" in cel.botoes  # não gastou o segredo
+    cel.abrir().tocar("Testar").escolher("Orientação")
+    assert aviso in cel.texto and "não entra nela" in cel.texto
