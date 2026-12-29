@@ -24,7 +24,13 @@ def _pagina_do_tipo(b, f, grupo: str, nome: str) -> int | None:
     classes = {classe(c.get("name")) for c in (f.c.get("details") or {}).get("classes") or [] if isinstance(c, dict)}
     serve = {"feats": lambda t: t == "Talento", "species": lambda t: t in ("Raça", "Suplemento") or t.startswith("Traço")}.get(
         grupo, lambda t: re.sub(r" \d+$", "", t) in classes)
-    return turno.pagina(b, nome, serve)
+    i = turno.pagina(b, nome, serve)
+    if i is None and grupo == "class":  # "Spellcasting" está como "Paladin Spellcasting"; "Defense", como "Fighting Style: Defense"
+        outros = [f"{c.get('name')} {nome}" for c in (f.c.get("details") or {}).get("classes") or [] if isinstance(c, dict)]
+        i = next((x for n in outros if (x := turno.pagina(b, n, serve)) is not None), None)
+    if i is None and grupo in ("class", "feats") and any(normalizar(t["name"]) == "fighting style" for _, t in _tracos(f)):
+        i = turno.pagina(b, f"Fighting Style: {nome}")
+    return i
 
 
 def nome_de(b, f, grupo: str, nome: str) -> tuple[str, int | None]:

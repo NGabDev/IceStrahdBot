@@ -592,7 +592,7 @@ class Tela:
         usar = [self.botao(r["nome"] if len(r["nome"]) > CABE_NO_CELULAR - 5 else f"Usar {r['nome']}", *(("mod", f"u-{r['cod']}.{r['restam']}") if r["pontos"] and r["restam"] else ("uso", f"{r['cod']}.{r['restam']}")),
                            VERDE, apagado=not r["restam"]) for r in tem]
         textos = ["\n".join(linhas) or "Nenhuma habilidade com número de usos na sua ficha."]
-        textos += [f"-# Na sua ficha, sem página na minha base: {', '.join(sem)[:600]}."] * bool(sem)
+        textos += [f"-# Também na sua ficha, mas não tenho a página: {', '.join(sem)[:600]}."] * bool(sem)
         menus = [self.menu("sel", f"h{i}", "Como funciona?", [(f"r.{p}.0", n, "", False) for n, p in ler[i:i + 25]]) for i in range(0, min(len(ler), 75), 25)]
         return [*self.cabeca("💪 Habilidades"), ui.TextDisplay("\n".join(textos)), *self.linhas(usar), *menus,
                 ui.ActionRow(self.voltar(), *[self.botao("Descanso", "ir", "des", emoji="🌙")] * bool(tem or self.espacos()), *[self.segredo("hab")] * bool(tem))]

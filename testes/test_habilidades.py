@@ -208,3 +208,34 @@ def test_botao_estragado_nao_gasta(cel, mesa, nome):  # noqa: F811
 def test_o_cartao_do_turno_conta_os_usos(cel, mesa):  # noqa: F811
     trocar(mesa, barbara)
     assert "Fúria (2 de 2)" in cel.abrir().tocar("Meu turno").texto
+
+
+# --- a página pode ter a classe no nome: "Paladin Spellcasting"
+def test_conjuracao_e_estilo_de_luta_abrem_a_pagina_da_classe_certa():
+    d = dados_ficha()
+    d["character"]["details"]["classes"] = [{"name": "Paladin", "level": 2}]
+    d["character"]["traits"] = {"class": [{"name": n} for n in ("Spellcasting", "Fighting Style", "Defense")], "species": [], "subclass": [], "feats": []}
+    ler, sem = recursos.paginas(bot, Ficha(d))
+    nomes = [bot.regras.entradas[i]["nome"] for _, i in ler]
+    assert not sem and [n for n in nomes if "(Paladin Spellcasting)" in n] and [n for n in nomes if "(Paladin Fighting Style)" in n]
+    assert [n for n in nomes if "(Fighting Style: Defense)" in n]
+
+
+def test_defesa_de_quem_nao_tem_estilo_de_luta_nao_vira_estilo():
+    d = dados_ficha()
+    d["character"]["details"]["classes"] = [{"name": "Wizard", "level": 2}]
+    d["character"]["traits"] = {"class": [{"name": "Defense"}], "species": [], "subclass": [], "feats": []}
+    assert recursos.paginas(bot, Ficha(d))[1] == ["Defense"]
+
+
+def test_nome_sem_pagina_e_explicado_sem_falar_da_base(cel, mesa):  # noqa: F811
+    texto = abrir(cel, mesa, barbara).texto
+    assert "minha base" not in texto and "não tenho a página" in texto
+
+
+def test_estilo_de_luta_guardado_entre_os_talentos_tambem_abre():
+    """O Ice5e às vezes guarda o estilo escolhido na lista de talentos."""
+    d = dados_ficha()
+    d["character"]["details"]["classes"] = [{"name": "Paladin", "level": 2}]
+    d["character"]["traits"] = {"class": [{"name": "Fighting Style"}], "species": [], "subclass": [], "feats": [{"name": "Defense"}]}
+    assert recursos.paginas(bot, Ficha(d))[1] == []
