@@ -1,6 +1,13 @@
 # Rodadas do time
 
+**Regra do dono (29/12):** sem pressa. Os 15 minutos são o ritmo de conferir, não o prazo de entregar: uma rodada pode ser só analisar uma informação. Horário: até as 12h; das 11h em diante, só teste, correção e relatório. O foco é a experiência do jogador.
+
 ## Rodada 1 · 29/12/2026, 01:47
 - Li o projeto, criei o ramo `time-autonomo` a partir de `teste-vercel` (no ar: `ce3a66c`, é para ele que se volta).
 - Pesquisas abertas: RPG e Strahd, Owlbear e Discord, e uma avaliação da Mesa por quem não conhece o projeto.
 - Montei o backlog e o desenho da `/ficha`.
+- Bateria inicial: 1156 de 1156. Entraram mais duas pesquisas: experiência do jogador e velocidade. O Dev começou a `/ficha`.
+
+## Rodada 2 · 01:54
+- Pesquisa de RPG entregue (35 fontes). Entraram os itens 8 a 12 no backlog. As fontes com spoiler ficaram fora do repositório.
+- Não funcionou: nenhum vídeo com transcrição sobre o assunto, e a documentação do Owlbear recusou leitura automática. A pesquisa técnica cuida do segundo ponto.

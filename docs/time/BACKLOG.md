@@ -11,3 +11,8 @@ Prioridade: 1 é o que mais ajuda na próxima sessão. Todo item tem evidência 
 | 5 | Guia Owlbear, Discord e Mesa | O Mestre usa três ferramentas na mesma sessão | Uma página, sem passo em dobro | Pesquisando |
 | 6 | Extensão do Owlbear: ordem e vez | A ordem some no chat do Discord durante a luta | Jogador vê a vez no Owlbear; nada do Mestre sai | Pesquisando |
 | 7 | Tela web dos jogadores | Pedido para o futuro | Só a proposta desenhada, sem código | A fazer |
+| 8 | Chamar quem joga e avisar o próximo | O bot escreve de quem é a vez, mas ninguém recebe aviso (`allowed_mentions` em `none()`); o Avrae menciona | Só o jogador da vez e o seguinte são mencionados; monstro nunca denuncia o nome verdadeiro | A fazer |
+| 9 | "Minha vez" e "Terminei" | Novato congela sem saber o que pode fazer; com sete, o Mestre passa a vez à mão o tempo todo | Cartão com andar, ação, ação bônus e reação da própria ficha; só quem está na vez (ou o Mestre) termina o turno | A fazer |
+| 10 | Aviso de combate perigoso | Primeira vez do Mestre nesta aventura, sete personagens de nível baixo | Conta das Regras Básicas de 2014, já com sete; avisa e não proíbe | A fazer |
+| 11 | Pausa sem dizer quem pediu | Sinal escrito passa despercebido no jogo online | A mesa vê o aviso; nem o histórico guarda o nome | A fazer |
+| 12 | Turno rápido dos monstros | Muitos inimigos deixam a luta lenta | Dano médio e sorteio entre alvos marcados, opcionais | A fazer |
