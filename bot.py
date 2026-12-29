@@ -220,13 +220,16 @@ def nome_da_magia(ingles: str) -> str:
 
 
 async def rolar_teste(it, ficha: Ficha, titulo: str, bonus: int, vantagem: int, secreto: bool, nota: str = "",
-                      extra: str = "") -> int:
+                      extra: str = "", guardar=None) -> int:
+    """guardar(total): o que mudar por causa do resultado, antes de a mesa ver a rolagem."""
     soma = rolar(extra) if extra.strip() else None  # antes do d20: se o texto estiver errado, nada é rolado
     r = rolar_d20(bonus, vantagem, ficha.sortudo)
     total = r.total + (soma.total if soma else 0)
     texto = f"# {total}\n{r.detalhe}" + (f" · extra: {soma.detalhe}" if soma else "")
     if nota:
         texto += f"\n-# {nota}"
+    if guardar:
+        guardar(total)
     await responder(it, "rolagem", painel(f"🎲 {ficha.nome}: {titulo}", texto), secreto)
     return total
 

@@ -527,9 +527,10 @@ async def concentracao(b, it, _, personagem, como, vantagem=0, extra=""):
     if como == "rolar":
         s = b.situacao(f, "salvaguarda", "constitution")
         total = await b.rolar_teste(it, f, "Salvaguarda de Constituição", f.salvaguarda("constitution"), b.somar_vantagem(vantagem, *s.desvantagens), False,
-                                    b.notas_da(s, vantagem), extra)
+                                    b.notas_da(s, vantagem), extra, lambda n: b.combate.testar_concentracao(chave, nome, n >= cd))
         manteve, dito = total >= cd, f"{total} contra CD {cd}: "
-    b.combate.testar_concentracao(chave, nome, manteve)
+    else:
+        b.combate.testar_concentracao(chave, nome, manteve)
     e = b.painel(f"🎯 {nome}: {magia}", dito + ("a concentração continua." if manteve else "a concentração acabou."))
     await it.followup.send(embed=e, ephemeral=True)
     b.anotar(it, "mestre", e.title, e.description)
