@@ -31,20 +31,20 @@ export default function Area({ g, i, golpes, origem, feito, linhaDe }) {
     const r = saiu[lugar(p.quem, n)], [pv, max] = p.vidas[n];
     return (
       <li key={sozinho ? p.quem : n} className={`${sozinho ? "" : "um"} ${alvo === p.quem && (sozinho || alvoN === n) ? "mirado" : ""}`}>
-        <span className="nome">{sozinho ? p.nome : `${n + 1}º`}</span>
+        <span className="nome">{sozinho ? p.nome : `${n + 1}º`}{r?.total != null && <small> tirou <b>{r.total}</b></small>}</span>
         <Vida pv={pv} max={max} />
         {p.monstro && sozinho && <Botao className="rola" aria-label={`Rolar o teste de ${p.nome}`} acao={() => rolar(p, [n])}>Rolar</Botao>}
         <span className="grupo" role="group" aria-label={`${p.nome}${sozinho ? "" : ` (${n + 1}º)`}`}>
           {[[false, "Falhou"], [true, "Passou"]].map(([v, nome]) => <button key={nome} type="button" aria-pressed={r?.passou === v} onClick={() => por(p.quem, n, v)}>{nome}</button>)}
         </span>
-        {(r?.total != null || r?.nota) && <small>{r.total != null && <b>Tirou {r.total}. </b>}{r.nota}</small>}
+        {r?.nota && <small className="nota">{r.nota}</small>}
       </li>
     );
   };
   const listar = (lista) => (
     <ul className="area-alvos">{lista.map((p) => {
       const quais = vivos(p);
-      if (!p.vidas.length) return <li key={p.quem}><span className="nome">{p.nome}</span><small>Sem PV: abra a ficha dele e preencha antes.</small></li>;
+      if (!p.vidas.length) return <li key={p.quem}><span className="nome">{p.nome}</span><small className="nota">Sem PV: abra a ficha dele e preencha antes.</small></li>;
       if (p.vidas.length === 1) return umAlvo(p, 0, true);
       return <li key={p.quem} className="varios"><div><span className="nome">{p.nome}</span><Botao className="rola" aria-label={`Rolar os testes de ${p.nome}`} acao={() => rolar(p, quais.map(({ n }) => n))}>{quais.length > 1 ? `Rolar os ${quais.length}` : "Rolar"}</Botao></div>
         <ul>{quais.map(({ n }) => umAlvo(p, n, false))}</ul></li>;
@@ -52,9 +52,9 @@ export default function Area({ g, i, golpes, origem, feito, linhaDe }) {
   );
   const serve = cheio > 0 || marca, noOutro = lados[1].some((p) => vivos(p).some(({ n }) => saiu[lugar(p.quem, n)]));
   return (
-    <div className="golpe area">
+    <div className="golpe atinge">
       <strong>{g.salva}{g.cd ? ` CD ${g.cd}` : ""}</strong>
-      {cheio > 0 && <span>{linhaDe(g)}<br />Falhou: <b>{cheio}</b> · Passou: <b>{meio}</b></span>}
+      {cheio > 0 && <span>Falhou: <b>{linhaDe(g)}</b><br />Passou: <b>{meio || "nada"}</b></span>}
       {g.efeito && <p className="efeito"><b>{g.efeito.startsWith("Se falhar") ? "" : "Se falhar: "}</b>{g.efeito.replace(/\*/g, "")}</p>}
       {foi ? <p className="efeito">Feito: {foi.rotulo}. Se errou, use Desfazer.</p> : (
         <>

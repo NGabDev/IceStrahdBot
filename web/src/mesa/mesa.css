@@ -144,13 +144,13 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.12fr) min
 .golpe{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;border:4px solid var(--tinta);padding:9px 15px;margin-bottom:8px}
 .golpe strong{font-size:41px}.golpe.acertou{animation:carimbo .22s ease-out}.golpe.errou{border-style:dashed}
 .golpe button{margin-left:auto}.golpe button~button{margin-left:0}
-.area{display:block}.area strong{margin-right:14px}.area>span{display:inline-block;vertical-align:middle}.area .efeito{margin-top:8px;padding-top:6px}.area button~button{margin-left:0}
+.atinge{display:block}.atinge strong{margin-right:14px}.atinge>span{display:inline-block;vertical-align:middle}.atinge .efeito{margin-top:8px;padding-top:6px}.atinge button~button{margin-left:0}
 .area-alvos,.area-alvos ul{list-style:none}.area-alvos{margin:6px 0 10px}
-.area-alvos li:not(.varios),.area-alvos .varios>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(70px,120px) auto auto;gap:3px 10px;align-items:center;border-top:1.5px solid var(--tinta);padding:5px 0}
-.area-alvos .nome{font:400 21px/1.05 var(--titulo);overflow-wrap:anywhere}.area-alvos .pv{grid-column:2;grid-row:1}.area-alvos .rola{grid-column:3;grid-row:1;margin:0}.area-alvos .grupo{grid-column:4;grid-row:1}.area-alvos small{grid-column:1/-1}
+.area-alvos li:not(.varios),.area-alvos .varios>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(70px,120px) auto auto;gap:3px 10px;align-items:center;border-top:1.5px solid var(--tinta);padding:3px 0}
+.area-alvos .nome{font:400 21px/1.05 var(--titulo);overflow-wrap:anywhere}.area-alvos .pv{grid-column:2;grid-row:1}.area-alvos .rola{grid-column:3;grid-row:1;margin:0}.area-alvos .grupo{grid-column:4;grid-row:1}.area-alvos .nota{grid-column:1/-1}.area-alvos .nome small{font:400 17px var(--texto);white-space:nowrap}
 .area-alvos .varios>div{grid-template-columns:minmax(0,1fr) auto}.area-alvos .varios>div .rola{grid-column:2}.area-alvos .varios ul{padding-left:18px}.area-alvos .um{border-top-style:dashed!important}.area-alvos .mirado>.nome{text-decoration:underline;text-underline-offset:4px}
 .area-alvos .grupo button{margin:0;padding:4px 9px}
-.fecha{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:end;justify-content:space-between;border-top:2px solid var(--tinta);padding-top:9px}.fecha label{font-weight:400}.fecha select{width:auto}.fecha button{margin:0;font-size:22px;min-height:46px}
+.convite:has(.atinge){max-width:none;padding-top:0}.fecha{position:sticky;bottom:-34px;z-index:1;background:var(--papel);margin:0 -15px -9px;padding:9px 15px!important;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:end;justify-content:space-between;border-top:2px solid var(--tinta);padding-top:9px}.fecha label{font-weight:400}.fecha select{width:auto}.fecha button{margin:0;font-size:22px;min-height:46px}
 @container(max-width:430px){.area-alvos li:not(.varios){grid-template-columns:minmax(0,1fr) auto auto}.area-alvos .pv{grid-column:1;grid-row:2}.area-alvos .rola{grid-column:2;grid-row:1/3}.area-alvos .grupo{grid-column:3;grid-row:1/3}}
 .origem{font-weight:400}.origem select{width:auto}
 @keyframes carimbo{from{transform:scale(1.18) rotate(-2deg);opacity:0}}

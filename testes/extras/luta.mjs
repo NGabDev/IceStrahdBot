@@ -29,17 +29,18 @@ const PARTES = {
     await comecar(BARDA);
     await clicar("Magias", ".abas button");
     await daMagia("Mãos Flamejantes", ".botoes button");
-    certo("não pergunta em quem: já mostra a lista", (await texto(".area")).includes("Marque quem foi atingido"), await texto(".lado-alvo, .palco"));
-    await clicar("Rolar os testes de 3 lobos", ".area button");
-    await clicar("Rolar o teste de Vulto", ".area button");
-    certo("cada um com o total que tirou", (await t.js(`document.querySelectorAll(".area-alvos small b").length`)) === 4, await texto(".area"));
+    certo("não pergunta em quem: já mostra a lista", (await texto(".atinge")).includes("Marque quem foi atingido"), await texto(".lado-alvo, .palco"));
+    await clicar("Rolar os testes de 3 lobos", ".atinge button");
+    await clicar("Rolar o teste de Vulto", ".atinge button");
+    certo("cada um com o total que tirou", (await t.js(`document.querySelectorAll(".area-alvos .nome b").length`)) === 4, await texto(".atinge"));
+    certo("e o Aplicar à vista sem rolar", await t.aVista(".fecha .cheio"));
     await t.fotografar("area");
-    await clicar("Aplicar em 4", ".area button");
+    await clicar("Aplicar em 4", ".atinge button");
     certo("três cliques ferem os quatro", !(await pvDosLobos()).includes("11"), await pvDosLobos());
     await clicar("Desfazer", ".turno button");
     certo("um Desfazer volta todos", await pvDosLobos() === "11,11,11", await pvDosLobos());
     await t.tela(390, 844);
-    await t.js(`document.querySelector(".area").scrollIntoView()`);
+    await t.js(`document.querySelector(".atinge").scrollIntoView()`);
     await t.fotografar("area");
   },
   async pendente() { // abrir a ficha do alvo e voltar não perde o dano que falta aplicar
@@ -61,7 +62,7 @@ const PARTES = {
     certo("volta na aba em que estava", await texto(".lado-ator .abas [aria-current=true]") === "Magias");
     await mirar("3 lobos");
     certo("e o dano continua lá", await texto(".golpe") === antes, await texto(".golpe"));
-    await clicar("Falhou", ".golpe button");
+    await clicar("Falhou", '[aria-label="3 lobos (1º)"] button');
     await clicar("Aplicar em 1", ".golpe button");
     certo("dá para aplicar", await pvDosLobos() === "0,11,11", await pvDosLobos());
     await clicar("Visão geral", ".menu button");
@@ -170,10 +171,10 @@ const PARTES = {
     await comecar(BARDA);
     await clicar("Magias", ".abas button");
     await daMagia("Mãos Flamejantes", ".botoes button");
-    certo("sem alvo, os inimigos aparecem ali mesmo", await t.aVista(".duelo .alvos button"), await texto(".duelo"));
+    certo("sem alvo, os inimigos aparecem ali mesmo", await t.aVista(".duelo .area-alvos .rola"), await texto(".duelo"));
     await t.fotografar("celular_sem_alvo");
-    await clicar("3 lobos", ".duelo button");
-    certo("um toque escolhe o alvo e mostra o resultado", await t.aVista(".golpe button"), await texto(".golpe"));
+    await clicar("Rolar os testes de 3 lobos", ".duelo button");
+    certo("um toque rola os três e deixa o Aplicar à vista", await t.aVista(".fecha .cheio"), await texto(".golpe"));
   },
 
   async digitado() { // o que estava digitado continua lá depois de trocar de área, de alvo ou de quem age
@@ -251,7 +252,7 @@ const PARTES = {
     await mirar("Vulto"); await mandar("monstro_editar", { qual: "Vulto", ca: 99 }); await t.recarregar(); await mirar("Vulto");
     await t.por("dano-extra", "3d6");
     certo("o botão diz o que vai somar", (await texto(".golpes button")).includes("+ 3d6"), await texto(".golpes button"));
-    for (let i = 0; i < 6; i++) { await clicar("", ".golpes button"); if ((await texto(".golpe")).includes("Errou")) break; }
+    for (let i = 0; i < 6; i++) { await t.por("dano-extra", "3d6"); await clicar("", ".golpes button"); if ((await texto(".golpe")).includes("Errou")) break; } // 20 natural acerta até CA 99
     certo("errou: o 3d6 continua para o próximo", await t.valor("dano-extra") === "3d6", await texto(".golpe"));
     await mirar("3 lobos"); await acertar();
     certo("acertou: o 3d6 sai", await t.valor("dano-extra") === "" && !(await texto(".golpes button")).includes("3d6"), await t.valor("dano-extra"));
