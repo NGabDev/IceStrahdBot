@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Botao, Campos, Grupo, pedir, semEmoji, Texto, useBusca, useMesa } from "./comum.jsx";
 
-const SEM_DESTINO = new Set(["atualizar", "link", "enviar", "vincular"]);
+const SEM_DESTINO = new Set(["atualizar", "atualizar_todas", "link", "enviar", "vincular"]);
 const DICAS = { regra: "agarrar, caído, bola de fogo", monstro: "lobo, ou nd 1/4 morto-vivo" };
 
 function Cartao({ c, primeiro }) {
@@ -10,7 +10,7 @@ function Cartao({ c, primeiro }) {
   const { r, comando, campos } = c;
   const nome = r.mensagens[0].titulo.replace(/^\S+ /, "").replace(/ \([^(]*\)$/, "");
   const golpe = /^\S+ (.+) sofre (\d+)$/.exec(r.mensagens[0].titulo), deste = golpe && estado.combate.desfazer === `${golpe[2]} de dano em ${golpe[1]}`; // só desfaz o próprio golpe
-  const mostrar = () => canal ? fazer("regra", { ...campos, publico: true }) : erro(new Error("Escolha primeiro um canal em **Rolagens vão para**, no topo."));
+  const mostrar = () => canal ? fazer("regra", { ...campos, publico: true }) : erro(new Error("Escolha primeiro um canal em **Rolagens**, no topo."));
   const tudo = r.mensagens.map((m) => m.texto).join(" "), sorte = /CRÍTICO|20 natural/.test(tudo) ? "critico" : /1 natural/.test(tudo) ? "falha" : "";
   return (
     <article className={`md novo ${sorte}`}>

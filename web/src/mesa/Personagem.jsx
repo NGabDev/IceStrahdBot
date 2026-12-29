@@ -3,6 +3,7 @@ import Magias, { useEscolhas } from "./Magias.jsx";
 import Pesa from "./Pesa.jsx";
 import { Abas, AtaqueDoTurno, Botao, Campos, ComCerteza, Grupo, pedir, sinal, Texto, useBusca, useMesa, VANTAGENS } from "./comum.jsx";
 
+export const DE_FICHA = ["Conferência", "Ficha", "Itens", "Ajustes"]; // na área Fichas, longe da luta
 const ABAS = ["Ataques", "Magias", "Testes", "Ficha", "Itens", "Conferência", "Ajustes"];
 
 function Rolar({ ficha, aba }) {
@@ -155,7 +156,19 @@ function Ajustes({ f }) {
   );
 }
 
-export default function Personagem({ f, aba, setAba }) {
+/** Só as correções, prontas para mandar a quem joga. Quem envia é o Mestre. */
+function Copiar({ ficha }) {
+  const [feito, setFeito] = useState("");
+  const itens = ficha.analise.texto.split("\n").filter((l) => /^\d+\. /.test(l)).map((l) => l.replace(/^\d+\. /, "• "));
+  if (!itens.length) return null;
+  const copiar = async () => {
+    try { await navigator.clipboard.writeText(`Oi! Dá uma olhada nisto na ficha de ${ficha.nome}, no Ice5e:\n${itens.join("\n")}\nSe algo estiver certo do jeito que está, me explica. Pode ser engano meu.`); setFeito("Copiado. É só colar na conversa."); }
+    catch { setFeito("O navegador não deixou copiar. Selecione o texto acima."); }
+  };
+  return <div className="botoes"><Botao acao={copiar}>Copiar mensagem para quem joga</Botao><span role="status">{feito}</span></div>;
+}
+
+export default function Personagem({ f, aba, setAba, abas = ABAS }) {
   const { erro, estado } = useMesa(), { rodada, vez } = estado.combate;
   const [escolhas, setEscolhas] = useEscolhas(f.chave, f.espacos, rodada, vez);
   const [ficha, setFicha] = useState(null);
@@ -165,16 +178,16 @@ export default function Personagem({ f, aba, setAba }) {
     pedir("ficha", { filtros: { nome: f.chave } }).then((r) => vale && setFicha(r), (e) => vale && erro(e));
     return () => { vale = false; };
   }, [versao, erro]);
-  const atual = ABAS.includes(aba) ? aba : ABAS[0];
+  const atual = abas.includes(aba) ? aba : abas[0];
   return (
     <>
-      <Abas nomes={ABAS} atual={atual} mudar={setAba} />
+      <Abas nomes={abas} atual={atual} mudar={setAba} />
       {ficha?.chave !== f.chave ? <p className="dica" role="status">Abrindo a ficha…</p> : (
         <>
           {(atual === "Ataques" || atual === "Testes") && <Rolar ficha={ficha} aba={atual} />}
           {atual === "Magias" && <Magias ficha={ficha} espacos={f.espacos} {...{ escolhas, setEscolhas }} />}
           {atual === "Ficha" && <><div className="md campos"><Campos de={ficha.ficha} /></div><p className="dica">{ficha.ficha.rodape}</p></>}
-          {atual === "Conferência" && <div className="md"><Texto>{ficha.analise.texto}</Texto></div>}
+          {atual === "Conferência" && <><div className="md"><Texto>{ficha.analise.texto}</Texto></div><Copiar ficha={ficha} /></>}
           {atual === "Itens" && <Itens ficha={ficha} />}
           {atual === "Ajustes" && <Ajustes f={f} />}
         </>

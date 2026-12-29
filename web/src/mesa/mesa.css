@@ -231,3 +231,9 @@ select.gasta{width:auto;max-width:100%}.alerta{font-weight:700}
 .grupo-todo tr{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 12px;border-bottom:4px solid var(--tinta);padding:10px 0}.grupo-todo th,.grupo-todo td{border:0;padding:0}
 .grupo-todo th,.grupo-todo .vida{grid-column:1/-1}.grupo-todo td:empty{display:none}.grupo-todo td[data-nome]::before{content:attr(data-nome);display:block;font-size:15px}}
 .area li.md p{display:inline}
+.meio>.fichas{display:grid;grid-template-columns:minmax(290px,370px) minmax(0,1fr);gap:0 38px;align-content:start}
+.area .titulo h2,.detalhe>h2{margin:0 0 8px}.area h3 .leve{font:inherit;padding:0;min-height:0}
+.lista ul{list-style:none;margin:12px 0}.lista li button{display:flex;gap:11px;width:100%;text-align:left;border:0;border-top:2px solid var(--tinta);padding:8px;font-weight:400;align-items:center}
+.lista li b{font:400 21px/1.05 var(--titulo)}.lista small{display:block;font-size:15px;line-height:1.25}.lista .retrato{width:52px;height:52px;flex:none}
+.lista [aria-current]{background:var(--tinta);color:var(--papel)}
+@media(max-width:900px){.meio>.fichas{grid-template-columns:minmax(0,1fr)}.detalhe{margin-top:28px}}

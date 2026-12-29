@@ -276,6 +276,9 @@ def test_regra_monstro_sugestoes_e_historico(cli):
     assert cli("/api/historico?quantos=abc")[0][0] == 400
 
 
+SO_NO_SITE = {"atualizar_todas"}  # áreas novas do painel: ficam só na Mesa do Mestre do site
+
+
 def test_todo_comando_do_mestre_existe_no_painel():
     """Comando novo no Discord sem lugar no painel faz este teste falhar."""
     from discord import app_commands
@@ -283,5 +286,5 @@ def test_todo_comando_do_mestre_existe_no_painel():
     todos |= {n.name for n in vars(bot).values() if isinstance(n, app_commands.Command) and n.parent is None}
     assert todos == set(painel.ONDE_FICA)
     js = (bot.RAIZ / "painel" / "painel.js").read_text("utf-8")
-    for comando in painel.COMANDOS:
+    for comando in painel.COMANDOS.keys() - SO_NO_SITE:
         assert f'"{comando}"' in js, comando

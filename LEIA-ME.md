@@ -37,7 +37,7 @@ Com o bot ligado, abra **http://127.0.0.1:47116** no navegador deste PC. Com **F
 
 É a mesma coisa que os comandos do Discord, com botões: combate, rolagens de qualquer personagem, regras, monstros, fichas, quem joga com quem e histórico. Usa os mesmos arquivos: o que muda no painel vale no Discord, e o que os jogadores fazem no Discord aparece no painel em até 3 segundos.
 
-- **Áreas:** o menu do topo troca de área, e o botão Voltar do navegador também. **Visão geral** põe o grupo lado a lado (PV, CA, passivas, espaços), junta o que falta resolver nas fichas e diz quem faz melhor cada perícia. **Combate** é a tela da luta. Com um combate aberto, a página já abre nele.
+- **Áreas:** o menu do topo troca de área, e o botão Voltar do navegador também. **Fichas** busca todas de uma vez no Ice5e, mostra a conferência com uma mensagem pronta para copiar e guarda link, jogador e ficha nova. **Visão geral** põe o grupo lado a lado (PV, CA, passivas, espaços), junta o que falta resolver nas fichas e diz quem faz melhor cada perícia. **Combate** é a tela da luta. Com um combate aberto, a página já abre nele.
 - **Rolagens vão para:** começa em "Só aqui". Escolha um canal para a mesa ver. A lista só traz canais onde o bot pode ver, escrever e mandar quadros (embeds).
 - Monstros, fichas e ajustes nunca vão para o canal. Regra só vai pelo botão "Mostrar para a mesa".
 - **Ficha do monstro:** clique no nome dele no combate. Dá para mudar nome, CA, PV de cada um, iniciativa, anotações e o texto. Vale só naquele combate; o original não muda.

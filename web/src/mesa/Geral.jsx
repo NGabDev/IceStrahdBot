@@ -38,15 +38,14 @@ function Melhores({ grupo }) {
   );
 }
 
-export default function Geral({ irPara }) {
-  const { estado, erro, agirCom } = useMesa(), [grupo, setGrupo] = useState(null);
+export default function Geral({ irPara, abrirFicha }) {
+  const { estado, erro } = useMesa(), [grupo, setGrupo] = useState(null);
   const versao = JSON.stringify(estado.fichas);
   useEffect(() => {
     let vale = true;
     pedir("geral").then((r) => vale && setGrupo(r.personagens), (e) => vale && erro(e));
     return () => { vale = false; };
   }, [versao, erro]);
-  const abrir = (f) => { agirCom(`j:${f.chave}`, "Ficha"); irPara("combate"); };
   const linhas = estado.fichas.map((f) => ({ f, g: grupo?.find((g) => g.chave === f.chave), luta: estado.combate.aberto && estado.combate.jogadores.find((j) => j.chave === f.chave && j.dentro) }));
   const prontas = linhas.filter((l) => l.g), faltam = prontas.map((l) => ({ ...l, lista: pendencias(l.f, l.g) })).filter((l) => l.lista.length);
   const semLink = linhas.filter((l) => !l.f.link), semDono = linhas.filter((l) => !l.f.jogador), nomes = (l) => l.map(({ f }) => f.nome).join(", ");
@@ -62,7 +61,7 @@ export default function Geral({ irPara }) {
               const [pv, max] = luta ? luta.pv : f.pv, marcas = marcasDe(f, luta, estado);
               return (
                 <tr key={f.chave}>
-                  <th scope="row"><button type="button" onClick={() => abrir(f)}><Retrato de={f} /><span>{f.nome}<small>{f.resumo}</small>{marcas.length > 0 && <small className="cond">{marcas.join(", ")}</small>}</span></button></th>
+                  <th scope="row"><button type="button" onClick={() => abrirFicha(f.chave, "Ficha")}><Retrato de={f} /><span>{f.nome}<small>{f.resumo}</small>{marcas.length > 0 && <small className="cond">{marcas.join(", ")}</small>}</span></button></th>
                   <td className="vida"><Vida pv={pv} max={max} /></td>
                   <td data-nome="CA"><b>{f.ca}</b></td>
                   {[["perception", "Percepção"], ["insight", "Intuição"], ["investigation", "Investigação"]].map(([k, nome]) => <td key={k} data-nome={nome}>{k === "perception" ? <b>{g.passivas[k]}</b> : g.passivas[k]}</td>)}
@@ -83,7 +82,7 @@ export default function Geral({ irPara }) {
             {semLink.length > 0 && <article><h3>Sem link de dados do Ice5e</h3><p>{nomes(semLink)}. Sem o link, a ficha não atualiza sozinha.</p></article>}
             {semDono.length > 0 && <article><h3>Sem jogador</h3><p>{nomes(semDono)}</p></article>}
             {faltam.map(({ f, lista }) => (
-              <article key={f.chave}><h3>{f.nome}</h3><ul>{lista.map(([tipo, t], i) => <li key={i} className="md"><b>{tipo}.</b> <Texto>{t}</Texto></li>)}</ul></article>
+              <article key={f.chave}><h3><button type="button" className="leve" onClick={() => abrirFicha(f.chave, "Conferência")}>{f.nome}</button></h3><ul>{lista.map(([tipo, t], i) => <li key={i} className="md"><b>{tipo}.</b> <Texto>{t}</Texto></li>)}</ul></article>
             ))}
           </section>
           <section><h2>Quem faz melhor</h2>{prontas.length > 0 && <Melhores grupo={prontas.map((l) => l.g)} />}</section>

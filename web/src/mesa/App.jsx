@@ -3,6 +3,7 @@ import { guardar, lembrar, Mesa, pedir } from "./comum.jsx";
 import Alvo from "./Alvo.jsx";
 import Ator from "./Ator.jsx";
 import Barra from "./Barra.jsx";
+import Fichas from "./Fichas.jsx";
 import Geral from "./Geral.jsx";
 import Faixa, { participantes } from "./Faixa.jsx";
 import Preparar from "./Preparar.jsx";
@@ -19,9 +20,9 @@ async function entrarPeloLink() {
   const r = await fetch("/api?entrar", { method: "POST", headers: { "X-Painel": "1", "Content-Type": "application/json" }, body: JSON.stringify({ chave }) });
   if (!r.ok) throw Object.assign(new Error((await r.json()).erro), { codigo: r.status });
 }
-const AREAS = [["geral", "Visão geral"], ["combate", "Combate"]];
+const AREAS = [["geral", "Visão geral"], ["combate", "Combate"], ["fichas", "Fichas"]];
 const doEndereco = () => { const a = location.hash.slice(1); return AREAS.some(([k]) => k === a) ? a : ""; };
-const LONGOS = new Set(["regra", "monstro", "atualizar", "link", "enviar"]); // resposta comprida: abre o livro sozinha
+const LONGOS = new Set(["regra", "monstro", "atualizar", "atualizar_todas", "link", "enviar"]); // resposta comprida: abre o livro sozinha
 let entrada; // uma vez só, mesmo que o React monte a tela de novo
 
 export default function App() {
@@ -35,6 +36,7 @@ export default function App() {
   const [alvoN, setAlvoN] = useState(0); // qual do grupo
   const [golpes, setGolpes] = useState(null); // o que saiu no último ataque, à espera de aplicar
   const [mudando, setMudando] = useState(false);
+  const [ficha, setFicha] = useState(""), [abaDaFicha, setAbaDaFicha] = useState("Conferência"); // a área Fichas não mexe em quem está agindo na luta
   const [livro, setLivro] = useState(false);
   const [escolhida, setArea] = useState(doEndereco); // vazio: ninguém escolheu, abre onde faz sentido
   const [antes, setAntes] = useState(false);
@@ -135,6 +137,7 @@ export default function App() {
     addEventListener("hashchange", mudou);
     return () => removeEventListener("hashchange", mudou);
   }, []);
+  const abrirFicha = (chave, aba) => { setFicha(chave); setAbaDaFicha(aba); irPara("fichas"); };
   const abrirLivro = useCallback((buscar) => { setLivro(true); if (buscar) requestAnimationFrame(() => document.getElementById("busca")?.focus()); }, []);
   useEffect(() => {
     const sair = (e) => { if (e.key === "Escape" && !document.querySelector("dialog[open]")) setLivro(false); };
@@ -171,18 +174,18 @@ export default function App() {
       <header>
         <h1>Mesa do Mestre</h1>
         <nav className="menu" aria-label="Áreas do painel">{AREAS.map(([k, nome]) => <button key={k} type="button" aria-current={area === k ? "page" : undefined} onClick={() => irPara(k)}>{nome}</button>)}</nav>
-        <p role="status" className={`situacao ${estado.ligado && !situacao ? "ligado" : ""}`} title={estado.ligado ? "Ligado ao Discord" : undefined}>{situacao || (estado.ligado ? <span className="some">Ligado ao Discord</span> : "O Discord não respondeu")}</p>
-        <label htmlFor="canal">Rolagens vão para</label>
+        <p role="status" className={`situacao ${estado.ligado && !situacao ? "ligado" : ""}`} title={estado.ligado ? "Ligado ao Discord" : "O Discord não respondeu"}>{situacao || (estado.ligado ? <span className="some">Ligado ao Discord</span> : "Sem Discord")}</p>
+        <label htmlFor="canal" className="some">Rolagens vão para</label>
         <select id="canal" className={publico ? "publico" : ""} value={publico ? canal : ""} onChange={(e) => { setCanal(e.target.value); guardar("canal", e.target.value); }}>
-          <option value="">Só aqui (ninguém mais vê)</option>
-          {estado.canais.map((k) => <option key={k.id} value={k.id}>#{k.nome}, para a mesa ver</option>)}
+          <option value="">Rolagens: só aqui</option>
+          {estado.canais.map((k) => <option key={k.id} value={k.id}>Rolagens: #{k.nome}</option>)}
         </select>
         <button type="button" aria-pressed={noite} onClick={() => { guardar("folha", noite ? "papel" : "noite"); setNoite(!noite); }}>Luz baixa</button>
         <button type="button" onClick={() => ajuda.current.showModal()}>Ajuda</button>
         <button type="button" onClick={sair}>Sair</button>
       </header>
       {area === "combate" && <Faixa />}
-      {area === "geral" ? <div className={`meio ${noite ? "noite" : ""} ${livro ? "com-livro" : ""}`}><Geral irPara={irPara} />{livro && gaveta}</div> : <main className={`${noite ? "noite" : ""} ${livro ? "com-livro" : ""}`}>
+      {area !== "combate" ? <div className={`meio ${noite ? "noite" : ""} ${livro ? "com-livro" : ""}`}>{area === "geral" ? <Geral {...{ irPara, abrirFicha }} /> : <Fichas aberta={ficha} abrir={setFicha} aba={abaDaFicha} setAba={setAbaDaFicha} />}{livro && gaveta}</div> : <main className={`${noite ? "noite" : ""} ${livro ? "com-livro" : ""}`}>
         <section className={`palco lado-ator ${lado(ator)}`} aria-label="Quem age"><Ator key={ator + abaInicial} abaInicial={abaInicial} /></section>
         <section className={`palco lado-alvo ${preparando ? "neutro" : lado(mirado)}`} aria-label={preparando ? "Preparar o combate" : "Alvo"}>
           {preparando ? <Preparar fechar={c.rolado ? () => setMudando(false) : null} /> : <Alvo golpes={golpes} dispensar={() => setGolpes(null)} />}

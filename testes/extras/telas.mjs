@@ -60,6 +60,10 @@ try {
   await clicar("Visão geral", ".menu button");
   for (const [largura, altura] of [[390, 844], [768, 1024], [1024, 768], [1920, 1080]]) await fotografar("geral_em_luta", largura, altura);
   await fotografar("geral_em_luta", 1366, 768);
+  await clicar("Barda", ".grupo-todo button");
+  if (!await js(`document.querySelector(".detalhe h2")?.textContent.includes("Barda")`)) throw new Error("o nome não abriu a ficha");
+  await clicar("Conferência", ".detalhe .abas button");
+  for (const [largura, altura] of [[390, 844], [768, 1024], [1024, 768], [1366, 768]]) await fotografar("fichas", largura, altura);
   await clicar("Combate", ".menu button");
   await clicar("Luz baixa");
   await js(`document.querySelector(".golpes button")?.click()`);

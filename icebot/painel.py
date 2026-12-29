@@ -443,6 +443,27 @@ async def link(b, it, _, personagem, endereco):
     await b.cadastrar_link(it, b.achar(personagem), endereco)
 
 
+async def atualizar_todas(b, it, _):
+    """Busca as fichas com link ao mesmo tempo. O erro de uma não para as outras."""
+    com = [(k, f, url) for k, f in list(b.arquivo.fichas.items()) if (url := b.links.de(k))]
+    if not com:
+        raise ErroDeFicha("Nenhuma ficha tem o link de dados ainda. Guarde o link em **Ajustes**, no personagem.")
+    achados = await asyncio.gather(*(b.buscar_pelo_link(it, k, url) for k, _, url in com), return_exceptions=True)
+    linhas = []
+    for (_, f, _), r in zip(com, achados):
+        if isinstance(r, ErroDeFicha):
+            dito = f"⚠️ {r} Continuo com a de {b.hora(f.exportada)}."
+        elif isinstance(r, BaseException):
+            log.error("Erro ao atualizar uma ficha", exc_info=r)
+            dito = f"⚠️ Algo deu errado. Continuo com a de {b.hora(f.exportada)}."
+        else:
+            dito = r[0]
+        linhas.append(f"**{f.nome}**\n{dito}")
+    if sem := [f.nome for k, f in b.arquivo.fichas.items() if not b.links.de(k)]:
+        linhas.append(f"**Sem link, não busquei:** {', '.join(sem)}")
+    await it.followup.send(embed=b.painel("Fichas buscadas no Ice5e", "\n".join(linhas)), ephemeral=True)
+
+
 async def enviar(b, it, _, arquivo):
     bruto = arquivo.encode("utf-8", "replace")
 
@@ -489,6 +510,7 @@ COMANDOS = {  # nome: (o que faz, {campo: (confere, obrigatório)})
     "jogador_condicao": (jogador_condicao, {"personagem": NOME, "condicao": um_de(luta.NOMES, True), "nivel": (ate(6), True)}),
     "combate_desfazer": (combate_desfazer, {}),
     "atualizar": (do_personagem("ficha_atualizar"), {"personagem": NOME}),
+    "atualizar_todas": (atualizar_todas, {}),
     "link": (link, {"personagem": NOME, "endereco": texto(300, True)}),
     "enviar": (enviar, {"arquivo": texto(MAX_BYTES, True)}),
     "vincular": (vincular, {"personagem": NOME, "jogador": (lambda v: isinstance(v, str) and re.fullmatch(r"\d{1,20}", v, re.ASCII), True)}),
