@@ -20,7 +20,7 @@ Use `/mestre vincular` para ligar cada jogador ao personagem. Os comandos `/mest
 | Comando | O que faz | Quem vê |
 |---|---|---|
 | `/rolar` `/teste` `/salvaguarda` `/ataque` `/iniciativa` `/morte` | Rola dados; todos menos `/rolar` usam a ficha | todos (há a opção `secreto`, menos na iniciativa) |
-| `/ficha ver` `/ficha analisar` `/ficha atualizar` `/ficha link` | Só a própria ficha | só o jogador |
+| `/ficha` | **A tela do jogador.** Tudo por botões: atacar, testar, resistir, magias (gastam o espaço), itens, regras, conferir e atualizar a ficha. Quem é Mestre e não tem ficha escolhe um personagem | a tela, só quem abriu; as jogadas, todos (há o botão `Todos veem`/`Secreto`) |
 | `/combate` (Mestre) | Painel para escolher os jogadores, adicionar e tirar monstros, rolar e encerrar. Continua valendo se o bot cair | só o Mestre |
 | `/monstro adicionar` e `/monstro remover` (Mestre) | Muda o combate no meio da luta: só os novos rolam. Aceita `3 lobos, Capanga +2, Vulto = vampiro`; a mesa vê só o nome antes do `=` | a ordem, todos |
 | `/iniciativa` usada pelo Mestre | O campo `quem` escolhe: Combate (o que foi montado), Todos ou um personagem. Vazio = todos | todos |
@@ -67,14 +67,15 @@ Com o bot ligado, abra **http://127.0.0.1:47116** no navegador deste PC. Com **F
 - As páginas do Notion são uma cópia: se mudarem lá, é preciso importar de novo (`ferramentas/importar_notion.py`). Só entram as páginas da lista fechada desse arquivo, e a importação para se achar um termo da campanha.
 - A análise não confere compra de pontos, quantidade de perícias e idiomas, magias nem equipamento inicial.
 - As condições marcadas na ficha entram nas rolagens de quem as tem. As do alvo (atacar alguém caído, por exemplo) não: use `vantagem`.
-- Bônus que dependem da situação (Fúria, Ataque Furtivo, Bênção) entram em `dano_extra` ou em `/rolar`.
+- Bônus que dependem da situação (Fúria, Ataque Furtivo, Bênção) ficam no menu "Somar algo só nesta jogada" da `/ficha`, ou no campo `dano_extra` de `/ataque`.
+- Na `/ficha`, nada fica guardado na memória: o que está ligado vai no nome dos botões. Por isso uma tela aberta ontem funciona depois de reiniciar o bot.
 - O bot não entra na conta de ninguém no Ice5e. Ele só lê o link de dados que cada jogador liga, com a permissão que o site deu em 27/12/2026. Ver "Atualizar uma ficha".
 - `/ataque` já soma Arquearia e Duelismo e dá desvantagem com arma pesada para quem é Pequeno. *Shillelagh* não entra: some à mão.
 
 ## Atualizar uma ficha
 
-1. **Uma vez só:** a pessoa dona da ficha abre o Ice5e em Compartilhar > Avançado, liga o **Link de dados** (Data link), copia o endereço e usa `/ficha link`. O Mestre também pode cadastrar com `/mestre link`.
-2. **Sempre que mudar algo:** `/ficha atualizar` busca, confere e troca na hora. As versões anteriores ficam em `fichas/versoes/`.
+1. **Uma vez só:** a pessoa dona da ficha abre o Ice5e em Compartilhar > Avançado, liga o **Link de dados** (Data link), copia o endereço e cola em `/ficha` > **Ficha** > **Link do Ice5e**. O Mestre também pode cadastrar com `/mestre link`.
+2. **Sempre que mudar algo:** `/ficha` > **Ficha** > **Atualizar** busca, confere e troca na hora. As versões anteriores ficam em `fichas/versoes/`.
 
 Quem tem o endereço lê a ficha: não poste no canal. Para cancelar, desligue no Ice5e. `/mestre fichas` marca com 🔗 quem já tem link.
 

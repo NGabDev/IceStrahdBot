@@ -1,0 +1,866 @@
+"""A tela da /ficha no Discord: o jogador toca, e os comandos que já existem rolam os dados.
+
+Nada fica na memória. O que está valendo vai escrito no nome de cada botão, `f:<ação>:<estado>:<alvo>`, e a tela é montada
+de novo a cada toque: serve para o PC, para qualquer cópia do bot no Vercel e para um painel aberto ontem.
+"""
+import logging
+import re
+import time
+from dataclasses import dataclass, replace
+from hashlib import blake2s
+
+import discord
+from discord import ui
+
+from . import painel, traducao
+from .analise import analisar, ca
+from .condicoes import CONDICOES, situacao
+from .dados import ErroDeDado, rolar
+from .fichas import ATRIBUTOS, PERICIAS, Conflito, ErroDeFicha, Ficha, com_sinal, inteiro, normalizar, numero
+from .link import ErroDeLink, limpar
+
+log = logging.getLogger("icestrahdbot")
+PREFIXO, ROXO = "f:", 0x8A12FF
+ATAQUES_POR_PAGINA, ITENS_POR_PAGINA = 6, 12
+CABE_NO_CELULAR = 18  # letras de um botão
+VANTAGENS = {"n": 0, "v": 1, "d": -1}
+JOGADAS = {"atk", "tes", "sal", "mor", "ini", "cas", "rep", "pub", "esp"}  # clique repetido em seguida não conta
+CINZA, AZUL, VERDE, VERMELHO = (discord.ButtonStyle.secondary, discord.ButtonStyle.primary, discord.ButtonStyle.success, discord.ButtonStyle.danger)
+LADRAO = "Thieves' Tools"  # abrir fechadura e desarmar armadilha pedem Destreza
+NOMES_DE_ROLAGEM = {"dano": "Dano", "cura": "Cura", "temporarios": "PV temporários"}
+TELA_ANTIGA = "Este botão é de uma tela antiga. Use `/ficha` para abrir outra."
+SEM_LINK = ("É uma vez só:\n1. No Ice5e, abra a sua ficha > **Compartilhar** > **Avançado** e ligue o **Link de dados** (Data link).\n"
+            "2. Copie o endereço e toque em **Colar o link**.\n\nDepois disso, o botão **Atualizar** busca a sua ficha na hora.\n"
+            "-# Não poste o link no canal: quem tem o endereço lê a sua ficha.")
+NINGUEM = discord.AllowedMentions.none()  # num texto da tela, uma menção escrita na ficha avisaria a pessoa
+recentes: dict[tuple, float] = {}  # (mensagem, pessoa, botão): quando. Só para o dedo que bate duas vezes
+
+
+def codigo(nome: str) -> str:
+    """Um nome curto e fixo. A posição na lista muda quando a ficha muda; o nome, não."""
+    return blake2s(str(nome).encode(), digest_size=3).hexdigest()
+
+
+@dataclass(frozen=True)
+class Estado:
+    vantagem: str = "n"
+    secreto: bool = False
+    soma: str = ""  # letras de Tela.somas e, no fim, "o<acerto>_<dano>" digitado
+    quem: str = ""  # código do personagem: só vale para o Mestre
+    jogada: int = 0  # muda a cada rolagem: o mesmo botão, depois dela, é outro
+    ultima: str = ""  # <ação>~<alvo>~<vantagem><soma>, para repetir
+
+    def __str__(self) -> str:
+        return f"{self.vantagem}{int(self.secreto)}.{self.soma}.{self.quem}.{self.jogada or ''}.{self.ultima}"
+
+    @classmethod
+    def ler(cls, texto: str) -> "Estado":
+        m = _ESTADO.fullmatch(texto)
+        if not m:
+            raise ErroDeFicha(TELA_ANTIGA)
+        return cls(m[1], m[2] == "1", m[3], m[4], int(m[5] or 0), m[6])
+
+
+_SOMA = r"[bifrm]{0,5}(?:o[0-9dkhl+-]{0,8}_[0-9dkhl+-]{0,8})?"
+_ESTADO = re.compile(rf"([nvd])([01])\.({_SOMA})\.([0-9a-f]{{0,6}})\.(\d{{0,3}})\.(.{{0,40}})", re.ASCII)
+
+
+class Jogada(painel.Pedido):
+    """Faz o papel da interação para o comando rolar, e guarda o quadro em vez de mandar."""
+    def __init__(self, it, ficha: Ficha):
+        super().__init__(canal=True, ficha=ficha)
+        self.user, self.permissions = it.user, it.permissions
+        self.quadros: list[discord.Embed] = []
+        self.recados: list[str] = []
+
+    async def _mandar(self, texto: str = "", *, embed=None, ephemeral: bool = False) -> None:
+        if embed:
+            self.quadros.append(embed)
+        elif texto:
+            self.recados.append(texto)
+
+
+# --- janelas: abrem sem consultar nada, porque uma janela não abre depois do "pensando…" ---------------
+def _janela(titulo: str, nome: str, *campos: tuple) -> ui.Modal:
+    j = ui.Modal(title=titulo, custom_id=nome)
+    for chave, rotulo, exemplo, obrigatorio, maximo in campos:
+        j.add_item(ui.TextInput(custom_id=chave, label=rotulo, placeholder=exemplo, required=obrigatorio, max_length=maximo))
+    j.stop()  # a resposta volta pelo nome, não pela memória
+    return j
+
+
+def janela(dados: dict) -> ui.Modal | None:
+    """A janela que este botão abre, se abrir alguma."""
+    partes = str(dados.get("custom_id")).split(":", 3)
+    if len(partes) != 4 or partes[0] != "f" or not _ESTADO.fullmatch(partes[2]):
+        return None
+    _, acao, estado, alvo = partes
+    if acao == "mod" and alvo == "reg":
+        return _janela("Procurar uma regra", f"f:jr:{estado}:", ("busca", "O que você quer saber?", "Ex.: agarrar, bola de fogo, estou caído", True, 200))
+    if acao == "mod" and alvo == "lin":
+        return _janela("Link de dados do Ice5e", f"f:jl:{estado}:", ("endereco", "Endereço do link", "https://sheet.ice5e.com/...", True, 300))
+    valores, e = dados.get("values") or [], Estado.ler(estado)
+    if acao == "x" and "o" in valores and "o" not in e.soma:
+        e = replace(e, soma="".join(v for v in "bifrm" if v in valores))
+        ataque = _de_ataque(alvo)
+        campos = [("acerto", "Somar no d20", "Ex.: 1d4 ou 2", not ataque, 20)]
+        campos += [("dano", "Somar no dano", "Ex.: 2d8 ou 3", False, 20)] * ataque
+        return _janela("Somar outro valor", f"f:jx:{e}:{alvo}", *campos)
+    return None
+
+
+def _de_ataque(tela: str) -> bool:
+    return tela.split(".")[0] in ("atk", "m")
+
+
+def _escrito(dados: dict) -> dict[str, str]:
+    """O que a pessoa escreveu na janela."""
+    achados = {}
+
+    def olhar(pecas):
+        for p in pecas:
+            if "custom_id" in p:
+                achados[p["custom_id"]] = str(p.get("value") or "")
+            olhar(p.get("components") or [])
+            olhar([p["component"]] if p.get("component") else [])
+    olhar(dados.get("components") or [])
+    return achados
+
+
+def _expressao(texto: str) -> str:
+    limpo = re.sub(r"\s", "", texto.lower()).removeprefix("+")
+    if limpo:
+        if not re.fullmatch(r"[0-9dkhl+-]{1,8}", limpo, re.ASCII):
+            raise ErroDeFicha("Não entendi esse valor. Escreva algo curto, como `1d4`, `2` ou `1d6+2`.")
+        rolar(limpo)  # se não for dado, avisa agora, e não na hora da jogada
+    return limpo
+
+
+def _juntar(*partes: str) -> str:
+    texto = ""
+    for p in filter(None, partes):
+        texto += ("+" if texto and p[0] not in "+-" else "") + p
+    return texto
+
+
+def _paginas(texto: str, tamanho: int) -> list[str]:
+    """Corta em linhas inteiras, sem perder nenhuma."""
+    feitas, atual = [], ""
+    for linha in texto.split("\n"):
+        while len(linha) > tamanho:
+            corte = linha.rfind(" ", 1, tamanho)
+            corte = corte if corte > 0 else tamanho
+            feitas += [atual] * bool(atual.strip()) + [linha[:corte]]
+            atual, linha = "", linha[corte:].lstrip()
+        if atual and len(atual) + len(linha) + 1 > tamanho:
+            feitas.append(atual)
+            atual = ""
+        atual += ("\n" if atual else "") + linha
+    return feitas + [atual] * bool(atual.strip()) or ["Sem texto."]
+
+
+def _pagina(pedida, quantas: int) -> int:
+    return min(max(inteiro(pedida), 0), max(quantas - 1, 0))
+
+
+def _bolinhas(restam: int, total: int) -> str:
+    return ("●" * restam + "○" * (total - restam) + " " if 0 <= restam <= total <= 10 else "") + f"{restam} de {total}"
+
+
+def _frase(texto: str) -> str:
+    return texto[:1].upper() + texto[1:]
+
+
+# --- a tela ----------------------------------------------------------------------
+class Tela:
+    def __init__(self, b, it, estado: Estado):
+        self.b, self.it, self.e = b, it, estado
+        self.mestre = bool(it.permissions.manage_guild)
+        self.f: Ficha | None = None
+        if estado.quem and self.mestre:
+            self.f = next((f for k, f in b.arquivo.fichas.items() if codigo(k) == estado.quem), None)
+        if not self.f:  # o código de outro personagem num botão não vale para jogador
+            self.e = replace(estado, quem="")
+            self.f = b.arquivo.do_jogador(it.user.id)
+        self.aviso = self.resultado = ""
+        self.vejam: list[int] = []
+
+    @property
+    def chave(self) -> str:
+        return normalizar(self.f.nome)
+
+    # --- peças
+    def botao(self, texto: str, acao: str, alvo: str = "", cor=CINZA, emoji: str | None = None, apagado: bool = False, **muda) -> ui.Button:
+        curto = texto if len(texto) <= CABE_NO_CELULAR else texto[:CABE_NO_CELULAR - 1].rstrip() + "…"
+        return ui.Button(label=curto, style=cor, emoji=emoji, disabled=apagado, custom_id=f"f:{acao}:{replace(self.e, **muda)}:{alvo}")
+
+    def menu(self, acao: str, alvo: str, texto: str, opcoes: list[tuple], minimo: int = 1, maximo: int = 1) -> ui.ActionRow:
+        """opcoes: (valor, rótulo, descrição, já escolhida)."""
+        return ui.ActionRow(ui.Select(custom_id=f"f:{acao}:{self.e}:{alvo}", placeholder=texto[:150], min_values=minimo, max_values=maximo, options=[
+            discord.SelectOption(value=v, label=n[:100], description=d[:100] or None, default=marcada) for v, n, d, marcada in opcoes[:25]]))
+
+    @staticmethod
+    def linhas(botoes: list) -> list[ui.ActionRow]:
+        return [ui.ActionRow(*botoes[i:i + 5]) for i in range(0, len(botoes), 5)]
+
+    def voltar(self, tela: str = "ini", texto: str = "Voltar") -> ui.Button:
+        limpa = {"vantagem": "n", "soma": ""} if tela == "ini" else {}  # nada fica ligado escondido
+        return self.botao(texto, "ir", tela, emoji="🏠" if texto == "Início" else "↩️", **limpa)
+
+    def pe(self, aqui: str, *mais: ui.Button) -> ui.ActionRow:
+        return ui.ActionRow(self.voltar(), *mais, *self.repetir(aqui))
+
+    def repetir(self, aqui: str) -> list[ui.Button]:
+        nome = self.nome_da_ultima()
+        return [self.botao(f"Repetir: {nome}", "rep", aqui, emoji="🔁")] if nome else []
+
+    def virar(self, tela: str, pagina: int, quantas: int) -> list[ui.ActionRow]:
+        if quantas < 2:
+            return []
+        return [ui.ActionRow(self.botao("◀ Anterior", "ir", f"{tela}.{pagina - 1}", apagado=not pagina),
+                             self.botao("Próxima ▶", "ir", f"{tela}.{pagina + 1}", apagado=pagina + 1 >= quantas))]
+
+    def cabeca(self, titulo: str, texto: str = "") -> list:
+        partes = [ui.TextDisplay(f"## {titulo}" + (f"\n{texto}" if texto else ""))]
+        if self.e.secreto and self.f:  # ligado numa tela, vale em todas: não pode ficar escondido
+            partes.append(ui.TextDisplay("🙈 Secreto ligado: só você e o Mestre veem as jogadas."))
+        return partes + [ui.TextDisplay(t[:1100].strip()) for t in (self.aviso, self.resultado) if t]
+
+    def barra(self, tela: str) -> list:
+        """O que vale na próxima jogada. O que está ligado fica azul."""
+        e = self.e
+        modos = [self.botao(nome, "ir", tela, AZUL if e.vantagem == v else CINZA, vantagem=v)
+                 for v, nome in (("n", "Normal"), ("v", "Vantagem"), ("d", "Desvantagem"))]
+        letras, tem_outro, digitado = e.soma.partition("o")
+        opcoes = [(v, n, d, v in letras) for v, n, d in self.somas(tela)]
+        outro = "Outro valor: " + " e ".join(filter(None, digitado.split("_"))) if tem_outro else "Outro valor…"
+        opcoes.append(("o", outro, "Abre uma janela para escrever", bool(tem_outro)))
+        return [ui.ActionRow(*modos, self.segredo(tela)), self.menu("x", tela, "Somar algo só nesta jogada", opcoes, 0, len(opcoes))]
+
+    def segredo(self, tela: str) -> ui.Button:
+        ligado = self.e.secreto
+        return self.botao("Secreto" if ligado else "Todos veem", "ir", tela, AZUL if ligado else CINZA, "🙈" if ligado else "👁️", secreto=not ligado)
+
+    def somas(self, tela: str) -> list[tuple[str, str, str]]:
+        """O que a mesa costuma somar. Só aparece o que serve aqui e o que o personagem tem."""
+        d, ataque = self.valores_das_somas(), _de_ataque(tela)
+        nome, para = ("Orientação", "No teste de perícia ou atributo") if tela == "tes" else ("Bênção", "No ataque" if ataque else "No teste de resistência")
+        lista = [("b", f"{nome} ({d['b']})", para), ("i", f"Inspiração Bárdica ({d['i']})", "O dado que um Bardo deu a você")]
+        if ataque:
+            if "f" in d:
+                lista.append(("f", f"Ataque Furtivo ({d['f']})", "No dano, uma vez por turno"))
+            if "r" in d:
+                lista.append(("r", f"Fúria (+{d['r']})", "No dano corpo a corpo que usa Força"))
+            lista += [("m", f"{self.b.nome_da_magia(m)} ({d['m']})", "No dano, contra o alvo marcado") for m in self.marcas()[:1]]
+        return lista
+
+    def marcas(self) -> list[str]:
+        magias = (self.f.c.get("magic") or {}).get("spells") or []
+        return [m["name"] for m in magias if isinstance(m, dict) and m.get("name") in ("Hunter's Mark", "Hex")]
+
+    def valores_das_somas(self) -> dict[str, str]:
+        niveis = {k.get("name"): inteiro(k.get("level"), 1) for k in self.f.classes if isinstance(k.get("name"), str)}
+        d = {"b": "1d4", "i": f"1d{6 + 2 * sum(self.f.nivel >= n for n in (5, 10, 15))}", "m": "1d6"}
+        if (n := niveis.get("Rogue", 0)) > 0:
+            d["f"] = f"{(n + 1) // 2}d6"
+        if (n := niveis.get("Barbarian", 0)) > 0:
+            d["r"] = str(2 + (n >= 9) + (n >= 16))
+        return d
+
+    def extras(self) -> tuple[str, str]:
+        """(o que soma no d20, o que soma no dano)."""
+        letras, _, digitado = self.e.soma.partition("o")
+        acerto, _, dano = digitado.partition("_")
+        d = self.valores_das_somas()
+        return _juntar(*(d[x] for x in "bi" if x in letras), acerto), _juntar(*(d[x] for x in "frm" if x in letras and x in d), dano)
+
+    # --- o que há na ficha
+    def ataques(self) -> list[tuple[str, dict, str, str, str]]:
+        """(alvo, campos do /ataque, nome, jeito de usar, acerto e dano)."""
+        f, lista, vistos = self.f, [], set()
+
+        def por(valor, nome, texto, jeito="", letra="", **campos):
+            alvo = codigo(normalizar(valor)) + letra
+            if alvo not in vistos:  # o comando sempre usa a primeira de mesmo nome
+                vistos.add(alvo)
+                lista.append((alvo, {"arma": valor} | campos, nome, jeito, texto))
+
+        def propriedades(a):
+            return normalizar(a.get("properties")).split()
+
+        def leve(a):
+            return "light" in propriedades(a) and not a.get("isRanged")
+
+        def conta(a, *modo):
+            acerto, dano = f.ataque(a, *modo)
+            tipo = traducao.dano(a.get("damageType"))
+            return f"Ataque {com_sinal(acerto)} · Dano {dano}" + (f" de {tipo}" if tipo else "") + "\n⚠️ Quantidade 0 no inventário" * (f.quantidade(a) == 0)
+        duas = sum(1 if (q := f.quantidade(a)) is None else q for a in f.armas if leve(a)) > 1
+        for a in f.armas:
+            nome = traducao.item(a["name"])
+            por(a["name"], nome, conta(a))
+            if "versatile" in propriedades(a):
+                por(a["name"], nome, conta(a, True), "com as duas mãos", "2", duas_maos=True)
+            if duas and leve(a):
+                por(a["name"], nome, conta(a, False, True), "outra mão, ação bônus", "o", outra_mao=True)
+        for m, (dano, tipo) in f.magias_de_ataque.items():
+            por(m, self.b.nome_da_magia(m), f"Ataque {com_sinal(f.conjuracao[0])} · Dano {dano} de {traducao.dano(tipo)}", "magia")
+        return lista
+
+    def ao_lado(self, alvo: str, campos: dict, com_nivel: dict[str, str]) -> ui.Button:
+        """Magia que gasta espaço se usa na tela dela: um ataque daqui sairia de graça sem ninguém perceber."""
+        cod = com_nivel.get(campos["arma"])
+        return self.botao("Abrir magia", "ir", f"m.{cod}.0", AZUL) if cod else self.botao("Atacar", "atk", alvo, VERDE)
+
+    def espacos(self) -> dict[int, tuple[int, int]]:
+        return painel.espacos_de(self.b, self.f)
+
+    def magias(self) -> list[dict]:
+        return painel.magias_de(self.b, self.f)["lista"]
+
+    def magia(self, cod: str) -> dict:
+        m = next((m for m in self.magias() if codigo(m["valor"]) == cod), None)
+        if not m:
+            raise ErroDeFicha("Essa magia não está mais na sua ficha. Volte e escolha de novo.")
+        return m
+
+    def nome_da_ultima(self) -> str:
+        acao, alvo = (self.e.ultima.split("~") + [""])[:2]
+        if not self.f:
+            return ""
+        if acao == "atk":
+            return next((f"{a[2]} ({a[3]})" if a[3] else a[2] for a in self.ataques() if a[0] == alvo), "")
+        if acao == "tes":
+            return self.b.TESTES.get(alvo.replace("-", ":", 1)) or next((traducao.item(t) for t in self.f.ferramentas if alvo.startswith(f"f-{codigo(t)}")), "")
+        if acao == "sal":
+            return f"Salvaguarda de {ATRIBUTOS[alvo]}" if alvo in ATRIBUTOS else ""
+        if acao == "cas":
+            return next((m["nome"] for m in self.magias() if codigo(m["valor"]) == alvo.split(".")[0]), "")
+        return "Contra a morte" if acao == "mor" else ""
+
+    # --- telas
+    def montar(self, nome: str) -> ui.LayoutView:
+        parte, _, resto = nome.partition(".")
+        if parte not in TELAS or not self.f and parte not in ("ini", "reg", "r"):
+            parte, resto = "ini", ""
+        pecas = getattr(self, f"tela_{parte}")(*resto.split(".")[:2] if resto else ())
+        textos = [p for p in pecas if isinstance(p, ui.TextDisplay)]
+        sobra = 3950 - sum(len(p.content) for p in textos) - sum(len(t.content) for p in pecas if isinstance(p, ui.Section) for t in p.children)
+        if sobra < 0:  # o Discord recusa a tela inteira por uma letra a mais
+            maior = max(textos, key=lambda p: len(p.content))
+            maior.content = maior.content[:sobra - 2] + "…"
+        tela = ui.LayoutView(timeout=None)
+        tela.add_item(ui.Container(*pecas, accent_colour=ROXO))
+        tela.stop()  # parada, a biblioteca não guarda na memória nem responde em dobro
+        return tela
+
+    def tela_ini(self, *_) -> list:
+        f, b = self.f, self.b
+        if not f:
+            return self._sem_ficha()
+        agora, maximo = painel.pv_de(b, f)
+        maximo = maximo // 2 if f.exaustao >= 4 else maximo
+        cheias = 0 if agora <= 0 or maximo <= 0 else max(1, min(8, round(8 * agora / maximo)))
+        temporarios = inteiro((f.combate.get("hitPoints") or {}).get("temporary"))
+        linhas = ["▶️ **É a sua vez!**"] * (b.combate.aberto and b.combate.rolado and b.combate.vez == f"j:{self.chave}")
+        linhas += [b.resumo(f), f"❤️ {'▰' * cheias}{'▱' * (8 - cheias)} **{agora}/{maximo}** PV" + (f" (+{temporarios} temporários)" if temporarios > 0 else ""),
+                   f"🛡️ CA {ca(f)} · ⚡ Iniciativa {com_sinal(f.iniciativa)} · 👁️ Percepção passiva {painel.passiva(f)}"]
+        estado = [CONDICOES[c] for c in f.condicoes] + [f"exaustão {f.exaustao}"] * bool(f.exaustao)
+        linhas += [f"🩸 Você está: **{', '.join(estado)}**"] * bool(estado)
+        espacos = self.espacos()
+        linhas += ["✨ Espaços de magia: " + " · ".join(f"{n}º {_bolinhas(*v)}" for n, v in espacos.items())] * bool(espacos)
+        linhas += ["-# Você está jogando por este personagem, como Mestre."] * bool(self.e.quem)
+        pecas = self.cabeca(f"🧛 {discord.utils.escape_markdown(f.nome)}", "\n".join(linhas))
+        explicar = [(c, CONDICOES[c]) for c in f.condicoes] + [("exaustao", "exaustão")] * bool(f.exaustao)
+        pecas += self.linhas([self.botao(_frase(nome), "cnd", c, emoji="❔") for c, nome in explicar[:5]])
+        if agora <= 0:
+            pecas.append(ui.ActionRow(self.botao("Contra a morte", "mor", "ini", VERMELHO, "⚰️")))
+        tem_magia = any(isinstance(m, dict) and m.get("name") for m in (f.c.get("magic") or {}).get("spells") or [])
+        pecas += [ui.ActionRow(self.botao("Atacar", "ir", "atk.0", AZUL, "⚔️"), self.botao("Testar", "ir", "tes", AZUL, "🎲"),
+                               self.botao("Resistir", "ir", "res", AZUL, "🛡️"), *[self.botao("Magias", "ir", "mag", AZUL, "✨")] * tem_magia),
+                  ui.ActionRow(self.botao("Iniciativa", "ini", "ini", emoji="⚡"), self.botao("Itens", "ir", "ite.0", emoji="🎒"),
+                               self.botao("Regras", "ir", "reg", emoji="📖"), self.botao("Ficha", "ir", "fic", emoji="📜"))]
+        pecas += [ui.ActionRow(*r) for r in [self.repetir("ini") + [self.segredo("ini")] * self.e.secreto] if r]
+        pecas += [ui.ActionRow(self.botao("Trocar personagem", "ir", "ini", emoji="🔄", quem="", ultima=""))] * bool(self.e.quem)
+        return pecas + [ui.TextDisplay("-# Só você vê esta tela. As jogadas aparecem para a mesa, menos as secretas.")]
+
+    def _sem_ficha(self) -> list:
+        regras = ui.ActionRow(self.botao("Regras", "ir", "reg", AZUL, "📖"))
+        fichas = sorted(self.b.arquivo.fichas.items())
+        if self.mestre and fichas:
+            menus = [self.menu("per", str(i), "Jogar por qual personagem?", [(codigo(k), f.nome, self.b.resumo(f), False) for k, f in fichas[i:i + 25]])
+                     for i in range(0, min(len(fichas), 100), 25)]
+            return [*self.cabeca("🧛 Mestre", "Escolha um personagem para ver a tela dele e jogar por quem faltou.\n"
+                                 "Para cuidar da mesa inteira, use `/mestre painel`."), *menus, regras]
+        return [*self.cabeca("🧛 Você ainda não tem ficha aqui", "Peça ao Mestre para ligar você ao seu personagem. Só é preciso uma vez.\n"
+                             "Depois, use `/ficha` de novo: os seus ataques, testes e magias aparecem prontos.\n\nEnquanto isso, dá para consultar as regras."), regras]
+
+    def tela_atk(self, pagina="0", *_) -> list:
+        lista = self.ataques()
+        if not lista:
+            return [*self.cabeca("⚔️ Atacar", "Nenhuma arma nem magia de ataque na sua ficha.\nPonha a arma na ficha do Ice5e, volte aqui e toque em "
+                                 "**Ficha** e depois em **Atualizar**."), self.pe("atk.0")]
+        quantas = -(-len(lista) // ATAQUES_POR_PAGINA)
+        n = _pagina(pagina, quantas)
+        quantos = f"Você faz **{self.f.ataques} ataques** quando usa a ação Atacar: toque uma vez para cada um." if self.f.ataques > 1 else ""
+        com_nivel = {m["ataque"]: codigo(m["valor"]) for m in self.magias() if m["ataque"] and m["nivel"]}
+        linhas = [ui.Section(f"**{nome[:100]}**" + f" ({jeito})" * bool(jeito) + f"\n{texto}", accessory=self.ao_lado(alvo, campos, com_nivel))
+                  for alvo, campos, nome, jeito, texto in lista[n * ATAQUES_POR_PAGINA:(n + 1) * ATAQUES_POR_PAGINA]]
+        return [*self.cabeca("⚔️ Atacar", quantos), *self.barra(f"atk.{n}"), *linhas, *self.virar("atk", n, quantas), self.pe(f"atk.{n}")]
+
+    def tela_tes(self, *_) -> list:
+        f, opcoes = self.f, []
+        for k, (nome, atributo) in sorted(PERICIAS.items(), key=lambda p: (-f.pericia(p[0]), normalizar(p[1][0]))):
+            p = f.c["skills"].get(k) or {}
+            dito = ATRIBUTOS[atributo] + (" · especialista" if p.get("expertise") else " · treinada" if p.get("proficiency") else "")
+            dito += " · desvantagem pela armadura" * (k == "stealth" and f.desvantagem_furtividade)
+            opcoes.append((f"p-{k}", f"{nome} {com_sinal(f.pericia(k))}", dito, False))
+        outros = [(f"a-{k}", f"{n} {com_sinal(f.teste_atributo(k))}", "Teste de atributo, sem perícia", False) for k, n in ATRIBUTOS.items()]
+        outros.append(("ini", f"Iniciativa {com_sinal(f.iniciativa)}", "Para entrar na ordem do combate", False))
+        outros += [(f"f-{codigo(t)}", f"{traducao.item(t)[:80]} {com_sinal(n + (f.mod('dexterity') if t == LADRAO else 0))}",
+                    "Ferramenta · Destreza" if t == LADRAO else "Ferramenta · some o atributo que o Mestre pedir", False) for t, n in list(f.ferramentas.items())[:18]]
+        return [*self.cabeca("🎲 Testar", "Escolha o que o Mestre pediu. As suas melhores perícias vêm primeiro."), *self.barra("tes"),
+                self.menu("tes", "p", "Escolha a perícia", opcoes), self.menu("tes", "a", "Atributo, iniciativa ou ferramenta", outros), self.pe("tes")]
+
+    def tela_fer(self, cod="", *_) -> list:
+        f = self.f
+        t = next((t for t in f.ferramentas if codigo(t) == cod), None)
+        if not t:
+            raise ErroDeFicha("Essa ferramenta não está mais na sua ficha.")
+        botoes = [self.botao(f"{n} {com_sinal(f.mod(k) + f.ferramentas[t])}", "tes", f"f-{cod}-{i}", AZUL) for i, (k, n) in enumerate(ATRIBUTOS.items())]
+        return [*self.cabeca(f"🎲 {traducao.item(t)[:150]}", "Qual atributo o Mestre pediu?"), ui.ActionRow(*botoes[:3]), ui.ActionRow(*botoes[3:]),
+                ui.ActionRow(self.voltar("tes"))]
+
+    def tela_res(self, *_) -> list:
+        f = self.f
+        botoes = [self.botao(f"{n} {com_sinal(f.salvaguarda(k))}", "sal", k, AZUL) for k, n in ATRIBUTOS.items()]
+        avisos = sorted({f"{ATRIBUTOS[k]}: {a}" for k in ATRIBUTOS for a in situacao(f, "salvaguarda", k).avisos})
+        texto = "Teste de resistência, também chamado de salvaguarda. Toque no atributo que o Mestre pediu." + "".join(f"\n⚠️ {a}." for a in avisos)
+        return [*self.cabeca("🛡️ Resistir", texto), *self.barra("res"), ui.ActionRow(*botoes[:3]), ui.ActionRow(*botoes[3:]),
+                ui.ActionRow(self.botao("Contra a morte", "mor", "res", VERMELHO, "⚰️")), self.pe("res")]
+
+    def tela_mag(self, *_) -> list:
+        f, espacos, lista = self.f, self.espacos(), self.magias()
+        linhas = [f"Ataque mágico {com_sinal(f.conjuracao[0])} · Para resistir às suas magias: CD **{f.conjuracao[1]}**"] if f.conjuracao else []
+        linhas += [f"Espaços de {n}º nível: {_bolinhas(*v)}" for n, v in espacos.items()]
+        pecas = self.cabeca("✨ Magias", "\n".join(linhas) or ("" if lista else "Nenhuma magia na sua ficha."))
+        menus = []
+        for nivel in sorted({m["nivel"] for m in lista}):
+            grupo = list({m["valor"]: m for m in sorted((m for m in lista if m["nivel"] == nivel), key=lambda m: not m["preparada"])}.values())
+            for i in range(0, len(grupo), 25):
+                parte = grupo[i:i + 25]
+                opcoes = [(f"m.{codigo(m['valor'])}.0", m["nome"], " · ".join(
+                    ["não preparada"] * (not m["preparada"]) + ["ataque"] * bool(m["ataque"]) + [f"o alvo resiste com {m['salva']}"] * bool(m["salva"])
+                    + ["concentração"] * m["concentracao"] + ["ritual"] * m["ritual"]), False) for m in parte]
+                nome = "Magias de" + f" {nivel}º nível" if nivel else "Truques (não gastam espaço)"
+                menus.append(self.menu("sel", f"{nivel}-{i}", nome + (f", a partir de {parte[0]['nome']}" if len(grupo) > 25 else ""), opcoes))
+        gastos = [self.botao("Recuperar espaços", "ir", "esp", emoji="🌙")] * any(r < t for r, t in espacos.values())
+        return [*pecas, *menus[:14], self.pe("mag", *gastos)]
+
+    def tela_m(self, cod="", pagina="0", *_) -> list:
+        m, f, espacos = self.magia(cod), self.f, self.espacos()
+        nivel, folhas = m["nivel"], _paginas(m["texto"] or "Não tenho o texto desta magia. Os botões funcionam; confira a regra com o Mestre.", 2000)
+        n = _pagina(pagina, len(folhas))
+        aqui = f"m.{cod}.{n}"
+        # o texto da base já começa com nível, alcance e concentração
+        topo = [] if m["texto"] else [f"{nivel}º nível" if nivel else "Truque"] + ["concentração"] * m["concentracao"] + ["ritual"] * m["ritual"]
+        topo += [f"ataque {com_sinal(f.conjuracao[0])}"] * bool(m["ataque"])
+        topo += [f"o alvo resiste com {m['salva']}" + (f", CD {f.conjuracao[1]}" if f.conjuracao else "")] * bool(m["salva"])
+        dito = [_frase(" · ".join(topo))] * bool(topo) + ["⚠️ Esta magia não está preparada na sua ficha."] * (not m["preparada"])
+        pecas = self.cabeca(f"✨ {m['nome'][:150]}", "\n".join(dito))
+        lendo = not self.resultado  # depois de rolar, o que importa é o resultado: o texto volta com um toque
+        if lendo:
+            pecas.append(ui.TextDisplay(folhas[n]))
+        usar = [self.botao(f"Usar {i}º ({restam} de {total})", "cas", f"{cod}.{i}.{restam}.a", VERDE, apagado=not restam)
+                for i, (restam, total) in espacos.items() if i >= nivel] if nivel else []
+        usar.append(self.botao("Sem gastar espaço", "cas", f"{cod}.0.0.a") if nivel else self.botao("Usar", "cas", f"{cod}.0.0.a", VERDE))
+        dados = [self.botao(f"{NOMES_DE_ROLAGEM.get(r['para'], 'Rolar')} {r['dados']}" + (f" {r['tipo']}" if r["tipo"] else ""), "cas", f"{cod}.0.0.{i}", emoji="🎲")
+                 for i, r in enumerate(m["rolagens"]) if m["ataque"] or i]
+        pecas += [*(self.barra(aqui) if m["ataque"] else []), *self.linhas(usar), *self.linhas(dados)]
+        pe = [self.voltar("mag", "Magias"), self.voltar("ini", "Início"), *self.repetir(aqui)]
+        if not m["ataque"]:  # nas de ataque, ele já está na barra
+            pe.append(self.segredo(aqui))
+        if lendo:
+            pecas += self.virar(f"m.{cod}", n, len(folhas))
+        else:
+            pe.append(self.botao("Ler a magia", "ir", f"m.{cod}", emoji="📖"))
+        return [*pecas, ui.ActionRow(*pe)]
+
+    def tela_esp(self, *_) -> list:
+        espacos = self.espacos()
+        gastos = {n: v for n, v in espacos.items() if v[0] < v[1]}
+        botoes = [self.botao(f"Devolver {n}º nível", "esp", f"{n}.{r}", AZUL) for n, (r, _) in gastos.items()]
+        botoes += [self.botao("Todos (descanso)", "esp", "t." + "-".join(str(r) for r, _ in espacos.values()), VERDE, "🌙")] * bool(gastos)
+        texto = "\n".join(f"Espaços de {n}º nível: {_bolinhas(*v)}" for n, v in espacos.items()) or "Sua ficha não tem espaços de magia."
+        return [*self.cabeca("🌙 Recuperar espaços", texto + "\n-# Combine o descanso com o Mestre. Isto muda só aqui: marque o descanso no Ice5e também."),
+                *self.linhas(botoes), ui.ActionRow(self.voltar("mag"))]
+
+    @staticmethod
+    def em_uso(item: dict) -> list[str]:
+        return ["equipado"] * bool(item.get("equipped")) + ["sintonizado"] * bool(item.get("attuned"))
+
+    def _itens(self) -> list[tuple[str, dict]]:
+        vistos, lista = {}, []
+        for i in self.f.itens:
+            c = codigo(i["name"])
+            vistos[c] = vistos.get(c, 0) + 1
+            lista.append((f"{c}-{vistos[c]}", i))
+        return lista
+
+    def tela_ite(self, pagina="0", *_) -> list:
+        f, lista = self.f, self._itens()
+        quantas = max(1, -(-len(lista) // ITENS_POR_PAGINA))
+        n = _pagina(pagina, quantas)
+        moedas = ", ".join(f"{v} {k}" for k, v in f.moedas.items()) or "nenhuma moeda"
+        aqui = [(c, traducao.item(i["name"]), " · ".join([f"×{i.get('quantity', 1)}"[:20]] + self.em_uso(i))) for c, i in lista[n * ITENS_POR_PAGINA:(n + 1) * ITENS_POR_PAGINA]]
+        pecas = self.cabeca("🎒 Itens" + (f" ({n + 1} de {quantas})" if quantas > 1 else ""), f"💰 {moedas}\n⚖️ {self.b.peso(f.peso)} de {self.b.peso(f.capacidade)}")
+        pecas.append(ui.TextDisplay("\n".join(f"• {nome[:120]} {marcas}" for _, nome, marcas in aqui) or "Nenhum item na ficha."))
+        tesouro = str((f.c.get("personality") or {}).get("treasure") or "").strip()
+        if tesouro and n == quantas - 1:
+            pecas.append(ui.TextDisplay(f"**Tesouro anotado na ficha**\n{tesouro[:900]}"))
+        if aqui:
+            pecas.append(self.menu("sel", str(n), "Ver um item", [(f"i.{c}.{n}", nome, marcas, False) for c, nome, marcas in aqui]))
+        return [*pecas, *self.virar("ite", n, quantas), ui.ActionRow(self.voltar())]
+
+    def tela_i(self, cod="", pagina="0", *_) -> list:
+        i = next((i for c, i in self._itens() if c == cod), None)
+        if not i:
+            raise ErroDeFicha("Esse item não está mais na sua ficha.")
+        pesa = numero(i.get("weight"))
+        marcas = [f"Quantidade: {i.get('quantity', 1)}"[:40]] + [f"Peso: {self.b.peso(pesa)} cada"] * bool(pesa)
+        marcas += self.em_uso(i)
+        texto = "\n\n".join(filter(None, [traducao.descricao(i.get("description")), str(i.get("notes") or "").strip()])) or "A ficha não tem descrição deste item."
+        return [*self.cabeca(f"🎒 {traducao.item(i['name'])[:150]}", " · ".join(marcas)), ui.TextDisplay(texto),
+                ui.ActionRow(self.voltar(f"ite.{_pagina(pagina, 1000)}"))]
+
+    def tela_reg(self, *_) -> list:
+        comuns = [(f"q.{a}", _frase(a), "", False) for a in self.b.ASSUNTOS_COMUNS]
+        estados = [(f"q.{c}", _frase(c), "", False) for c in (*sorted(CONDICOES.values(), key=normalizar), "exaustão")]
+        return [*self.cabeca("📖 Regras", "Escolha um assunto, ou procure por palavra: regra, magia, arma, condição."),
+                self.menu("sel", "c", "Assuntos mais comuns", comuns), self.menu("sel", "e", "O que faz cada condição", estados),
+                ui.ActionRow(self.botao("Procurar", "mod", "reg", AZUL, "🔎"), self.voltar())]
+
+    def tela_r(self, qual="", pagina="0", *_) -> list:
+        entradas = self.b.regras.entradas
+        i = int(qual) if qual.isascii() and qual.isdigit() else -1
+        if not 0 <= i < len(entradas):
+            raise ErroDeFicha("Não achei essa página. Procure de novo.")
+        folhas = _paginas(entradas[i]["texto"], 2600)
+        n = _pagina(pagina, len(folhas))
+        pecas = self.cabeca(f"📖 {self.b.regras.rotulo(entradas[i])}" + (f" ({n + 1} de {len(folhas)})" if len(folhas) > 1 else ""))
+        pecas += [ui.TextDisplay(folhas[n]), ui.TextDisplay(f"-# {self.b.painel_regra(f'#{i}').footer.text}")]
+        if self.vejam:
+            pecas.append(self.menu("sel", "v", "Não era isso? Veja também", [(f"r.{v}.0", self.b.regras.rotulo(entradas[v]), "", False) for v in self.vejam]))
+        return [*pecas, *self.virar(f"r.{i}", n, len(folhas)), ui.ActionRow(self.voltar("reg", "Regras"), self.botao("Procurar", "mod", "reg", emoji="🔎"),
+                                                                            self.botao("Mostrar à mesa", "pub", str(i), emoji="📢")),
+                ui.ActionRow(self.voltar("ini", "Início"))]
+
+    def tela_fic(self, *_) -> list:
+        f, e = self.f, self.b.painel_ficha(self.f)
+        corrigir, _ = analisar(f)
+        # as perícias em linha corrida: uma por linha enchia três telas de celular
+        texto = "\n\n".join(f"**{c.name}**\n{c.value.replace(chr(10), ' · ') if c.name == 'Perícias' else c.value}" for c in e.fields if c.name != "Combate")
+        return [*self.cabeca(f"📜 {discord.utils.escape_markdown(f.nome)}", f"{e.description}\n{e.fields[0].value}\n-# {e.footer.text}"),
+                ui.ActionRow(self.botao("Atualizar", "upd", "", AZUL, "🔄"), self.botao("Conferir" + (f" ({len(corrigir)})" if corrigir else ""), "ir", "con", emoji="🔎"),
+                             self.botao("Link do Ice5e", "ir", "lin", emoji="🔗")), ui.TextDisplay(texto), ui.ActionRow(self.voltar())]
+
+    def tela_con(self, *_) -> list:
+        return [*self.cabeca("🔎 Conferência da ficha", "Corrija no Ice5e e depois toque em **Atualizar**."), ui.TextDisplay(self.b.painel_analise(self.f).description),
+                ui.ActionRow(self.voltar("fic", "Ficha"), self.botao("Atualizar", "upd", "", AZUL, "🔄"), self.voltar("ini", "Início"))]
+
+    def tela_lin(self, *_) -> list:
+        tem = bool(self.b.links.de(self.chave))
+        antes = "✅ Já tenho o seu link. Só cole outro se ele mudou.\n\n" if tem else "Com ele, eu busco a sua ficha sozinho. "
+        return [*self.cabeca("🔗 Link de dados do Ice5e", antes + SEM_LINK),
+                ui.ActionRow(self.botao("Colar o link", "mod", "lin", CINZA if tem else AZUL, "📋"), self.voltar("fic"))]
+
+
+TELAS = {n.removeprefix("tela_") for n in vars(Tela) if n.startswith("tela_")}
+
+
+# --- jogadas: cada uma devolve (tela seguinte, quadros para a mesa) ---------------------------------
+async def _rolar(t: Tela, comando, acao: str, alvo: str, tela: str, **campos) -> tuple[str, list]:
+    j = Jogada(t.it, t.f)
+    await comando(j, **campos)
+    return _rolou(t, j, tela, f"{acao}~{alvo}~{t.e.vantagem}{t.e.soma}")
+
+
+def _rolou(t: Tela, j: Jogada, tela: str, ultima: str) -> tuple[str, list]:
+    secreto = t.e.secreto
+    t.resultado = "\n".join([f"**{q.title}**\n{q.description}" for q in j.quadros] + j.recados)
+    # vantagem esquecida ligada estraga o turno seguinte
+    t.e = replace(t.e, vantagem="n", soma="", jogada=(t.e.jogada + 1) % 1000, ultima=ultima if len(ultima) <= 40 else "")
+    return tela, [] if secreto else j.quadros  # secreto: já está na tela, e o Mestre vê no histórico
+
+
+def _modo(t: Tela) -> dict:
+    return {"vantagem": VANTAGENS[t.e.vantagem], "secreto": t.e.secreto}
+
+
+async def atacar(t: Tela, alvo: str, _) -> tuple[str, list]:
+    lista = t.ataques()
+    n = next((i for i, a in enumerate(lista) if a[0] == alvo), None)
+    if n is None:
+        raise ErroDeFicha("Esse ataque não está mais na sua ficha. Escolha de novo.")
+    acerto, dano = t.extras()
+    return await _rolar(t, t.b.cmd_ataque.callback, "atk", alvo, f"atk.{n // ATAQUES_POR_PAGINA}", **lista[n][1], **_modo(t), acerto_extra=acerto, dano_extra=dano)
+
+
+async def testar(t: Tela, alvo: str, valores: list) -> tuple[str, list]:
+    qual = valores[0] if valores else alvo
+    if qual == "ini":
+        return await iniciativa(t, "tes", [])
+    tipo, _, resto = qual.partition("-")
+    if tipo == "f":
+        cod, _, i = resto.partition("-")
+        ferramenta = next((f for f in t.f.ferramentas if codigo(f) == cod), None)
+        if not ferramenta:
+            raise ErroDeFicha("Essa ferramenta não está mais na sua ficha.")
+        if ferramenta != LADRAO and i not in tuple("012345"):
+            return f"fer.{cod}", []
+        campos = {"qual": "ferramenta", "ferramenta": ferramenta, "atributo": list(ATRIBUTOS)[int(i)] if i in tuple("012345") else ""}
+    elif f"{tipo}:{resto}" in t.b.TESTES:
+        campos = {"qual": f"{tipo}:{resto}"}
+    else:
+        raise ErroDeFicha("Não achei esse teste. Escolha de novo.")
+    return await _rolar(t, t.b.cmd_teste.callback, "tes", qual, "tes", extra=t.extras()[0], **campos, **_modo(t))
+
+
+async def resistir(t: Tela, alvo: str, _) -> tuple[str, list]:
+    if alvo not in ATRIBUTOS:
+        raise ErroDeFicha("Escolha um dos seis atributos.")
+    return await _rolar(t, t.b.cmd_salvaguarda.callback, "sal", alvo, "res", atributo=alvo, extra=t.extras()[0], **_modo(t))
+
+
+async def morte(t: Tela, alvo: str, _) -> tuple[str, list]:
+    tela = "ini" if alvo == "ini" else "res"
+    return await _rolar(t, t.b.cmd_morte.callback, "mor", tela, tela, extra=t.extras()[0], **_modo(t))
+
+
+async def iniciativa(t: Tela, alvo: str, _) -> tuple[str, list]:
+    antes, tela = t.e, "tes" if alvo == "tes" else "ini"
+    if antes.secreto or antes.soma:
+        t.aviso = "-# A iniciativa aparece sempre para a mesa toda, e o menu “Somar” não entra nela."
+    t.e = replace(antes, secreto=False)
+    tela, quadros = await _rolar(t, t.b.iniciativa_de_um, "ini", alvo, tela, ficha=t.f, vantagem=VANTAGENS[antes.vantagem])
+    t.e = replace(t.e, secreto=antes.secreto, ultima=antes.ultima)
+    return tela, quadros
+
+
+async def conjurar(t: Tela, alvo: str, _) -> tuple[str, list]:
+    cod, nivel_do_espaco, restavam, qual = (alvo.split(".") + [""] * 4)[:4]
+    b, f, m, espaco = t.b, t.f, t.magia(cod), inteiro(nivel_do_espaco)
+    indice = 0 if qual == "a" else inteiro(qual, -1)
+    if indice < 0 or qual != "a" and indice >= len(m["rolagens"]):
+        raise ErroDeFicha("Essa magia mudou na sua ficha. Escolha de novo.")
+    dito = ""
+    if espaco:
+        nivel = painel.conferir_espaco(b, f, m["valor"], espaco)
+        restam = t.espacos()[espaco][0]
+        if not restam or str(restam) != restavam:
+            raise ErroDeFicha("Os seus espaços de magia mudaram desde que esta tela abriu. Nada foi gasto agora: confira e toque de novo.")
+        dito = painel.descontar(b, f, nivel, espaco)  # antes dos dados: se não der para gravar, nada foi rolado
+    j = Jogada(t.it, f)
+    if qual == "a" and m["ataque"]:
+        acerto, dano = t.extras()
+        await b.cmd_ataque.callback(j, arma=m["ataque"], **_modo(t), acerto_extra=acerto, dano_extra=dano)
+    else:
+        await painel.conjurar(b, j, None, f.nome, m["valor"], rolagem=indice, secreto=t.e.secreto)
+    saida = _rolou(t, j, f"m.{cod}.0", "" if espaco else f"cas~{alvo}~{t.e.vantagem}{t.e.soma}")
+    if dito:
+        t.resultado += f"\n✨ {dito}"
+        if m["ataque"] or m["rolagens"]:  # Mísseis Mágicos rola um dardo por toque, por exemplo
+            t.resultado += "\n-# Falta rolar mais algum dado desta mesma magia? Use os botões que não gastam espaço."
+    return saida
+
+
+async def repetir(t: Tela, alvo: str, _) -> tuple[str, list]:
+    acao, destino, modo = (t.e.ultima.split("~") + ["", ""])[:3]
+    if acao not in ("atk", "tes", "sal", "mor", "cas") or not re.fullmatch(rf"[nvd]{_SOMA}", modo) or acao == "cas" and ".0.0." not in destino:
+        raise ErroDeFicha("Não sei mais qual foi a última jogada. Escolha de novo.")
+    t.e = replace(t.e, vantagem=modo[0], soma=modo[1:])
+    _, quadros = await ACOES[acao](t, destino, [])
+    return alvo, quadros  # fica na tela em que a pessoa estava
+
+
+async def publicar(t: Tela, alvo: str, _) -> tuple[str, list]:
+    e = t.b.painel_regra(f"#{alvo}") if re.fullmatch(r"\d{1,5}", alvo, re.ASCII) and int(alvo) < len(t.b.regras.entradas) else None
+    if not e:
+        raise ErroDeFicha("Não achei essa página. Procure de novo.")
+    t.aviso, t.e = "📢 Mostrei esta regra para a mesa.", replace(t.e, jogada=(t.e.jogada + 1) % 1000)
+    return f"r.{alvo}.0", [e]
+
+
+async def devolver(t: Tela, alvo: str, _) -> tuple[str, list]:
+    qual, _, tinha = alvo.partition(".")
+    espacos, f, n = t.espacos(), t.f, inteiro(qual)
+    mudou = ErroDeFicha("Os seus espaços mudaram desde que esta tela abriu. Confira e toque de novo.")
+    if qual == "t":
+        if tinha != "-".join(str(r) for r, _ in espacos.values()):
+            raise mudou
+        for n, (restam, total) in espacos.items():
+            if restam < total:
+                t.b.combate.mudar_espaco(t.chave, f.versao, n, total, f"descanso de {f.nome}")
+        t.aviso = "🌙 Todos os espaços de magia voltaram."
+        return "mag", []
+    if n not in espacos or str(espacos[n][0]) != tinha or espacos[n][0] >= espacos[n][1]:
+        raise mudou
+    t.b.combate.mudar_espaco(t.chave, f.versao, n, espacos[n][0] + 1, f"espaços de {f.nome}")
+    t.aviso = f"🌙 Um espaço de {n}º nível voltou."
+    return "esp" if any(r < total for r, total in t.espacos().values()) else "mag", []
+
+
+# --- o resto: trocar de tela, menus e janelas ----------------------------------------
+async def ir(t: Tela, alvo: str, _) -> tuple[str, list]:
+    return alvo, []
+
+
+async def escolher(t: Tela, _, valores: list) -> tuple[str, list]:
+    qual = str(valores[0]) if valores else "ini"
+    if qual.startswith("q."):
+        return procurar(t, qual[2:])
+    if qual.startswith("r."):
+        anotar_regra(t, qual.split(".")[1])
+    return qual, []
+
+
+def anotar_regra(t: Tela, qual: str) -> None:
+    if re.fullmatch(r"\d{1,5}", qual, re.ASCII) and int(qual) < len(t.b.regras.entradas):
+        t.b.anotar(t.it, "consulta", f"📖 {t.b.regras.rotulo(t.b.regras.entradas[int(qual)])}", "", t.f)
+
+
+def procurar(t: Tela, busca: str) -> tuple[str, list]:
+    achados = t.b.regras.buscar(busca, 6)
+    if not achados:
+        t.b.anotar(t.it, "consulta", "📖 Não encontrei", busca[:200], t.f)
+        t.aviso = ("⚠️ Não encontrei. Tente com outras palavras. A minha base não tem o livro inteiro, "
+                   "então isso não quer dizer que a regra não existe: na dúvida, pergunte ao Mestre.")
+        return "reg", []
+    t.vejam = achados[1:]
+    anotar_regra(t, str(achados[0]))
+    return f"r.{achados[0]}.0", []
+
+
+async def condicao(t: Tela, alvo: str, _) -> tuple[str, list]:
+    return procurar(t, CONDICOES.get(alvo, "exaustão"))
+
+
+async def procurei(t: Tela, _, __) -> tuple[str, list]:
+    return procurar(t, _escrito(t.it.data).get("busca", ""))
+
+
+async def somar(t: Tela, alvo: str, valores: list) -> tuple[str, list]:
+    digitado = t.e.soma[t.e.soma.index("o"):] if "o" in t.e.soma and "o" in valores else ""
+    t.e = replace(t.e, soma="".join(v for v in "bifrm" if v in valores) + digitado)
+    return alvo, []
+
+
+async def somei(t: Tela, alvo: str, _) -> tuple[str, list]:
+    dito = _escrito(t.it.data)
+    acerto, dano = _expressao(dito.get("acerto", "")), _expressao(dito.get("dano", ""))
+    t.e = replace(t.e, soma=t.e.soma.split("o")[0] + (f"o{acerto}_{dano}" if acerto or dano else ""))
+    return alvo, []
+
+
+async def personagem(t: Tela, _, valores: list) -> tuple[str, list]:
+    novo = Tela(t.b, t.it, Estado(quem=(valores or [""])[0]))
+    t.e, t.f = novo.e, novo.f
+    return "ini", []
+
+
+async def _buscar(t: Tela, url: str, guardar: bool) -> tuple[str, list]:
+    b, f, chave = t.b, t.f, t.chave
+    gastou = b.combate.gastos.get(chave, {}).get("versao") == f.versao
+    await t.it.response.defer()  # o Ice5e pode demorar
+    try:
+        texto, _ = await b.buscar_pelo_link(t.it, chave, url)
+    except ErroDeFicha as erro:
+        if isinstance(erro, ErroDeLink) and not guardar:
+            b.anotar(t.it, "ficha", f"Link não funcionou: {f.nome}", str(erro), f)
+        t.aviso = f"⚠️ {erro}\nContinuo com a ficha de {b.hora(f.exportada)}."
+        return "lin" if guardar else "fic", []
+    if guardar:
+        b.links.guardar(chave, url)
+        b.anotar(t.it, "ficha", f"Link de dados: {f.nome}", "Link cadastrado.", f)
+    t.f = b.arquivo.fichas[chave]
+    t.resultado = ("🔗 Link guardado.\n" if guardar else "") + f"✅ Direto do Ice5e:\n{texto}"
+    if gastou and t.f.versao != f.versao:
+        t.resultado += "\n⚠️ Os espaços de magia voltaram ao que está marcado no Ice5e."
+    return "fic", []
+
+
+async def atualizar(t: Tela, _, __) -> tuple[str, list]:
+    url = t.b.links.de(t.chave)
+    return await _buscar(t, url, False) if url else ("lin", [])
+
+
+async def colei(t: Tela, _, __) -> tuple[str, list]:
+    return await _buscar(t, limpar(_escrito(t.it.data).get("endereco", "")), True)
+
+
+ACOES = {"atk": atacar, "tes": testar, "sal": resistir, "mor": morte, "ini": iniciativa, "cas": conjurar, "rep": repetir, "pub": publicar, "esp": devolver,
+         "ir": ir, "sel": escolher, "x": somar, "per": personagem, "cnd": condicao, "upd": atualizar, "jr": procurei, "jx": somei, "jl": colei}
+SEM_FICHA = {"ir", "sel", "pub", "per", "jr"}
+DEPOIS_DO_ERRO = {"atk": "atk.0", "tes": "tes", "sal": "res", "mor": "res", "cas": "mag", "esp": "esp", "pub": "reg", "jr": "reg", "jl": "lin"}
+
+
+def _repetido(chave: tuple) -> bool:
+    agora = time.monotonic()
+    for k in [k for k, quando in recentes.items() if agora - quando > 3]:
+        del recentes[k]
+    if chave in recentes:
+        return True
+    recentes[chave] = agora
+    return False
+
+
+def _depois_do_erro(t: Tela, partes: list[str]) -> ui.LayoutView:
+    """Volta para a tela de onde o toque saiu, com o aviso no alto. Se nem ela abrir, vai para o início."""
+    acao, alvo = (partes[1], partes[3]) if len(partes) == 4 else ("", "")
+    voltas = [f"m.{alvo.split('.')[0]}.0"] * (acao == "cas") + [alvo] * (acao in ("x", "jx", "rep")) + [DEPOIS_DO_ERRO.get(acao, "ini"), "ini"]
+    for tela in voltas:
+        try:
+            return t.montar(tela)
+        except ErroDeFicha:
+            continue
+    raise ErroDeFicha(TELA_ANTIGA)
+
+
+async def clique(b, it) -> None:
+    """Qualquer toque ou janela da /ficha."""
+    dados, nome = it.data, it.data["custom_id"]
+    if j := janela(dados):
+        return await it.response.send_modal(j)
+    partes, t, quadros = nome.split(":", 3), Tela(b, it, Estado()), []
+    vez = getattr(it.message, "id", None), it.user.id, nome
+    try:
+        if len(partes) != 4 or partes[1] not in ACOES:
+            raise ErroDeFicha(TELA_ANTIGA)
+        _, acao, estado, alvo = partes
+        t = Tela(b, it, Estado.ler(estado))
+        if t.mestre and Estado.ler(estado).quem != t.e.quem:  # senão a jogada sairia pela ficha do próprio Mestre
+            raise ErroDeFicha("Esse personagem não está mais na mesa. Escolha outro.")
+        if acao in JOGADAS and _repetido(vez):
+            return await it.response.defer()
+        tela = "ini"
+        if t.f or acao in SEM_FICHA:
+            tela, quadros = await ACOES[acao](t, alvo, dados.get("values") or [])
+        view = t.montar(tela)
+    except Conflito:
+        recentes.pop(vez, None)  # quem chamou vai tentar de novo
+        raise
+    except (ErroDeFicha, ErroDeDado) as erro:
+        recentes.pop(vez, None)  # nada foi rolado: tocar de novo vale
+        t.aviso, t.resultado, quadros = f"⚠️ {erro}", "", []
+        view = _depois_do_erro(t, partes)
+    if it.response.is_done():
+        await it.edit_original_response(view=view, allowed_mentions=NINGUEM)
+    else:
+        await it.response.edit_message(view=view, allowed_mentions=NINGUEM)
+    try:
+        for q in quadros:
+            await it.followup.send(embed=q)
+    except discord.HTTPException as erro:
+        log.warning("Rolagem não chegou ao canal: %s", type(erro).__name__)
+        t.aviso = "⚠️ A jogada valeu, mas não consegui mostrar para a mesa. Diga o resultado em voz alta."
+        await it.edit_original_response(view=t.montar(tela), allowed_mentions=NINGUEM)

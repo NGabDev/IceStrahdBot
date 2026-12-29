@@ -52,7 +52,7 @@ def test_ficha_link_guarda_troca_e_ninguem_mais_ve(mesa, site):
     site["resposta"] = nova(ouro=11)
     texto, k = rodar(bot.ficha_link, it, f" <{BOM}> ")
     it.response.defer.assert_awaited_once_with(ephemeral=True)
-    assert k["ephemeral"] and "/ficha atualizar" in texto
+    assert k["ephemeral"] and "**Atualizar**" in texto
     assert bot.links.de("ana") == BOM and mesa.fichas["ana"].moedas["po"] == 11
     assert "AbCdEfGh" not in tudo_que_foi_dito(it)
 
@@ -169,7 +169,7 @@ def test_sem_link_ensina_a_cadastrar_so_para_quem_pediu(mesa, site):
     it = interacao()
     asyncio.run(bot.ficha_atualizar.callback(it))
     c = it.response.send_message.call_args
-    assert "/ficha link" in c.args[0] and "Avançado" in c.args[0] and c.kwargs["ephemeral"] and site["pedidos"] == []
+    assert "**Link do Ice5e**" in c.args[0] and "Avançado" in c.args[0] and c.kwargs["ephemeral"] and site["pedidos"] == []
 
 
 def test_caminho_antigo_foi_embora(mesa):

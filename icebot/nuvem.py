@@ -34,6 +34,7 @@ from icebot.link import Links
 from icebot.painel import criar_app, quadro
 
 SO_QUEM_PEDIU = 64
+TELA_V2 = 32768  # sem este sinal, o Discord recusa a tela da /ficha
 PACIENCIA = 2.0  # segundos desde o pedido: o Discord desiste aos 3
 SEM_BANCO = {"type": 4, "data": {"content": "Não consegui abrir os dados da mesa agora. Tente de novo em instantes.", "flags": SO_QUEM_PEDIU}}
 CAMINHO = re.compile(r"config\.json|dados/(vinculos|links|combate|monstros_da_mesa|sessoes)\.json|fichas/(versoes/[a-z0-9_]+/)?[\w-]+\.json")
@@ -99,7 +100,8 @@ class Saida(AsyncWebhookAdapter):
         original = base + "/messages/@original"
         do_comando = pedido["type"] == 2
         if tipo == 7 or (do_comando and dados.get("flags", 0) & SO_QUEM_PEDIU):
-            await self.request(Route("PATCH", original, **ids), sessao, payload={k: v for k, v in dados.items() if k not in ("flags", "tts")})
+            sinal = {"flags": TELA_V2} if dados.get("flags", 0) & TELA_V2 else {}
+            await self.request(Route("PATCH", original, **ids), sessao, payload={k: v for k, v in dados.items() if k not in ("flags", "tts")} | sinal)
             return
         if do_comando:  # o "pensando…" era particular; a rolagem é da mesa toda
             await self.request(Route("DELETE", original, **ids), sessao)
@@ -225,6 +227,9 @@ class Mesa:
             ligacao.user = discord.ClientUser(state=ligacao, data={"id": pedido["application_id"], "username": "IceStrahdBot",
                                                                    "discriminator": "0", "avatar": None})
         it = discord.Interaction(data=pedido, state=ligacao)
+        if pedido["type"] == 3 and (janela := bot.telas.janela(dados)):
+            await it.response.send_modal(janela)  # não depende da mesa, e não abriria depois do aviso de espera
+            return saida.guardada
         so_regras = pedido["type"] == 4 and dados.get("name") in ("regra", "regras") and self.cliente.guild_id_da_mesa
         try:
             if not so_regras:
@@ -243,7 +248,10 @@ class Mesa:
                 return None
             return SEM_BANCO
         banco = time.perf_counter() - inicio
-        if pedido["type"] in (2, 4):
+        antiga = next((o for o in dados.get("options", []) if o.get("type") == 1), None) if pedido["type"] == 2 and dados.get("name") == "ficha" else None
+        if antiga:
+            await bot.ficha_antiga(it, antiga)
+        elif pedido["type"] in (2, 4):
             try:
                 await self.arvore._call(it)
             except AppCommandError as erro:

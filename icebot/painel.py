@@ -293,13 +293,17 @@ async def monstro_condicao(b, it, _, qual, condicao, nivel, quem=0):
         await it.followup.send(embed=b.painel(titulo, luta.EFEITOS[condicao]), ephemeral=True)
 
 
+def passiva(f: Ficha, pericia: str = "perception") -> int:
+    observador = 5 * (pericia != "insight" and f.tem_traco("Observant", "feats"))  # talento Observador, Livro do Jogador, 2014
+    return 10 + f.pericia(pericia) + observador
+
+
 def geral_de(f: Ficha) -> dict:
     """O que o Mestre compara entre os personagens, e o que a conferência apontou."""
-    observador = 5 * f.tem_traco("Observant", "feats")  # talento Observador, Livro do Jogador, 2014
     corrigir, confirmar = analisar(f)
     andar = f.combate.get("speed")
     return {"chave": normalizar(f.nome), "nome": f.nome, "nivel": f.nivel, "iniciativa": f.iniciativa, "cd": f.conjuracao[1] if f.conjuracao else None,
-            "passivas": {k: 10 + f.pericia(k) + (observador if k != "insight" else 0) for k in ("perception", "insight", "investigation")},
+            "passivas": {k: passiva(f, k) for k in ("perception", "insight", "investigation")},
             "pericias": {k: f.pericia(k) for k in PERICIAS}, "salvas": {k: f.salvaguarda(k) for k in ATRIBUTOS},
             "escuro": any(isinstance(t, dict) and "Darkvision" in str(t.get("name")) for lista in (f.c.get("traits") or {}).values() if isinstance(lista, list) for t in lista),
             "desloca": {k: n for k, v in andar.items() if (n := inteiro(v)) > 0} if isinstance(andar, dict) else {},
@@ -325,8 +329,8 @@ def conferir_espaco(b, f: Ficha, magia: str, espaco: int) -> int:
     return nivel
 
 
-async def gastar(b, it, f: Ficha, nivel: int, espaco: int) -> None:
-    """Sem espaço, avisa e deixa: quem decide é o Mestre."""
+def descontar(b, f: Ficha, nivel: int, espaco: int) -> str:
+    """Gasta o espaço e diz como ficou. Sem espaço, avisa e deixa: quem decide é o Mestre."""
     restam, total = espacos_de(b, f)[espaco]
     if restam:
         b.combate.mudar_espaco(normalizar(f.nome), f.versao, espaco, restam - 1, f"magia de {f.nome}")
@@ -335,7 +339,11 @@ async def gastar(b, it, f: Ficha, nivel: int, espaco: int) -> None:
         dito = f"⚠️ Sem espaço de {espaco}º nível. A magia saiu mesmo assim, e nada foi descontado."
     if espaco > nivel:
         dito += f"\nA magia é de {nivel}º nível: some o que a regra dela diz para níveis superiores."
-    await it.followup.send(dito, ephemeral=True)
+    return dito
+
+
+async def gastar(b, it, f: Ficha, nivel: int, espaco: int) -> None:
+    await it.followup.send(descontar(b, f, nivel, espaco), ephemeral=True)
 
 
 async def atacar(b, it, _, personagem, magia="", espaco=0, **k):
@@ -577,6 +585,7 @@ COMANDOS = {  # nome: (o que faz, {campo: (confere, obrigatório)})
 
 # onde cada comando do Discord aparece no painel: um teste confere que nenhum ficou de fora
 ONDE_FICA = {
+    "ficha": "Personagem",
     "rolar": "Dados", "teste": "Personagem", "salvaguarda": "Personagem", "ataque": "Personagem", "morte": "Personagem",
     "iniciativa": "Personagem e Combate", "combate": "Combate", "monstro adicionar": "Combate", "monstro remover": "Combate",
     "ficha ver": "Ficha", "ficha analisar": "Conferência", "ficha atualizar": "Ajustes", "ficha link": "Ajustes", "inventario": "Itens",

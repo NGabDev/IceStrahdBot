@@ -17,7 +17,7 @@ import discord
 from discord import app_commands
 from dotenv import load_dotenv
 
-from icebot import link, painel as painel_web, traducao
+from icebot import link, painel as painel_web, telas, traducao
 from icebot.analise import NAO_CONFERIDO, analisar, ca
 from icebot.combate import MAX_IGUAIS, Combate
 from icebot import condicoes as regras_de_condicao
@@ -79,18 +79,24 @@ async def clique(it: discord.Interaction, reler=None) -> None:
 
     reler: na nuvem, busca de novo o que outra cópia do bot acabou de gravar, para tentar mais uma vez.
     """
+    nome = it.data["custom_id"]
     try:
         if it.guild_id != it.client.guild_id_da_mesa:
             raise app_commands.CheckFailure
+        fazer = _clique_da_ficha if nome.startswith(telas.PREFIXO) else _clique_do_combate
         try:
-            await _clique_do_combate(it)
+            await fazer(it)
         except Conflito:
             if not reler or it.response.is_done():  # se algo já apareceu, repetir faria em dobro
                 raise
             await reler()
-            await _clique_do_combate(it)
+            await fazer(it)
     except Exception as erro:
         await explicar_erro(it, erro)
+
+
+async def _clique_da_ficha(it: discord.Interaction) -> None:
+    await telas.clique(sys.modules[__name__], it)
 
 
 async def _clique_do_combate(it: discord.Interaction) -> None:
@@ -550,9 +556,9 @@ async def cmd_ataque(it: discord.Interaction, arma: str, vantagem: int = 0, duas
         linhas.append("-# O dano extra entrou em cada ataque. Ataque Furtivo, por exemplo, só vale uma vez por turno.")
     feixes = 1 + sum(ficha.nivel >= n for n in (5, 11, 17)) if magia == "Eldritch Blast" else 1
     if feixes > vezes:
-        linhas.append(f"-# São {feixes} feixes no seu nível, e este é um deles. Use `/ataque` de novo para cada um dos outros, ou o campo `vezes`.")
+        linhas.append(f"-# São {feixes} feixes no seu nível, e este é um deles. Ataque de novo para cada um dos outros.")
     if vezes == 1 and not magia and dano and not outra_mao and ficha.tem_traco("Extra Attack", "class"):
-        linhas.append("-# Você tem Ataque Extra: na ação Atacar, use `/ataque` de novo para o próximo golpe, ou o campo `vezes`.")
+        linhas.append("-# Você tem Ataque Extra: na ação Atacar, ataque de novo para o próximo golpe.")
     linhas += [f"-# ⚠️ {a[0].upper()}{a[1:]}." for a in avisos]
     await responder(it, "rolagem", painel(f"⚔️ {ficha.nome}: {arma}", "\n".join(linhas)), secreto)
 
@@ -613,7 +619,27 @@ def painel_analise(f: Ficha) -> discord.Embed:
     return painel(f"🔎 Conferência: {f.nome}", "\n\n".join(blocos))
 
 
+@app_commands.command(name="ficha", description="A sua tela: atacar, testar, magias, itens e regras, só tocando")
+async def cmd_ficha(it: discord.Interaction):
+    view = telas.Tela(sys.modules[__name__], it, telas.Estado()).montar("ini")
+    await it.response.send_message(view=view, ephemeral=True, allowed_mentions=telas.NINGUEM)
+
+
+# Não vai mais para o Discord. Continua aqui porque a Mesa usa estas funções, e porque o registro antigo
+# pode mandar /ficha ver, analisar, atualizar ou link até o novo ser feito (ficha_antiga).
 grupo_ficha = app_commands.Group(name="ficha", description="A sua ficha (só você vê)")
+
+
+async def ficha_antiga(it: discord.Interaction, opcao: dict) -> None:
+    comando = grupo_ficha.get_command(opcao["name"])
+    try:
+        if it.guild_id != it.client.guild_id_da_mesa:
+            raise app_commands.CheckFailure
+        if not comando:
+            return await cmd_ficha.callback(it)
+        await comando.callback(it, **{o["name"]: o["value"] for o in opcao.get("options", [])})
+    except Exception as erro:
+        await explicar_erro(it, erro)
 
 
 @grupo_ficha.command(name="ver", description="Mostra a sua ficha com os bônus calculados")
@@ -683,7 +709,7 @@ async def cadastrar_link(it: discord.Interaction, f: Ficha, endereco: str) -> No
     texto, analise = await buscar_pelo_link(it, chave, url)
     links.guardar(chave, url)
     anotar(it, "ficha", f"Link de dados: {f.nome}", "Link cadastrado.", f)
-    await it.followup.send(f"🔗 Link de **{f.nome}** guardado. Mudou algo no Ice5e? Use `/ficha atualizar`, e eu busco na hora.\n{texto}",
+    await it.followup.send(f"🔗 Link de **{f.nome}** guardado. Mudou algo no Ice5e? Use `/ficha` > **Ficha** > **Atualizar**, e eu busco na hora.\n{texto}",
                            embed=analise, ephemeral=True)
 
 
@@ -702,7 +728,7 @@ async def ficha_atualizar(it: discord.Interaction):
         await it.response.send_message(
             f"Ainda não tenho o link de dados de **{f.nome}**. É uma vez só:\n"
             "1. No Ice5e, abra a sua ficha > **Compartilhar** > **Avançado** e ligue o **Link de dados** (Data link).\n"
-            "2. Copie o endereço e cole aqui em `/ficha link`. Não poste no canal: quem tem o link lê a sua ficha.\n"
+            "2. Copie o endereço e cole em `/ficha` > **Ficha** > **Link do Ice5e**. Não poste no canal: quem tem o link lê a sua ficha.\n"
             f"-# A versão que tenho é de {hora(f.exportada)}.", ephemeral=True)
         return
     await it.response.defer(ephemeral=True)
@@ -1200,15 +1226,15 @@ async def mestre_historico(it: discord.Interaction, personagem: str = "", tipo: 
 @app_commands.command(name="ajuda", description="O que eu sei fazer")
 async def cmd_ajuda(it: discord.Interaction):
     await it.response.send_message(embed=painel("🧛 IceStrahdBot", (
-        "**Dados:** `/rolar`, `/teste`, `/salvaguarda`, `/ataque`, `/iniciativa`, `/morte`\n"
-        "**Ficha:** `/ficha ver`, `/ficha analisar`, `/ficha atualizar`, `/ficha link`\n"
+        "**Comece por aqui:** `/ficha` abre a sua tela. Dali você ataca, testa, resiste, usa magias, vê itens e consulta regras, só tocando.\n\n"
+        "**Atalhos para quem prefere digitar:** `/rolar`, `/teste`, `/salvaguarda`, `/ataque`, `/iniciativa`, `/morte`\n"
         "**Itens:** `/inventario`\n**Regras:** `/regra`\n**O que você já rolou:** `/historico`\n\n"
-        "Mudou a ficha no Ice5e? Use `/ficha atualizar`.\n"
+        "Mudou a ficha no Ice5e? `/ficha` > **Ficha** > **Atualizar**.\n"
         "Sobre a campanha, não conto nada. O que espera nas brumas, só o Mestre sabe. 🦇")), ephemeral=True)
 
 
 def registrar(tree: app_commands.CommandTree) -> None:
-    for c in (cmd_rolar, cmd_teste, cmd_salvaguarda, cmd_iniciativa, cmd_ataque, cmd_morte, grupo_ficha, cmd_inventario,
+    for c in (cmd_rolar, cmd_teste, cmd_salvaguarda, cmd_iniciativa, cmd_ataque, cmd_morte, cmd_ficha, cmd_inventario,
               cmd_regra, cmd_regras, cmd_historico, grupo_mestre, cmd_combate, grupo_monstro, cmd_ajuda):
         tree.add_command(c)
 
