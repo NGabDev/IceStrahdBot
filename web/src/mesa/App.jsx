@@ -25,6 +25,7 @@ async function entrarPeloLink() {
 }
 const AREAS = [["geral", "Visão geral"], ["combate", "Combate"], ["fichas", "Fichas"], ["monstros", "Monstros"], ["sessao", "Sessão"]];
 const doEndereco = () => { const a = location.hash.slice(1); return AREAS.some(([k]) => k === a) ? a : ""; };
+const CONSULTAS = new Set(["regra", "monstro"]); // têm a aba delas no livro
 const LONGOS = new Set(["regra", "monstro", "atualizar", "atualizar_todas", "link", "link_escrita", "mandar_ice", "enviar"]); // resposta comprida: abre o livro sozinha
 let entrada; // uma vez só, mesmo que o React monte a tela de novo
 
@@ -41,6 +42,7 @@ export default function App() {
   const [ficha, setFicha] = useState(""), [abaDaFicha, setAbaDaFicha] = useState("Conferência"); // a área Fichas não mexe em quem está agindo na luta
   const [livro, setLivro] = useState(false);
   const [escolhida, setArea] = useState(doEndereco); // vazio: ninguém escolheu, abre onde faz sentido
+  const [abaDoLivro, setAbaDoLivro] = useState("Consulta");
   const [antes, setAntes] = useState(false);
   const [resultados, setResultados] = useState([]);
   const [noite, setNoite] = useState(() => lembrar("luz") === "baixa");
@@ -51,11 +53,11 @@ export default function App() {
   const por = useCallback((cartao) => {
     const id = ++numero.current;
     setResultados((r) => [{ ...cartao, id }, ...r.filter((c) => !c.erro)].slice(0, 40));
-    setAntes(false);
+    if (!cartao.consulta) setAntes(false);
   }, []);
-  const erro = useCallback((e) => {
+  const erro = useCallback((e, consulta = false) => {
     if (e.codigo === 401) return setFora(e.message);
-    por({ erro: e.message });
+    por({ erro: e.message, consulta });
   }, [por]);
 
   const atualizar = useCallback(async () => {
@@ -76,9 +78,10 @@ export default function App() {
 
   /** Faz um comando do Discord. Devolve null se deu erro, que já fica na tela. */
   const fazer = useCallback(async (comando, campos = {}, { para = publicoRef.current, quieto = false, depois, falhou } = {}) => {
+    const consulta = CONSULTAS.has(comando);
     try {
       const r = await pedir("comando", { corpo: { comando, campos, canal: para } });
-      if (!quieto && r.mensagens.length) por({ r, comando, campos });
+      if (!quieto && r.mensagens.length) por({ r, comando, campos, consulta });
       if (quieto) setResultados((l) => (l[0]?.erro ? l.slice(1) : l)); // deu certo: o erro de antes não fica na tela
       if (r.golpes.length) setGolpes({ id: ++numero.current, lista: r.golpes, de: campos.personagem ?? campos.qual, magia: comando === "magia", turno: turnoDe(JSON.parse(bruto.current).combate), feitos: [] });
       if (r.golpes.some((g) => g.cura != null)) setAlvo((a) => (a?.startsWith(campos.personagem ? "m:" : "j:") ? null : a)); // o inimigo do último ataque não recebe a cura
@@ -86,12 +89,12 @@ export default function App() {
       if (desfeito) setGolpes((g) => { const i = g ? g.feitos.findLastIndex((f) => f.rotulo === desfeito) : -1; return i < 0 ? g : { ...g, feitos: g.feitos.toSpliced(i, 1) }; }); // volta a oferecer o Aplicar
       const grupo = desfeito && /^ataque de (.+)$/.exec(desfeito)?.[1];
       if (grupo) largarRascunho(`luta|saiu|${turnoDe(JSON.parse(bruto.current).combate)}|m:${grupo}`); // o resultado do turno rápido não vale mais
-      if (LONGOS.has(comando)) setLivro(true);
+      if (LONGOS.has(comando)) { setLivro(true); setAbaDoLivro(consulta ? "Consulta" : "Rolagens"); }
       depois?.(); // antes de reler o estado
       if (r.aviso) erro(new Error(r.aviso));
       return r;
     } catch (e) {
-      if (falhou && e.codigo !== 401) falhou(e.message.replace(/[*`]/g, "")); else erro(e); // o erro fica ao lado do campo, quando há um
+      if (falhou && e.codigo !== 401) falhou(e.message.replace(/[*`]/g, "")); else erro(e, consulta); // o erro fica ao lado do campo, quando há um
       return null;
     }
     finally { await atualizar(); }
@@ -149,7 +152,7 @@ export default function App() {
     return () => removeEventListener("hashchange", mudou);
   }, []);
   const abrirFicha = (chave, aba) => { setFicha(chave); setAbaDaFicha(aba); irPara("fichas"); };
-  const abrirLivro = useCallback((buscar) => { setLivro(true); if (buscar) requestAnimationFrame(() => document.getElementById("busca")?.focus()); }, []);
+  const abrirLivro = useCallback((buscar) => { setLivro(true); setAbaDoLivro(buscar ? "Consulta" : "Rolagens"); if (buscar) requestAnimationFrame(() => document.getElementById("busca")?.focus()); }, []);
   useEffect(() => {
     const sair = (e) => { if (e.key === "Escape" && !document.querySelector("dialog[open]")) setLivro(false); };
     addEventListener("keydown", sair);
@@ -180,7 +183,7 @@ export default function App() {
     setFora("Você saiu.");
   };
 
-  const gaveta = <Registro resultados={resultados} limpar={() => setResultados([])} antes={antes} setAntes={setAntes} fechar={() => setLivro(false)} />;
+  const gaveta = <Registro resultados={resultados} limpar={(consulta) => setResultados((r) => r.filter((c) => !!c.consulta !== consulta))} aba={abaDoLivro} setAba={setAbaDoLivro} antes={antes} setAntes={setAntes} fechar={() => setLivro(false)} />;
 
   return (
     <Mesa value={{ estado, canal: publico ? canal : "", fazer, erro, ator, alvo: mirado, alvoN, setAlvoN, mirar, agirCom, renomear, preparando, preparar: () => setMudando(!mudando) }}>
@@ -195,6 +198,7 @@ export default function App() {
           <option value="">Rolagens: só aqui</option>
           {estado.canais.map((k) => <option key={k.id} value={k.id}>Rolagens: #{k.nome}</option>)}
         </select>
+        <button type="button" title="Consultar regra, magia, condição ou monstro (tecla /)" onClick={() => abrirLivro(true)}>Regras</button>
         <button type="button" aria-pressed={noite} onClick={() => { guardar("luz", noite ? "" : "baixa"); setNoite(!noite); }}>Luz baixa</button>
         <button type="button" onClick={() => ajuda.current.showModal()}>Ajuda</button>
         <button type="button" onClick={sair}>Sair</button>
@@ -207,7 +211,7 @@ export default function App() {
         </section>
         {livro && gaveta}
       </main>}
-      <Barra comTurno={area === "combate"} ultimo={resultados[0]} abrirLivro={abrirLivro} passar={passar} />
+      <Barra comTurno={area === "combate"} ultimo={resultados.find((c) => !c.consulta)} abrirLivro={abrirLivro} passar={passar} />
       </div>
       <dialog ref={ajuda} aria-labelledby="t-ajuda">
         <h2 id="t-ajuda">Como usar</h2>

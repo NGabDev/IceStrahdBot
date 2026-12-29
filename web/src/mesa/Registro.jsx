@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Botao, Campos, Grupo, pedir, semEmoji, Texto, useBusca, useMesa, useRascunho } from "./comum.jsx";
+import { Abas, Botao, Campos, Grupo, pedir, semEmoji, Texto, useBusca, useMesa, useRascunho } from "./comum.jsx";
 
 const SEM_DESTINO = new Set(["atualizar", "atualizar_todas", "link", "link_escrita", "mandar_ice", "enviar", "vincular"]);
 const DICAS = { regra: "agarrar, caído, bola de fogo", monstro: "lobo, ou nd 1/4 morto-vivo" };
@@ -10,7 +10,7 @@ function Cartao({ c, primeiro }) {
   const { r, comando, campos } = c;
   const nome = r.mensagens[0].titulo.replace(/^\S+ /, "").replace(/ \([^(]*\)$/, "");
   const golpe = /^\S+ (.+) sofre (\d+)$/.exec(r.mensagens[0].titulo), deste = golpe && estado.combate.desfazer === `${golpe[2]} de dano em ${golpe[1]}`; // só desfaz o próprio golpe
-  const mostrar = () => canal ? fazer("regra", { ...campos, publico: true }) : erro(new Error("Escolha primeiro um canal em **Rolagens**, no topo."));
+  const mostrar = () => canal ? fazer("regra", { ...campos, publico: true }) : erro(new Error("Escolha primeiro um canal em **Rolagens**, no topo."), true);
   const tudo = r.mensagens.map((m) => m.texto).join(" "), sorte = /CRÍTICO|20 natural/.test(tudo) ? "critico" : /1 natural/.test(tudo) ? "falha" : "";
   return (
     <article className={`md novo ${sorte}`}>
@@ -27,7 +27,8 @@ function Cartao({ c, primeiro }) {
   );
 }
 
-export function Historico() {
+/** semConsultas: no livro, o que foi consultado só aparece se for pedido no filtro. */
+export function Historico({ semConsultas = false }) {
   const { estado, erro } = useMesa();
   const [tipo, setTipo] = useState("");
   const [ficha, setFicha] = useState("");
@@ -40,10 +41,10 @@ export function Historico() {
   return (
     <>
       <div className="filtros">
-        <select aria-label="Tipo" value={tipo} onChange={(e) => setTipo(e.target.value)}><option value="">Tudo</option>{Object.entries(estado.tipos).map(([k, n]) => <option key={k} value={k}>{n}</option>)}</select>
+        <select aria-label="Tipo" value={tipo} onChange={(e) => setTipo(e.target.value)}><option value="">{semConsultas ? "Tudo, menos consultas" : "Tudo"}</option>{Object.entries(estado.tipos).map(([k, n]) => <option key={k} value={k}>{n}</option>)}</select>
         <select aria-label="Personagem" value={ficha} onChange={(e) => setFicha(e.target.value)}><option value="">Todos</option>{estado.fichas.map((f) => <option key={f.chave} value={f.chave}>{f.nome}</option>)}</select>
       </div>
-      {linhas?.map((e, i) => (
+      {linhas?.filter((e) => tipo || !semConsultas || e.tipo !== "consulta").map((e, i) => (
         <article className="md" key={e.quando + i}>
           <h3>{semEmoji(e.titulo)}</h3>
           {e.texto.length > 260 ? <details><summary>Ver tudo</summary><Texto>{e.texto}</Texto></details> : <Texto>{e.texto}</Texto>}
@@ -88,22 +89,24 @@ function Consulta() {
   );
 }
 
-/** Gaveta da direita: consulta, resultados e histórico. */
-export default function Registro({ resultados, limpar, antes, setAntes, fechar }) {
-  const topo = useRef(null), ultimo = resultados[0]?.id;
+/** Gaveta da direita. A consulta tem uma aba só dela; rolagens, avisos e histórico ficam na outra. */
+export default function Registro({ resultados, limpar, aba, setAba, antes, setAntes, fechar }) {
+  const consulta = aba === "Consulta", daAba = resultados.filter((c) => !!c.consulta === consulta);
+  const topo = useRef(null), ultimo = daAba[0]?.id;
   useEffect(() => { if (ultimo) topo.current.scrollTop = 0; }, [ultimo]);
   return (
     <aside className="registro" aria-label="Consulta e resultados" ref={topo}>
       <div className="titulo"><h2>Livro</h2><button type="button" className="leve" onClick={fechar}>Fechar <kbd>Esc</kbd></button></div>
-      <Consulta />
+      <Abas rotulo="Partes do livro" nomes={["Consulta", "Rolagens"]} atual={aba} mudar={setAba} />
+      {consulta && <Consulta />}
       <div className="linha">
-        <Grupo rotulo="O que mostrar" opcoes={[[false, "Resultados"], [true, "Histórico"]]} valor={antes} mudar={setAntes} />
-        {!antes && <button type="button" className="leve" onClick={limpar}>Limpar</button>}
+        {!consulta && <Grupo rotulo="O que mostrar" opcoes={[[false, "Desta vez"], [true, "Histórico"]]} valor={antes} mudar={setAntes} />}
+        {(consulta || !antes) && daAba.length > 0 && <button type="button" className="leve" onClick={() => limpar(consulta)}>Limpar</button>}
       </div>
-      {antes ? <Historico /> : (
+      {!consulta && antes ? <Historico semConsultas /> : (
         <div id="resultados">
-          {resultados.map((c, i) => <Cartao key={c.id} c={c} primeiro={i === 0} />)}
-          {!resultados.length && <p className="dica">O que você rolar ou consultar aparece aqui.</p>}
+          {daAba.map((c, i) => <Cartao key={c.id} c={c} primeiro={i === 0} />)}
+          {!daAba.length && <p className="dica">{consulta ? "Procure uma regra, magia, condição ou monstro. A resposta aparece aqui." : "O que você rolar aparece aqui."}</p>}
         </div>
       )}
     </aside>

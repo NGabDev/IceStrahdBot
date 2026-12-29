@@ -12,7 +12,7 @@ const porQue = (l) => {
 
 /** O número que importa do último resultado, grande, como no dado em cima da mesa. */
 function Placar({ c, abrir }) {
-  if (!c) return <button type="button" className="placar" onClick={abrir}><span>Nada rolado ainda</span><small>Abrir o livro de regras <kbd>/</kbd></small></button>;
+  if (!c) return <button type="button" className="placar" onClick={abrir}><span>Nada rolado ainda</span><small>Ver o histórico</small></button>;
   const m = c.r?.mensagens[0], texto = c.erro ?? m?.texto ?? "", ataques = texto.split(/^(?=\*\*Ataque: )/m).slice(1);
   const total = ataques.length > 1 ? null : /^(?:# |\*\*(?:Ataque|Dano|Cura|PV temporários): |\*\*)(-?\d+)/m.exec(texto)?.[1];
   const linhas = texto.split("\n").filter((l) => l.trim() && !l.startsWith("# "));
@@ -31,7 +31,7 @@ function Placar({ c, abrir }) {
 export default function Barra({ comTurno, ultimo, abrirLivro, passar }) {
   const { estado, canal, fazer } = useMesa(), c = estado.combate;
   const [dados, setDados] = useState(""), [velho, setVelho] = useState(null);
-  useEffect(() => { pedir("historico", { filtros: { quantos: 1 } }).then(([e]) => e && setVelho({ id: 0, r: { mensagens: [e] } }), () => {}); }, []); // página recarregada: a última rolagem continua à vista
+  useEffect(() => { pedir("historico", { filtros: { quantos: 1, tipo: "rolagem" } }).then(([e]) => e && setVelho({ id: 0, r: { mensagens: [e] } }), () => {}); }, []); // página recarregada: a última rolagem continua à vista
   const ordem = participantes(estado).filter((p) => p.total !== null), onde = ordem.findIndex((p) => p.quem === c.vez);
   const depois = [...ordem.slice(onde + 1), ...ordem.slice(0, Math.max(0, onde))].find((p) => !p.caiu);
   useEffect(() => {
