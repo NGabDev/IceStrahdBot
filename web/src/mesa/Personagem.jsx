@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import Magias from "./Magias.jsx";
+import Magias, { useEscolhas } from "./Magias.jsx";
 import Pesa from "./Pesa.jsx";
 import { Abas, AtaqueDoTurno, Botao, Campos, ComCerteza, Grupo, pedir, sinal, Texto, useBusca, useMesa, VANTAGENS } from "./comum.jsx";
 
@@ -119,11 +119,13 @@ function Ajustes({ f }) {
   const [pessoa, setPessoa] = useState("");
   const [achadas] = useBusca(pessoa, (q) => pedir("sugestoes", { filtros: { tipo: "pessoa", q } }), 300);
   const guardarLink = async () => { if (endereco.trim() && await fazer("link", { personagem: f.nome, endereco })) setEndereco(""); };
+  const mudou = f.espacos.filter(([, restam, , naFicha]) => restam !== naFicha);
   return (
     <>
       <div className="ajuste">
         <label>Buscar a versão nova no Ice5e</label>
         <p>{!f.link && "Falta o link de dados. "}A que tenho é de {f.exportada}.</p>
+        {mudou.length > 0 && <p className="alerta">Antes, passe para o Ice5e os espaços de magia, senão o que foi gasto aqui se perde: {mudou.map(([n, restam, total]) => `${n}º nível, restam ${restam} de ${total}`).join("; ")}.</p>}
         <Botao className="cheio" disabled={!f.link} acao={() => fazer("atualizar", { personagem: f.nome })}>Atualizar ficha</Botao>
       </div>
       <div className="ajuste">
@@ -151,7 +153,8 @@ function Ajustes({ f }) {
 }
 
 export default function Personagem({ f, aba, setAba }) {
-  const { erro } = useMesa();
+  const { erro, estado } = useMesa(), { rodada, vez } = estado.combate;
+  const [escolhas, setEscolhas] = useEscolhas(f.chave, f.espacos, rodada, vez);
   const [ficha, setFicha] = useState(null);
   const versao = JSON.stringify(f);
   useEffect(() => {
@@ -166,7 +169,7 @@ export default function Personagem({ f, aba, setAba }) {
       {ficha?.chave !== f.chave ? <p className="dica" role="status">Abrindo a ficha…</p> : (
         <>
           {(atual === "Ataques" || atual === "Testes") && <Rolar ficha={ficha} aba={atual} />}
-          {atual === "Magias" && <Magias ficha={ficha} />}
+          {atual === "Magias" && <Magias ficha={ficha} espacos={f.espacos} {...{ escolhas, setEscolhas }} />}
           {atual === "Ficha" && <><div className="md campos"><Campos de={ficha.ficha} /></div><p className="dica">{ficha.ficha.rodape}</p></>}
           {atual === "Conferência" && <div className="md"><Texto>{ficha.analise.texto}</Texto></div>}
           {atual === "Itens" && <Itens ficha={ficha} />}

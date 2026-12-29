@@ -246,6 +246,53 @@ async def monstro_condicao(b, it, _, qual, condicao, nivel, quem=0):
         await it.followup.send(embed=b.painel(titulo, luta.EFEITOS[condicao]), ephemeral=True)
 
 
+def espacos_de(b, f: Ficha) -> dict[int, tuple[int, int]]:
+    return b.combate.espacos_de(normalizar(f.nome), f.exportada, f.espacos)
+
+
+def conferir_espaco(b, f: Ficha, magia: str, espaco: int) -> int:
+    """Nível da magia. Roda antes dos dados: pedido errado não rola nem gasta."""
+    m = next((m for m in (f.c.get("magic") or {}).get("spells") or [] if isinstance(m, dict) and m.get("name") == magia), None)
+    if not m:
+        raise ErroDeFicha("Essa magia não está mais na ficha. Abra o personagem de novo.")
+    nivel = inteiro(m.get("level"))
+    if not nivel:
+        raise ErroDeFicha("Truque não gasta espaço de magia.")
+    if espaco < nivel:
+        raise ErroDeFicha(f"Essa magia pede um espaço de {nivel}º nível ou maior.")
+    if espaco not in f.espacos:
+        raise ErroDeFicha(f"A ficha de {f.nome} não tem espaços de {espaco}º nível.")
+    return nivel
+
+
+async def gastar(b, it, f: Ficha, nivel: int, espaco: int) -> None:
+    """Sem espaço, avisa e deixa: quem decide é o Mestre."""
+    restam, total = espacos_de(b, f)[espaco]
+    if restam:
+        b.combate.mudar_espaco(normalizar(f.nome), f.exportada, espaco, restam - 1, f"magia de {f.nome}")
+        dito = f"Gastou um espaço de {espaco}º nível: resta {restam - 1} de {total}."
+    else:
+        dito = f"⚠️ Sem espaço de {espaco}º nível. A magia saiu mesmo assim, e nada foi descontado."
+    if espaco > nivel:
+        dito += f"\nA magia é de {nivel}º nível: some o que a regra dela diz para níveis superiores."
+    await it.followup.send(dito, ephemeral=True)
+
+
+async def atacar(b, it, _, personagem, magia="", espaco=0, **k):
+    f = it.ficha = b.achar(personagem)
+    nivel = conferir_espaco(b, f, magia, espaco) if espaco else 0
+    await b.cmd_ataque.callback(it, **k)
+    if espaco:
+        await gastar(b, it, f, nivel, espaco)
+
+
+async def espacos(b, it, _, personagem, nivel, restam):
+    f = b.achar(personagem)
+    if nivel not in f.espacos or restam > f.espacos[nivel][1]:
+        raise ErroDeFicha("A ficha não tem tantos espaços desse nível.")
+    b.combate.mudar_espaco(normalizar(f.nome), f.exportada, nivel, restam, f"espaços de {f.nome}")
+
+
 def magias_de(b, f: Ficha) -> dict:
     """As magias da ficha, com o texto da base de regras e o que cada uma rola."""
     paginas = {e["nome"].rsplit("(", 1)[-1].rstrip(")"): e for e in b.regras.entradas if e["tipo"] == "Magia"}
@@ -266,15 +313,16 @@ def magias_de(b, f: Ficha) -> dict:
                              "concentracao": m.get("concentration") is True})
     lista.sort(key=lambda m: (m["nivel"], normalizar(m["nome"])))
     ataque, cd = f.conjuracao or (None, None)
-    return {"ataque": ataque, "cd": cd, "espacos": [[n, *v] for n, v in f.espacos.items()], "lista": lista}
+    return {"ataque": ataque, "cd": cd, "espacos": [[n, *v] for n, v in espacos_de(b, f).items()], "lista": lista}
 
 
-async def conjurar(b, it, _, personagem, magia, rolagem=0, secreto=False):
+async def conjurar(b, it, _, personagem, magia, rolagem=0, secreto=False, espaco=0):
     f = b.achar(personagem)
     todas = magias_de(b, f)
     m = next((m for m in todas["lista"] if m["valor"] == magia), None)
     if not m or rolagem and rolagem >= len(m["rolagens"]):
         raise ErroDeFicha("Essa magia não está mais na ficha. Abra o personagem de novo.")
+    nivel = conferir_espaco(b, f, magia, espaco) if espaco else 0
     linhas = []
     if m["salva"]:
         linhas.append(f"**Teste de resistência: {m['salva']}" + (f", CD {todas['cd']}" if todas["cd"] else "") + "**" + (" · passou: metade" if m["metade"] else ""))
@@ -285,6 +333,8 @@ async def conjurar(b, it, _, personagem, magia, rolagem=0, secreto=False):
         linhas += [{"dano": f"**Dano: {total}** de {r['tipo']}", "cura": f"**Cura: {total} PV**", "temporarios": f"**PV temporários: {total}**"}.get(r["para"], f"# {total}"),
                    f"-# {d.detalhe}"]
     await b.responder(it, "rolagem", b.painel(f"✨ {f.nome}: {m['nome']}", "\n".join(linhas)), secreto)
+    if espaco:
+        await gastar(b, it, f, nivel, espaco)
 
 
 def tipo_de(texto: str) -> str:
@@ -402,10 +452,11 @@ COMANDOS = {  # nome: (o que faz, {campo: (confere, obrigatório)})
     "teste": (do_personagem("cmd_teste"), ROLAGEM | {"qual": NOME, "atributo": um_de(ATRIBUTOS), "ferramenta": texto(100)}),
     "salvaguarda": (do_personagem("cmd_salvaguarda"), ROLAGEM | {"atributo": um_de(ATRIBUTOS, True)}),
     "morte": (do_personagem("cmd_morte"), ROLAGEM),
-    "ataque": (do_personagem("cmd_ataque"), {
+    "ataque": (atacar, {
         "personagem": NOME, "arma": NOME, "vantagem": VANTAGEM, "duas_maos": LIGA, "outra_mao": LIGA, "secreto": LIGA,
-        "dano_extra": texto(), "acerto_extra": texto(), "vezes": (lambda v: type(v) is int and 1 <= v <= 5, False)}),
-    "magia": (conjurar, {"personagem": NOME, "magia": NOME, "rolagem": (ate(9), False), "secreto": LIGA}),
+        "dano_extra": texto(), "acerto_extra": texto(), "vezes": (lambda v: type(v) is int and 1 <= v <= 5, False), "magia": texto(100), "espaco": (ate(9), False)}),
+    "magia": (conjurar, {"personagem": NOME, "magia": NOME, "rolagem": (ate(9), False), "secreto": LIGA, "espaco": (ate(9), False)}),
+    "espacos": (espacos, {"personagem": NOME, "nivel": (ate(9), True), "restam": (ate(99), True)}),
     "iniciativa": (direto("cmd_iniciativa"), {"quem": NOME, "vantagem": VANTAGEM}),
     "combate_montar": (combate_montar, {}),
     "combate_jogadores": (combate_jogadores, {"quais": (lambda v: isinstance(v, list) and len(v) <= 100 and all(isinstance(q, str) for q in v), True)}),
@@ -522,6 +573,7 @@ def criar_app(b, cliente) -> web.Application:
         fichas = [{"chave": k, "nome": f.nome, "resumo": b.resumo(f), "ca": ca(f), "exportada": b.hora(f.exportada),
                    "pv": [inteiro((f.combate.get("hitPoints") or {}).get("current")), f.pv_maximo],
                    "condicoes": [CONDICOES[c] for c in f.condicoes] + [f"exaustão {f.exaustao}"] * bool(f.exaustao),
+                   "espacos": [[n, *v, f.espacos[n][0]] for n, v in espacos_de(b, f).items()],
                    "jogador": await nomes.de(dono[k]) if k in dono else "", "link": bool(b.links.de(k))}
                   for k, f in list(b.arquivo.fichas.items())]
         rolados = b.combate.rolados

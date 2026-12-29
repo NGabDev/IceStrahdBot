@@ -54,6 +54,11 @@ def _nivel_certo(condicao, nivel) -> bool:
     return _de_ate(nivel, 1, 6) if condicao == "exhaustion" else condicao in CONDICOES and _de_ate(nivel, 1, 1)
 
 
+def _gasto_certo(v) -> bool:
+    return isinstance(v, dict) and isinstance(v.get("versao"), str) and isinstance(v.get("restam"), dict) and all(
+        re.fullmatch("[1-9]", n) and _de_ate(r, 0, 99) for n, r in v["restam"].items())
+
+
 def _quantos(nome: str) -> int:
     """"3 lobos" são três; "Capanga" é um."""
     n = re.match(r"(\d+)\s*x?\s+\S", nome)
@@ -63,6 +68,7 @@ def _quantos(nome: str) -> int:
 class Combate:
     def __init__(self, arq: Path):
         self.arq = Path(arq)
+        self.gastos: dict[str, dict] = {}  # personagem: {"versao" da ficha, "restam": {nível: espaços}}. Não acaba com o combate
         self.encerrar(gravar=False)
         try:
             d = json.loads(self.arq.read_text(encoding="utf-8"))
@@ -71,6 +77,8 @@ class Combate:
         if not isinstance(d, dict):
             return
         lista = lambda k: d[k] if isinstance(d.get(k), list) else []  # noqa: E731
+        gastos = d.get("gastos") if isinstance(d.get("gastos"), dict) else {}
+        self.gastos = {k: v for k, v in gastos.items() if _gasto_certo(v)}
         self.aberto, self.rolado = d.get("aberto") is True, d.get("rolado") is True
         self.jogadores = [j for j in lista("jogadores") if isinstance(j, str)]
         self.monstros = [m for m in lista("monstros") if isinstance(m, dict) and isinstance(m.get("nome"), str)
@@ -112,7 +120,7 @@ class Combate:
             self.gravar()
 
     def gravar(self) -> None:
-        Arquivo._gravar(self.arq, {k: getattr(self, k) for k in ("aberto", "rolado", "jogadores", "monstros", "rolados", "vez", "rodada", "frente", "feridos", "desfazer")})
+        Arquivo._gravar(self.arq, {k: getattr(self, k) for k in ("aberto", "rolado", "jogadores", "monstros", "rolados", "vez", "rodada", "frente", "feridos", "desfazer", "gastos")})
 
     def abrir(self, todos: list[str]) -> None:
         if not self.aberto:
@@ -188,6 +196,19 @@ class Combate:
             condicoes[qual] = nivel
         self.gravar()
 
+    def espacos_de(self, chave: str, versao: str, da_ficha: dict) -> dict[int, tuple[int, int]]:
+        """{nível: (restam, total)}: os da ficha com o que a Mesa gastou. Ficha exportada de novo volta a mandar."""
+        gasto = self.gastos.get(chave, {})
+        restam = gasto["restam"] if gasto.get("versao") == versao else {}
+        return {n: (min(restam.get(str(n), r), total), total) for n, (r, total) in da_ficha.items()}
+
+    def mudar_espaco(self, chave: str, versao: str, nivel: int, restam: int, o_que: str) -> None:
+        antes = self.gastos.get(chave)
+        self.desfazer = [*self.desfazer, [o_que, "*", {"gastos": chave, "antes": antes}]][-10:]
+        niveis = antes["restam"] if antes and antes["versao"] == versao else {}
+        self.gastos[chave] = {"versao": versao, "restam": niveis | {str(nivel): restam}}
+        self.gravar()
+
     def _estado_de(self, quem: str) -> dict | None:
         if quem[0] == "j":
             return copy.deepcopy(self.feridos.get(quem[2:]))
@@ -207,6 +228,10 @@ class Combate:
                     self.monstros.insert(antes.get("onde", 0), m)
                 elif isinstance((antes or {}).get("jogadores"), list):
                     self.jogadores = antes["jogadores"]
+                elif isinstance((antes or {}).get("gastos"), str):
+                    self.gastos.pop(antes["gastos"], None)
+                    if _gasto_certo(antes.get("antes")):
+                        self.gastos[antes["gastos"]] = antes["antes"]
                 else:
                     continue
             elif quem[:1] == "j":

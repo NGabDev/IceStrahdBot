@@ -106,5 +106,7 @@ Desenhos: game-icons.net (CC BY 3.0, com crédito na Ajuda). Letra: Londrina Sol
 Referências (só ideias, nenhum código copiado): dnd-battle-tracker, dnd-character-sheet e dm-dashboard-oss, no GitHub; reclamações do rastreador no fórum do D&D Beyond; heurísticas do Nielsen Norman Group.
 
 - **Magias saem do texto da base** (`icebot/magias.py`): os dados e o teste são lidos da página da regra. "Vantagem em testes de resistência de Força" não é um teste pedido, e espaço de nível maior varia demais para somar sozinho.
+- **Um clique não é uma conjuração.** Mísseis Mágicos rola um dardo por clique, e outras magias atacam e depois rolam o dano. O gasto do espaço vai no primeiro clique; os seguintes do mesmo turno passam para "Não gasta", à vista de quem usa.
+- **O gasto de espaços guarda a versão da ficha** (`exportedAt`). Chegou uma versão nova, o gasto antigo deixa de valer sozinho, sem ninguém precisar limpar.
 
 - **O mesmo pedido pode passar no PC e ser recusado na nuvem.** A proteção do Ice5e barrou o nome genérico do aiohttp vindo do Vercel; com o nome do bot, passou. Aviso de erro deve dizer o código, não adivinhar a causa.

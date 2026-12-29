@@ -48,9 +48,9 @@ async def sem_discord(*_, **__):
 
 def com_magias(d, tem):
     if tem:
-        d["character"]["magic"] = {"spellcastingAbility": "wisdom", "spellSlots": {"level1": {"max": 4, "remaining": 3}}, "spells": [
+        d["character"]["magic"] = {"spellcastingAbility": "wisdom", "spellSlots": {"level1": {"max": 4, "remaining": 3}, "level2": {"max": 2, "remaining": 2}}, "spells": [
             {"name": n, "level": nivel, "prepared": n != "Detect Magic", "ritual": n == "Detect Magic", "concentration": n == "Bless"} for n, nivel in (
-                ("Fire Bolt", 0), ("Sacred Flame", 0), ("Burning Hands", 1), ("Cure Wounds", 1), ("Bless", 1), ("Magic Missile", 1), ("Detect Magic", 1))]}
+                ("Fire Bolt", 0), ("Sacred Flame", 0), ("Burning Hands", 1), ("Cure Wounds", 1), ("Bless", 1), ("Magic Missile", 1), ("Ray of Sickness", 1), ("Shield", 1), ("Detect Magic", 1))]}
     return d
 
 

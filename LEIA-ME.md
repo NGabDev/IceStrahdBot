@@ -45,7 +45,9 @@ Com o bot ligado, abra **http://127.0.0.1:47116** no navegador deste PC. Com **F
   - **Dano:** escreva quanto (`8` ou `2d6+3`), o tipo e de onde veio (arma comum, de prata, de adamante, mágica, magia). Resistência, imunidade e vulnerabilidade entram na conta.
   - **Ataques Múltiplos:** a frase da ficha aparece em cima dos ataques. Em "Ataque do turno" (1º, 2º...), a tela passa sozinha para o próximo a cada rolagem e recomeça quando muda a vez.
 - **Ataque do turno dos jogadores:** o mesmo seletor. A ficha diz quantos são (Ataque Extra), e o "+1" põe mais um só naquele turno, como o da segunda arma leve.
-- **Magias:** todas as da ficha, com a regra em português, a CD e os espaços. Os botões atacam, rolam o dano ou curam. Com teste de resistência, o alvo mostra "Falhou" e "Passou", um de cada vez. Os espaços não são descontados: isso fica no Ice5e.
+- **Magias:** todas as da ficha, com a regra em português, a CD e os espaços. Os botões atacam, rolam o dano ou curam. Com teste de resistência, o alvo mostra "Falhou" e "Passou", um de cada vez.
+  - **Espaços de magia:** conjurar gasta um espaço, e a lista ao lado do botão escolhe um maior ou "Não gasta espaço". Vários dados da mesma conjuração (dardos, raios, ataque e depois dano) gastam um só. Sem espaço, a tela avisa e deixa. **Desfazer** devolve, e os botões − e + corrigem na mão.
+  - O gasto fica só na Mesa e continua depois do combate. Ao atualizar a ficha, volta a valer o que está no Ice5e, então passe o gasto para lá antes: a aba Ajustes mostra quanto.
   - **Condições:** o efeito aparece na hora e entra nos ataques e na iniciativa. Se o monstro for imune, o painel avisa e não marca.
 - Teclas: `r` para rolar dados, `/` para consultar.
 - Só abre neste PC e recusa pedidos de outros sites. Não tem senha: quem usa este computador consegue abrir.
