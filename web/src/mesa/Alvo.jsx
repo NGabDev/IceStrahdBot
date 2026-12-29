@@ -1,4 +1,5 @@
 import { Botao, ComCerteza, Escudo, Texto, turnoDe, useMesa, useMonstro, useRascunho, Vida } from "./comum.jsx";
+import Concentra, { EtiquetaDeConcentracao } from "./Concentra.jsx";
 import Duelo from "./Duelo.jsx";
 import { participantes } from "./Faixa.jsx";
 import Morte from "./Morte.jsx";
@@ -37,6 +38,7 @@ function Jogador({ chave, nome, ver }) {
   return (
     <>
       {j.pv[0] === 0 && <Morte nome={nome} morte={j.morte} />}
+      <Concentra nome={nome} concentra={j.concentra} /><EtiquetaDeConcentracao nome={nome} concentra={j.concentra} />
       {ver ? <FichaDoJogador f={estado.fichas.find((f) => f.chave === chave)} /> : <><Sofrer id={`j:${chave}`} pv={j.pv[0]} max={j.pv[1]} tipos={estado.danos} lista={estado.condicoes} condicoes={j.condicoes}
         ferir={(partes, _, falhou) => sofrer("jogador_dano", { partes }, { falhou })}
         mudarPv={(pv, falhou) => sofrer("jogador_editar", { pv }, { quieto: true, falhou })}

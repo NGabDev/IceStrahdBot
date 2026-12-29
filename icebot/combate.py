@@ -54,6 +54,30 @@ def _nivel_certo(condicao, nivel) -> bool:
     return _de_ate(nivel, 1, 6) if condicao == "exhaustion" else condicao in CONDICOES and _de_ate(nivel, 1, 1)
 
 
+# PDF 292 e 293: estas condições incluem ficar incapacitado
+INCAPAZ = {"incapacitated", "paralyzed", "petrified", "stunned", "unconscious"}
+
+
+def _concentra_certa(v) -> bool:
+    return isinstance(v, dict) and set(v) == {"magia", "cds"} and isinstance(v["magia"], str) and 0 < len(v["magia"]) <= 100 \
+        and isinstance(v["cds"], list) and len(v["cds"]) <= 99 and all(_de_ate(cd, 10, 9999) for cd in v["cds"])
+
+
+def abalar(estado: dict, soma: int, pv: int) -> str:
+    """O que um golpe (ou uma condição, com soma 0) faz com a concentração. Um teste por fonte de dano. PDF 204."""
+    c = estado.get("concentra")
+    if not c:
+        return ""
+    if not pv or INCAPAZ & set(estado["condicoes"]):
+        del estado["concentra"]
+        return f"A concentração em **{c['magia']}** acabou."
+    if not soma:
+        return ""
+    cd = max(10, soma // 2)
+    c["cds"] = [*c["cds"], cd][-99:]
+    return f"Concentração em **{c['magia']}**: falta o teste de resistência de Constituição, **CD {cd}**."
+
+
 def _gasto_certo(v) -> bool:
     return isinstance(v, dict) and isinstance(v.get("versao"), str) and isinstance(v.get("restam"), dict) and all(
         re.fullmatch("[1-9]", n) and _de_ate(r, 0, 99) for n, r in v["restam"].items())
@@ -112,6 +136,8 @@ class Combate:
                 del v["morte"]
             if not isinstance(v.get("versao", ""), str):
                 del v["versao"]
+            if not _concentra_certa(v.get("concentra")):
+                v.pop("concentra", None)
         self.desfazer = [u for u in lista("desfazer") if isinstance(u, list) and len(u) == 3 and isinstance(u[0], str) and isinstance(u[1], str)
                          and (u[2] is None or isinstance(u[2], dict))]
 
@@ -192,7 +218,7 @@ class Combate:
         return self.feridos.setdefault(chave, {"pv": None, "condicoes": {}})
 
     def estado_de(self, chave: str, versao: str) -> dict:
-        """{"pv", "condicoes", "morte"} guardado. Na luta, vale sempre; fora dela, até a ficha mudar no Ice5e."""
+        """{"pv", "condicoes", "morte", "concentra"} guardado. Na luta, vale sempre; fora dela, até a ficha mudar no Ice5e."""
         v = self.feridos.get(chave, {})
         return v if self.aberto or v.get("versao") == versao else {}
 
@@ -203,6 +229,7 @@ class Combate:
         if not _de_ate(pv, 0, 9999):
             raise ErroDeFicha("Os PV vão de 0 a 9999.")
         self.ferido(chave)["pv"] = pv
+        abalar(self.feridos[chave], 0, pv)
         if pv:  # recuperou PV: as marcas do teste contra a morte zeram
             self.feridos[chave].pop("morte", None)
         self.gravar()
@@ -224,6 +251,28 @@ class Combate:
         condicoes.pop(qual, None)
         if nivel:
             condicoes[qual] = nivel
+        abalar(self.feridos[chave], 0, 1)
+        self.gravar()
+
+    def concentra_de(self, chave: str, versao: str) -> dict | None:
+        """{"magia", "cds" dos testes que faltam}, ou None."""
+        return None if self.aberto and chave not in self.jogadores else self.estado_de(chave, versao).get("concentra")
+
+    def concentrar(self, chave: str, versao: str, nome: str, magia: str) -> None:
+        """Começa a se concentrar; a magia de antes acaba. Quem está fora da luta aberta não é acompanhado."""
+        if self.aberto and chave not in self.jogadores or (self.concentra_de(chave, versao) or {}).get("magia") == magia:
+            return
+        estado = self.ferido(chave, versao)
+        self.lembrar(f"concentração de {nome}", f"j:{chave}")
+        estado["concentra"] = {"magia": magia[:100], "cds": []}
+        self.gravar()
+
+    def testar_concentracao(self, chave: str, nome: str, manteve: bool) -> None:
+        self.lembrar(f"concentração de {nome}", f"j:{chave}")
+        if manteve:
+            self.feridos[chave]["concentra"]["cds"].pop(0)
+        else:
+            del self.feridos[chave]["concentra"]
         self.gravar()
 
     def espacos_de(self, chave: str, versao: str, da_ficha: dict) -> dict[int, tuple[int, int]]:

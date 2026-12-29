@@ -98,9 +98,9 @@ export function ComCerteza({ pergunta, acao, children, className = "", rotulo, .
   }}>{armado ? pergunta : children}</Botao>;
 }
 
-/** Condições da ficha e as postas neste combate, sem repetir. */
-export const marcasDe = (f, luta, estado) => [...new Set([...(f?.condicoes ?? []), ...Object.entries((luta && luta.condicoes) || {}).map(([k, n]) =>
-  estado.condicoes.find((c) => c.chave === k).nome + (k === "exhaustion" ? ` ${n}` : ""))])];
+/** Condições da ficha e as postas neste combate, sem repetir. A concentração vem antes: é a que pede uma ação. */
+export const marcasDe = (f, luta, estado) => [...new Set([...(luta?.concentra ? [luta.concentra.cds.length ? `CD ${luta.concentra.cds[0]}: concentração` : `concentra: ${luta.concentra.magia}`] : []),
+  ...(f?.condicoes ?? []), ...Object.entries(luta?.condicoes || {}).map(([k, n]) => estado.condicoes.find((c) => c.chave === k).nome + (k === "exhaustion" ? ` ${n}` : ""))])];
 
 export const Escudo = ({ ca }) => (
   <span className="escudo" title="Classe de Armadura"><svg viewBox="0 0 40 46" aria-hidden="true"><path d="M20 2 37 7v15c0 11-7 18-17 22C10 40 3 33 3 22V7Z" /></svg><span className="some">CA </span><b>{ca ?? "?"}</b></span>

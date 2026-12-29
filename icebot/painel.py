@@ -4,6 +4,7 @@ Cada botão chama o mesmo comando que existe no Discord, com um Pedido no lugar 
 gravados e o histórico são os mesmos dos dois lados.
 """
 import asyncio
+import copy
 import json
 import logging
 import re
@@ -19,7 +20,7 @@ from aiohttp import web
 from . import magias, luta
 from .analise import analisar, ca
 from .sessoes import MAX_NOTAS
-from .combate import CONFERE, MAX_TEXTO, _morte_certa
+from .combate import CONFERE, MAX_TEXTO, _morte_certa, abalar
 from .condicoes import CONDICOES, contra, situacao
 from .dados import ErroDeDado, rolar, rolar_d20
 from .fichas import ATRIBUTOS, MAX_BYTES, PERICIAS, ErroDeFicha, Ficha, inteiro, normalizar
@@ -451,7 +452,10 @@ async def conjurar(b, it, _, personagem, magia, rolagem=0, secreto=False, espaco
     if not m or rolagem and rolagem >= len(m["rolagens"]):
         raise ErroDeFicha("Essa magia não está mais na ficha. Abra o personagem de novo.")
     nivel = conferir_espaco(b, f, magia, espaco) if espaco else 0
-    linhas = []
+    linhas, chave = [], normalizar(f.nome)
+    antes = b.combate.concentra_de(chave, f.versao)
+    if m["concentracao"]:
+        b.combate.concentrar(chave, f.versao, f.nome, m["nome"])
     if m["salva"]:
         linhas.append(f"**Teste de resistência: {m['salva']}" + (f", CD {todas['cd']}" if todas["cd"] else "") + "**" + (" · passou: metade" if m["metade"] else ""))
     if m["rolagens"]:
@@ -460,9 +464,33 @@ async def conjurar(b, it, _, personagem, magia, rolagem=0, secreto=False, espaco
         total = max(0, d.total)
         linhas += [{"dano": f"**Dano: {total}** de {r['tipo']}", "cura": f"**Cura: {total} PV**", "temporarios": f"**PV temporários: {total}**"}.get(r["para"], f"# {total}"),
                    f"-# {d.detalhe}"]
+    if m["concentracao"]:
+        linhas.append("-# Concentração" + (f" · a de {antes['magia']} acabou" if antes and antes["magia"] != m["nome"] else ""))
     await b.responder(it, "rolagem", b.painel(f"✨ {f.nome}: {m['nome']}", "\n".join(linhas)), secreto)
     if espaco:
         await gastar(b, it, f, nivel, espaco)
+
+
+async def concentracao(b, it, _, personagem, como, vantagem=0, extra=""):
+    """Responde ao teste que falta: rolar aqui, ou dizer como foi quando quem joga rolou."""
+    f = b.achar(personagem)
+    chave, nome = normalizar(f.nome), f.nome
+    c = b.combate.concentra_de(chave, f.versao)
+    if not c:
+        raise ErroDeFicha(f"**{nome}** não está se concentrando em nenhuma magia.")
+    if como != "perdeu" and not c["cds"]:
+        raise ErroDeFicha(f"Nenhum teste de concentração de **{nome}** está faltando.")
+    magia, cd = c["magia"], c["cds"][0] if c["cds"] else 0
+    manteve, dito = como == "manteve", ""
+    if como == "rolar":
+        s = b.situacao(f, "salvaguarda", "constitution")
+        total = await b.rolar_teste(it, f, "Salvaguarda de Constituição", f.salvaguarda("constitution"), b.somar_vantagem(vantagem, *s.desvantagens), False,
+                                    b.notas_da(s, vantagem), extra)
+        manteve, dito = total >= cd, f"{total} contra CD {cd}: "
+    b.combate.testar_concentracao(chave, nome, manteve)
+    e = b.painel(f"🎯 {nome}: {magia}", dito + ("a concentração continua." if manteve else "a concentração acabou."))
+    await it.followup.send(embed=e, ephemeral=True)
+    b.anotar(it, "mestre", e.title, e.description)
 
 
 def tipo_de(texto: str) -> str:
@@ -519,6 +547,7 @@ async def jogador_dano(b, it, _, personagem, partes):
     soma = sum(r.total for r, _ in contas)
     depois = max(0, antes - soma)
     b.combate.lembrar(f"{soma} de dano em {f.nome}", f"j:{chave}")
+    concentra = abalar(b.combate.feridos[chave], soma, depois)
     b.combate.mudar_pv(chave, depois)
     if caido := antes == 0 and soma > 0:  # PDF 198: dano com 0 PV é uma falha
         bons, ruins = b.combate.morte_de(chave, f.versao)
@@ -528,6 +557,8 @@ async def jogador_dano(b, it, _, personagem, partes):
     if caido:
         linhas.append(f"Já estava com 0 PV: marquei **1 falha** no teste contra a morte ({min(3, ruins + 1)} de 3). Se foi acerto crítico, são 2: marque a outra."
                       + (" O dano chega ao PV máximo: morte na hora." if soma >= f.pv_maximo else ""))
+    if concentra:
+        linhas.append(concentra)
     e = b.painel(f"🩸 {f.nome} sofre {soma}", "\n".join(linhas))
     await it.followup.send(embed=e, ephemeral=True)
     b.anotar(it, "mestre", e.title, e.description)
@@ -561,6 +592,8 @@ async def dano_area(b, it, _, alvos, partes, origem, metade=False, condicao=""):
             soma = sum(n for n, _ in contas)
             depois = max(0, antes - soma)
             novo = novos[a["quem"]] = {"pv": depois, "condicoes": tem, "versao": f.versao}
+            if concentra := copy.deepcopy(b.combate.concentra_de(chave, f.versao)):
+                novo["concentra"] = concentra
             bons, ruins = b.combate.morte_de(chave, f.versao)
             if antes == 0 and soma:  # PDF 198: dano com 0 PV é uma falha
                 ruins = min(3, ruins + 1)
@@ -570,6 +603,8 @@ async def dano_area(b, it, _, alvos, partes, origem, metade=False, condicao=""):
         if pega:
             tem.setdefault(pega, 1)
             notas.append(f"agora está {luta.NOMES[pega]}")
+        if a["quem"][0] == "j" and (dito := abalar(novo, soma, depois)):
+            notas.append(dito)
         total += soma
         linhas.append(f"**{nome}:** {'passou' if a['passou'] else 'falhou'}" + (f", sofre **{soma}** · PV: {antes} → **{depois}**" if partes else "") + (" 💀" if soma and not depois else "")
                       + (f"\n-# {'; '.join(notas)}" if notas else ""))
@@ -592,11 +627,13 @@ async def jogador_editar(b, it, _, personagem, pv=None, morte=None):
 
 async def jogador_condicao(b, it, _, personagem, condicao, nivel):
     f, dita = b.achar(personagem), luta.NOMES.get(condicao, "")
+    antes = b.combate.concentra_de(normalizar(f.nome), f.versao)
     b.combate.ferido(normalizar(f.nome), f.versao)
     b.combate.lembrar(f"{dita} em {f.nome}", f"j:{normalizar(f.nome)}")
     b.combate.condicao_de_jogador(normalizar(f.nome), condicao, nivel)
     if nivel:
-        await it.followup.send(embed=b.painel(f"{f.nome}: {dita}" + (f" {nivel}" if condicao == "exhaustion" else ""), luta.EFEITOS[condicao]), ephemeral=True)
+        await it.followup.send(embed=b.painel(f"{f.nome}: {dita}" + (f" {nivel}" if condicao == "exhaustion" else ""), luta.EFEITOS[condicao]
+                                              + (f"\nA concentração em **{antes['magia']}** acabou." if antes and not b.combate.concentra_de(normalizar(f.nome), f.versao) else "")), ephemeral=True)
 
 
 async def descanso_longo(b, it, _, quais):
@@ -677,6 +714,7 @@ COMANDOS = {  # nome: (o que faz, {campo: (confere, obrigatório)})
         "personagem": NOME, "arma": NOME, "vantagem": VANTAGEM, "duas_maos": LIGA, "outra_mao": LIGA, "secreto": LIGA,
         "dano_extra": texto(), "acerto_extra": texto(), "vezes": (lambda v: type(v) is int and 1 <= v <= 5, False), "magia": texto(100), "espaco": (ate(9), False)}),
     "magia": (conjurar, {"personagem": NOME, "magia": NOME, "rolagem": (ate(9), False), "secreto": LIGA, "espaco": (ate(9), False)}),
+    "concentracao": (concentracao, {"personagem": NOME, "como": um_de(("rolar", "manteve", "perdeu"), True), "vantagem": VANTAGEM, "extra": texto()}),
     "espacos": (espacos, {"personagem": NOME, "nivel": (ate(9), True), "restam": (ate(99), True)}),
     "iniciativa": (direto("cmd_iniciativa"), {"quem": NOME, "vantagem": VANTAGEM}),
     "combate_montar": (combate_montar, {}),
@@ -824,7 +862,7 @@ def criar_app(b, cliente) -> web.Application:
                         "ordem": [o["quem"] for o in b.ordem_do_combate()], "empates": b.empates_abertos(),
                         "desfazer": b.combate.desfazer[-1][0] if b.combate.desfazer else "", "monstros": monstros,
                         "jogadores": [{"chave": k, "nome": f.nome, "dentro": k in dentro, "total": rolados.get(k, [None])[0],
-                                         "pv": pv_de(b, f), "condicoes": b.combate.condicoes_de(k, f.versao), "morte": b.combate.morte_de(k, f.versao),
+                                         "pv": pv_de(b, f), "condicoes": b.combate.condicoes_de(k, f.versao), "morte": b.combate.morte_de(k, f.versao), "concentra": b.combate.concentra_de(k, f.versao),
                                          "pesa": pesa(dict.fromkeys(f.condicoes, 1) | b.combate.condicoes_de(k, f.versao), f.exaustao)} for k, f in mesa.items()]},
             "testes": b.TESTES, "atributos": ATRIBUTOS, "pericias": {f"p:{k}": a for k, (_, a) in PERICIAS.items()}, "tipos": TIPOS, "danos": luta.TIPOS, "origens": luta.ORIGENS,
             "condicoes": [{"chave": k, "nome": n, "efeito": luta.EFEITOS[k]} for k, n in luta.NOMES.items()]})

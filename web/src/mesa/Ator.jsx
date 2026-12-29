@@ -1,5 +1,6 @@
 import { Escudo, marcasDe, turnoDe, useMesa, useRascunho, Vida } from "./comum.jsx";
 import { participantes } from "./Faixa.jsx";
+import Concentra, { EtiquetaDeConcentracao } from "./Concentra.jsx";
 import Morte from "./Morte.jsx";
 import Monstro from "./Monstro.jsx";
 import Personagem, { Enviar } from "./Personagem.jsx";
@@ -11,7 +12,7 @@ export default function Ator() {
   const [aba, setAba] = useRascunho(`luta|aba|${turnoDe(c)}|${ator}`, "Ataques");
   const p = participantes(estado).find((x) => c.aberto && x.quem === ator), f = estado.fichas.find((x) => `j:${x.chave}` === ator);
   if (!p && !f) return <div className="convite"><h2>Nenhuma ficha guardada</h2><Enviar /></div>;
-  const de = p ?? { ...f, vidas: [f.pv], marcas: marcasDe(f, null, estado) }, vez = c.vez === ator, m = p?.monstro;
+  const de = p ?? { ...f, vidas: [f.pv], marcas: marcasDe(f, null, estado) }, vez = c.vez === ator, m = p?.monstro, concentra = f && c.jogadores.find((j) => j.chave === f.chave)?.concentra;
   const cura = Number(/(\d+) PV/.exec(m?.lembrete)?.[1]), ferido = cura > 0 && m.pv.some((x) => x > 0 && x < m.pv_maximo);
   const resumo = f ? `${f.resumo} · ${f.jogador ? `joga: ${f.jogador}` : "sem jogador"}` : m.pv_maximo ? m.de : "sem ficha";
   const regenerar = () => fazer("monstro_editar", { qual: m.nome, pv: m.pv.map((x) => (x > 0 ? Math.min(m.pv_maximo, x + cura) : 0)) }, { quieto: true });
@@ -25,13 +26,15 @@ export default function Ator() {
           <h2>{de.nome}</h2>
           <p title={resumo}>{resumo}</p>
           {de.vidas.length === 1 && <Vida pv={de.vidas[0][0]} max={de.vidas[0][1]} />}
-          {de.marcas.map((x) => <span className="cond" key={x}>{x}</span>)}
+          {de.marcas.filter((x) => !/concentra/.test(x)).map((x) => <span className="cond" key={x}>{x}</span>)}
+          {f && <EtiquetaDeConcentracao nome={f.nome} concentra={concentra} />}
           {vez && ferido && <button type="button" title={m.lembrete} onClick={regenerar}>Regeneração: curar {cura}</button>}
         </div>
         <Escudo ca={de.ca} />
       </div>
       {alvo && <button type="button" className="so-celular" onClick={() => document.querySelector(".lado-alvo").scrollIntoView()}>Alvo: {participantes(estado).find((x) => x.quem === alvo).nome}</button>}
       {p && f && p.vidas[0][0] === 0 && <Morte nome={p.nome} morte={p.morte} />}
+      {f && <Concentra nome={f.nome} concentra={concentra} />}
       {m ? <Monstro nome={m.nome} aba={aba} setAba={setAba} /> : <Personagem f={f} aba={aba} setAba={setAba} />}
     </>
   );

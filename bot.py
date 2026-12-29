@@ -214,13 +214,15 @@ def nome_da_magia(ingles: str) -> str:
 
 
 async def rolar_teste(it, ficha: Ficha, titulo: str, bonus: int, vantagem: int, secreto: bool, nota: str = "",
-                      extra: str = ""):
+                      extra: str = "") -> int:
     soma = rolar(extra) if extra.strip() else None  # antes do d20: se o texto estiver errado, nada é rolado
     r = rolar_d20(bonus, vantagem, ficha.sortudo)
-    texto = f"# {r.total + (soma.total if soma else 0)}\n{r.detalhe}" + (f" · extra: {soma.detalhe}" if soma else "")
+    total = r.total + (soma.total if soma else 0)
+    texto = f"# {total}\n{r.detalhe}" + (f" · extra: {soma.detalhe}" if soma else "")
     if nota:
         texto += f"\n-# {nota}"
     await responder(it, "rolagem", painel(f"🎲 {ficha.nome}: {titulo}", texto), secreto)
+    return total
 
 
 def numeros_de_ataque(f: Ficha) -> dict[str, tuple[int, str]]:

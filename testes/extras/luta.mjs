@@ -24,6 +24,30 @@ const daMagia = async (nome, botao) => { await t.js(`[...document.querySelectorA
 const pvDosLobos = async () => (await t.estado()).combate.monstros.find((m) => m.nome === "3 lobos").pv.join();
 
 const PARTES = {
+  async concentra() { // conjurou, apanhou, faltou o teste: a Mesa lembra
+    await t.tela(1366, 768);
+    await comecar(BARDA);
+    await clicar("Magias", ".abas button");
+    await daMagia("Bênção", ".botoes button");
+    const marca = async () => (await t.estado()).combate.jogadores.find((j) => j.nome.startsWith("Barda")).concentra;
+    certo("ao conjurar, a marca aparece em quem conjurou", (await texto(".lado-ator .termina")).includes("Bênção") && await t.aVista(".lado-ator .termina"), await texto(".lado-ator"));
+    certo("e na faixa", (await texto(".faixa .vez")).includes("concentra: Bênção"), await texto(".faixa .vez"));
+    await t.fotografar("concentra");
+    await mandar("jogador_dano", { personagem: "Barda de Nome Comprido", partes: [{ quanto: "24", tipo: "fogo" }] });
+    await mandar("combate_vez", { para: LOBOS }); await t.recarregar(); await mirar("Barda de Nome Comprido");
+    certo("depois do dano, o alvo mostra a CD certa, à vista", (await texto(".lado-alvo .concentra")).includes("CD 12") && await t.aVista(".lado-alvo .concentra button"), await texto(".lado-alvo"));
+    await t.fotografar("concentra_teste");
+    await clicar("Passou", ".concentra button");
+    certo("Passou mantém a magia e limpa o teste", (await marca())?.cds.length === 0, JSON.stringify(await marca()));
+    await mandar("jogador_dano", { personagem: "Barda de Nome Comprido", partes: [{ quanto: "2", tipo: "" }] }); await t.recarregar(); await mirar("Barda de Nome Comprido");
+    await clicar("Rolar", ".concentra button");
+    const m = await marca(); certo("Rolar resolve sozinho", m === null || m.cds.length === 0, JSON.stringify(m));
+    await t.tela(390, 844); await comecar(BARDA); await clicar("Magias", ".abas button"); await daMagia("Bênção", ".botoes button");
+    await mandar("jogador_dano", { personagem: "Barda de Nome Comprido", partes: [{ quanto: "2", tipo: "" }] }); await t.recarregar();
+    await t.js(`document.querySelector(".concentra").scrollIntoView({ block: "center" })`); await t.fotografar("concentra_celular");
+    certo("no celular cabe na largura", await t.js(`document.documentElement.scrollWidth <= innerWidth && [...document.querySelectorAll(".concentra button")].every((b) => b.getBoundingClientRect().right <= innerWidth)`));
+    await clicar("Passou", ".concentra button"); // fica concentrada: as medidas dos ataques, mais abaixo, valem também com a etiqueta
+  },
   async area() { // Mãos Flamejantes em 4 alvos: poucos cliques, cada um com o seu teste, e um Desfazer só
     await t.tela(1366, 768);
     await comecar(BARDA);
