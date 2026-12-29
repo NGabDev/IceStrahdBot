@@ -1,4 +1,5 @@
 """IceStrahdBot: fichas, dados, regras e inventário para os jogadores. Ligue com: python bot.py"""
+import asyncio
 import difflib
 import logging
 import os
@@ -17,7 +18,7 @@ import discord
 from discord import app_commands
 from dotenv import load_dotenv
 
-from icebot import link, painel as painel_web, telas, traducao
+from icebot import link, lote, painel as painel_web, telas, traducao
 from icebot.analise import NAO_CONFERIDO, analisar, ca
 from icebot.combate import MAX_IGUAIS, Combate
 from icebot import condicoes as regras_de_condicao
@@ -87,6 +88,7 @@ async def clique(it: discord.Interaction, reler=None) -> None:
         try:
             await fazer(it)
         except Conflito:
+            lote.descartar()
             if not reler or it.response.is_done():  # se algo já apareceu, repetir faria em dobro
                 raise
             await reler()
@@ -1215,7 +1217,7 @@ ESCOLHA_TIPO = [app_commands.Choice(name=v, value=k) for k, v in TIPOS.items()]
 @app_commands.describe(tipo="Mostra só um tipo", quantos="Quantos registros (até 30)")
 @app_commands.choices(tipo=[c for c in ESCOLHA_TIPO if c.value != "mestre"])
 async def cmd_historico(it: discord.Interaction, tipo: str = "", quantos: app_commands.Range[int, 1, 30] = 15):
-    entradas = historico.ler(quantos, usuario=it.user.id, tipo=tipo)
+    entradas = await asyncio.to_thread(historico.ler, quantos, usuario=it.user.id, tipo=tipo)
     await it.response.send_message(embed=quadro_historico("🕯️ Seu histórico", entradas, False), ephemeral=True)
 
 
@@ -1227,7 +1229,7 @@ async def mestre_historico(it: discord.Interaction, personagem: str = "", tipo: 
                            quantos: app_commands.Range[int, 1, 30] = 15):
     if personagem and not arquivo.buscar(personagem):
         raise ErroDeFicha("Não tenho ficha com esse nome.")
-    entradas = historico.ler(quantos, ficha=normalizar(personagem), tipo=tipo)
+    entradas = await asyncio.to_thread(historico.ler, quantos, ficha=normalizar(personagem), tipo=tipo)
     await it.response.send_message(embed=quadro_historico("🕯️ Histórico da mesa", entradas, True), ephemeral=True)
 
 

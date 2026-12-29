@@ -138,7 +138,11 @@ class Combate:
         self.gravar()
 
     def gravar(self) -> None:
-        Arquivo._gravar(self.arq, {k: getattr(self, k) for k in (*DO_COMBATE, "feridos", "desfazer", "gastos")})
+        try:
+            Arquivo._gravar(self.arq, {k: getattr(self, k) for k in (*DO_COMBATE, "feridos", "desfazer", "gastos")})
+        except Exception:
+            self.__init__(self.arq)  # não gravou: na memória também não aconteceu
+            raise
 
     def abrir(self, todos: list[str], versoes: dict[str, str] | None = None) -> None:
         if not self.aberto:

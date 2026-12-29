@@ -28,15 +28,14 @@ class BancoFalso:
         self.leituras += 1
         return [(c, v, t) for c, (v, t) in self.arquivos.items() if versoes.get(c) != v and not c.startswith("fichas/versoes/")]
 
-    def gravar(self, caminho, texto, versao):
-        atual = self.arquivos.get(caminho, (None,))[0]
-        if atual != versao and not caminho.startswith("fichas/versoes/"):
+    def gravar(self, arquivos, linhas=()):
+        """Tudo ou nada, como no banco de verdade."""
+        atual = {c: self.arquivos.get(c, (None,))[0] for c, _, _ in arquivos}
+        if any(atual[c] != v and not c.startswith("fichas/versoes/") for c, _, v in arquivos):
             return None
-        self.arquivos[caminho] = ((atual or 0) + 1, texto)
-        return self.arquivos[caminho][0]
-
-    def anotar(self, linha):
-        self.linhas.append(linha)
+        self.arquivos |= {c: ((atual[c] or 0) + 1, t) for c, t, _ in arquivos}
+        self.linhas += linhas
+        return [self.arquivos[c][0] for c, _, _ in arquivos]
 
     def ler_historico(self, quantos, usuario, ficha, tipo):
         return [e for e in reversed(self.linhas) if (usuario is None or str(e["usuario"]) == str(usuario))

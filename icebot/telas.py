@@ -12,7 +12,7 @@ from hashlib import blake2s
 import discord
 from discord import ui
 
-from . import painel, traducao
+from . import lote, painel, traducao
 from .analise import analisar, ca
 from .condicoes import CONDICOES, situacao
 from .dados import ErroDeDado, rolar
@@ -828,6 +828,11 @@ def _depois_do_erro(t: Tela, partes: list[str]) -> ui.LayoutView:
     raise ErroDeFicha(TELA_ANTIGA)
 
 
+async def _mostrar(it, view: ui.LayoutView) -> None:
+    mostrar = it.edit_original_response if it.response.is_done() else it.response.edit_message
+    await mostrar(view=view, allowed_mentions=NINGUEM)
+
+
 async def clique(b, it) -> None:
     """Qualquer toque ou janela da /ficha."""
     dados, nome = it.data, it.data["custom_id"]
@@ -847,18 +852,16 @@ async def clique(b, it) -> None:
         tela = "ini"
         if t.f or acao in SEM_FICHA:
             tela, quadros = await ACOES[acao](t, alvo, dados.get("values") or [])
-        view = t.montar(tela)
+        await _mostrar(it, t.montar(tela))  # grava antes de mostrar
     except Conflito:
         recentes.pop(vez, None)  # quem chamou vai tentar de novo
         raise
     except (ErroDeFicha, ErroDeDado) as erro:
         recentes.pop(vez, None)  # nada foi rolado: tocar de novo vale
+        lote.descartar()
+        t.f = Tela(b, it, t.e).f  # a ficha que está mesmo gravada
         t.aviso, t.resultado, quadros = f"⚠️ {erro}", "", []
-        view = _depois_do_erro(t, partes)
-    if it.response.is_done():
-        await it.edit_original_response(view=view, allowed_mentions=NINGUEM)
-    else:
-        await it.response.edit_message(view=view, allowed_mentions=NINGUEM)
+        await _mostrar(it, _depois_do_erro(t, partes))
     try:
         for q in quadros:
             await it.followup.send(embed=q)

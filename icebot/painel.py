@@ -64,6 +64,8 @@ class Pedido:
         try:
             await self.canal.send(texto or None, embed=embed)
             self.enviado = True
+        except ErroDeFicha:  # não gravou: então não está feito
+            raise
         except Exception as erro:  # os dados já rolaram: o resultado tem de aparecer no painel de qualquer jeito
             log.warning("O painel não conseguiu escrever no canal: %s", type(erro).__name__)
             self.aviso = "Está feito, mas não consegui mandar para o canal do Discord."
@@ -887,7 +889,7 @@ def criar_app(b, cliente) -> web.Application:
         quantos, tipo = pedido.query.get("quantos", "30"), pedido.query.get("tipo", "")
         if not re.fullmatch(r"\d{1,4}", quantos, re.ASCII) or tipo and tipo not in TIPOS:
             raise ErroDeFicha("Não entendi esse filtro do histórico.")
-        achados = b.historico.ler(int(quantos), ficha=normalizar(pedido.query.get("ficha", "")), tipo=tipo)
+        achados = await asyncio.to_thread(b.historico.ler, int(quantos), ficha=normalizar(pedido.query.get("ficha", "")), tipo=tipo)
         return web.json_response([{k: e.get(k) for k in ("quando", "tipo", "nome", "titulo", "secreto")}
                                   | {"texto": await nomes.trocar(str(e["texto"]))} for e in achados])
 
