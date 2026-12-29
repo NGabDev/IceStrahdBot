@@ -9,7 +9,7 @@ Prioridade: 1 é o que mais ajuda na próxima sessão. Todo item tem evidência 
 | 3 | `/combate` com a mesma ideia | O painel velho para de funcionar no PC quando o bot reinicia, e monstro só entra digitando | Painel de ontem funciona; grupos prontos entram com um toque | A fazer |
 | 4 | Melhorias da Mesa do Mestre | Avaliação em `avaliacao_mesa.md` | Conforme a avaliação | Avaliando |
 | 5 | Guia Owlbear, Discord e Mesa | O Mestre usa três ferramentas na mesma sessão | Uma página, sem passo em dobro | Pesquisando |
-| 6 | Extensão do Owlbear: ordem e vez | A ordem some no chat do Discord durante a luta | Jogador vê a vez no Owlbear; nada do Mestre sai | Pesquisando |
+| 6 | Extensão do Owlbear: ordem e vez | A ordem some no chat do Discord durante a luta | Jogador vê a vez no Owlbear; nada do Mestre sai; só `/owlbear/` abre dentro do Owlbear | Desenhado em `pesquisa_tecnica.md`, seção D |
 | 7 | Tela web dos jogadores | Pedido para o futuro | Só a proposta desenhada, sem código | A fazer |
 | 8 | Chamar quem joga e avisar o próximo | O bot escreve de quem é a vez, mas ninguém recebe aviso (`allowed_mentions` em `none()`); o Avrae menciona | Só o jogador da vez e o seguinte são mencionados; monstro nunca denuncia o nome verdadeiro | A fazer |
 | 9 | "Minha vez" e "Terminei" | Novato congela sem saber o que pode fazer; com sete, o Mestre passa a vez à mão o tempo todo | Cartão com andar, ação, ação bônus e reação da própria ficha; só quem está na vez (ou o Mestre) termina o turno | Desenhado em `DESENHO_VEZ.md` |
@@ -18,3 +18,11 @@ Prioridade: 1 é o que mais ajuda na próxima sessão. Todo item tem evidência 
 | 12 | Turno rápido dos monstros | Muitos inimigos deixam a luta lenta | Dano médio e sorteio entre alvos marcados, opcionais | A fazer |
 | 13 | Habilidades em português na ficha | As fichas trazem os traços só com o nome em inglês; a base já explica quase todos os de classe | Lista de habilidades com usos restantes e a página em português; sem página, só o nome, sem inventar | A fazer |
 | 14 | Avisar conjurador sem magia | A conferência não olha magias, e um personagem que conjura pode ficar sem nenhuma escolhida sem ninguém saber | A conferência pede para confirmar; classe que ainda não conjura no nível não gera aviso | A fazer |
+
+## Dúvidas para o Mestre (já resolvidas do jeito mais simples)
+
+| Dúvida | O que vai ser feito | Para trocar |
+|---|---|---|
+| Quem recebe notificação na vez | Só quem joga agora; o próximo aparece pelo nome | Mencionar os dois |
+| Monstro na ordem mostrada no Owlbear | A mesma lista e os mesmos nomes que o Discord já mostra | Criar um "oculto" por monstro |
+| Quem caiu, na ordem do Owlbear | Continua na lista, sem marca: dizer que caiu já conta o PV | Mostrar a marca |

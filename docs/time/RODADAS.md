@@ -16,3 +16,9 @@
 - Só análise: como o jogador fica sabendo que é a vez dele. Desenho pronto (`DESENHO_VEZ.md`).
 - Descoberta: as fichas trazem os traços e os usos de cada habilidade, e a base tem a página em português de quase todas as de classe. Viraram os itens 13 e 14.
 - Esperando: Dev (`/ficha`), pesquisa técnica, experiência do jogador, velocidade e avaliação da Mesa.
+
+## Rodada 4 · 01:57
+- Pesquisa técnica entregue. A extensão do Owlbear é possível, só de leitura, e a tela nova do Discord cabe na biblioteca instalada (2.7.1).
+- Achou um defeito que ainda ia acontecer: com o bot dormindo, a tela nova chegaria sem a marca que o Discord exige. O Dev foi avisado, com teste pedido.
+- Conta importante: uma aba do Owlbear esquecida o mês todo gastaria 180 CU-horas do banco, e o plano grátis dá 100. A página tem de parar sozinha.
+- Não confirmado: a documentação do Owlbear recusou leitura automática. O teste na sala de verdade depende da conta do Mestre.
