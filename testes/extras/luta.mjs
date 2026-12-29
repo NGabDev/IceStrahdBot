@@ -27,6 +27,7 @@ const PARTES = {
   async pendente() { // abrir a ficha do alvo e voltar não perde o dano que falta aplicar
     await t.tela(1366, 768);
     await comecar(BARDA);
+    await mandar("monstro_editar", { qual: "3 lobos", pv: [1, 11, 11] }); // o 1º cai no golpe, e a tela não pode pular para o 2º
     await clicar("Magias", ".abas button");
     await daMagia("Mãos Flamejantes", ".botoes button");
     await mirar("3 lobos");
@@ -43,7 +44,7 @@ const PARTES = {
     await mirar("3 lobos");
     certo("e o dano continua lá", await texto(".golpe") === antes, await texto(".golpe"));
     await clicar("Falhou", ".golpe button");
-    certo("dá para aplicar", await pvDosLobos() !== "11,11,11", await pvDosLobos());
+    certo("dá para aplicar", await pvDosLobos() === "0,11,11", await pvDosLobos());
     await clicar("Visão geral", ".menu button");
     await clicar("Combate", ".menu button");
     certo("quem já recebeu não recebe de novo", (await texto(".golpe")).includes("dano aplicado"), await texto(".golpe"));

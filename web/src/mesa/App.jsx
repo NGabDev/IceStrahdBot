@@ -116,7 +116,7 @@ export default function App() {
     const c = estado.combate;
     setMudando(false);
     if (!c.aberto) return agirCom(quem);
-    if (quem !== alvo) setAlvoN(0);
+    if (quem !== alvo) setAlvoN(Math.max(0, c.monstros.find((m) => `m:${m.nome}` === quem)?.pv.findIndex((p) => p !== 0) ?? 0)); // do grupo, o primeiro de pé
     setAlvo(quem === alvo ? null : quem);
     if (matchMedia("(max-width:860px)").matches) requestAnimationFrame(() => document.querySelector(".lado-alvo")?.scrollIntoView());
   };

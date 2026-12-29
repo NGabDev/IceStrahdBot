@@ -1,4 +1,3 @@
-import { useEffect, useRef } from "react";
 import { Botao, Campos, ComCerteza, Escudo, Texto, turnoDe, useMesa, useMonstro, useRascunho, Vida } from "./comum.jsx";
 import Duelo from "./Duelo.jsx";
 import { participantes } from "./Faixa.jsx";
@@ -9,8 +8,7 @@ import Sofrer from "./Sofrer.jsx";
 
 function Criatura({ nome, ver }) {
   const { estado, alvoN: n, setAlvoN, agirCom } = useMesa();
-  const { f, usar, gravar } = useMonstro(nome), escolheu = useRef(false);
-  useEffect(() => { if (f && !escolheu.current) { escolheu.current = true; setAlvoN(Math.max(0, f.pv.findIndex((p) => p !== 0))); } }, [f, setAlvoN]); // abre no primeiro de pé
+  const { f, usar, gravar } = useMonstro(nome);
   if (!f) return <p className="dica" role="status">Abrindo…</p>;
   if (!f.pv_maximo) return <><p>Sem PV nem CA, não dá para marcar dano.</p><button type="button" className="cheio" onClick={() => agirCom(`m:${nome}`, "Mudar")}>Pôr PV e CA</button></>;
   return (
