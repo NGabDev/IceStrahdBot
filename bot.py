@@ -33,7 +33,7 @@ from icebot.regras import Regras, limpo
 
 RAIZ = Path(__file__).resolve().parent
 ROXO = 0x8A12FF
-DOURADO = 0xE0A526  # só o 20 natural de um ataque
+DOURADO = 0xE0A526  # o 20 natural de um ataque e a subida de nível
 log = logging.getLogger("icestrahdbot")
 
 arquivo = Arquivo(RAIZ / "fichas", RAIZ / "dados" / "vinculos.json")

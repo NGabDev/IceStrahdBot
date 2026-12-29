@@ -5,6 +5,7 @@ import re
 
 import pytest
 
+import bot
 from icebot import conta, dados
 from icebot.fichas import ATRIBUTOS, PERICIAS, Ficha
 from celular import Celular
@@ -66,3 +67,21 @@ def test_a_conta_aparece_so_na_tela_de_quem_rolou(cel, monkeypatch):  # noqa: F8
     cel.abrir().tocar("Resistir").tocar("Destreza")
     assert re.search(r"O [+-]\d+ é .*Destreza", cel.texto)
     assert " é +" not in tudo_dito(cel)
+
+
+# --- subir de nível -----------------------------------------------------------------------
+def test_ficha_que_sobe_de_nivel_faz_festa_e_so_conta_se_a_pessoa_quiser(cel, mesa, monkeypatch):  # noqa: F811
+    nova = copy.deepcopy(mesa.f.dados)
+    nova["character"]["details"]["classes"][0]["level"] += 1
+    nova["exportedAt"] = "2030-01-01T00:00:00.000Z"
+    subiu = Ficha(nova)
+
+    async def baixar(_url):
+        return Ficha(copy.deepcopy(nova))
+    monkeypatch.setattr(bot.link, "baixar", baixar)
+    cel.abrir().tocar("Ficha").tocar("Link do Ice5e").tocar("Colar").escrever(endereco="https://sheet.ice5e.com/abcdefgh1234.json")
+    assert f"chegou ao nível {subiu.nivel}" in cel.texto and not cel.publicos
+    cel.tocar("Contar para a mesa")
+    assert len(cel.publicos) == 1 and f"chegou ao nível {subiu.nivel}" in tudo_dito(cel) and "Contar para a mesa" not in cel.botoes
+    cel.abrir().tocar("Ficha").tocar("Atualizar")
+    assert "chegou ao nível" not in cel.texto  # atualizar de novo não repete a festa

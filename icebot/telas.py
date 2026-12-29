@@ -27,7 +27,7 @@ ATAQUES_POR_PAGINA, ITENS_POR_PAGINA = 6, 12
 CABE_NO_CELULAR = 18  # letras de um botão
 VANTAGENS = {"n": 0, "v": 1, "d": -1}
 OUTRO_DADO = {"tes": "Orientação", "sal": "Bênção", "atk": "Bênção"}  # a magia que soma 1d4 em cada jogada (PDF 249 e 220)
-JOGADAS = {"atk", "tes", "sal", "mor", "ini", "cas", "rep", "pub", "esp", "uso", "des", "dev", "mai"}  # clique repetido em seguida não conta
+JOGADAS = {"atk", "tes", "sal", "mor", "ini", "cas", "rep", "pub", "esp", "uso", "des", "dev", "mai", "niv"}  # clique repetido em seguida não conta
 CINZA, AZUL, VERDE, VERMELHO = (discord.ButtonStyle.secondary, discord.ButtonStyle.primary, discord.ButtonStyle.success, discord.ButtonStyle.danger)
 LADRAO = "Thieves' Tools"  # abrir fechadura e desarmar armadilha pedem Destreza
 NOMES_DE_ROLAGEM = {"dano": "Dano", "cura": "Cura", "temporarios": "PV temporários"}
@@ -209,6 +209,7 @@ class Tela:
         self.aviso = self.resultado = ""
         self.vejam: list[int] = []
         self.esqueci = None  # (jogada, total, secreto): ainda dá para somar o dado esquecido
+        self.subiu = 0  # o nível a que a ficha acabou de chegar
         self.gastou = 0  # nível do espaço que a jogada de agora gastou
 
     @property
@@ -680,6 +681,8 @@ class Tela:
         # as perícias em linha corrida: uma por linha enchia três telas de celular
         texto = "\n\n".join(f"**{c.name}**\n{c.value.replace(chr(10), ' · ') if c.name == 'Perícias' else c.value}" for c in e.fields if c.name != "Combate")
         return [*self.cabeca(f"📜 {discord.utils.escape_markdown(f.nome)}", f"{e.description}\n{e.fields[0].value}\n-# {e.footer.text}"),
+                *[ui.ActionRow(self.botao("Contar para a mesa", "niv", str(self.subiu), VERDE, "🎉"), self.botao("Ver habilidades", "ir", "hab", emoji="💪"))
+                  for _ in range(bool(self.subiu))],
                 ui.ActionRow(self.botao("Atualizar", "upd", "", AZUL, "🔄"), self.botao("Conferir" + (f" ({len(corrigir)})" if corrigir else ""), "ir", "con", emoji="🔎"),
                              self.botao("Link do Ice5e", "ir", "lin", emoji="🔗")), ui.TextDisplay(texto), ui.ActionRow(self.voltar())]
 
@@ -922,6 +925,14 @@ def anotar_regra(t: Tela, qual: str) -> None:
         t.b.anotar(t.it, "consulta", f"📖 {t.b.regras.rotulo(t.b.regras.entradas[int(qual)])}", "", t.f)
 
 
+async def contar_nivel(t: Tela, alvo: str, _) -> tuple[str, list]:
+    if alvo != str(t.f.nivel):
+        raise ErroDeFicha("A sua ficha mudou de nível de novo. Abra a `/ficha`.")
+    festa = t.b.painel(f"🎉 {t.f.nome} chegou ao nível {alvo}!", t.b.resumo(t.f))
+    festa.color, t.aviso = t.b.DOURADO, "🎉 Contei para a mesa."
+    return "fic", [festa]
+
+
 def procurar(t: Tela, busca: str) -> tuple[str, list]:
     achados = t.b.regras.buscar(busca, 6)
     if not achados:
@@ -977,6 +988,9 @@ async def _buscar(t: Tela, url: str, guardar: bool) -> tuple[str, list]:
         b.anotar(t.it, "ficha", f"Link de dados: {f.nome}", "Link cadastrado.", f)
     t.f = b.arquivo.fichas[chave]
     t.resultado = ("🔗 Link guardado.\n" if guardar else "") + f"✅ Direto do Ice5e:\n{texto}"
+    if t.f.nivel > f.nivel:
+        t.subiu = t.f.nivel
+        t.resultado = f"🎉 **{discord.utils.escape_markdown(t.f.nome)} chegou ao nível {t.f.nivel}!**\n{t.resultado}"
     if gastou and t.f.versao != f.versao:
         t.resultado += "\n⚠️ Os espaços de magia voltaram ao que está marcado no Ice5e."
     return "fic", []
@@ -991,7 +1005,7 @@ async def colei(t: Tela, _, __) -> tuple[str, list]:
     return await _buscar(t, limpar(_escrito(t.it.data).get("endereco", "")), True)
 
 
-ACOES = {"atk": atacar, "tes": testar, "sal": resistir, "mor": morte, "ini": iniciativa, "cas": conjurar, "rep": repetir, "pub": publicar, "esp": devolver, "uso": usar, "ju": usar_pontos, "dev": devolver_uso, "mai": somar_depois, "des": descansar,
+ACOES = {"atk": atacar, "tes": testar, "sal": resistir, "mor": morte, "ini": iniciativa, "cas": conjurar, "rep": repetir, "pub": publicar, "esp": devolver, "uso": usar, "ju": usar_pontos, "dev": devolver_uso, "mai": somar_depois, "niv": contar_nivel, "des": descansar,
          "ir": ir, "sel": escolher, "x": somar, "per": personagem, "cnd": condicao, "upd": atualizar, "jr": procurei, "jx": somei, "jl": colei}
 SEM_FICHA = {"ir", "sel", "pub", "per", "jr"}
 DEPOIS_DO_ERRO = {"atk": "atk.0", "tes": "tes", "sal": "res", "mor": "res", "cas": "mag", "esp": "esp", "uso": "hab", "ju": "hab", "dev": "des", "des": "des", "pub": "reg", "jr": "reg", "jl": "lin"}
