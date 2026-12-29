@@ -404,6 +404,8 @@ class Tela:
         if parte not in TELAS or not self.f and parte not in ("ini", "reg", "r", "pau", "aju"):
             parte, resto = "ini", ""
         pecas = getattr(self, f"tela_{parte}")(*resto.split(".")[:3] if resto else ())
+        if parte in ("atk", "tes", "mag", "m", "hab") and self.f.pv_maximo and painel.pv_de(self.b, self.f)[0] <= 0:  # avisa e não fecha: a cura pode não ter sido marcada
+            pecas[0].content += "\n⚰️ **Você está com 0 PV, inconsciente:** não pode agir. Se já curaram você, peça ao Mestre para marcar."
         onde = next((i for i, p in enumerate(pecas) if isinstance(p, ui.ActionRow) and any(str(b.custom_id).startswith("f:rep:") for b in p.children)), None)
         if onde is not None and (dito := self.o_que_repete()):
             pecas.insert(onde, ui.TextDisplay(dito))
@@ -434,14 +436,17 @@ class Tela:
         bons, ruins = b.combate.morte_de(self.chave, f.versao)
         if agora <= 0:
             linhas.append("💀 **Três falhas.** Fale com o Mestre." if ruins >= 3 else "🕯️ **Você está estável**, e continua inconsciente até recuperar PV." if bons >= 3
+                          else "⚰️ Você está inconsciente, e já fez o teste desta rodada. Espere a sua próxima vez." if b.combate.testou_agora(self.chave)
                           else "⚰️ Você está inconsciente: na sua vez, toque em **Contra a morte**.")
             linhas.append(f"Sucessos {_bolinhas(bons, 3)} · Falhas {_bolinhas(ruins, 3)}")
-                          else "⚰️ Você está inconsciente, e já fez o teste desta rodada. Espere a sua próxima vez." if b.combate.testou_agora(self.chave)
             linhas += ["-# Se alguém curar você, a contagem zera e você acorda."] * (max(bons, ruins) < 3)
         estado = [CONDICOES[c] for c in esta.condicoes] + [f"exaustão {esta.exaustao}" + " (PV máximo pela metade)" * (esta.exaustao >= 4)] * bool(esta.exaustao)
         linhas += [f"🩸 Você está: **{', '.join(estado)}**"] * bool(estado)
         if b.combate.estado_de(self.chave, f.versao).get("pv") is None:  # senão, quem manda é o número da mesa
             linhas.append(f"-# PV da ficha de {b.hora(f.exportada)}.")
+        if concentra := b.combate.concentra_de(self.chave, f.versao):
+            linhas.append(f"🧠 Concentrando em **{discord.utils.escape_markdown(concentra['magia'])}**" + (
+                f". Você sofreu dano: toque em **Resistir** e em **Constituição**, CD {concentra['cds'][0]}. Se não alcançar, a magia acaba." if concentra["cds"] else ""))
         espacos = self.espacos()
         linhas += ["✨ Espaços de magia: " + " · ".join(f"{n}º {_bolinhas(*v)}" for n, v in espacos.items())] * bool(espacos)
         linhas += [f"💪 {_usos(r)}" for r in recursos.de(b, f)[:2]]
@@ -609,11 +614,15 @@ class Tela:
         linhas, botoes, tem = [], [], recursos.todos(self.b, self.f)
         gastou_espaco = any(r < total for r, total in self.espacos().values())
         falta = gastou_espaco or any(r["restam"] < r["total"] for r in tem)
+        na_luta = self.b.combate.aberto and self.b.combate.vez and self.chave in self.b.combate.jogadores
+        caiu = self.f.pv_maximo and painel.pv_de(self.b, self.f)[0] <= 0
         for letra, nome, curto in (("c", "Descanso curto", True), ("l", "Descanso longo", False)):
             usos, espacos = recursos.que_voltam(self.b, self.f, curto)
             volta = [r["nome"] for r in usos] + [f"espaços de {n}º nível" for n in espacos]
             linhas.append(f"**{nome}** devolve: {', '.join(volta) or ('nada do que você gastou' if falta else 'nada, está tudo cheio')}.")
-            botoes.append(self.botao(nome, "des", f"{letra}.{self.marca_dos_gastos()}", VERDE, "🌙", apagado=not volta))
+            botoes.append(self.botao(nome, "des", f"{letra}.{self.marca_dos_gastos()}", VERDE, "🌙", apagado=not volta or self.sem_descanso(letra)))
+        linhas += ["⚔️ Você está no meio de uma luta: descanse depois que ela acabar."] * bool(na_luta)
+        linhas += ["⚰️ O descanso longo pede ao menos 1 PV no começo."] * bool(caiu)
         classes = [c.get("name") for c in self.f.classes]
         if gastou_espaco and "Warlock" in classes and len(classes) > 1:
             linhas.append("⚠️ Os espaços da **Magia de Pacto** voltam no descanso curto, mas com duas classes não sei quais são. Devolva em **Magias**.")
@@ -622,6 +631,11 @@ class Tela:
                     for r in recursos.de(self.b, self.f) if r["restam"] < r["total"]]
         return [*self.cabeca("🌙 Descanso", "\n".join(linhas) + "\n-# Combine com o Mestre: os PV e a exaustão são com ele. Gastou sem querer? Devolva nos botões abaixo. Isto muda só aqui: marque o descanso no Ice5e também."),
                 ui.ActionRow(*botoes), *self.linhas(devolver), ui.ActionRow(self.voltar("hab"), self.voltar("ini", "Início"))]
+
+    def sem_descanso(self, letra: str) -> bool:
+        """No meio da luta não há descanso, e o longo pede ao menos 1 PV (PDF 187)."""
+        c = self.b.combate
+        return bool(c.aberto and c.vez and self.chave in c.jogadores or letra == "l" and self.f.pv_maximo and painel.pv_de(self.b, self.f)[0] <= 0)
 
     def marca_dos_gastos(self) -> str:
         return codigo(str([(r["cod"], r["restam"]) for r in recursos.de(self.b, self.f)] + sorted(self.espacos().items())))
@@ -907,6 +921,7 @@ async def usar(t: Tela, alvo: str, _, quantos: int = 1) -> tuple[str, list]:
         raise ErroDeFicha(f"Você tem {r['restam']} de {r['total']} em {r['nome']}. Nada foi gasto.")
     t.b.combate.mudar_espacos(t.chave, t.f.versao, {}, f"{r['nome']} de {t.f.nome}", {r["cod"]: r["restam"] - quantos})
     gastou = f"Gastou {quantos} ponto{'s' * (quantos > 1)}. " if r["pontos"] else ""
+    gastou += f"Isso cura até **{quantos} PV**. Diga ao Mestre quem recebeu.\n" if r["ingles"] == "lay on hands" else ""
     j = Jogada(t.it, t.f)
     await t.b.responder(j, "rolagem", t.b.painel(f"💪 {t.f.nome} usa {r['nome']}"[:250], f"{gastou}Restam {r['restam'] - quantos} de {r['total']}."), t.e.secreto, t.f)
     return _rolou(t, j, "hab", t.e.ultima)
@@ -921,7 +936,6 @@ async def usar_pontos(t: Tela, alvo: str, _) -> tuple[str, list]:
 
 async def devolver_uso(t: Tela, alvo: str, _, quantos: int = 1) -> tuple[str, list]:
     r = _recurso(t, alvo)
-    gastou += f"Isso cura até **{quantos} PV**. Diga ao Mestre quem recebeu.\n" if r["ingles"] == "lay on hands" else ""
     if quantos := min(quantos, r["total"] - r["restam"]):
         t.b.combate.mudar_espacos(t.chave, t.f.versao, {}, f"{r['nome']} de {t.f.nome}", {r["cod"]: r["restam"] + quantos})
         t.aviso = f"🌙 {'Voltou' if quantos == 1 else 'Voltaram'} {quantos} em {r['nome']}: {r['restam'] + quantos} de {r['total']}."
@@ -939,6 +953,8 @@ async def descansar(t: Tela, alvo: str, _) -> tuple[str, list]:
     letra, _, marca = alvo.partition(".")
     if letra not in ("c", "l") or marca != t.marca_dos_gastos():
         raise ErroDeFicha("Os seus gastos mudaram desde que esta tela abriu. Confira e toque de novo.")
+    if t.sem_descanso(letra):
+        raise ErroDeFicha("Agora não dá para descansar: há uma luta acontecendo, ou você está com 0 PV.")
     usos, espacos = recursos.que_voltam(t.b, t.f, letra == "c")
     nome = "curto" if letra == "c" else "longo"
     t.b.combate.mudar_espacos(t.chave, t.f.versao, espacos, f"descanso {nome} de {t.f.nome}", {r["cod"]: r["total"] for r in usos})
