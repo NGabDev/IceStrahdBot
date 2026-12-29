@@ -1,19 +1,24 @@
 import { useEffect, useState } from "react";
 import Magias, { useEscolhas } from "./Magias.jsx";
+import { participantes } from "./Faixa.jsx";
 import Pesa from "./Pesa.jsx";
 import { Abas, AtaqueDoTurno, Botao, Campos, ComCerteza, Grupo, pedir, sinal, Texto, turnoDe, useBusca, useMesa, useRascunho, VANTAGENS } from "./comum.jsx";
 
 export const DE_FICHA = ["Conferência", "Ficha", "Itens", "Ajustes"]; // na área Fichas, longe da luta
 const ABAS = ["Ataques", "Magias", "Testes", "Ficha", "Mais"], MAIS = ["Itens", "Conferência", "Ajustes"]; // na luta, o que quase não se usa fica atrás de Mais
 
+const comSinal = (x) => x.trim() && (/^[+-]/.test(x.trim()) ? ` ${x.trim()}` : ` + ${x.trim()}`);
+
 function Rolar({ ficha, aba }) {
-  const { estado, fazer } = useMesa(), { vez } = estado.combate;
+  const { estado, fazer, alvo } = useMesa(), { vez } = estado.combate;
   const noTurno = (o_que) => `luta|${o_que}|${turnoDe(estado.combate)}|${ficha.chave}`; // tudo isto recomeça a cada turno
   const [vantagem, setVantagem] = useRascunho(noTurno("vantagem"), 0);
   const [extra, setExtra] = useRascunho(noTurno("extra"), "");
   const [qual, setQual] = useRascunho(noTurno("qual"), 0);
   const [mais, setMais] = useRascunho(noTurno("mais"), 0); // ataques além dos da ficha
-  const [dano, setDano] = useRascunho(noTurno("dano"), "");
+  const [solto, setSolto] = useRascunho(noTurno("dano"), ""), [fixo, setFixo] = useRascunho(`luta|fixo|${ficha.chave}`, null); // com Manter, o que se soma no dano atravessa os turnos
+  const dano = fixo ?? solto, setDano = fixo === null ? setSolto : setFixo;
+  const manter = (sim) => { setSolto(sim ? "" : dano); setFixo(sim ? dano : null); };
   const [duas, setDuas] = useRascunho(noTurno("duas"), false);
   const [outra, setOutra] = useRascunho(noTurno("outra"), false);
   const [atributo, setAtributo] = useRascunho(noTurno("atributo"), "dexterity");
@@ -27,6 +32,8 @@ function Rolar({ ficha, aba }) {
   const doPersonagem = (comando, campos) => rolar(comando, { personagem: ficha.nome, extra, ...campos });
   const atacar = async (arma) => {
     const saiu = await rolar("ataque", { personagem: ficha.nome, arma, dano_extra: dano, acerto_extra: extra, duas_maos: duas, outra_mao: outra });
+    const g = saiu?.golpes[0], ca = participantes(estado).find((p) => p.quem === alvo)?.ca;
+    if (g && !g.falha && (g.critico || ca == null || g.total >= ca)) setSolto(""); // acertou: Ataque Furtivo e Destruição Divina não repetem sozinhos
     if (saiu) { setOutra(false); if (vez) setQual((q) => Math.min(q + 1, total)); }
   };
   const gastam = new Set(ficha.magias.lista.filter((m) => m.nivel && m.ataque === m.valor).map((m) => m.valor)); // estas pedem um espaço: só na aba Magias
@@ -43,10 +50,11 @@ function Rolar({ ficha, aba }) {
       </div>
       {aba === "Ataques" ? <>
       <Pesa ataca={estado.combate.jogadores.find((j) => j.chave === ficha.chave && j.dentro)?.pesa.ataca} />
-      {armas.length ? <div className="golpes">{armas.map((a) => <Botao key={a.valor} acao={() => atacar(a.valor)}><b>{a.nome}</b><span>{sinal(a.acerto)}{a.dano && ` · ${a.dano}`}</span></Botao>)}</div> : <p className="dica">Nenhuma arma na ficha.</p>}
+      {armas.length ? <div className="golpes">{armas.map((a) => <Botao key={a.valor} acao={() => atacar(a.valor)}><b>{a.nome}</b><span>{sinal(a.acerto)}{comSinal(extra)}{(a.dano || dano.trim()) && ` · ${a.dano}`}{comSinal(dano)}</span></Botao>)}</div> : <p className="dica">Nenhuma arma na ficha.</p>}
       <div className="opcoes">
         {somar}
         <div><label htmlFor="dano-extra">Somar no dano</label><input id="dano-extra" maxLength={200} placeholder="1d6" value={dano} onChange={(e) => setDano(e.target.value)} /></div>
+        <label className="marca" title="Para o que vale em todo ataque, como a Fúria. Sem marcar, o campo se esvazia depois de um acerto."><input type="checkbox" checked={fixo !== null} onChange={(e) => manter(e.target.checked)} />Manter no dano</label>
         <label className="marca"><input type="checkbox" checked={duas} onChange={(e) => setDuas(e.target.checked)} />Duas mãos</label>
         <label className="marca"><input type="checkbox" checked={outra} onChange={(e) => setOutra(e.target.checked)} />Segunda arma leve</label>
       </div>

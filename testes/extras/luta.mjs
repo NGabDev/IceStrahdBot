@@ -220,6 +220,28 @@ const PARTES = {
     await mirar("Vulto");
     await confere("a luta seguinte não herda nada", { "d-quanto": "", "d-tipo": "" });
   },
+
+  async somar() { // o que se soma no dano sai depois de um acerto, a não ser que se mande manter
+    await t.tela(1366, 768);
+    await comecar(UM);
+    await mandar("monstro_editar", { qual: "3 lobos", pv: [900, 900, 900], pv_maximo: 900 });
+    await t.recarregar();
+    const acertar = async () => { for (let i = 0; i < 6; i++) { await clicar("", ".golpes button"); if (!(await texto(".golpe")).includes("1 natural")) return; } };
+    await mirar("Vulto"); await mandar("monstro_editar", { qual: "Vulto", ca: 99 }); await t.recarregar(); await mirar("Vulto");
+    await t.por("dano-extra", "3d6");
+    certo("o botão diz o que vai somar", (await texto(".golpes button")).includes("+ 3d6"), await texto(".golpes button"));
+    for (let i = 0; i < 6; i++) { await clicar("", ".golpes button"); if ((await texto(".golpe")).includes("Errou")) break; }
+    certo("errou: o 3d6 continua para o próximo", await t.valor("dano-extra") === "3d6", await texto(".golpe"));
+    await mirar("3 lobos"); await acertar();
+    certo("acertou: o 3d6 sai", await t.valor("dano-extra") === "" && !(await texto(".golpes button")).includes("3d6"), await t.valor("dano-extra"));
+    await t.por("dano-extra", "2"); await clicar("Manter", ".lado-ator label"); await acertar();
+    certo("com Manter, fica", await t.valor("dano-extra") === "2", await t.valor("dano-extra"));
+    await t.fotografar("manter");
+    for (let i = 0; i < 9; i++) { await clicar("Próximo turno", ".turno button"); if ((await texto(".lado-ator h2")) === "Aventureira Um") break; }
+    certo("até no turno seguinte de quem é", await t.valor("dano-extra") === "2" && await texto(".lado-ator h2") === "Aventureira Um", await t.valor("dano-extra"));
+    await clicar("Manter", ".lado-ator label"); await acertar();
+    certo("sem Manter, sai de novo", await t.valor("dano-extra") === "", await t.valor("dano-extra"));
+  },
 };
 
 try {
