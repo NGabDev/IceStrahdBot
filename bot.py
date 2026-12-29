@@ -18,7 +18,7 @@ import discord
 from discord import app_commands
 from dotenv import load_dotenv
 
-from icebot import link, lote, painel as painel_web, tela_combate, telas, traducao
+from icebot import link, lote, painel as painel_web, tela_combate, tela_vez, telas, traducao
 from icebot.analise import NAO_CONFERIDO, analisar, ca
 from icebot.combate import MAX_IGUAIS, Combate
 from icebot import condicoes as regras_de_condicao
@@ -93,6 +93,8 @@ async def clique(it: discord.Interaction, reler=None) -> None:
             try:
                 if nome.startswith(telas.PREFIXO):
                     return await telas.clique(sys.modules[__name__], it, faltam)
+                if nome.startswith(tela_vez.PREFIXO):
+                    return await tela_vez.clique(sys.modules[__name__], it, faltam)
                 if tela_combate.e_daqui(nome):
                     return await tela_combate.clique(sys.modules[__name__], it, faltam)
                 return await it.response.send_message("Este botão é antigo. Use o comando outra vez para abrir uma tela nova.", ephemeral=True)

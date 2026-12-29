@@ -59,7 +59,7 @@ class Celular:
             corpo = p.get("data") or {} if "/callback" in caminho else p
             if p.get("type") == 9 and "/callback" in caminho:
                 self.janela = p["data"]
-            elif corpo.get("components") and corpo.get("flags", V2) & V2:
+            elif corpo.get("components") and corpo.get("flags", 0 if corpo.get("embeds") else V2) & V2:
                 conferir_limites(corpo["components"])
                 assert corpo["allowed_mentions"] == {"parse": []} and not corpo.get("content") and not corpo.get("embeds")
                 self.pecas = corpo["components"]

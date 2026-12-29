@@ -59,11 +59,11 @@ class Pedido:
         if not ephemeral:
             await self.publicar(texto, embed)
 
-    async def publicar(self, texto: str = "", embed=None) -> None:
+    async def publicar(self, texto: str = "", embed=None, **mais) -> None:
         if not self.canal:
             return
         try:
-            await self.canal.send(texto or None, embed=embed)
+            await self.canal.send(texto or None, embed=embed, **mais)
             self.enviado = True
         except ErroDeFicha:  # não gravou: então não está feito
             raise
@@ -144,8 +144,9 @@ async def combate_vez(b, it, _, passo=0, para=""):
         b.combate.dar_a_vez(b.ordem_do_combate(), para)
     else:
         b.combate.passar(b.ordem_do_combate(), passo)
-    e = b.painel_da_vez()
-    await it.response.send_message(embed=e)
+    a = b.tela_vez.aviso(b)
+    it.mensagens.append(quadro(a["embed"]))
+    await it.publicar(a.pop("content", ""), **a)
 
 
 async def combate_empate(b, it, _, quem):

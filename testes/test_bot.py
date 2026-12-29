@@ -29,7 +29,7 @@ def dados_ficha(nome="Teste"):
                     "classes": [{"name": "Rogue", "subclass": "Thief", "level": 5, "hitDie": "d8", "isStartingClass": True}]},
         "attributes": {k: {"score": v, "savingThrowProficiency": k in ("dexterity", "intelligence")} for k, v in notas.items()},
         "skills": {k: {"proficiency": k in ("stealth", "perception"), "expertise": k == "stealth", "bonus": 0} for k in PERICIAS},
-        "combat": {"armorClass": 15, "hitPoints": {"maximum": 38, "current": 38}, "initiative": 0,
+        "combat": {"speed": {"walk": 30}, "armorClass": 15, "hitPoints": {"maximum": 38, "current": 38}, "initiative": 0,
                    "armor": [{"name": "Leather", "baseAC": 11, "type": "light", "magicBonus": 0, "equipped": True}],
                    "weapons": [
                        {"name": "Rapier", "damage": "1d8", "isFinesse": True, "isProficient": True, "damageType": "Piercing"},

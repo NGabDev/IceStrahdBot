@@ -9,7 +9,7 @@ import logging
 import discord
 from discord import ui
 
-from . import lote
+from . import lote, tela_vez
 from .dados import ErroDeDado
 from .fichas import Conflito, ErroDeFicha, normalizar
 from .telas import CINZA, FALHOU, NINGUEM, ROXO, VERDE, VERMELHO, _escrito, codigo
@@ -47,7 +47,7 @@ class Tela:
 
     # --- marcas: o que precisa continuar igual para o toque valer
     def marca(self) -> str:
-        return f"{int(self.c.rolado)}{self.c.rodada}-{codigo(self.c.vez or '')}"
+        return tela_vez.marca(self.c)
 
     def marca_dos_monstros(self) -> str:
         return codigo("|".join(m["nome"] for m in self.c.monstros))
@@ -173,7 +173,7 @@ class Tela:
                 ui.ActionRow(self.botao("Encerrar agora", "enc", self.marca(), cor=VERMELHO, emoji="🏁"), self.botao("Voltar", "ir", alvo="ini", emoji="⬅️"))]
 
 
-# --- ações: devolvem (tela, quadros para a mesa) ------------------------------------
+# --- ações: devolvem (tela, avisos para a mesa) ------------------------------------
 def _conferir(t: Tela, marca: str, certa: str) -> None:
     if marca != certa:
         raise ErroDeFicha(MUDOU)
@@ -204,13 +204,13 @@ def vez(t: Tela, marca, alvo, _):
     if alvo not in ("1", "-1"):
         raise ErroDeFicha(MUDOU)
     t.c.passar(t.b.ordem_do_combate(), int(alvo))
-    return "ini", [t.b.painel_da_vez()] * (alvo == "1")
+    return "ini", [tela_vez.aviso(t.b)] if alvo == "1" else []
 
 
 def dar(t: Tela, _, __, valores):
     ordem = t.b.ordem_do_combate()
     t.c.dar_a_vez(ordem, _achado([(o["quem"], o["quem"]) for o in ordem], _um(valores), "Essa pessoa não está mais na ordem."))
-    return "ini", [t.b.painel_da_vez()]
+    return "ini", [tela_vez.aviso(t.b)]
 
 
 def empate(t: Tela, _, alvo, valores):
@@ -222,7 +222,7 @@ def rolar(t: Tela, marca, *_):
     if t.c.rolado and not t.faltam():
         raise ErroDeFicha("Todos já rolaram. Ninguém rolou de novo.")
     _conferir(t, marca, t.marca())
-    return "gente" if t.c.rolado else "ini", [t.b.rolar_combate()]
+    return "gente" if t.c.rolado else "ini", [{"embed": t.b.rolar_combate()}]
 
 
 def desfazer(t: Tela, marca, *_):
@@ -249,8 +249,11 @@ def jogadores(t: Tela, _, __, valores):
 
 def tirar(t: Tela, marca, _, valores):
     _conferir(t, marca, t.marca_dos_monstros())
+    antes = t.c.vez
     t.b.tirar_do_combate(_achado([(m["nome"], m["nome"]) for m in t.c.monstros], _um(valores), "Esse monstro já saiu."))
-    return "gente", [t.b.rolar_combate()] if t.c.rolado and (t.b.no_combate() or t.c.monstros) else []
+    if not t.c.rolado or not (t.b.no_combate() or t.c.monstros):
+        return "gente", []
+    return "gente", [{"embed": t.b.rolar_combate()}] + [tela_vez.aviso(t.b)] * bool(antes and t.c.vez and t.c.vez != antes)
 
 
 def grupo(t: Tela, marca, _, valores):
@@ -271,7 +274,7 @@ def escrevi(t: Tela, _, alvo, __, escrito=""):
 
 def _entrar(t: Tela, quais: str, tela: str):
     t.aviso = "➕ " + t.b.por_no_combate(quais)[:800]
-    return tela, [t.b.rolar_combate()] if t.c.rolado else []
+    return tela, [{"embed": t.b.rolar_combate()}] if t.c.rolado else []
 
 
 ACOES = {"ir": ir, "abr": abrir, "vez": vez, "dar": dar, "emp": empate, "rol": rolar, "des": desfazer, "enc": encerrar, "jog": jogadores, "tir": tirar,
@@ -297,7 +300,7 @@ async def clique(b, it, faltam: int = 0) -> None:
     _, acao, marca, alvo = (nome.split(":", 3) + ["", "", ""])[:4]
     if not e_janela and (abrir_janela := janela_de(dados)):
         return await it.response.send_modal(abrir_janela)
-    t, quadros, tela = Tela(b), [], "ini"
+    t, avisos, tela = Tela(b), [], "ini"
     try:
         if it.data["custom_id"] in ANTIGOS:
             t.aviso = "✨ O painel mudou de cara. Nada foi feito agora: use os botões desta tela."
@@ -305,19 +308,18 @@ async def clique(b, it, faltam: int = 0) -> None:
             raise ErroDeFicha(MUDOU)
         elif t.c.aberto or acao in SEM_COMBATE:
             valores = dados.get("values") or []
-            tela, quadros = escrevi(t, marca, alvo, valores, escrito) if e_janela else ACOES[acao](t, marca, alvo, valores)
+            tela, avisos = escrevi(t, marca, alvo, valores, escrito) if e_janela else ACOES[acao](t, marca, alvo, valores)
         view = t.montar(tela)
     except (ErroDeFicha, ErroDeDado) as erro:
         if isinstance(erro, Conflito) and faltam and not it.response.is_done():
             raise  # quem chamou relê e tenta de novo
         lote.descartar()
-        t, quadros, tela = Tela(b, f"⚠️ {erro}"), [], alvo if acao == "jm" else FICA.get(acao, "ini")
+        t, avisos, tela = Tela(b, f"⚠️ {erro}"), [], alvo if acao == "jm" else FICA.get(acao, "ini")
         view = t.montar(tela)
-    for q in quadros:
-        if q.title.startswith("⚔️"):
-            b.anotar(it, "rolagem", q.title, q.description or "")
+    for q in (a["embed"] for a in avisos if "view" not in a):  # a ordem é uma rolagem; o aviso da vez, não
+        b.anotar(it, "rolagem", q.title, q.description or "")
     await _mostrar(it, view)
-    if quadros and not await _dizer_a_mesa(it, quadros):
+    if avisos and not await tela_vez.dizer(it, avisos):
         t.aviso = "⚠️ Valeu, mas não consegui avisar a mesa no canal. Diga em voz alta."
         await _mostrar(it, t.montar(tela))
 
@@ -328,17 +330,3 @@ async def _mostrar(it, view: ui.LayoutView) -> None:
         await mostrar(content=None, embeds=[], view=view, allowed_mentions=NINGUEM)  # o painel antigo era um quadro, e os dois não convivem
     except FALHOU as erro:
         log.warning("A tela não chegou: %s", type(erro).__name__)
-
-
-async def _dizer_a_mesa(it, quadros: list[discord.Embed]) -> bool:
-    fila = list(quadros)
-    canal = lambda **k: it.client.get_partial_messageable(it.channel_id).send(**k)  # noqa: E731
-    for mandar in (it.followup.send, canal):
-        try:
-            while fila:
-                await mandar(embed=fila[0])
-                fila.pop(0)
-            return True
-        except FALHOU as erro:
-            log.warning("Não chegou ao canal: %s", type(erro).__name__)
-    return False

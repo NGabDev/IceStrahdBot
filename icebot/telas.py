@@ -13,7 +13,7 @@ import aiohttp
 import discord
 from discord import ui
 
-from . import lote, painel, traducao
+from . import lote, painel, traducao, turno
 from .analise import analisar, ca
 from .condicoes import CONDICOES
 from .dados import ErroDeDado, rolar
@@ -438,7 +438,8 @@ class Tela:
             pecas.append(ui.ActionRow(self.botao("Contra a morte", "mor", "ini", VERMELHO, "⚰️")))
         tem_magia = any(isinstance(m, dict) and m.get("name") for m in (f.c.get("magic") or {}).get("spells") or [])
         pecas += [*self.antes_da_iniciativa(), ui.ActionRow(self.botao("Atacar", "ir", "atk.0", AZUL, "⚔️"), self.botao("Testar", "ir", "tes", AZUL, "🎲"),
-                               self.botao("Resistir", "ir", "res", AZUL, "🛡️"), *[self.botao("Magias", "ir", "mag", AZUL, "✨")] * tem_magia),
+                               self.botao("Resistir", "ir", "res", AZUL, "🛡️"), *[self.botao("Magias", "ir", "mag", AZUL, "✨")] * tem_magia,
+                               self.botao("Meu turno", "ir", "vez", emoji="🧭")),
                   ui.ActionRow(self.botao("Iniciativa", "ini", "ini", emoji="⚡"), self.botao("Itens", "ir", "ite.0", emoji="🎒"),
                                self.botao("Regras", "ir", "reg", emoji="📖"), self.botao("Ficha", "ir", "fic", emoji="📜"),
                                *[self.botao("Atualizar", "upd", "", emoji="🔄")] * bool(b.links.de(self.chave)))]
@@ -456,6 +457,12 @@ class Tela:
                                  "Para cuidar da mesa inteira, use `/mestre painel`."), *menus, regras]
         return [*self.cabeca("🧛 Você ainda não tem ficha aqui", "Peça ao Mestre para ligar você ao seu personagem. Só é preciso uma vez.\n"
                              "Depois, use `/ficha` de novo: os seus ataques, testes e magias aparecem prontos.\n\nEnquanto isso, dá para consultar as regras."), regras]
+
+    def tela_vez(self, *_) -> list:
+        return turno.cartao(self)
+
+    def tela_nao(self, *_) -> list:
+        return turno.tela_nao(self)
 
     def tela_atk(self, pagina="0", *_) -> list:
         lista = self.ataques()
