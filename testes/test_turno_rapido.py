@@ -201,3 +201,37 @@ def test_o_jeito_de_sempre_continua_igual(luta, monkeypatch):
     cai(monkeypatch, 15, 2, 3)
     r = ok(luta(("monstro_atacar", {"qual": "3 lobos", "golpe": 0, "quem": 1})))
     assert r["golpes"][0]["danos"] == [[7, "perfuração"]] and not bot.combate.desfazer
+
+
+def com_temporarios(cli, n):  # noqa: F811
+    f = bot.achar("Ana")
+    f.c["combat"]["hitPoints"]["temporary"] = n
+
+
+def test_pv_temporarios_caem_primeiro_e_nao_voltam(luta, monkeypatch):
+    com_temporarios(luta, 10)
+    antes = pv()
+    cai(monkeypatch, 15, 15, 2)  # 7 e 7: os temporários seguram 10
+    dito = texto(ok([ataca(luta, ANA, medio=True)]))
+    assert pv() == antes - 4 and "PV temporários: 10 → 0" in dito
+    cai(monkeypatch, 15, 2, 2)
+    ok([ataca(luta, ANA, medio=True)])
+    assert pv() == antes - 11  # gastos: não seguram de novo
+    ok(luta(("combate_desfazer", {}), ("combate_desfazer", {})))
+    assert pv() == antes and bot.painel_web.temporarios_de(bot, bot.achar("Ana")) == 10
+
+
+def test_golpe_que_os_temporarios_seguram_e_gravado(luta, monkeypatch):
+    com_temporarios(luta, 30)
+    antes = pv()
+    cai(monkeypatch, 15, 2, 2)
+    ok([ataca(luta, ANA, medio=True)])
+    assert pv() == antes and bot.painel_web.temporarios_de(bot, bot.achar("Ana")) == 23
+
+
+def test_morte_na_hora_marca_as_tres_falhas(luta, monkeypatch):
+    f = bot.achar("Ana")
+    ok(luta(("jogador_editar", {"personagem": "Ana", "pv": 1})))
+    ok(luta(("monstro_editar", {"qual": "3 lobos", "texto": f"**Mordida:** *Ataque corpo a corpo com arma:* +4 para acertar, alcance 5 pés (1,5 m), um alvo. Acerto: {f.pv_maximo + 1} de perfuração."})))
+    cai(monkeypatch, 15, 2, 2)
+    assert "morre na hora" in texto(ok([ataca(luta, ANA)])) and bot.combate.morte_de("ana", f.versao) == [0, 3]

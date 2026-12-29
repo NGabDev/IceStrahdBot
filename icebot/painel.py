@@ -651,7 +651,7 @@ def alvo_de(b, novos: dict, quem: str, n: int) -> SimpleNamespace:
     if not f or quem[2:] not in b.combate.jogadores:
         raise ErroDeFicha("Um dos alvos não está mais no combate. Confira a lista.")
     tem = dict(b.combate.condicoes_de(quem[2:], f.versao))
-    novo = novos[quem] = {"pv": pv_de(b, f)[0], "condicoes": tem, "versao": f.versao}
+    novo = novos[quem] = {"pv": pv_de(b, f)[0], "condicoes": tem, "versao": f.versao, "temp": temporarios_de(b, f)}  # sem o temp, os já gastos voltariam
     if concentra := copy.deepcopy(b.combate.concentra_de(quem[2:], f.versao)):
         novo["concentra"] = concentra
     return SimpleNamespace(quem=quem, n=n, nome=f.nome, ficha=f, texto="", ca=ca(f), novo=novo, tem=tem, antes=novo["pv"])
@@ -746,6 +746,7 @@ async def monstros_atacar(b, it, _, qual, golpe, alvos, quais=None, vantagem=0, 
         if not x.antes:
             raise ErroDeFicha(f"**{x.nome}** já está com 0 PV. Para atacar quem caiu, escolha um monstro de cada vez.")
         x.pv, x.ataques, x.acertos, x.criticos, x.saiu, x.entrou, x.notas = x.antes, 0, 0, 0, Counter(), 0, []
+        x.temp = x.novo.get("temp", 0)
         x.condicoes = {*x.tem, *(x.ficha.condicoes if x.ficha else ())}
     for i in atacam:
         if not (vivos := [x for x in mira if x.pv]):
@@ -767,12 +768,16 @@ async def monstros_atacar(b, it, _, qual, golpe, alvos, quais=None, vantagem=0, 
             contas.append(f"{d} de {tipo}")
             x.notas += [por_que] * bool(por_que)
         if soma:
-            x.pv, x.entrou = max(0, x.pv - soma), x.entrou + soma
-            if x.ficha:
-                x.novo["pv"] = x.pv
-                x.notas += filter(None, [abalar(x.novo, soma, x.pv), "" if x.pv else mata_na_hora(b, x.ficha, x.antes - x.entrou + soma, soma)])
+            x.entrou += soma
+            if x.ficha:  # os temporários caem primeiro (PDF 199)
+                passou, x.novo["temp"] = max(0, soma - x.novo["temp"]), max(0, x.novo["temp"] - soma)
+                morte = mata_na_hora(b, x.ficha, x.pv, passou)
+                x.pv = x.novo["pv"] = max(0, x.pv - passou)
+                if morte:
+                    x.novo["morte"] = [0, 3]
+                x.notas += filter(None, [abalar(x.novo, soma, x.pv), morte])
             else:
-                x.novo["pv"][x.n] = x.pv
+                x.pv = x.novo["pv"][x.n] = max(0, x.pv - soma)
         x.notas += [n[0].upper() + n[1:] + "." for n in nele.avisos]
         avisos += [f"{i + 1}º: {a}." for a in s.avisos]
         nota = b.nota_de(ruins, vantagem, bons)
@@ -788,6 +793,8 @@ async def monstros_atacar(b, it, _, qual, golpe, alvos, quais=None, vantagem=0, 
     for x in atacados:
         linhas.append(saldo(x) + (f", entram **{x.entrou}**" if x.entrou != sum(x.saiu.values()) else "")
                       + (f" · PV: {x.antes} → **{x.pv}**" if x.entrou else "") + (" 💀 caiu" if not x.pv else ""))
+        if x.entrou and x.temp:
+            linhas.append(f"PV temporários: {x.temp} → {x.novo['temp']}")
         linhas += [n + (f" ({vezes} vezes)" if vezes > 1 else "") for n, vezes in Counter(x.notas).items()]
     if g["efeito"] and any(x.acertos for x in atacados):
         linhas.append(f"**Quem foi acertado:** {g['efeito']}")
