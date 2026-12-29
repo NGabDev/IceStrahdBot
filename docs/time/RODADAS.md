@@ -38,3 +38,10 @@
 - `/ficha` entregue pelo Dev em cinco commits: bateria completa com 1242 de 1242, e 900 jogadas iguais às dos comandos antigos. Publicação só depois do QA.
 - Revisão do Gerente: o código não guarda nada na memória e as telas couberam em 393 pontos de largura (imitação do Discord). Um defeito confirmado na leitura: "Todos (descanso)" grava uma vez por nível de magia e pode parar no meio.
 - Em andamento: QA tentando quebrar; avaliador sem contexto jogando como iniciante; Infra com as cinco mudanças de velocidade; Dev da Mesa nos itens só de tela.
+
+## Rodada 8 · 02:24 às 02:40
+- **QA não aprovou a `/ficha`:** 5 achados graves, 6 médios e 7 leves. Os piores: nenhuma magia abre numa ficha com magias e sem atributo de conjuração (acontece em uma das sete); toque duplo em duas cópias do bot marca duas vezes o teste contra a morte; falha do banco mostra um gasto que não houve. Resistiram: 3.444 jogadas iguais às antigas, 4.962 telas dentro dos limites do Discord, cerca de 45 mil toques ao acaso e as tentativas de mexer no personagem de outro.
+- **Avaliador iniciante, sem contexto:** clareza 8, rapidez 8,5, beleza 8, segurança contra engano 6. Ataque com vantagem e Furtivo em 5 toques; teste contra a morte em 1. Achado principal: magia usada num espaço maior rola o dano do nível de origem, e Mísseis Mágicos rola um dardo só.
+- Os dois relatórios viraram uma lista única de 19 itens para o Dev. Publicação espera por ela.
+- **Item 4b, A1 e M6 prontos** (ramo `vida`, já junto): encerrar o combate guarda PV e condições e pode ser desfeito; dá para curar fora da luta; descanso longo do grupo na Visão geral. Testado clicando no navegador, com mesa inventada, em 1366 e 390 pontos. Bateria: 1262 de 1262.
+- **Problema do PC, resolvido:** os testes simultâneos esgotaram as 16 mil portas do Windows, e tudo travava. `testes/portas.py` solta as portas na hora (de 101 presas para 3 em cem voltas).
