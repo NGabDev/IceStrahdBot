@@ -1,0 +1,14 @@
+{
+  "name": "Ordem do combate",
+  "version": "1.0.0",
+  "manifest_version": 1,
+  "description": "De quem é a vez, quem vem depois e a rodada, direto do bot da mesa.",
+  "icon": "/owlbear/marca.svg",
+  "action": {
+    "title": "Ordem do combate",
+    "icon": "/owlbear/icone.svg",
+    "popover": "/owlbear/index.html",
+    "width": 280,
+    "height": 320
+  }
+}

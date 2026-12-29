@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<!-- Um Owlbear de mentira: lê o manifesto como o de verdade e responde ao SDK (o protocolo está em messages/MessageBus do pacote oficial).
+     Dois navegadores na mesma sala: à esquerda o Mestre, à direita um jogador. Quem abre é testes/extras/owlbear.mjs. -->
+<html lang="pt-BR"><meta charset="utf-8"><title>Owlbear de mentira</title>
+<style>body{margin:0;background:#2b2d42;display:flex;gap:20px;padding:20px}iframe{border:0;border-radius:12px;background:#444}</style>
+<body><script>
+const SITE = new URLSearchParams(location.search).get("site");
+const sala = { metadata: {} }, telas = {};
+const abrir = (nome, caminho, largura, altura, comRef = true) => {
+  const f = document.createElement("iframe");
+  f.id = nome; f.width = largura; f.height = altura;
+  const url = new URL(caminho, SITE);
+  if (comRef) url.searchParams.set("obrref", btoa(`${location.origin} sala-inventada`));
+  f.src = url;
+  document.body.append(f);
+  telas[nome] = { f, papel: nome === "mestre" ? "GM" : "PLAYER", assina: new Set() };
+  f.onload = () => avisar(telas[nome], "OBR_READY", { ref: nome, userId: nome });
+  return url.href;
+};
+const avisar = (t, id, data) => t.f.contentWindow.postMessage({ id, data }, SITE);
+const RESPOSTAS = {
+  OBR_PLAYER_GET_ROLE: (t) => ({ role: t.papel }),
+  OBR_ROOM_GET_METADATA: () => ({ metadata: sala.metadata }),
+  OBR_ROOM_SET_METADATA: (t, { update }) => {
+    Object.assign(sala.metadata, update);
+    for (const x of Object.values(telas)) if (x.assina.has("OBR_ROOM_METADATA_SUBSCRIBE")) avisar(x, "OBR_ROOM_METADATA_EVENT_CHANGE", { metadata: sala.metadata });
+    return {};
+  },
+};
+const estranhas = [];
+addEventListener("message", (e) => {
+  const t = Object.values(telas).find((x) => x.f.contentWindow === e.source), { id, data, ref, nonce } = e.data;
+  if (!t || e.origin !== SITE || ref !== t.f.id) return estranhas.push(String(id));
+  if (id.endsWith("_SUBSCRIBE")) return t.assina.add(id);
+  if (!RESPOSTAS[id]) return estranhas.push(id);
+  avisar(t, `${id}_RESPONSE${nonce}`, RESPOSTAS[id](t, data));
+});
+const mostrar = (nome, isOpen) => avisar(telas[nome], "OBR_ACTION_IS_OPEN_EVENT_CHANGE", { isOpen });
+/** Instala pelo manifesto, como o "Add Extension". */
+async function instalar() {
+  const m = await (await fetch(`${SITE}/owlbear/manifest.json`)).json(), a = m.action;
+  const icone = new Image();
+  await new Promise((ok, ruim) => { icone.onload = ok; icone.onerror = ruim; icone.src = SITE + a.icon; });
+  for (const nome of ["mestre", "jogador"]) abrir(nome, a.popover, a.width, a.height);
+  return m;
+}
+</script></body></html>
