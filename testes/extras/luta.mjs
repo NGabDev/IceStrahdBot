@@ -242,6 +242,28 @@ const PARTES = {
     await clicar("Manter", ".lado-ator label"); await acertar();
     certo("sem Manter, sai de novo", await t.valor("dano-extra") === "", await t.valor("dano-extra"));
   },
+
+  async tipo() { // o tipo de dano fica lembrado no turno, e a barra diz por que entrou menos
+    await t.tela(1366, 768);
+    await comecar(UM);
+    await mirar("3 lobos");
+    await t.por("d-quanto", "5"); await t.por("d-tipo", "fogo"); await clicar("Dar dano", ".lado-alvo button");
+    await clicar("2º", ".alvos button");
+    certo("o 2º lobo já vem com fogo", await t.valor("d-tipo") === "fogo", await t.valor("d-tipo"));
+    await t.por("d-quanto", "4"); await clicar("Dar dano", ".lado-alvo button");
+    certo("e apanha de fogo", (await texto(".placar")).includes("4 de fogo") || await pvDosLobos() === "6,7,11", await texto(".placar"));
+    await mirar("Vulto");
+    await t.por("d-quanto", "8"); await t.por("d-tipo", "corte"); await clicar("Dar dano", ".lado-alvo button");
+    certo("resistência na barra", (await texto(".placar")).includes("8 de corte, metade por resistência"), await texto(".placar"));
+    await t.fotografar("por_que");
+    await t.por("d-quanto", "8"); await t.por("d-tipo", "veneno"); await clicar("Dar dano", ".lado-alvo button");
+    certo("imunidade na barra", (await texto(".placar")).includes("8 de veneno, imune"), await texto(".placar"));
+    await t.por("d-quanto", "1"); await t.por("d-tipo", ""); await clicar("Dar dano", ".lado-alvo button");
+    certo("sem tipo, avisa que a defesa não contou", (await texto(".placar")).includes("sem tipo"), await texto(".placar"));
+    await clicar("Próximo turno", ".turno button");
+    if (!await t.valor("d-tipo") && await t.valor("d-tipo") !== "") await mirar("Vulto");
+    certo("no turno seguinte, volta para sem tipo", await t.valor("d-tipo") === "", await t.valor("d-tipo"));
+  },
 };
 
 try {
