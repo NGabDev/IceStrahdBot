@@ -304,3 +304,11 @@ def test_petrificado_sofre_metade_na_area(cli, ice, onde):  # noqa: F811
         condicao(cli, "petrified", 1)
     ok(cli(("dano_area", {"alvos": [{"quem": "j:ana", "n": 0, "passou": False}], "partes": [{"quanto": 10, "tipo": "fogo"}], "origem": "magia"})))
     assert bot.combate.feridos["ana"]["pv"] == 33
+
+
+def test_ficha_trocada_na_luta_por_qualquer_caminho_lembra_o_que_foi(cli, ice):  # noqa: F811
+    ligar(cli)
+    ok(cli(("jogador_editar", {"personagem": "Ana", "pv": 22})))
+    manda(cli)
+    assert bot.trocar_ficha(Ficha(ana(pv=30) | {"exportedAt": "2030-01-01T00:00:00.000Z"}))
+    assert "Nada novo" in manda(cli)

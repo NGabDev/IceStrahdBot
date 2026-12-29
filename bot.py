@@ -137,6 +137,16 @@ class Bot(discord.Client):
         log.info("Ligado como %s, com %d fichas.", self.user, len(arquivo.fichas))
 
 
+def trocar_ficha(nova: Ficha) -> bool:
+    """Guarda a ficha. Na luta, a Mesa continua sabendo o que já mandou ao Ice5e. True: já havia uma."""
+    chave = normalizar(nova.nome)
+    antes = arquivo.fichas.get(chave)
+    existia = arquivo.salvar(nova)
+    if antes and combate.aberto and chave in combate.jogadores:
+        links.acompanhar(chave, antes.versao, nova.versao)
+    return existia
+
+
 def anotar_troca(f: Ficha, como: str, it: discord.Interaction) -> None:
     """Troca de ficha e a análise dela entram no histórico."""
     anotar(it, "ficha", f"Ficha atualizada: {f.nome}", f"{como}. Versão do Ice5e: {hora(f.exportada)}.", f)
@@ -719,9 +729,7 @@ async def buscar_pelo_link(it: discord.Interaction, chave: str, url: str) -> tup
     if nova.exportada < antes.exportada:  # duas buscas juntas podem chegar fora de ordem
         return "Já tenho uma versão mais nova que essa.", painel_analise(antes)
     if nova.c != antes.c:
-        arquivo.salvar(nova)
-        if combate.aberto and chave in combate.jogadores:
-            links.acompanhar(chave, antes.versao, nova.versao)
+        trocar_ficha(nova)
         anotar_troca(nova, "Buscada pelo link de dados", it)
     else:
         nova.versao = antes.versao  # os espaços de magia já gastos continuam gastos
@@ -1084,7 +1092,7 @@ async def mestre_enviar(it: discord.Interaction, arquivo_json: discord.Attachmen
     await it.response.defer(ephemeral=True)
     f = await ler_anexo(arquivo_json)
     antes = arquivo.buscar(f.nome)
-    existia = arquivo.salvar(f)
+    existia = trocar_ficha(f)
     texto = f"Ficha de **{f.nome}** {'atualizada' if existia else 'guardada'}."
     if antes and f.exportada < antes.exportada:
         texto += (f"\n⚠️ Este arquivo é **mais antigo** ({hora(f.exportada)}) que a ficha que eu tinha ({hora(antes.exportada)}). "
