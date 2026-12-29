@@ -104,4 +104,6 @@
 - No Ice5e, a aba dos links agora se chama **Ferramentas**, e não Avançado: todos os passo a passo foram trocados.
 - O descanso longo avisa a mesa, quando há um canal escolhido.
 
-**Ficou para depois:** repetir de propósito um cartão que o jogador ignorou; e, no teste de concentração rolado pela Mesa, a rolagem ainda aparece antes de gravar.
+- Às 11h07: o teste de concentração rolado pela Mesa também grava antes de aparecer.
+
+**Ficou para depois:** repetir de propósito um cartão que o jogador ignorou.
