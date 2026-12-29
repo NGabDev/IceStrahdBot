@@ -699,3 +699,31 @@ def test_o_que_o_leitor_nao_sabe_continua_com_aviso(cel, mesa, nome, dito):  # n
     trocar(mesa, maga_forte)
     cel.abrir().tocar("Magias").escolher(bot.nome_da_magia(nome)).tocar("Usar 2º")
     assert dito in cel.texto
+
+
+# --- o que o Mestre marcou -------------------------------------------------------
+def marcar(mesa, **o_que):  # noqa: F811
+    """Como o painel do Mestre faz, fora ou dentro de uma luta."""
+    chave = normalizar(mesa.f.nome)
+    bot.combate.ferido(chave, mesa.f.versao)
+    for qual, nivel in o_que.items():
+        bot.combate.condicao_de_jogador(chave, qual, nivel)
+
+
+def test_condicao_posta_pelo_mestre_aparece_na_ficha_do_jogador(cel, mesa):  # noqa: F811
+    marcar(mesa, stunned=1, restrained=1)
+    cel.abrir()
+    assert "Você está: **impedido, atordoado**" in cel.texto and {"Atordoado", "Impedido"} <= set(cel.botoes)
+    cel.tocar("Resistir")
+    assert "**Força e Destreza** · atordoado: falha automaticamente" in cel.texto
+    assert "**Destreza** · desvantagem: impedido" in cel.texto and "**Sabedoria**" not in cel.texto
+
+
+def test_exaustao_posta_pelo_mestre_corta_o_pv_maximo(cel, mesa):  # noqa: F811
+    marcar(mesa, exhaustion=4)
+    cel.abrir()
+    assert "**19/19** PV" in cel.texto and "exaustão 4" in cel.texto and "Exaustão" in cel.botoes
+    marcar(mesa, exhaustion=3)
+    assert "**Todos** · desvantagem: exaustão" in cel.abrir().tocar("Resistir").texto
+    cel.tocar("morte")
+    assert "exaustão" in cel.publicos[-1]["embeds"][0]["description"]  # a do Mestre vale também contra a morte

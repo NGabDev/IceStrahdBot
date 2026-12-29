@@ -346,7 +346,7 @@ async def cmd_salvaguarda(it: discord.Interaction, atributo: str, vantagem: int 
 @app_commands.choices(vantagem=VANTAGEM)
 async def cmd_morte(it: discord.Interaction, vantagem: int = 0, secreto: bool = False, extra: str = ""):
     ficha = minha_ficha(it)
-    exausto = ficha.exaustao >= 3
+    exausto = como_esta(ficha).exaustao >= 3
     soma = rolar(extra) if extra.strip() else None
     r = rolar_d20(0, somar_vantagem(vantagem, exausto), ficha.sortudo)
     total = r.total + (soma.total if soma else 0)
@@ -394,12 +394,15 @@ def rolar_iniciativa(ficha: Ficha, vantagem: int = 0):
     return r, r.detalhe + (" · " + nota.replace("\n-# ", " · ") if nota else "")
 
 
-def situacao(ficha: Ficha, acao: str, atributo: str = "") -> Situacao:
-    """Junta as condições da ficha com as que o Mestre pôs neste combate."""
+def como_esta(ficha: Ficha) -> SimpleNamespace:
+    """condicoes e exaustao: as da ficha junto com as que o Mestre pôs."""
     postas = combate.condicoes_de(normalizar(ficha.nome), ficha.versao)
-    todas = SimpleNamespace(condicoes=sorted({*ficha.condicoes, *(c for c in postas if c != "exhaustion")}),
-                            exaustao=max(ficha.exaustao, postas.get("exhaustion", 0)))
-    return regras_de_condicao.situacao(todas, acao, atributo)
+    return SimpleNamespace(condicoes=sorted({*ficha.condicoes, *(c for c in postas if c != "exhaustion")}),
+                           exaustao=max(ficha.exaustao, postas.get("exhaustion", 0)))
+
+
+def situacao(ficha: Ficha, acao: str, atributo: str = "") -> Situacao:
+    return regras_de_condicao.situacao(como_esta(ficha), acao, atributo)
 
 
 def painel_da_ordem(ordem: list[tuple[int, bool, str, str]], decididos=()) -> discord.Embed:

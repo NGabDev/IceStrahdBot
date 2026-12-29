@@ -15,7 +15,7 @@ from discord import ui
 
 from . import lote, painel, traducao
 from .analise import analisar, ca
-from .condicoes import CONDICOES, situacao
+from .condicoes import CONDICOES
 from .dados import ErroDeDado, rolar
 from .fichas import ATRIBUTOS, PERICIAS, Conflito, ErroDeFicha, Ficha, com_sinal, inteiro, normalizar, numero
 from .link import ErroDeLink, limpar
@@ -365,19 +365,22 @@ class Tela:
         if not f:
             return self._sem_ficha()
         agora, maximo = painel.pv_de(b, f)
-        maximo = maximo // 2 if f.exaustao >= 4 else maximo
+        esta = b.como_esta(f)
+        if esta.exaustao >= 4:
+            maximo //= 2
+            agora = min(agora, maximo)
         cheias = 0 if agora <= 0 or maximo <= 0 else max(1, min(8, round(8 * agora / maximo)))
         temporarios = inteiro((f.combate.get("hitPoints") or {}).get("temporary"))
         linhas = ["▶️ **É a sua vez!**"] * (b.combate.aberto and b.combate.rolado and b.combate.vez == f"j:{self.chave}")
         linhas += [b.resumo(f), f"❤️ {'▰' * cheias}{'▱' * (8 - cheias)} **{agora}/{maximo}** PV" + (f" (+{temporarios} temporários)" if temporarios > 0 else ""),
                    f"🛡️ CA {ca(f)} · ⚡ Iniciativa {com_sinal(f.iniciativa)} · 👁️ Percepção passiva {painel.passiva(f)}"]
-        estado = [CONDICOES[c] for c in f.condicoes] + [f"exaustão {f.exaustao}"] * bool(f.exaustao)
+        estado = [CONDICOES[c] for c in esta.condicoes] + [f"exaustão {esta.exaustao}" + " (PV máximo pela metade)" * (esta.exaustao >= 4)] * bool(esta.exaustao)
         linhas += [f"🩸 Você está: **{', '.join(estado)}**"] * bool(estado)
         espacos = self.espacos()
         linhas += ["✨ Espaços de magia: " + " · ".join(f"{n}º {_bolinhas(*v)}" for n, v in espacos.items())] * bool(espacos)
         linhas += ["-# Você está jogando por este personagem, como Mestre."] * bool(self.e.quem)
         pecas = self.cabeca(f"🧛 {discord.utils.escape_markdown(f.nome)}", "\n".join(linhas))
-        explicar = [(c, CONDICOES[c]) for c in f.condicoes] + [("exaustao", "exaustão")] * bool(f.exaustao)
+        explicar = [("exaustao", "exaustão")] * bool(esta.exaustao) + [(c, CONDICOES[c]) for c in esta.condicoes]
         pecas += self.linhas([self.botao(_frase(nome), "cnd", c, emoji="❔") for c, nome in explicar[:5]])
         if agora <= 0:
             pecas.append(ui.ActionRow(self.botao("Contra a morte", "mor", "ini", VERMELHO, "⚰️")))
@@ -440,7 +443,12 @@ class Tela:
     def tela_res(self, *_) -> list:
         f = self.f
         botoes = [self.botao(f"{n} {com_sinal(f.salvaguarda(k))}", "sal", k, AZUL) for k, n in ATRIBUTOS.items()]
-        avisos = sorted({f"{ATRIBUTOS[k]}: {a}" for k in ATRIBUTOS for a in situacao(f, "salvaguarda", k).avisos})
+        pesa = {}  # o que muda: em quais atributos
+        for k, nome in ATRIBUTOS.items():
+            s = self.b.situacao(f, "salvaguarda", k)
+            for a in [f"desvantagem: {', '.join(s.desvantagens)}"] * bool(s.desvantagens) + s.avisos:
+                pesa.setdefault(a, []).append(nome)
+        avisos = [f"**{'Todos' if len(nomes) == len(ATRIBUTOS) else ' e '.join([', '.join(nomes[:-1])] * (len(nomes) > 1) + nomes[-1:])}** · {a}" for a, nomes in pesa.items()]
         texto = "Teste de resistência, também chamado de salvaguarda. Toque no atributo que o Mestre pediu." + "".join(f"\n⚠️ {a}." for a in avisos)
         return [*self.cabeca("🛡️ Resistir", texto), *self.barra("res"), ui.ActionRow(*botoes[:3]), ui.ActionRow(*botoes[3:]),
                 ui.ActionRow(self.botao("Contra a morte", "mor", "res", VERMELHO, "⚰️")), self.pe("res")]
