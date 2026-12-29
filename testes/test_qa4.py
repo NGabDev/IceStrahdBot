@@ -2,6 +2,7 @@
 import json
 
 import bot
+from celular import Celular
 from test_habilidades import bruxa
 from test_nuvem import lento, mesa, usar  # noqa: F401 (fixtures)
 from test_telas import cel, trocar  # noqa: F401 (cel é fixture)
@@ -38,3 +39,19 @@ def test_o_botao_da_pausa_nao_carrega_a_ultima_jogada(cel, mesa):  # noqa: F811
     cel.abrir().tocar("Testar").escolher("Furtividade").tocar("Voltar").tocar("Pausa")
     nome = cel.botao("Avisar a mesa")["custom_id"]
     assert nome.endswith(".:"), nome
+
+
+def test_habilidade_de_subclasse_sai_em_portugues(cel, mesa):  # noqa: F811
+    def com_presenca(c):
+        bruxa(c)
+        c["traits"] = {"class": [{"name": "Fey Presence", "uses": {"max": 1, "remaining": 1, "recharge": "short"}}]}
+    trocar(mesa, com_presenca)
+    tela = cel.abrir().texto
+    assert "Presença Feérica" in tela and "Fey Presence" not in tela
+
+
+def test_quem_nao_tem_ficha_tambem_acha_a_pausa(mesa):  # noqa: F811
+    c = Celular(mesa, 999).abrir()
+    assert "ainda não tem ficha" in c.texto
+    c.tocar("Pausa").tocar("Avisar a mesa")
+    assert "Avisei a mesa" in c.texto and len(c.publicos) == 1
