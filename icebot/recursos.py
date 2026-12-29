@@ -38,6 +38,12 @@ def nome_de(b, f, grupo: str, nome: str) -> tuple[str, int | None]:
     i = _pagina_do_tipo(b, f, grupo, nome)
     if i is not None:
         return turno.curto(b.regras.entradas[i]["nome"]), i
+    if grupo in ("class", "subclass"):  # as de subclasse não têm página própria: estão em negrito na página da subclasse
+        dentro = re.compile(rf"\*\*([^*(\n]+?) \({re.escape(nome.strip())}\)", re.I)
+        classes = {classe(c.get("name")) for c in (f.c.get("details") or {}).get("classes") or [] if isinstance(c, dict)}
+        for i, e in enumerate(b.regras.entradas):
+            if re.sub(r" \d+$", "", e["tipo"]) in classes and (m := dentro.search(e["texto"])):
+                return m[1][:60], i
     dito = next((mostrar for _, _, mostrar in turno.TRACOS.get(normalizar(nome), ()) if mostrar), "")
     return dito or nome.strip()[:60], None
 

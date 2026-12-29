@@ -149,13 +149,13 @@ def test_o_banco_caiu_e_nada_foi_gasto(cel, mesa, monkeypatch):  # noqa: F811
 
 # --- descanso ----------------------------------------------------------------------
 def test_descanso_curto_devolve_so_o_que_volta_nele(cel, mesa):  # noqa: F811
-    abrir(cel, mesa, bruxa).tocar("Usar Fey Presence").tocar("Usar Passo Feérico")
+    abrir(cel, mesa, bruxa).tocar("Presença Feérica").tocar("Usar Passo Feérico")
     cel.tocar("Descanso")
-    assert "**Descanso curto** devolve: Fey Presence, espaços de 1º nível." in cel.texto
+    assert "**Descanso curto** devolve: Presença Feérica, espaços de 1º nível." in cel.texto
     cel.tocar("Descanso curto")
     texto = cel.abrir().texto
     assert "Passo Feérico: ●○ 1 de 2" in texto and "1º ●● 2 de 2" in texto  # Magia de Pacto volta no curto
-    assert "Fey Presence: ● 1 de 1" in cel.tocar("Habilidades").texto
+    assert "Presença Feérica: ● 1 de 1" in cel.tocar("Habilidades").texto
 
 
 def test_descanso_longo_devolve_tudo_menos_pv(cel, mesa):  # noqa: F811
