@@ -139,3 +139,12 @@ Referências (só ideias, nenhum código copiado): dnd-battle-tracker, dnd-chara
 - **O que está pendente é da luta, não do alvo.** Clicar em outra pessoa apagava o dano por aplicar. Agora ele só some ao aplicar, dispensar ou mudar o turno. *Guarda:* `luta.mjs pendente`.
 - **Rascunho mora fora do componente, com o turno na chave.** Trocar de área desmonta a tela e leva o que estava digitado; com `turnoDe` na chave, o que vale por um turno recomeça sozinho. *Guarda:* `luta.mjs digitado`.
 - **Teste de tela que depende de dado repete até sair o que precisa, ou fixa PV e CA.** Um lobo que morria por sorte escondia o defeito.
+
+## A janelinha do Owlbear (29/12/2026)
+
+- **Resposta pública se monta campo a campo.** Copiar o estado e apagar o que é segredo deixa sair o campo que alguém criar amanhã. *Guarda:* `test_campo_novo_no_combate_nao_sai_sozinho`.
+- **Duas regras "que não se cruzam" se cruzavam.** No Vercel, `/owlbear/:arquivo*` também pega `/owlbear`, sem barra, e a outra regra pegava o mesmo endereço. Conferido com a biblioteca oficial `@vercel/routing-utils`; ficou `/owlbear/(.*)` e `/((?!owlbear/).*)`. *Guarda:* `test_as_duas_regras_de_seguranca_nunca_se_cruzam`.
+- **`frame-ancestors 'none'` num arquivo de `/assets/` não atrapalha o iframe:** só vale para a página. Conferido no Chrome, com os cabeçalhos de verdade.
+- **Código trocado duas vezes no mesmo segundo ressuscitava o primeiro**, porque só o prazo muda de um para outro. Agora o prazo novo é sempre maior. *Guarda:* `test_trocar_faz_outro_mesmo_no_mesmo_segundo`.
+- **O campo de texto tira as quebras de linha do que se cola.** O código do Discord chegava grudado na frase seguinte e era recusado. *Guarda:* `owlbear_ritmo.mjs`.
+- **Parar de perguntar pede um jeito fácil de voltar.** Só o botão Atualizar deixaria todos olhando "Nenhum combate" com a luta começada. Passar o mouse também acorda, no máximo uma vez a cada 4 segundos.

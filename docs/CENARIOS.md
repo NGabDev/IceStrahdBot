@@ -33,6 +33,9 @@
 | Ficha do monstro do combate: abrir, editar, valor errado, queda do bot, segredo | ✅ | `test_ficha_monstro.py` |
 | Ficha do monstro: atacar, iniciativa, dano com resistência, condições e imunidade | ✅ | `test_luta.py` (os 334 monstros), `test_luta_painel.py`; cliques à mão numa cópia, 27/12 |
 | Condição marcada de verdade no Ice5e | ✅ | formato visto no Data link, em `test_condicoes.py` |
+| Janelinha do Owlbear: segredo que não pode sair, código falso, trocado e vencido, banco fora do ar | ✅ | `test_owlbear.py`, `test_owlbear_codigo.py`, `test_owlbear_rota.py` |
+| Janelinha do Owlbear no Chrome, num Owlbear de mentira: ligar, combate, pausa, queda, código trocado, nomes compridos | ✅ | `extras/owlbear.mjs` |
+| Janelinha na sala de verdade do Owlbear, com a conta do Mestre e um jogador | ⬜ | falta publicar e instalar: `docs/OWLBEAR.md` |
 | Jogador comum tentando usar `/mestre` | ✅ | `test_bot.py` |
 | Trocar o dono de um personagem | ✅ | `test_bot.py` |
 | Enviar arquivo errado, cortado, vazio ou antigo | ✅ | `test_bot.py` |
