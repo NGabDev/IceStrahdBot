@@ -595,11 +595,28 @@ def temporarios_de(b, f: Ficha) -> int:
     return max(0, min(9999, inteiro((f.combate.get("hitPoints") or {}).get("temporary")))) if resta is None else resta
 
 
-def golpe_em(b, f: Ficha, soma: int) -> tuple[int, int, int, int]:
-    """(PV antes, PV depois, temporários que restam, dano que passou deles). Os temporários caem primeiro (PDF 199)."""
-    antes, temp = pv_de(b, f)[0], temporarios_de(b, f)
-    passou = max(0, soma - temp)
-    return antes, max(0, antes - passou), max(0, temp - soma), passou
+def como_esta_agora(b, f: Ficha) -> dict:
+    """Uma cópia de tudo o que está guardado do personagem, para mudar e devolver ao combate sem perder nada no caminho."""
+    chave = normalizar(f.nome)
+    return copy.deepcopy(b.combate.estado_de(chave, f.versao)) | {"pv": pv_de(b, f)[0], "condicoes": dict(b.combate.condicoes_de(chave, f.versao)), "versao": f.versao}
+
+
+def ferir(b, f: Ficha, novo: dict, soma: int) -> list[str]:
+    """Tira o dano de novo (ver como_esta_agora) e devolve o que dizer ao Mestre. Os PV temporários caem primeiro (PDF 199)."""
+    antes, tinha, notas = novo["pv"], novo.get("temp", temporarios_de(b, f)), []
+    passou = max(0, soma - tinha)
+    novo["pv"] = depois = max(0, antes - passou)
+    if tinha and soma:
+        novo["temp"] = max(0, tinha - soma)
+        notas.append(f"PV temporários: {tinha} → **{novo['temp']}**")
+    bons, ruins = novo.get("morte", [0, 0])
+    if morte := mata_na_hora(b, f, antes, passou):
+        novo["morte"] = [bons, 3]  # senão a /ficha manda fazer o teste
+        notas.append(f"💀 {morte}")
+    elif antes == 0 and passou:  # PDF 198: dano com 0 PV é uma falha
+        novo["morte"] = [bons, min(3, ruins + 1)]
+        notas.append(f"Já estava com 0 PV: marquei **1 falha** no teste contra a morte ({min(3, ruins + 1)} de 3). Se foi acerto crítico, são 2: marque a outra.")
+    return notas + list(filter(None, [abalar(novo, soma, depois)]))
 
 
 def mata_na_hora(b, f: Ficha, antes: int, soma: int) -> str:
@@ -610,30 +627,16 @@ def mata_na_hora(b, f: Ficha, antes: int, soma: int) -> str:
 
 async def jogador_dano(b, it, _, personagem, partes):
     f = b.achar(personagem)
-    chave, tinha = normalizar(f.nome), temporarios_de(b, f)
     contas = [(rolar(p["quanto"]), p["tipo"]) for p in partes]
     if any(r.total < 0 for r, _ in contas):
         raise ErroDeFicha("O dano não pode ser negativo.")
-    b.combate.ferido(chave, f.versao)  # recusa quem não está no combate
-    soma = sum(r.total for r, _ in contas)
-    antes, depois, temp, passou = golpe_em(b, f, soma)
-    morte = mata_na_hora(b, f, antes, passou)
-    b.combate.lembrar(f"{soma} de dano em {f.nome}", f"j:{chave}")
-    concentra = abalar(b.combate.feridos[chave], soma, depois)
-    b.combate.mudar_pv(chave, depois, temp if tinha else None)
-    if morte:
-        b.combate.marcar_morte(chave, [0, 3])  # senão a /ficha manda fazer o teste
-    if caido := antes == 0 and passou > 0 and not morte:  # PDF 198: dano com 0 PV é uma falha
-        bons, ruins = b.combate.morte_de(chave, f.versao)
-        b.combate.marcar_morte(chave, [bons, min(3, ruins + 1)])
+    b.combate.ferido(normalizar(f.nome), f.versao)  # recusa quem não está no combate
+    soma, novo = sum(r.total for r, _ in contas), como_esta_agora(b, f)
+    antes, notas = novo["pv"], ferir(b, f, novo, soma)
+    b.combate.mudar_varios(f"{soma} de dano em {f.nome}", {f"j:{normalizar(f.nome)}": novo})
     linhas = [f"{r.total} de {tipo or 'dano sem tipo'}" + (f"\n-# {r.detalhe}" if "d" in r.detalhe else "") for r, tipo in contas]
-    linhas += [f"PV temporários: {tinha} → **{temp}**"] * bool(tinha)
-    linhas.append(f"PV: {antes} → **{depois} PV**" + (". Na próxima vez, faz o teste contra a morte." if not depois and not morte else ""))
-    linhas += [f"💀 {morte}"] * bool(morte)
-    if caido:
-        linhas.append(f"Já estava com 0 PV: marquei **1 falha** no teste contra a morte ({min(3, ruins + 1)} de 3). Se foi acerto crítico, são 2: marque a outra.")
-    if concentra:
-        linhas.append(concentra)
+    linhas.append(f"PV: {antes} → **{novo['pv']} PV**" + (". Na próxima vez, faz o teste contra a morte." if not novo["pv"] and novo.get("morte", [0, 0])[1] < 3 else ""))
+    linhas += notas
     e = b.painel(f"🩸 {f.nome} sofre {soma}", "\n".join(linhas))
     await it.followup.send(embed=e, ephemeral=True)
     b.anotar(it, "mestre", e.title, e.description)
@@ -650,11 +653,8 @@ def alvo_de(b, novos: dict, quem: str, n: int) -> SimpleNamespace:
     f = next((f for k, f in b.arquivo.fichas.items() if k == quem[2:]), None)
     if not f or quem[2:] not in b.combate.jogadores:
         raise ErroDeFicha("Um dos alvos não está mais no combate. Confira a lista.")
-    tem = dict(b.combate.condicoes_de(quem[2:], f.versao))
-    novo = novos[quem] = {"pv": pv_de(b, f)[0], "condicoes": tem, "versao": f.versao, "temp": temporarios_de(b, f)}  # sem o temp, os já gastos voltariam
-    if concentra := copy.deepcopy(b.combate.concentra_de(quem[2:], f.versao)):
-        novo["concentra"] = concentra
-    return SimpleNamespace(quem=quem, n=n, nome=f.nome, ficha=f, texto="", ca=ca(f), novo=novo, tem=tem, antes=novo["pv"])
+    novo = novos[quem] = como_esta_agora(b, f)
+    return SimpleNamespace(quem=quem, n=n, nome=f.nome, ficha=f, texto="", ca=ca(f), novo=novo, tem=novo["condicoes"], antes=novo["pv"])
 
 
 async def dano_area(b, it, _, alvos, partes, origem, metade=False, condicao="", rodadas=0):
@@ -680,32 +680,16 @@ async def dano_area(b, it, _, alvos, partes, origem, metade=False, condicao="", 
             f = next((f for k, f in b.arquivo.fichas.items() if k == a["quem"][2:]), None)
             if not f or a["quem"][2:] not in b.combate.jogadores:
                 raise ErroDeFicha("Um dos alvos não está mais no combate. Confira a lista.")
-            nome, chave, notas = f.nome, a["quem"][2:], []
-            tem, tinha = dict(b.combate.condicoes_de(chave, f.versao)), temporarios_de(b, f)
-            soma = sum(n for n, _ in contas)
-            antes, depois, temp, passou = golpe_em(b, f, soma)
-            novo = novos[a["quem"]] = {"pv": depois, "condicoes": tem, "versao": f.versao}
-            if tinha:
-                novo["temp"] = temp
-                notas += [f"PV temporários: {tinha} → {temp}"] * bool(soma)
-            if concentra := copy.deepcopy(b.combate.concentra_de(chave, f.versao)):
-                novo["concentra"] = concentra
-            bons, ruins = b.combate.morte_de(chave, f.versao)
-            morte = mata_na_hora(b, f, antes, passou)
-            if antes == 0 and passou and not morte:  # PDF 198: dano com 0 PV é uma falha
-                ruins = min(3, ruins + 1)
-                notas.append(f"já estava com 0 PV: marquei 1 falha contra a morte ({ruins} de 3)")
-            if morte:
-                ruins = 3  # senão a /ficha manda fazer o teste
-                notas.append(morte)
-            if not depois and (bons or ruins):
-                novo["morte"] = [bons, ruins]
+            nome, notas, soma = f.nome, [], sum(n for n, _ in contas)
+            novo = novos[a["quem"]] = como_esta_agora(b, f)
+            tem, antes = novo["condicoes"], novo["pv"]
         if pega:
             pegou.append((a["quem"], a["n"]))
             tem.setdefault(pega, 1)
             notas.append(f"agora está {luta.NOMES[pega]}")
-        if a["quem"][0] == "j" and (dito := abalar(novo, soma, depois)):
-            notas.append(dito)
+        if a["quem"][0] == "j":  # depois da condição: quem fica incapacitado perde a concentração sem teste
+            notas += ferir(b, f, novo, soma)
+            depois = novo["pv"]
         total += soma
         linhas.append(f"**{nome}:** {'passou' if a['passou'] else 'falhou'}" + (f", sofre **{soma}** · PV: {antes} → **{depois}**" if partes else "") + (" 💀" if soma and not depois else "")
                       + (f"\n-# {'; '.join(notas)}" if notas else ""))
@@ -746,7 +730,6 @@ async def monstros_atacar(b, it, _, qual, golpe, alvos, quais=None, vantagem=0, 
         if not x.antes:
             raise ErroDeFicha(f"**{x.nome}** já está com 0 PV. Para atacar quem caiu, escolha um monstro de cada vez.")
         x.pv, x.ataques, x.acertos, x.criticos, x.saiu, x.entrou, x.notas = x.antes, 0, 0, 0, Counter(), 0, []
-        x.temp = x.novo.get("temp", 0)
         x.condicoes = {*x.tem, *(x.ficha.condicoes if x.ficha else ())}
     for i in atacam:
         if not (vivos := [x for x in mira if x.pv]):
@@ -769,15 +752,11 @@ async def monstros_atacar(b, it, _, qual, golpe, alvos, quais=None, vantagem=0, 
             x.notas += [por_que] * bool(por_que)
         if soma:
             x.entrou += soma
-            if x.ficha:  # os temporários caem primeiro (PDF 199)
-                passou, x.novo["temp"] = max(0, soma - x.novo["temp"]), max(0, x.novo["temp"] - soma)
-                morte = mata_na_hora(b, x.ficha, x.pv, passou)
-                x.pv = x.novo["pv"] = max(0, x.pv - passou)
-                if morte:
-                    x.novo["morte"] = [0, 3]
-                x.notas += filter(None, [abalar(x.novo, soma, x.pv), morte])
+            if x.ficha:
+                x.notas += ferir(b, x.ficha, x.novo, soma)
+                x.pv = x.novo["pv"]
             else:
-                x.pv = x.novo["pv"][x.n] = max(0, x.pv - soma)
+                x.novo["pv"][x.n] = x.pv = max(0, x.pv - soma)
         x.notas += [n[0].upper() + n[1:] + "." for n in nele.avisos]
         avisos += [f"{i + 1}º: {a}." for a in s.avisos]
         nota = b.nota_de(ruins, vantagem, bons)
@@ -793,8 +772,6 @@ async def monstros_atacar(b, it, _, qual, golpe, alvos, quais=None, vantagem=0, 
     for x in atacados:
         linhas.append(saldo(x) + (f", entram **{x.entrou}**" if x.entrou != sum(x.saiu.values()) else "")
                       + (f" · PV: {x.antes} → **{x.pv}**" if x.entrou else "") + (" 💀 caiu" if not x.pv else ""))
-        if x.entrou and x.temp:
-            linhas.append(f"PV temporários: {x.temp} → {x.novo['temp']}")
         linhas += [n + (f" ({vezes} vezes)" if vezes > 1 else "") for n, vezes in Counter(x.notas).items()]
     if g["efeito"] and any(x.acertos for x in atacados):
         linhas.append(f"**Quem foi acertado:** {g['efeito']}")

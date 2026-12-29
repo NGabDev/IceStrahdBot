@@ -213,7 +213,7 @@ def test_pv_temporarios_caem_primeiro_e_nao_voltam(luta, monkeypatch):
     antes = pv()
     cai(monkeypatch, 15, 15, 2)  # 7 e 7: os temporários seguram 10
     dito = texto(ok([ataca(luta, ANA, medio=True)]))
-    assert pv() == antes - 4 and "PV temporários: 10 → 0" in dito
+    assert pv() == antes - 4 and "PV temporários: 10 → **3**" in dito and "PV temporários: 3 → **0**" in dito
     cai(monkeypatch, 15, 2, 2)
     ok([ataca(luta, ANA, medio=True)])
     assert pv() == antes - 11  # gastos: não seguram de novo
