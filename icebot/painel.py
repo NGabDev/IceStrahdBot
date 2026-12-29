@@ -608,6 +608,24 @@ async def jogador_dano(b, it, _, personagem, partes):
     b.anotar(it, "mestre", e.title, e.description)
 
 
+def alvo_de(b, novos: dict, quem: str, n: int) -> SimpleNamespace:
+    """Quem vai sofrer: nome, texto da ficha, condições (tem) e PV (antes). O que mudar em novo entra em novos, para o mudar_varios."""
+    if quem[0] == "m":
+        f, nome = aberto(b, quem[2:], n)
+        if not f["pv_maximo"]:
+            raise ErroDeFicha(f"Preencha antes o **PV máximo** de **{f['nome']}**.")
+        novo = novos.setdefault(quem, {"pv": list(f["pv"]), "condicoes": [dict(c) for c in f["condicoes"]]})
+        return SimpleNamespace(quem=quem, n=n, nome=nome, ficha=None, texto=f["texto"], ca=f["ca"], novo=novo, tem=novo["condicoes"][n], antes=novo["pv"][n])
+    f = next((f for k, f in b.arquivo.fichas.items() if k == quem[2:]), None)
+    if not f or quem[2:] not in b.combate.jogadores:
+        raise ErroDeFicha("Um dos alvos não está mais no combate. Confira a lista.")
+    tem = dict(b.combate.condicoes_de(quem[2:], f.versao))
+    novo = novos[quem] = {"pv": pv_de(b, f)[0], "condicoes": tem, "versao": f.versao}
+    if concentra := copy.deepcopy(b.combate.concentra_de(quem[2:], f.versao)):
+        novo["concentra"] = concentra
+    return SimpleNamespace(quem=quem, n=n, nome=f.nome, ficha=f, texto="", ca=ca(f), novo=novo, tem=tem, antes=novo["pv"])
+
+
 async def dano_area(b, it, _, alvos, partes, origem, metade=False, condicao="", rodadas=0):
     """O mesmo dano em vários alvos, com um Desfazer só. Quem passou sofre metade ou nada, e não recebe a condição."""
     if not partes and not condicao:
@@ -616,28 +634,17 @@ async def dano_area(b, it, _, alvos, partes, origem, metade=False, condicao="", 
     for a in alvos:  # nada muda até todos os alvos estarem certos
         contas = [(p["quanto"] // (2 if a["passou"] else 1), p["tipo"]) for p in partes if metade or not a["passou"]]
         pega = condicao if not a["passou"] else ""
-        if a["quem"][0] == "m":
-            f, nome = aberto(b, a["quem"][2:], a["n"])
-            if not f["pv_maximo"]:
-                raise ErroDeFicha(f"Preencha antes o **PV máximo** de **{f['nome']}**.")
-            novo = novos.setdefault(a["quem"], {"pv": list(f["pv"]), "condicoes": [dict(c) for c in f["condicoes"]]})
-            tem, antes = novo["condicoes"][a["n"]], novo["pv"][a["n"]]
-            entra = [luta.sofrer(f["texto"], n, tipo, origem, tem) for n, tipo in contas]
+        x = alvo_de(b, novos, a["quem"], a["n"])
+        nome, f, novo, tem, antes = x.nome, x.ficha, x.novo, x.tem, x.antes
+        if not f:
+            entra = [luta.sofrer(x.texto, n, tipo, origem, tem) for n, tipo in contas]
             soma, notas = sum(n for n, _ in entra), [por_que for _, por_que in entra if por_que]
             novo["pv"][a["n"]] = depois = max(0, antes - soma)
-            if pega and pega in luta.imune_a(f["texto"], tem):
+            if pega and pega in luta.imune_a(x.texto, tem):
                 pega = notas.append(f"imune a {luta.NOMES[pega]}") or ""
         else:
-            f = next((f for k, f in b.arquivo.fichas.items() if k == a["quem"][2:]), None)
-            if not f or a["quem"][2:] not in b.combate.jogadores:
-                raise ErroDeFicha("Um dos alvos não está mais no combate. Confira a lista.")
-            nome, chave, notas = f.nome, a["quem"][2:], []
-            tem, antes = dict(b.combate.condicoes_de(chave, f.versao)), pv_de(b, f)[0]
-            soma = sum(n for n, _ in contas)
-            depois = max(0, antes - soma)
-            novo = novos[a["quem"]] = {"pv": depois, "condicoes": tem, "versao": f.versao}
-            if concentra := copy.deepcopy(b.combate.concentra_de(chave, f.versao)):
-                novo["concentra"] = concentra
+            chave, notas, soma = a["quem"][2:], [], sum(n for n, _ in contas)
+            novo["pv"] = depois = max(0, antes - soma)
             bons, ruins = b.combate.morte_de(chave, f.versao)
             if antes == 0 and soma:  # PDF 198: dano com 0 PV é uma falha
                 ruins = min(3, ruins + 1)
