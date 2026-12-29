@@ -82,9 +82,13 @@ Do maior para o menor valor. A regra de todas: **Owlbear é lugar, Discord é jo
 
 ## Tela de quem joga e link de escrita (29/12/2026)
 
-- [Fifth Edition Character Sheet](https://apps.apple.com/app/id967650851) e [Fight Club 5](https://apps.apple.com/app/id901057473): só a página da loja foi lida. PV, CA e ataques ficam no alto; a proposta faz igual.
-- [Pathbuilder 2e](https://apps.apple.com/app/id6740821064): só a página da loja foi lida. Abas curtas em vez de uma ficha comprida.
-- [EN World, melhor aplicativo de ficha](https://www.enworld.org/threads/best-character-sheet-app.612209/): opiniões de quem joga; serviu para decidir que a tela seria só de leitura.
-- [MDN, Screen Wake Lock](https://developer.mozilla.org/en-US/docs/Web/API/Screen_Wake_Lock_API): o navegador pode manter a tela do celular acesa durante a sessão.
-- [W3C, tamanho do alvo](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html): botão de toque com 44 pontos.
+As páginas foram lidas por uma ferramenta que resume. A tela é só uma proposta: nada foi construído.
+
+- [Fifth Edition Character Sheet](https://apps.apple.com/app/id967650851): elogiam a tela limpa e reclamam que falta o texto das magias. Muda: a magia se lê na própria lista.
+- [Fight Club 5th Edition](https://apps.apple.com/us/app/fight-club-5th-edition/id901057473): bom como ficha no celular, mas várias tarefas não são óbvias. Muda: só quatro partes, com nome escrito.
+- [Pathbuilder 2e](https://apps.apple.com/us/app/pathbuilder-2e/id6740821064): explica no lugar para quem começa, mas falha com leitor de tela. Muda: a condição já diz o que muda, e todo botão tem nome.
+- [EN World, melhor aplicativo de ficha](https://www.enworld.org/threads/best-character-sheet-app.612209/): um jogador leva à mesa só um resumo das suas ações. Muda: o turno em quatro linhas.
+- [MDN, manter a tela acesa](https://developer.mozilla.org/en-US/docs/Web/API/Screen_Wake_Lock_API): o navegador permite, mas solta ao trocar de aba. Muda: botão opcional no celular.
+- [W3C, tamanho do toque](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html): alvo de 44 por 44. Muda: é o mínimo de tudo que se toca.
+- [Vercel Hobby](https://vercel.com/docs/plans/hobby) e [Neon](https://neon.com/docs/introduction/plans): limites do plano grátis. Muda: a folha para sozinha com a aba escondida.
 - [Ice5e, link de escrita](https://ice5e.com/help/sharing#write-link-for-your-tools): o formato que `icebot/link.py` usa. O site avisa que ele pode mudar sem aviso.
