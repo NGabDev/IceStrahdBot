@@ -10,7 +10,7 @@ from icebot.fichas import Arquivo, ErroDeFicha, normalizar
 class Monstros:
     def __init__(self, caminho: Path, da_mesa: Path | None = None):
         self._srd: list[dict] = json.loads(caminho.read_text("utf-8"))
-        self._da_mesa = None
+        self._da_mesa, self.meus, self.grupos, self._estragado = None, {}, [], False
         self._montar([], {})
         self.usar(da_mesa)
 

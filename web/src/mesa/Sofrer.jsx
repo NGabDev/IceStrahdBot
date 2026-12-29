@@ -1,20 +1,21 @@
 import { useState } from "react";
-import { Botao, Gravavel } from "./comum.jsx";
+import { Botao, Gravavel, turnoDe, useMesa, useRascunho } from "./comum.jsx";
 
-/** Dano, cura e condições de um só: monstro ou personagem. ferir, mudarPv e marcar devolvem null se não deu certo. */
-export default function Sofrer({ pv, max, tipos, lista, condicoes, ferir, mudarPv, marcar, origens, defesas = {} }) {
-  const [quanto, setQuanto] = useState("");
-  const [tipo, setTipo] = useState("");
-  const [origem, setOrigem] = useState("comum");
-  const [segundo, setSegundo] = useState(null); // { quanto, tipo } quando o golpe tem dois tipos
-  const [nova, setNova] = useState("");
+/** Dano, cura e condições de um só: monstro ou personagem. id diz de quem é o que está digitado. ferir, mudarPv e marcar devolvem null se não deu certo. */
+export default function Sofrer({ id, pv, max, tipos, lista, condicoes, ferir, mudarPv, marcar, origens, defesas = {} }) {
+  const [quanto, setQuanto] = useRascunho(`luta|quanto|${id}`, "");
+  const [ultimo, setUltimo] = useRascunho(`luta|ultimo|${turnoDe(useMesa().estado.combate)}`, { tipo: "", origem: "comum" }); // o último golpe do turno: o segundo lobo na Bola de Fogo já vem com fogo
+  const [escolhido, setTipo] = useRascunho(`luta|tipo|${id}`, null), tipo = escolhido ?? ultimo.tipo;
+  const [veio, setOrigem] = useRascunho(`luta|veio|${id}`, null), origem = veio ?? ultimo.origem;
+  const [segundo, setSegundo] = useRascunho(`luta|segundo|${id}`, null); // { quanto, tipo } quando o golpe tem dois tipos
+  const [nova, setNova] = useRascunho(`luta|condicao|${id}`, "");
   const [falha, setFalha] = useState("");
   const parado = !max, temDefesa = Object.keys(defesas).length > 0;
   const golpear = async () => {
     const partes = [{ quanto, tipo }, segundo].filter((p) => p?.quanto.trim()).map((p) => ({ ...p, quanto: p.quanto.trim() }));
     if (!partes.length) return setFalha("Escreva quanto de dano: um número, como 8, ou dados, como 2d6+3.");
     setFalha("");
-    if (await ferir(partes, origem, setFalha)) { setQuanto(""); if (segundo) setSegundo({ ...segundo, quanto: "" }); }
+    if (await ferir(partes, origem, setFalha)) { setUltimo({ tipo, origem }); setTipo(null); setOrigem(null); setQuanto(""); if (segundo) setSegundo({ ...segundo, quanto: "" }); }
   };
   const curar = async () => {
     const q = Math.trunc(Number(quanto));

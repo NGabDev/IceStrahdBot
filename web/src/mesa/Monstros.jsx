@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { Botao, ComCerteza, Grupo, pedir, semAcento, Texto, useMesa } from "./comum.jsx";
+import { Botao, ComCerteza, Grupo, largarRascunho, pedir, semAcento, Texto, useMesa, useRascunho } from "./comum.jsx";
 import Retrato from "./Retrato.jsx";
 
 const MODELO = `*Médio · humanoide · tendência: qualquer uma*
@@ -17,7 +17,7 @@ const MOSTRAR = 60;
 
 /** Põe no combate já com quantos são e o nome que a mesa vê. */
 function Entrar({ nome }) {
-  const { fazer } = useMesa(), [quantos, setQuantos] = useState("1"), [visto, setVisto] = useState(""), [entrou, setEntrou] = useState("");
+  const { fazer } = useMesa(), [quantos, setQuantos] = useRascunho(`monstros|quantos|${nome}`, "1"), [visto, setVisto] = useRascunho(`monstros|visto|${nome}`, ""), [entrou, setEntrou] = useState("");
   const por = async () => {
     const n = Math.min(20, Math.max(1, Math.trunc(Number(quantos)) || 1)), limpo = nome.replaceAll(",", ""), rotulo = visto.replace(/[,=]/g, " ").trim();
     if (await fazer("monstro_adicionar", { quais: `${n > 1 ? `${n} ` : ""}${rotulo || limpo} = ${limpo}` })) { setEntrou(`${n > 1 ? `${n} ` : ""}${rotulo || nome} no combate`); setVisto(""); }
@@ -33,7 +33,7 @@ function Entrar({ nome }) {
 
 function Editor({ de, pronto, desistir }) {
   const { fazer } = useMesa(), [falha, setFalha] = useState("");
-  const [nome, setNome] = useState(de.nome), [apelidos, setApelidos] = useState(de.apelidos.join(", ")), [texto, setTexto] = useState(de.texto);
+  const [nome, setNome] = useRascunho("editor|nome", de.nome), [apelidos, setApelidos] = useRascunho("editor|apelidos", de.apelidos.join(", ")), [texto, setTexto] = useRascunho("editor|texto", de.texto);
   const gravar = async () => {
     setFalha("");
     if (await fazer("monstro_guardar", { antes: de.antes, nome, texto, apelidos }, { falhou: setFalha, quieto: true })) pronto(nome);
@@ -56,7 +56,7 @@ function Editor({ de, pronto, desistir }) {
 }
 
 function Grupos({ grupos, reler }) {
-  const { fazer } = useMesa(), [nome, setNome] = useState(""), [quais, setQuais] = useState(""), [falha, setFalha] = useState(""), [entrou, setEntrou] = useState("");
+  const { fazer } = useMesa(), [nome, setNome] = useRascunho("grupo|nome", ""), [quais, setQuais] = useRascunho("grupo|quais", ""), [falha, setFalha] = useState(""), [entrou, setEntrou] = useState("");
   const guardar = async (e) => {
     e.preventDefault();
     setFalha("");
@@ -115,8 +115,8 @@ function Folha({ nome, editar, apagou }) {
 /** Todos os monstros, longe da luta: procurar, mudar, criar e deixar grupos prontos. */
 export default function Monstros() {
   const { erro } = useMesa(), [dados, setDados] = useState(null);
-  const [busca, setBusca] = useState(""), [nd, setNd] = useState(""), [tipo, setTipo] = useState(""), [quais, setQuais] = useState(false);
-  const [aberto, setAberto] = useState(""), [edita, setEdita] = useState(null), [versao, setVersao] = useState(0); // sem nenhum aberto: os grupos
+  const [busca, setBusca] = useRascunho("monstros|busca", ""), [nd, setNd] = useRascunho("monstros|nd", ""), [tipo, setTipo] = useRascunho("monstros|tipo", ""), [quais, setQuais] = useRascunho("monstros|da-mesa", false);
+  const [aberto, setAberto] = useRascunho("monstros|aberto", ""), [edita, setEdita] = useRascunho("monstros|edita", null), [versao, setVersao] = useState(0); // sem nenhum aberto: os grupos
   const reler = useCallback(() => pedir("monstros").then(setDados, erro), [erro]);
   useEffect(() => { reler(); }, [reler]);
   if (!dados) return <main className="area"><p role="status">Lendo os monstros…</p></main>;
@@ -126,7 +126,7 @@ export default function Monstros() {
     .sort((a, b) => comeca(a) - comeca(b) || a.nome.localeCompare(b.nome, "pt-BR"));
   const nds = [...new Set(dados.monstros.map((m) => m.nd))].sort((a, b) => valorDoNd(a) - valorDoNd(b)), tipos = [...new Set(dados.monstros.map((m) => m.tipo))].sort((a, b) => a.localeCompare(b, "pt-BR"));
   const ver = (nome) => { setEdita(null); setAberto(nome); requestAnimationFrame(() => { if (matchMedia("(max-width:900px)").matches) document.querySelector(".detalhe")?.scrollIntoView(); }); };
-  const editar = (de) => { setEdita(de); requestAnimationFrame(() => document.getElementById("g-nome")?.focus()); };
+  const editar = (de) => { for (const k of ["nome", "apelidos", "texto"]) largarRascunho(`editor|${k}`); setEdita(de); requestAnimationFrame(() => document.getElementById("g-nome")?.focus()); };
   return (
     <main className="area fichas">
       <section className="lista" aria-label="Todos os monstros">

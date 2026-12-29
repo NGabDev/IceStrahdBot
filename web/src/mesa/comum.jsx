@@ -22,6 +22,23 @@ export async function pedir(rota, { filtros = {}, corpo } = {}) {
   return d;
 }
 
+// --- rascunhos --------------------------------------------------------------------
+/** O que está pela metade (texto digitado, aba, ataque do turno) espera aqui quando sai da tela, e volta junto com ela. Recarregar a página esvazia. */
+const rascunhos = new Map();
+export const turnoDe = (c) => `${c.rodada}|${c.vez}`;
+export const lerRascunho = (chave) => rascunhos.get(chave);
+export const porRascunho = (chave, valor) => rascunhos.set(chave, valor);
+export const largarRascunho = (chave) => rascunhos.delete(chave);
+/** O combate acabou: a próxima luta não herda nada. */
+export const esquecerLuta = () => { for (const k of [...rascunhos.keys()]) if (k.startsWith("luta|")) rascunhos.delete(k); };
+export const renomearRascunhos = (de, para) => { for (const [k, v] of [...rascunhos]) { const novo = k.split("|").map((p) => (p === de ? para : p)).join("|"); if (novo !== k) { rascunhos.delete(k); rascunhos.set(novo, v); } } };
+/** Como o useState, mas guardado pela chave. Chave com o turno dentro começa de novo a cada turno. */
+export function useRascunho(chave, inicial) {
+  const [, redesenhar] = useState(0);
+  const agora = () => (rascunhos.has(chave) ? rascunhos.get(chave) : inicial);
+  return [agora(), (v) => { rascunhos.set(chave, typeof v === "function" ? v(agora()) : v); redesenhar((n) => n + 1); }];
+}
+
 // --- texto do Discord: entra sempre como texto, nunca como HTML ----------------
 /** Os emojis são do Discord. Na tela, quem desenha é a xilogravura. */
 export const semEmoji = (t) => (t || "").replace(/[\p{Extended_Pictographic}\uFE0F]+ ?/gu, "");
@@ -89,11 +106,11 @@ export const Escudo = ({ ca }) => (
   <span className="escudo" title="Classe de Armadura"><svg viewBox="0 0 40 46" aria-hidden="true"><path d="M20 2 37 7v15c0 11-7 18-17 22C10 40 3 33 3 22V7Z" /></svg><span className="some">CA </span><b>{ca ?? "?"}</b></span>
 );
 /** Barra de vida. O número vem sempre escrito: a cor sozinha não diz nada. */
-export const Vida = ({ pv, max, numero, curta }) => (
+export const Vida = ({ pv, max, numero, curta, so }) => (
   <span className={`pv ${pv === 0 ? "zero" : pv * 2 <= max ? "ferido" : ""}`}>
     {numero > 0 && <i>{numero}º</i>}
     <span className="barra"><span style={{ width: `${max ? Math.min(100, (100 * pv) / max) : 0}%` }} /></span>
-    <span className={curta ? "some" : "nums"}>{pv}/{max}</span>
+    <span className={curta ? "some" : "nums"}>{pv}{!so && `/${max}`}</span>
   </span>
 );
 const FORMAS = { 4: "20,4 37,35 3,35", 6: "6,6 34,6 34,34 6,34", 8: "20,2 36,20 20,38 4,20", 10: "20,3 37,17 31,31 20,37 9,31 3,17", 12: "20,3 36,14 30,34 10,34 4,14", 20: "20,2 36,11 36,29 20,38 4,29 4,11", 100: "20,2 32,7 38,20 32,33 20,38 8,33 2,20 8,7" };

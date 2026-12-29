@@ -261,6 +261,28 @@ class Combate:
         """Chamar antes de mudar vida ou condição. Quem grava é a mudança."""
         self.desfazer = [*self.desfazer, [o_que, quem, self._estado_de(quem)]][-10:]
 
+    def mudar_varios(self, o_que: str, novos: dict[str, dict]) -> None:
+        """Dano em área: muda todos, grava uma vez e guarda um passo só para desfazer. novos: {quem: {"pv", "condicoes", ...}}."""
+        self.desfazer = [*self.desfazer, [o_que, "*", {"varios": [[q, self._estado_de(q)] for q in novos]}]][-10:]
+        for quem, novo in novos.items():
+            self._voltar(quem, copy.deepcopy(novo))
+        self.gravar()
+
+    def _voltar(self, quem: str, estado: dict | None) -> bool:
+        """Põe vida e condições como em estado. False: já saiu do combate."""
+        if quem[:1] == "j":
+            self.feridos.pop(quem[2:], None)
+            if estado:
+                self.feridos[quem[2:]] = estado
+            return True
+        m = next((m for m in self.monstros if m["nome"] == quem[2:]), None)
+        if m is None:
+            return False
+        for k in ("pv", "condicoes"):
+            m.pop(k, None)
+        m.update(estado or {})
+        return True
+
     def voltar_atras(self) -> str:
         while self.desfazer:
             o_que, quem, antes = self.desfazer.pop()
@@ -278,19 +300,13 @@ class Combate:
                     self.gastos.pop(antes["gastos"], None)
                     if _gasto_certo(antes.get("antes")):
                         self.gastos[antes["gastos"]] = antes["antes"]
+                elif isinstance((antes or {}).get("varios"), list):
+                    if not any([self._voltar(q, a) for q, a in antes["varios"]]):  # a lista faz todos voltarem, e não só o primeiro
+                        continue
                 else:
                     continue
-            elif quem[:1] == "j":
-                self.feridos.pop(quem[2:], None)
-                if antes:
-                    self.feridos[quem[2:]] = antes
-            else:
-                m = next((m for m in self.monstros if m["nome"] == quem[2:]), None)
-                if m is None:  # já saiu do combate: desfaz o anterior
-                    continue
-                for k in ("pv", "condicoes"):
-                    m.pop(k, None)
-                m.update(antes or {})
+            elif not self._voltar(quem, antes):  # já saiu do combate: desfaz o anterior
+                continue
             self.gravar()
             return o_que
         self.gravar()
@@ -400,5 +416,6 @@ class Combate:
         m.clear()
         m.update(novo)
         self.vez, self.frente = troca.get(self.vez, self.vez), [troca.get(q, q) for q in self.frente]
-        self.desfazer = [[o, troca.get(q, q), a] for o, q, a in self.desfazer]
+        self.desfazer = [[o, troca.get(q, q), a if not (a or {}).get("varios") else {"varios": [[troca.get(x, x), y] for x, y in a["varios"]]}]
+                         for o, q, a in self.desfazer]
         self.gravar()

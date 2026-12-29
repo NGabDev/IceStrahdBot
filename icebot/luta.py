@@ -136,3 +136,57 @@ def sofrer(texto: str, quanto: int, tipo: str, origem: str, condicoes=()) -> tup
 def imune_a(texto: str, condicoes=()) -> set[str]:
     linha = campo(texto, "Imune às condições").lower()
     return {k for k, nome in NOMES.items() if re.search(rf"\b{nome}\b", linha)} | ({"poisoned"} if "petrified" in condicoes else set())
+
+
+# --- teste de resistência: o que o monstro soma, e as ações dele que pedem um
+_SIGLAS = {"strength": "FOR", "dexterity": "DES", "constitution": "CON", "intelligence": "INT", "wisdom": "SAB", "charisma": "CAR"}
+_ATRIBUTO = {"força": "strength", "destreza": "dexterity", "constituição": "constitution", "inteligência": "intelligence", "sabedoria": "wisdom", "carisma": "charisma"}
+_TESTE = re.compile(rf"teste de resistência de ({'|'.join(_ATRIBUTO)}) CD (\d+)", re.I)
+_ACAO = re.compile(r"^(?:[-•] )?\*\*(.+?)(?: \(([^)]*)\))?:?\*\*:?\s")
+_FICA = {"amedrontad": "frightened", "atordoad": "stunned", "ceg": "blinded", "enfeitiçad": "charmed", "envenenad": "poisoned", "impedid": "restrained",
+         "inconsciente": "unconscious", "paralisad": "paralyzed", "petrificad": "petrified", "surd": "deafened"}
+
+
+def bonus_de(texto: str, atributo: str, tipo: str) -> int | None:
+    """tipo: "salvaguarda" ou "teste". None: a ficha não traz os atributos."""
+    sigla = _SIGLAS[atributo]
+    m = tipo == "salvaguarda" and re.search(rf"\b{sigla} ([+-]\d+)", campo(texto, "Testes de resistência"))
+    m = m or re.search(rf"\b{sigla} \d+ \(([+-]\d+)\)", texto)
+    return int(m[1]) if m else None
+
+
+def condicao_em(efeito: str) -> str:
+    """A condição que o efeito põe em quem falha: "fica amedrontada por 1 minuto" é "frightened"."""
+    if "falhar por" in efeito:
+        return ""  # muda conforme o resultado: quem escolhe é o Mestre
+    if m := re.search(rf"\bfica (?:magicamente )?({'|'.join(_FICA)})", efeito, re.I):
+        return _FICA[m[1].lower()]
+    return "prone" if re.search(r"\bcai$|\bcai(?=[,;]| e )", efeito.strip(" .")) else ""
+
+
+def acoes_com_teste(texto: str) -> list[dict]:
+    """Sopro, olhar, presença: o que não rola ataque e faz o alvo testar. {"nome", "quando", "atributo", "cd", "danos", "metade", "efeito", "condicao"}"""
+    achadas = []
+    for linha in texto.split("\n"):
+        titulo = _ACAO.match(linha)
+        if not titulo or "para acertar" in linha:
+            continue
+        testes = list(_TESTE.finditer(linha))
+        for i, m in enumerate(testes):
+            antes = linha[testes[i - 1].end() if i else titulo.end():m.start()]
+            resto = linha[m.end():testes[i + 1].start() if i + 1 < len(testes) else None]
+            sopro = re.findall(r"(Sopro [^:*.;,]{2,30}):", antes)
+            danos, metade, efeito = [], False, ""
+            if a := re.match(r"[^.;:]*: sofre (.+?) se falhar(, ou metade se passar)?", resto):
+                danos, metade = [[d or n, t] for d, n, t in _DANO.findall(a[1])], bool(a[2])
+            elif a := re.search(r"\bse falhar por .+", resto, re.I):
+                efeito = a[0]
+            elif a := re.search(r"\bse falhar, (.+?)(; se passar, sofre metade.*?)?(?:\.(?=\s|\*|$)|$)", resto, re.I):
+                efeito, metade = a[1].strip(), bool(a[2])
+                if d := re.match(rf"sofre ({_DANO.pattern})(?: e\b)?", efeito):
+                    danos, efeito = [[d[2] or d[3], d[4]]], efeito[d.end():].strip(" ,")
+            if not danos and not efeito:
+                continue  # não há o que aplicar: fica só no texto da ficha
+            achadas.append({"nome": sopro[-1] if sopro else titulo[1], "quando": titulo[2] or "", "atributo": _ATRIBUTO[m[1].lower()], "cd": int(m[2]),
+                            "danos": danos, "metade": metade, "efeito": efeito, "condicao": condicao_em(efeito)})
+    return achadas

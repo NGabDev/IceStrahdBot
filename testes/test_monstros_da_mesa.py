@@ -77,3 +77,8 @@ def test_so_o_mestre_ve_e_a_fonte_e_a_certa(guardar):
 def test_o_arquivo_nunca_vai_para_o_repositorio():
     r = subprocess.run(["git", "check-ignore", "dados/monstros_da_mesa.json"], cwd=RAIZ, capture_output=True)
     assert r.returncode == 0
+
+
+def test_mesa_nova_sem_arquivo_nenhum_ja_tem_grupos_e_lista(tmp_path):
+    m = Monstros(RAIZ / "dados" / "monstros.json", tmp_path / "nao_existe.json")
+    assert m.meus == {} and m.grupos == [] and m._estragado is False
