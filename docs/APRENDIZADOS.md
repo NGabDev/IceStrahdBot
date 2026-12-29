@@ -112,3 +112,17 @@ Referências (só ideias, nenhum código copiado): dnd-battle-tracker, dnd-chara
 - **O mesmo pedido pode passar no PC e ser recusado na nuvem.** A proteção do Ice5e barrou o nome genérico do aiohttp vindo do Vercel; com o nome do bot, passou. Aviso de erro deve dizer o código, não adivinhar a causa.
 - **Arquivo estragado não pode ser gravado por cima.** Monstros e caderno abrem vazios quando o arquivo não dá para ler. Se o próximo clique gravasse, apagaria o que ainda dava para salvar: agora a gravação é recusada com aviso.
 - **Texto longo grava sozinho.** Anotação gravada só ao sair do campo se perde ao fechar a aba. Agora grava após 1,5 s sem digitar, um pedido por vez, e o texto continua na tela se falhar.
+
+## A tela da /ficha (29/12/2026)
+
+- **Botão que depende da memória morre com o bot.** O estado vai no nome do botão, e a tela é refeita a cada toque. *Guarda:* `test_painel_de_ontem_funciona_em_outra_copia` e `test_cliques.py`. A tela precisa sair "parada" (`stop()`), senão a biblioteca guarda e responde também, em dobro.
+- **Lista por posição ataca com a arma errada.** Se a ficha muda com a tela aberta, a posição 2 passa a ser outra arma. O botão leva um código do nome. *Guarda:* `test_arma_que_saiu_da_ficha_nao_ataca_com_outra`.
+- **Magia de nível na tela de atacar saía de graça.** Agora o botão ali abre a magia, e é lá que o espaço é gasto. *Guarda:* `test_magia_de_ataque_com_nivel_nao_sai_de_graca_pela_tela_de_atacar`.
+- **O espaço é gasto antes dos dados.** Se a gravação falhar, nada foi rolado. O botão leva quantos restavam: o segundo toque não gasta outro. *Guarda:* `test_clique_duplo_na_magia_gasta_um_espaco_so`.
+- **Opção ligada e escondida engana.** O Secreto valia nas telas em que não aparecia. Agora há um aviso em todas. *Guarda:* `test_secreto_esquecido_ligado_fica_a_vista_em_toda_tela`.
+- **"Voltar" tem de dizer para onde.** Dois botões de voltar na mesma tela confundiam: um passo atrás leva o nome da tela, e o outro é "Início".
+- **Buscar uma ficha igual devolvia os espaços gastos**, porque a data do arquivo muda sempre. O gasto agora segue a data do conteúdo. *Guarda:* `test_buscar_uma_ficha_igual_nao_devolve_os_espacos_gastos`.
+- **Janela não abre depois do "pensando…".** Ela é montada só com o que está no botão, antes de falar com o banco. *Guarda:* `test_janelas_abrem_sem_esperar_o_banco`.
+- **Tela nova (Components V2) precisa do sinal 32768 também ao editar o "pensando…"**, e não aceita quadro nem texto solto junto. *Guarda:* `test_banco_dormindo_a_tela_troca_sozinha`.
+- **Bênção e Orientação não são a mesma coisa.** Bênção vale em ataque e resistência; Orientação, em teste de atributo; Ataque Furtivo e Fúria, no dano. *Guarda:* `test_cada_tela_so_oferece_o_que_a_regra_permite`.
+- **Limite conhecido:** quem marca "Outro valor" e fecha a janela sem enviar vê o menu marcado, mas a tela não mudou: o Discord não avisa que a janela foi fechada. A conta impressa na jogada é a que valeu.

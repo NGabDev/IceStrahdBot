@@ -17,7 +17,11 @@
 | `/morte` rolado de verdade no Discord | 🟡 | sem ficha ligada, recusa certo; falta rolar com uma ficha |
 | Link de dados: cadastro, troca, sem mudança, link de outra pessoa, link desligado | ✅ | `test_link.py`, `test_comandos_link.py` e à mão com um link real, 27/12 |
 | Link com site malcomportado, fichas embaralhadas, 105 atualizações juntas e queda ao gravar | ✅ | `extras/link_caos.py` |
-| `/ficha link` e `/ficha atualizar` usados por um jogador no Discord | ⬜ | falta alguém da mesa usar |
+| Tela da `/ficha`: cada jogada dá o mesmo resultado do comando antigo, com vantagem e bônus | ✅ | `test_telas.py` |
+| Tela da `/ficha`: toque duplo, tela antiga, banco dormindo, outra cópia gravando junto | ✅ | `test_telas.py`, `test_cliques.py` |
+| Tela da `/ficha`: toques ao acaso com fichas esquisitas, dentro dos limites do Discord | ✅ | `extras/ficha_caos.py` |
+| Tela da `/ficha` vista num celular de verdade | ⬜ | os testes usam um Discord de mentira; falta abrir no aplicativo |
+| Colar o link e atualizar pela `/ficha`, por um jogador no Discord | ⬜ | falta alguém da mesa usar |
 
 ## Mestre
 
