@@ -8,6 +8,7 @@ import json
 import logging
 import re
 import time
+from datetime import date
 from collections import Counter
 from pathlib import Path
 from types import SimpleNamespace
@@ -17,6 +18,7 @@ from aiohttp import web
 
 from . import magias, luta
 from .analise import analisar, ca
+from .sessoes import MAX_NOTAS
 from .combate import CONFERE, MAX_TEXTO, _morte_certa
 from .condicoes import CONDICOES, contra, situacao
 from .dados import ErroDeDado, rolar, rolar_d20
@@ -93,6 +95,7 @@ def partes_certas(v) -> bool:
 LIGA = (lambda v: isinstance(v, bool), False)
 VANTAGEM = um_de((-1, 0, 1))
 NOME = texto(100, True)
+NUMERO = ate(10**9)
 ROLAGEM = {"personagem": NOME, "vantagem": VANTAGEM, "extra": texto(), "secreto": LIGA}
 
 
@@ -179,6 +182,23 @@ async def grupo_guardar(b, it, _, nome, quais):
 
 async def grupo_apagar(b, it, _, nome):
     b.monstros.apagar_grupo(nome)
+
+
+def _dia(v) -> bool:
+    try:
+        return isinstance(v, str) and date.fromisoformat(v).isoformat() == v
+    except ValueError:
+        return False
+
+
+def do_caderno(lista: str, apagar: bool = False):
+    """Não responde nem anota no histórico: o que o Mestre escreve não sai do caderno."""
+    async def ir(b, it, _, id=0, **mudancas):
+        if apagar:
+            b.sessoes.apagar(lista, id)
+        else:
+            b.sessoes.guardar(lista, id, mudancas)
+    return ir
 
 
 def situacao_de(condicoes: dict, acao: str):
@@ -527,6 +547,12 @@ COMANDOS = {  # nome: (o que faz, {campo: (confere, obrigatório)})
     "combate_encerrar": (combate_encerrar, {}),
     "monstro_adicionar": (monstro_adicionar, {"quais": texto(1000, True)}),
     "monstro_remover": (direto("monstro_remover"), {"qual": NOME}),
+    "sessao_guardar": (do_caderno("sessoes"), {"id": (NUMERO, False), "nome": texto(80), "dia": (_dia, False), "notas": texto(MAX_NOTAS)}),
+    "sessao_apagar": (do_caderno("sessoes", True), {"id": (NUMERO, True)}),
+    "item_guardar": (do_caderno("itens"), {"id": (NUMERO, False), "o_que": texto(200), "com": texto(100), "sessao": (NUMERO, False)}),
+    "item_apagar": (do_caderno("itens", True), {"id": (NUMERO, True)}),
+    "lembrete_guardar": (do_caderno("lembretes"), {"id": (NUMERO, False), "o_que": texto(200), "feito": um_de((0, 1))}),
+    "lembrete_apagar": (do_caderno("lembretes", True), {"id": (NUMERO, True)}),
     "monstro_guardar": (monstro_guardar, {"antes": texto(100), "nome": (texto(60)[0], True), "texto": texto(MAX_TEXTO, True), "apelidos": texto(400)}),
     "monstro_apagar": (monstro_apagar, {"nome": NOME}),
     "grupo_guardar": (grupo_guardar, {"nome": texto(60, True), "quais": texto(1000, True)}),
@@ -713,11 +739,14 @@ def criar_app(b, cliente) -> web.Application:
 
     async def historico(pedido):
         quantos, tipo = pedido.query.get("quantos", "30"), pedido.query.get("tipo", "")
-        if not re.fullmatch(r"\d{1,3}", quantos, re.ASCII) or tipo and tipo not in TIPOS:
+        if not re.fullmatch(r"\d{1,4}", quantos, re.ASCII) or tipo and tipo not in TIPOS:
             raise ErroDeFicha("Não entendi esse filtro do histórico.")
         achados = b.historico.ler(int(quantos), ficha=normalizar(pedido.query.get("ficha", "")), tipo=tipo)
         return web.json_response([{k: e.get(k) for k in ("quando", "tipo", "nome", "titulo", "secreto")}
                                   | {"texto": await nomes.trocar(str(e["texto"]))} for e in achados])
+
+    async def sessoes(_):
+        return web.json_response(b.sessoes.tudo())
 
     async def comando(pedido):
         try:
@@ -751,6 +780,7 @@ def criar_app(b, cliente) -> web.Application:
     app.router.add_get("/api/monstro", monstro)
     app.router.add_get("/api/monstros", monstros)
     app.router.add_get("/api/monstro_guardado", monstro_guardado)
+    app.router.add_get("/api/sessoes", sessoes)
     app.router.add_get("/api/sugestoes", sugestoes)
     app.router.add_get("/api/historico", historico)
     app.router.add_post("/api/comando", comando)

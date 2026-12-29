@@ -276,7 +276,7 @@ def test_regra_monstro_sugestoes_e_historico(cli):
     assert cli("/api/historico?quantos=abc")[0][0] == 400
 
 
-SO_NO_SITE = {"atualizar_todas", "monstro_guardar", "monstro_apagar", "grupo_guardar", "grupo_apagar"}  # áreas novas do painel: ficam só na Mesa do Mestre do site
+SO_NO_SITE = {"sessao_guardar", "sessao_apagar", "item_guardar", "item_apagar", "lembrete_guardar", "lembrete_apagar", "atualizar_todas", "monstro_guardar", "monstro_apagar", "grupo_guardar", "grupo_apagar"}  # áreas novas do painel: ficam só na Mesa do Mestre do site
 
 
 def test_todo_comando_do_mestre_existe_no_painel():

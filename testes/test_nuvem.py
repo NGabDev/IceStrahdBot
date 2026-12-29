@@ -65,7 +65,7 @@ def mesa(monkeypatch, tmp_path):
     b.importar({"config.json": json.dumps({"guild_id": str(MESA)}),
                 "fichas/a.json": texto_da(f), "fichas/b.json": texto_da(g),
                 "dados/vinculos.json": json.dumps({str(JOGADORA): n(f.nome), str(OUTRO): n(g.nome)})}, [])
-    for nome in ("arquivo", "links", "combate", "historico", "endereco_do_painel"):
+    for nome in ("arquivo", "links", "sessoes", "combate", "historico", "endereco_do_painel"):
         monkeypatch.setattr(bot, nome, getattr(bot, nome))
     monkeypatch.setattr(Arquivo, "_gravar", staticmethod(Arquivo._gravar))
     m = nuvem.Mesa(b, tmp_path / "mesa", guild_id=0)
@@ -364,11 +364,11 @@ def test_o_que_o_pc_manda(tmp_path):
     from ferramentas.copiar_mesa import juntar
     (tmp_path / "fichas/versoes/a").mkdir(parents=True)
     (tmp_path / "dados").mkdir()
-    for c in ("fichas/a.json", "fichas/versoes/a/1.json", "dados/links.json", "dados/monstros_da_mesa.json", "dados/links.bak", "dados/regras.json"):
+    for c in ("fichas/a.json", "fichas/versoes/a/1.json", "dados/links.json", "dados/monstros_da_mesa.json", "dados/sessoes.json", "dados/links.bak", "dados/regras.json"):
         (tmp_path / c).write_text("{}", "utf-8")
     (tmp_path / "dados/historico.jsonl").write_text('{"tipo":"rolagem"}\nestragada\n', "utf-8")
     r = juntar(tmp_path, "777")
-    assert set(r["arquivos"]) == {"fichas/a.json", "fichas/versoes/a/1.json", "dados/links.json", "dados/monstros_da_mesa.json", "config.json"}
+    assert set(r["arquivos"]) == {"fichas/a.json", "fichas/versoes/a/1.json", "dados/links.json", "dados/monstros_da_mesa.json", "dados/sessoes.json", "config.json"}
     assert r["historico"] == [{"tipo": "rolagem"}]
 
 

@@ -48,3 +48,4 @@ O comando roda as partes ao mesmo tempo, termina com erro se alguma falhar e con
 ## Medir a tela da Mesa do Mestre
 
 Com o Chrome instalado: `npm run build --prefix web`, depois `python testes/extras/nuvem_local.py` (mostra um link com dados inventados) e, em outra janela, `node testes/extras/telas.mjs "<link>" <pasta>`. Ele monta um combate, fotografa cinco tamanhos de tela e acusa texto fraco, botão pequeno, texto cortado e tela que estoura para o lado. Para os espaços de magia, `node testes/extras/espacos.mjs "<link>" <pasta>` conjura, devolve e desfaz clicando na tela.
+- `testes/extras/monstros.mjs` e `testes/extras/sessao.mjs` clicam nas áreas Monstros e Sessão, como o `telas.mjs`. O da Sessão confere que trocar de sessão no meio da digitação não perde texto.

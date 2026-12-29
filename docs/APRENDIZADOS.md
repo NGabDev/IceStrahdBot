@@ -110,3 +110,5 @@ Referências (só ideias, nenhum código copiado): dnd-battle-tracker, dnd-chara
 - **O gasto de espaços guarda a versão da ficha** (`exportedAt`). Chegou uma versão nova, o gasto antigo deixa de valer sozinho, sem ninguém precisar limpar.
 
 - **O mesmo pedido pode passar no PC e ser recusado na nuvem.** A proteção do Ice5e barrou o nome genérico do aiohttp vindo do Vercel; com o nome do bot, passou. Aviso de erro deve dizer o código, não adivinhar a causa.
+- **Arquivo estragado não pode ser gravado por cima.** Monstros e caderno abrem vazios quando o arquivo não dá para ler. Se o próximo clique gravasse, apagaria o que ainda dava para salvar: agora a gravação é recusada com aviso.
+- **Texto longo grava sozinho.** Anotação gravada só ao sair do campo se perde ao fechar a aba. Agora grava após 1,5 s sem digitar, um pedido por vez, e o texto continua na tela se falhar.

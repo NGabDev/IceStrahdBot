@@ -63,7 +63,7 @@ def entrar(web):
 
 # --- entrada -------------------------------------------------------------------
 def test_sem_entrar_nada_aparece(web, mesa):  # noqa: F811
-    for rota in ("estado", "geral", "monstros", "monstro_guardado&nome=Lobo", "ficha&nome=Primeira", "historico", "monstro&nome=x", "sugestoes&tipo=regra&q=a"):
+    for rota in ("sessoes", "estado", "geral", "monstros", "monstro_guardado&nome=Lobo", "ficha&nome=Primeira", "historico", "monstro&nome=x", "sugestoes&tipo=regra&q=a"):
         codigo, r = web(rota)
         assert codigo == 401 and "Primeira" not in json.dumps(r)
     assert web("comando", comando_="combate_montar")[0] == 401

@@ -233,9 +233,11 @@ select.gasta{width:auto;max-width:100%}.alerta{font-weight:700}
 .area li.md p{display:inline}
 .meio>.fichas{display:grid;grid-template-columns:minmax(290px,370px) minmax(0,1fr);gap:0 38px;align-content:start}
 .area .titulo h2,.detalhe>h2{margin:0 0 8px}.area h3 .leve{font:inherit;padding:0;min-height:0}
-.lista ul{list-style:none;margin:12px 0}.lista li button{display:flex;gap:11px;width:100%;text-align:left;border:0;border-top:2px solid var(--tinta);padding:8px;font-weight:400;align-items:center}
+.lista ul{list-style:none;margin:12px 0}.lista ul:not(.caderno) li button{display:flex;gap:11px;width:100%;text-align:left;border:0;border-top:2px solid var(--tinta);padding:8px;font-weight:400;align-items:center}
 .lista li b{font:400 21px/1.05 var(--titulo)}.lista small{display:block;font-size:15px;line-height:1.25}.lista .retrato{width:52px;height:52px;flex:none}
 .lista [aria-current]{background:var(--tinta);color:var(--papel)}
 @media(max-width:900px){.meio>.fichas{grid-template-columns:minmax(0,1fr)}.detalhe{margin-top:28px}}
 .detalhe{min-width:0}.lista .filtros{margin:8px 0}.lista>.grupo{margin-bottom:4px}.entrar{border:3px solid var(--tinta);padding:10px 14px;margin:12px 0}.novo-grupo{max-width:560px;border-top:3px solid var(--tinta);padding-top:12px;margin-top:16px}.novo-grupo label{margin-top:8px}.novo-grupo button{margin-top:10px}
 @media(max-width:600px){.topo .menu,.menu{width:100%;margin:0;flex-wrap:wrap}.menu button{padding-left:9px;padding-right:9px;font-size:18px}}
+.caderno{list-style:none;margin:10px 0}.caderno li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px 0;border-top:2px solid var(--tinta)}.caderno li>span,.caderno li>label{flex:1 1 200px;margin:0;min-width:0;overflow-wrap:anywhere}.caderno small{display:block;font-size:15px}
+.caderno label{display:flex;align-items:center;gap:10px;min-height:38px;font-weight:400;cursor:pointer}.caderno input[type=checkbox]{width:24px;height:24px;min-height:0;flex:none;accent-color:var(--tinta)}.caderno .feito label span{text-decoration:line-through}.caderno select{width:auto;max-width:100%}

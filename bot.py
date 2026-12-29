@@ -26,6 +26,7 @@ from icebot.dados import ErroDeDado, rolar, rolar_d20
 from icebot.fichas import ATRIBUTOS, MAX_BYTES, PERICIAS, Arquivo, ErroDeFicha, Ficha, com_sinal, inteiro, normalizar
 from icebot.historico import BRASILIA, TIPOS, Historico
 from icebot.monstros import Monstros, partes
+from icebot.sessoes import Sessoes
 from icebot.regras import Regras
 
 RAIZ = Path(__file__).resolve().parent
@@ -37,6 +38,7 @@ historico = Historico(RAIZ / "dados" / "historico.jsonl")
 links = link.Links(RAIZ / "dados" / "links.json")  # link de dados de cada ficha, só neste PC
 combate = Combate(RAIZ / "dados" / "combate.json")
 monstros = Monstros(RAIZ / "dados" / "monstros.json", RAIZ / "dados" / "monstros_da_mesa.json")
+sessoes = Sessoes(RAIZ / "dados" / "sessoes.json")  # o caderno do Mestre: só o painel mexe
 regras = Regras(*(RAIZ / "dados" / f"regras_{n}.json" for n in ("notion", "banco", "srd")))
 
 ESCOLHA_ATRIBUTO = [app_commands.Choice(name=v, value=k) for k, v in ATRIBUTOS.items()]

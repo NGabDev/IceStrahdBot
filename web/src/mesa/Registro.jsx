@@ -27,16 +27,16 @@ function Cartao({ c, primeiro }) {
   );
 }
 
-function Historico() {
+export function Historico() {
   const { estado, erro } = useMesa();
   const [tipo, setTipo] = useState("");
   const [ficha, setFicha] = useState("");
-  const [linhas, setLinhas] = useState(null);
+  const [linhas, setLinhas] = useState(null), [quantos, setQuantos] = useState(60);
   useEffect(() => {
     let vale = true;
-    pedir("historico", { filtros: { quantos: 60, tipo, ficha } }).then((l) => vale && setLinhas(l), (e) => vale && erro(e));
+    pedir("historico", { filtros: { quantos, tipo, ficha } }).then((l) => vale && setLinhas(l), (e) => vale && erro(e));
     return () => { vale = false; };
-  }, [tipo, ficha, erro]);
+  }, [tipo, ficha, quantos, erro]);
   return (
     <>
       <div className="filtros">
@@ -50,6 +50,7 @@ function Historico() {
           <p className="miudo">{`${e.quando.slice(8, 10)}/${e.quando.slice(5, 7)} ${e.quando.slice(11, 16)}`}{e.nome && ` · ${e.nome}`}{e.secreto && " · só você viu"}</p>
         </article>
       ))}
+      {linhas?.length >= quantos && quantos < 9000 && <button type="button" onClick={() => setQuantos(quantos + 200)}>Ver mais antigos</button>}
       {linhas?.length === 0 && <p className="vazio">Nada registrado com esse filtro.</p>}
     </>
   );

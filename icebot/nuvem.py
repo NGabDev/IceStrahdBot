@@ -29,13 +29,14 @@ import bot
 from icebot.combate import Combate
 from icebot.fichas import Arquivo, ErroDeFicha
 from icebot.historico import BRASILIA, Historico
+from icebot.sessoes import Sessoes
 from icebot.link import Links
 from icebot.painel import criar_app, quadro
 
 SO_QUEM_PEDIU = 64
 PACIENCIA = 2.0  # segundos desde o pedido: o Discord desiste aos 3
 SEM_BANCO = {"type": 4, "data": {"content": "Não consegui abrir os dados da mesa agora. Tente de novo em instantes.", "flags": SO_QUEM_PEDIU}}
-CAMINHO = re.compile(r"config\.json|dados/(vinculos|links|combate|monstros_da_mesa)\.json|fichas/(versoes/[a-z0-9_]+/)?[\w-]+\.json")
+CAMINHO = re.compile(r"config\.json|dados/(vinculos|links|combate|monstros_da_mesa|sessoes)\.json|fichas/(versoes/[a-z0-9_]+/)?[\w-]+\.json")
 _estado = {"acordou_agora": True}
 
 
@@ -171,6 +172,7 @@ class Mesa:
         bot.historico = HistoricoNoBanco(self.banco)
         bot.arquivo = Arquivo(self.pasta / "fichas", self.pasta / "dados/vinculos.json")
         bot.monstros.usar(self.pasta / "dados/monstros_da_mesa.json")
+        bot.sessoes = Sessoes(self.pasta / "dados/sessoes.json")
         bot.links, bot.combate = Links(self.pasta / "dados/links.json"), Combate(self.pasta / "dados/combate.json")
 
     def fechar(self) -> None:
@@ -344,7 +346,7 @@ def regra(numero: str) -> dict | None:
 
 
 # --- entrada do Mestre -------------------------------------------------------------
-LEITURAS, SESSAO = {"estado", "geral", "monstros", "monstro_guardado", "ficha", "monstro", "sugestoes", "historico"}, 30 * 86400
+LEITURAS, SESSAO = {"sessoes", "estado", "geral", "monstros", "monstro_guardado", "ficha", "monstro", "sugestoes", "historico"}, 30 * 86400
 
 
 def _selo(tipo: str, ate: str) -> str:
