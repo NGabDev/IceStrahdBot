@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Botao, ComCerteza, Gravavel, useMesa, useRascunho } from "./comum.jsx";
+import { Botao, ComCerteza, Gravavel, Texto, useMesa, useRascunho } from "./comum.jsx";
 import Retrato from "./Retrato.jsx";
 
 const Iniciativa = ({ nome, valor, gravar }) => <Gravavel numero className="iniciativa" min={-30} max={99} aria-label={`Iniciativa de ${nome}`} title="Iniciativa" placeholder="d20" valor={valor} gravar={gravar} />;
@@ -61,6 +61,10 @@ export default function Preparar({ fechar }) {
             <Iniciativa nome={m.nome} valor={m.total} gravar={(n, falhou) => fazer("monstro_editar", { qual: m.nome, total: n }, { quieto: true, para: "", falhou })} />
             <ComCerteza className="firme" pergunta="Tirar?" rotulo={`Tirar ${m.nome} do combate`} acao={() => fazer("monstro_remover", { qual: m.nome })}>Tirar</ComCerteza></li>
         ))}</ul>
+      )}
+      {c.perigo && (
+        <details className="perigo"><summary>Combate <b>{c.perigo.nivel}</b>{c.perigo.dito && `: ${c.perigo.dito}`}</summary>
+          <div className="md"><Texto>{c.perigo.conta.join("\n")}</Texto></div></details>
       )}
       <div className="botoes">
         <Botao className={`grande ${falta ? "cheio" : ""}`} disabled={!dentro.length && !c.monstros.length} acao={async () => { if (await fazer("combate_rolar") && c.rolado) fechar?.(); }}>

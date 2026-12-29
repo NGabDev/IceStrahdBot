@@ -24,6 +24,28 @@ const daMagia = async (nome, botao) => { await t.js(`[...document.querySelectorA
 const pvDosLobos = async () => (await t.estado()).combate.monstros.find((m) => m.nome === "3 lobos").pv.join();
 
 const PARTES = {
+  async perigo() { // montar a luta mostra o quanto ela é perigosa, e a conta só abre com um toque
+    await t.tela(1366, 768);
+    await mandar("combate_encerrar").catch(() => {}); await mandar("combate_montar");
+    await t.js(`location.hash = "combate"`); await t.recarregar();
+    certo("sem monstro, nenhum aviso", !await texto(".perigo"));
+    const por = async (quais) => { await t.por("monstros", quais); await clicar("Adicionar", ".preparar button"); };
+    await por("lobo");
+    const leve = await texto(".perigo summary");
+    await por("Vulto = dragão vermelho jovem");
+    certo("um dragão muda o aviso para mortal", leve && leve !== await texto(".perigo summary") && (await texto(".perigo summary")).includes("mortal"), `${leve} / ${await texto(".perigo summary")}`);
+    certo("e não proíbe rolar", await t.js(`![...document.querySelectorAll(".preparar .grande")].at(-1).disabled`));
+    const aberta = () => t.js(`document.querySelector(".perigo .md").checkVisibility()`);
+    const antes = await aberta();
+    await t.js(`document.querySelector(".perigo summary").click()`); await pausa(300);
+    certo("a conta abre com um toque", !antes && await aberta() && (await texto(".perigo .md")).includes("Vulto"), await texto(".perigo"));
+    await por("Capanga +2");
+    certo("quem não tem XP é dito pelo nome", (await texto(".perigo")).includes("pelo menos mortal") && (await texto(".perigo .md")).includes("Capanga: sem XP"), await texto(".perigo"));
+    for (const [largura, altura] of [[1366, 768], [390, 844]]) {
+      await t.tela(largura, altura); await t.js(`document.querySelector(".perigo").scrollIntoView({ block: "center" })`); await pausa(300);
+      await t.fotografar("perigo");
+    }
+  },
   async duracao() { // cego por 1 rodada: conta, avisa e só sai com o Mestre
     await t.tela(1366, 768); await comecar(BARDA); await mirar("Vulto");
     await t.por("d-cond", "blinded"); await t.por("d-rodadas", "1");

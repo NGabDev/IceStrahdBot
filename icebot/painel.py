@@ -17,7 +17,7 @@ from urllib.parse import urlsplit
 
 from aiohttp import web
 
-from . import magias, luta
+from . import dificuldade, magias, luta
 from .analise import analisar, ca
 from .sessoes import MAX_NOTAS
 from .combate import CONFERE, MAX_TEXTO, _morte_certa, abalar
@@ -523,6 +523,11 @@ async def concentracao(b, it, _, personagem, como, vantagem=0, extra=""):
     b.anotar(it, "mestre", e.title, e.description)
 
 
+def perigo_de(b, dentro: dict) -> dict | None:
+    fichas = [b.combate.ficha(m, livro_de(b, m)) for m in b.combate.monstros]
+    return dificuldade.avaliar([f.nivel for f in dentro.values()], [(f["nome"], sum(p != 0 for p in f["pv"]), dificuldade.xp_de(f["texto"])) for f in fichas])
+
+
 def tipo_de(texto: str) -> str:
     """"*Médio · fera · tendência...*" vira "fera"."""
     partes = texto.strip().split("\n")[0].strip("*").split(" · ")
@@ -923,7 +928,7 @@ def criar_app(b, cliente) -> web.Application:
             "ligado": cliente.is_ready(), "canais": nomes_dos_canais(cliente), "fichas": fichas,
             "combate": {"aberto": b.combate.aberto, "rolado": b.combate.rolado, "vez": b.combate.vez, "rodada": b.combate.rodada,
                         "ordem": ordem, "vencidas": vencidas, "empates": b.empates_abertos(),
-                        "desfazer": b.combate.desfazer[-1][0] if b.combate.desfazer else "", "monstros": monstros,
+                        "desfazer": b.combate.desfazer[-1][0] if b.combate.desfazer else "", "monstros": monstros, "perigo": perigo_de(b, dentro),
                         "jogadores": [{"chave": k, "nome": f.nome, "dentro": k in dentro, "total": rolados.get(k, [None])[0],
                                          "pv": pv_de(b, f), "condicoes": b.combate.condicoes_de(k, f.versao), "morte": b.combate.morte_de(k, f.versao), "concentra": b.combate.concentra_de(k, f.versao), "prazos": prazos[f"j:{k}"][0],
                                          "pesa": pesa(dict.fromkeys(f.condicoes, 1) | b.combate.condicoes_de(k, f.versao), f.exaustao)} for k, f in mesa.items()]},
