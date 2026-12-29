@@ -683,7 +683,8 @@ async def descanso_longo(b, it, _, quais):
     for f in fichas:
         exaustao = max(f.exaustao, b.combate.condicoes_de(normalizar(f.nome), f.versao).get("exhaustion", 0) - 1)
         como[normalizar(f.nome)] = {"versao": f.versao, "pv": f.pv_maximo // 2 if exaustao >= 4 else f.pv_maximo,
-                                    "espacos": {n: total for n, (_, total) in f.espacos.items()}}
+                                    "espacos": {n: total for n, (_, total) in f.espacos.items()},
+                                    "usos": {r["cod"]: r["total"] for r in b.recursos.que_voltam(b, f, False)[0]}}
     b.combate.descansar(como)
     cansados = [f.nome for f in fichas if f.exaustao]
     e = b.painel("🌙 Descanso longo", f"{', '.join(f.nome for f in fichas)}: PV cheios e espaços de magia de volta.\n"

@@ -18,7 +18,7 @@ import discord
 from discord import app_commands
 from dotenv import load_dotenv
 
-from icebot import link, lote, painel as painel_web, tela_combate, tela_vez, telas, traducao
+from icebot import link, lote, painel as painel_web, recursos, tela_combate, tela_vez, telas, traducao
 from icebot.analise import NAO_CONFERIDO, analisar, ca
 from icebot.combate import MAX_IGUAIS, Combate
 from icebot import condicoes as regras_de_condicao

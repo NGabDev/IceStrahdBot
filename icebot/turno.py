@@ -39,10 +39,10 @@ TRACOS = {
 }
 
 
-def pagina(b, ingles: str) -> int | None:
+def pagina(b, ingles: str, serve=lambda tipo: tipo != "Magia") -> int | None:
     """A página cujo nome em inglês é exatamente este. Parecido não serve: "Lucky" é um traço e também um talento."""
     alvo = re.compile(rf"\({re.escape(ingles)}(?:,[^)]*)?\)(?: · .*)?$", re.I)
-    return next((i for i, e in enumerate(b.regras.entradas) if e["tipo"] != "Magia" and alvo.search(e["nome"])), None)
+    return next((i for i, e in enumerate(b.regras.entradas) if serve(e["tipo"]) and alvo.search(e["nome"])), None)
 
 
 def curto(nome: str) -> str:
@@ -55,11 +55,12 @@ def do_turno(b, f) -> dict[str, list[tuple[str, int]]]:
     achados = {"acao": [], "bonus": [], "reacao": [], "junto": []}
     grupos = f.c.get("traits") if isinstance(f.c.get("traits"), dict) else {}
     nomes = [normalizar(str(t.get("name"))) for lista in grupos.values() if isinstance(lista, list) for t in lista if isinstance(t, dict)]
+    usos = {r["ingles"]: f" ({r['restam']} de {r['total']})" for r in b.recursos.de(b, f)}
     for nome in dict.fromkeys(nomes):
         for tipo, ingles, mostrar in TRACOS.get(nome, ()):
             i = pagina(b, ingles)
             if i is not None:
-                achados[tipo].append((mostrar or curto(b.regras.entradas[i]["nome"]), i))
+                achados[tipo].append(((mostrar or curto(b.regras.entradas[i]["nome"])) + usos.get(nome, ""), i))
     onde = {e["texto"]: i for i, e in enumerate(b.regras.entradas) if e["tipo"] == "Magia"}
     espacos = painel.espacos_de(b, f)
     for m in painel.magias_de(b, f)["lista"]:
@@ -154,7 +155,7 @@ def sugestoes(t) -> list[str]:
     if pv <= maximo / 2:
         ideias.append(f"🛡️ **Proteja-se.** Você está com {pv} de {maximo} PV. Esquivar dificulta os ataques contra você; Desengajar deixa você recuar sem levar ataque.")
         cura = next((m["nome"] for m in magias if any(r["para"] == "cura" for r in m["rolagens"])), "")
-        cura = cura or next((n for lista in tem.values() for n, _ in lista if n in ("Cura pelas Mãos", "Retomar o Fôlego")), "")
+        cura = cura or next((n for lista in tem.values() for n, _ in lista if n.startswith(("Cura pelas Mãos", "Retomar o Fôlego")) and "(0 de" not in n), "")
         ideias += [f"💚 **{cura}.** Recupera PV."] * bool(cura)
     dano = max(((media(r["dados"]) * m["vezes"], m) for m in magias if m["nivel"] for r in m["rolagens"] if r["para"] == "dano"), key=lambda x: x[0], default=None)
     ataques = _por_ataque(t)

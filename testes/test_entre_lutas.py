@@ -4,6 +4,7 @@ import json
 import pytest
 
 import bot
+from icebot import recursos
 from icebot.combate import Combate
 from test_avaliacao import dano, jogador
 from test_bot import mesa  # noqa: F401 (mesa é fixture)
@@ -96,6 +97,17 @@ def test_descanso_longo_devolve_tudo_e_tem_volta(usa):  # noqa: F811
     assert [e[1:3] for e in espacos(usa)] == [[3, 3], [1, 1]] and "Ana" in dito and "Ice5e" in dito
     ok(usa(DESFAZER))
     assert jogador(usa)["pv"] == [12, 38] and jogador(usa)["condicoes"] == {"exhaustion": 2} and espacos(usa)[0][1] == 2
+
+
+def test_descanso_longo_da_mesa_devolve_os_usos(usa):  # noqa: F811
+    f = bot.arquivo.fichas["ana"]
+    f.c["classResources"] = {"resources": [{"name": "Rage", "remaining": 0, "max": 2, "recharge": "long"}]}
+    bot.arquivo.salvar(f)
+    ok(usa(ENCERRAR))
+    ok(usa(("descanso_longo", {"quais": ["ana"]})))
+    assert [(r["restam"], r["total"]) for r in recursos.de(bot, bot.arquivo.fichas["ana"])] == [(2, 2)]
+    ok(usa(DESFAZER))
+    assert recursos.de(bot, bot.arquivo.fichas["ana"])[0]["restam"] == 0
 
 
 def test_quem_esta_com_0_pv_nao_descansa(usa):  # noqa: F811

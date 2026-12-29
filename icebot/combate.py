@@ -84,7 +84,8 @@ def _prazo_certo(v) -> bool:
 
 def _gasto_certo(v) -> bool:
     return isinstance(v, dict) and isinstance(v.get("versao"), str) and isinstance(v.get("restam"), dict) and all(
-        re.fullmatch("[1-9]", n) and _de_ate(r, 0, 99) for n, r in v["restam"].items())
+        re.fullmatch("[1-9]", n) and _de_ate(r, 0, 99) for n, r in v["restam"].items()) and isinstance(v.get("usos", {}), dict) and all(
+        _de_ate(r, 0, 999) for r in v.get("usos", {}).values())
 
 
 DO_COMBATE = ("aberto", "rolado", "jogadores", "monstros", "rolados", "vez", "rodada", "frente", "prazos")  # o que acaba junto com ele
@@ -100,7 +101,7 @@ class Combate:
     def __init__(self, arq: Path):
         self.arq = Path(arq)
         # os dois não acabam com o combate: valem até o Ice5e mandar outra versão da ficha
-        self.gastos: dict[str, dict] = {}  # personagem: {"versao" da ficha, "restam": {nível: espaços}}
+        self.gastos: dict[str, dict] = {}  # personagem: {"versao" da ficha, "restam": {nível: espaços}, "usos": {habilidade: restam}}
         self.feridos: dict[str, dict] = {}  # personagem: {"versao", "pv", "condicoes", "morte"}
         self._zerar()
         try:
@@ -325,24 +326,30 @@ class Combate:
     def mudar_espaco(self, chave: str, versao: str, nivel: int, restam: int, o_que: str) -> None:
         self.mudar_espacos(chave, versao, {nivel: restam}, o_que)
 
-    def mudar_espacos(self, chave: str, versao: str, restam: dict[int, int], o_que: str) -> None:
-        """Vários níveis de uma vez: uma gravação e um passo no Desfazer."""
+    def usos_de(self, chave: str, versao: str) -> dict[str, int]:
+        """{habilidade: usos que restam}, só do que foi gasto aqui com esta ficha."""
+        gasto = self.gastos.get(chave, {})
+        return gasto.get("usos", {}) if gasto.get("versao") == versao else {}
+
+    def mudar_espacos(self, chave: str, versao: str, restam: dict[int, int], o_que: str, usos: dict[str, int] | None = None) -> None:
+        """Vários níveis e habilidades de uma vez: uma gravação e um passo no Desfazer."""
         antes = self.gastos.get(chave)
         self.desfazer = [*self.desfazer, [o_que, "*", {"gastos": chave, "antes": antes}]][-10:]
         niveis = antes["restam"] if antes and antes["versao"] == versao else {}
-        self.gastos[chave] = {"versao": versao, "restam": niveis | {str(n): r for n, r in restam.items()}}
+        self.gastos[chave] = {"versao": versao, "restam": niveis | {str(n): r for n, r in restam.items()}, "usos": self.usos_de(chave, versao) | (usos or {})}
         self.gravar()
 
     def descansar(self, quem: dict[str, dict]) -> None:
-        """Descanso longo (PDF 187). quem: {personagem: {"versao", "pv" depois do descanso, "espacos": {nível: total}}}."""
+        """Descanso longo (PDF 187). quem: {personagem: {"versao", "pv" depois do descanso, "espacos": {nível: total}, "usos": {habilidade: total}}}."""
         self.desfazer = [*self.desfazer, ["descanso longo", "*", {"descanso": copy.deepcopy({"feridos": self.feridos, "gastos": self.gastos})}]][-10:]
         for k, d in quem.items():
             condicoes = dict(self.estado_de(k, d["versao"]).get("condicoes", {}))
             if (exaustao := condicoes.pop("exhaustion", 0)) > 1:
                 condicoes["exhaustion"] = exaustao - 1
             self.feridos[k] = {"pv": d["pv"], "condicoes": condicoes, "versao": d["versao"]}
-            if d["espacos"]:
-                self.gastos[k] = {"versao": d["versao"], "restam": {str(n): total for n, total in d["espacos"].items()}}
+            if d["espacos"] or d["usos"]:
+                self.gastos[k] = {"versao": d["versao"], "restam": {str(n): total for n, total in d["espacos"].items()},
+                                  "usos": self.usos_de(k, d["versao"]) | d["usos"]}
         self.gravar()
 
     def _estado_de(self, quem: str) -> dict | None:
