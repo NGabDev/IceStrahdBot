@@ -215,3 +215,14 @@ def test_testes_longos_nunca_usam_os_links_de_verdade():
                            "assert not bot.links._links\ntry: asyncio.run(bot.link.baixar('x'))\nexcept AssertionError: print('ok')"],
                           cwd=bot.RAIZ, capture_output=True, text=True)
     assert fora.stdout.strip() == "ok", fora.stderr[-500:]
+
+
+def test_buscar_uma_ficha_igual_nao_devolve_os_espacos_gastos(mesa, site):
+    """O gasto vale para uma versão da ficha. Baixar de novo o mesmo conteúdo só muda a data, e devolvia tudo."""
+    bot.links.guardar("ana", BOM)
+    antes = mesa.fichas["ana"]
+    bot.combate.mudar_espaco("ana", antes.versao, 1, 0, "teste")
+    site["resposta"] = Ficha(copy.deepcopy(antes.dados) | {"exportedAt": "2099-05-05T00:00:00.000Z"})
+    texto, _ = rodar(bot.ficha_atualizar, interacao())
+    depois = mesa.fichas["ana"]
+    assert "Nada mudou" in texto and depois.exportada.startswith("2099-05") and bot.combate.gastos["ana"]["versao"] == depois.versao

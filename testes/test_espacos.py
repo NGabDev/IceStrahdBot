@@ -103,7 +103,7 @@ def test_funciona_sem_combate(usa):
 
 def test_ficha_nova_volta_a_valer(usa):
     magia(usa, espaco=1)
-    bot.achar("ana").exportada = "2030-01-01T10:00:00Z"
+    bot.achar("ana").versao = "2030-01-01T10:00:00Z"
     assert espacos(usa)[0][1] == 2
     magia(usa, espaco=1)
     assert espacos(usa)[0][1] == 1

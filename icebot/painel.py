@@ -307,7 +307,7 @@ def geral_de(f: Ficha) -> dict:
 
 
 def espacos_de(b, f: Ficha) -> dict[int, tuple[int, int]]:
-    return b.combate.espacos_de(normalizar(f.nome), f.exportada, f.espacos)
+    return b.combate.espacos_de(normalizar(f.nome), f.versao, f.espacos)
 
 
 def conferir_espaco(b, f: Ficha, magia: str, espaco: int) -> int:
@@ -329,7 +329,7 @@ async def gastar(b, it, f: Ficha, nivel: int, espaco: int) -> None:
     """Sem espaço, avisa e deixa: quem decide é o Mestre."""
     restam, total = espacos_de(b, f)[espaco]
     if restam:
-        b.combate.mudar_espaco(normalizar(f.nome), f.exportada, espaco, restam - 1, f"magia de {f.nome}")
+        b.combate.mudar_espaco(normalizar(f.nome), f.versao, espaco, restam - 1, f"magia de {f.nome}")
         dito = f"Gastou um espaço de {espaco}º nível: resta {restam - 1} de {total}."
     else:
         dito = f"⚠️ Sem espaço de {espaco}º nível. A magia saiu mesmo assim, e nada foi descontado."
@@ -350,7 +350,7 @@ async def espacos(b, it, _, personagem, nivel, restam):
     f = b.achar(personagem)
     if nivel not in f.espacos or restam > f.espacos[nivel][1]:
         raise ErroDeFicha("A ficha não tem tantos espaços desse nível.")
-    b.combate.mudar_espaco(normalizar(f.nome), f.exportada, nivel, restam, f"espaços de {f.nome}")
+    b.combate.mudar_espaco(normalizar(f.nome), f.versao, nivel, restam, f"espaços de {f.nome}")
 
 
 def magias_de(b, f: Ficha) -> dict:

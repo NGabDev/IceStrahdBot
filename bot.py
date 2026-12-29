@@ -631,6 +631,7 @@ async def buscar_pelo_link(it: discord.Interaction, chave: str, url: str) -> tup
         arquivo.salvar(nova)
         anotar_troca(nova, "Buscada pelo link de dados", it)
     else:
+        nova.versao = antes.versao  # os espaços de magia já gastos continuam gastos
         arquivo.fichas[chave] = nova  # igual, mas com a data de agora; não enche o disco de versões repetidas
     return novidades(antes, nova), painel_analise(nova)
 

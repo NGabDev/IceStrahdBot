@@ -78,6 +78,7 @@ class Ficha:
         quando = dados.get("exportedAt")
         # hora UTC em que o Ice5e gerou o arquivo; no formato ISO, comparar texto é comparar data
         self.exportada = quando if isinstance(quando, str) and re.match(r"\d{4}-\d\d-\d\dT\d\d:\d\d", quando) else ""
+        self.versao = self.exportada  # a data do conteúdo: baixar de novo uma ficha igual não a muda
 
     @property
     def ajustes(self) -> dict:
