@@ -329,7 +329,7 @@ class Mesa:
         return {"type": 1} if pedido["type"] == 1 else self._rodar(self._atender(pedido))
 
     async def _atender(self, pedido: dict) -> dict | None:
-        lote = Lote(self._usar_esta).usar()
+        lote = Lote(self._usar_esta, self.despejar).usar()
         saida, estado = Saida(self.confirmar), "acordando" if acordou_agora() else "acordado"
         async_context.set(saida)
         dados = pedido.get("data", {})
@@ -424,7 +424,7 @@ class Mesa:
     @web.middleware
     async def _num_lote(self, pedido: web.Request, handler):
         """Cada pedido da Mesa também grava tudo junto. Se der erro, nada do que ele mudou vale."""
-        lote = Lote(self._usar_esta).usar()
+        lote = Lote(self._usar_esta, self.despejar).usar()
         try:
             resposta = await handler(pedido)
         except Exception:

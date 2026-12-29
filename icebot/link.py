@@ -111,12 +111,17 @@ class Links:
             return {}
         return v if v.get("versao") == versao else {}
 
+    def acompanhar(self, chave: str, antiga: str, nova: str) -> None:
+        """A ficha mudou no meio da luta: o que já foi mandado nela continua mandado."""
+        if v := self.mandado(chave, antiga):
+            self.anotar_mandado(chave, v | {"versao": nova})
+
     def guardar(self, chave: str, url: str) -> None:
         """Os dois links têm a mesma cara: o que já está num lugar não entra no outro."""
         if chave.startswith("escrita|") and url == self.de(chave[8:]):
             raise ErroDeFicha("Esse é o link de dados, que já tenho. O de escrita é outro: **Compartilhar** > **Ferramentas** (Tools) > **Link de escrita** (Write link).")
         if url == self.escrita(chave):
-            raise ErroDeFicha("Esse é o link de escrita, que já tenho. O link de dados é outro.")
+            raise ErroDeFicha("Já tenho esse endereço guardado como **link de escrita**. Se ele é mesmo o de dados, guarde antes o de escrita certo.")
         self._por(chave, url)
 
     def anotar_mandado(self, chave: str, o_que: dict) -> None:

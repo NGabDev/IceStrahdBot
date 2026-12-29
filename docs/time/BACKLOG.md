@@ -23,7 +23,7 @@ Prioridade: 1 é o que mais ajuda na próxima sessão. Todo item tem evidência 
 | 16 | Jogadas recentes, somar o dado depois, conta aberta, crítico com cor | Ideias 1, 4, 6 e 7 de `pesquisa_jogador.md` | O de cada ideia | Pronto; jogadas recentes ficou de fora (ver rodada 12) |
 | 17 | 0 PV, descanso com prévia, subida de nível | Ideias 8 a 10 da mesma pesquisa | O de cada ideia | No ar |
 | 18 | Mandar PV e condições para o Ice5e | Depois da luta, cada jogador redigitava tudo na ficha. O Ice5e abriu o link de escrita em 29/12, a nosso pedido | A ficha recebe a sugestão, e o jogador aceita; o endereço nunca aparece | No ar; falta um envio de verdade, com o link ligado pelo dono |
-| 19 | Sobras do QA | "Contar para a mesa" some com toque duplo em Atualizar; Contar reenviado depois de 30 s anuncia de novo | O de cada uma | A fazer |
+| 19 | Sobras do QA | Contar reenviado depois de 30 s anuncia de novo | O de cada uma | A fazer |
 | 20 | Sobras da avaliação da Mesa | Rodapé cortado em 390 pontos; anunciar o descanso à mesa | O de cada uma | A fazer |
 
 ## Dúvidas para o Mestre (já resolvidas do jeito mais simples)

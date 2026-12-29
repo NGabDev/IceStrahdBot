@@ -87,3 +87,11 @@
 - **Testado no Discord de verdade**, no canal de teste, só abrindo telas: `/ficha`, Pausa (sem avisar), Ficha, Link do Ice5e com o link de escrita, e `/combate` no combate que já estava aberto. Nada foi rolado nem mudado.
 - O uso real mostrou uma habilidade de subclasse com o nome em inglês. A base explica essas habilidades dentro da página da subclasse; o bot agora procura lá.
 - Sobras do QA consertadas: sair da exaustão 4 não devolve PV, e quem não tem ficha também acha a Pausa.
+
+## Rodada 16 (29/12, 10h30): o que o QA achou no link de escrita
+
+- **Só vai o que a Mesa mudou desde o último envio.** Antes, um PV já mandado podia ir de novo por cima da poção que o jogador bebeu no Ice5e, e quem ficava fora da luta nova recebia pedido para tirar condição que ainda valia.
+- **Primeiro grava, depois fala.** O cartão do Ice5e e a mensagem do canal só saem com a mudança guardada. Antes, se o banco caísse, a tela dizia "nada mudou" com o cartão já enviado.
+- **Dano:** quem estava estável volta a testar do zero (PDF 198 e 199); quem se curou não cai com as marcas velhas; petrificado sofre metade também na área e no turno rápido.
+- O link de escrita de uma ficha não entra em outra.
+- Quem ignora um cartão não recebe o mesmo valor de novo: o bot não sabe se a pessoa ignorou ou aceitou e depois mudou. Um valor novo vai normalmente.

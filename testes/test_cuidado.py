@@ -87,6 +87,24 @@ def test_ficha_que_sobe_de_nivel_faz_festa_e_so_conta_se_a_pessoa_quiser(cel, me
     assert "chegou ao nível" not in cel.texto  # atualizar de novo não repete a festa
 
 
+def test_toque_duplo_em_atualizar_nao_apaga_a_festa(cel, mesa, monkeypatch):  # noqa: F811
+    nova = copy.deepcopy(mesa.f.dados)
+    nova["character"]["details"]["classes"][0]["level"] += 1
+    nova["exportedAt"] = "2030-01-01T00:00:00.000Z"
+
+    async def baixar(_url):
+        return Ficha(copy.deepcopy(nova))
+    monkeypatch.setattr(bot.link, "baixar", baixar)
+    cel.abrir()
+    bot.links.guardar("primeira", "https://sheet.ice5e.com/abcdefgh1234.json")
+    nome = cel.tocar("Ficha").botao("Atualizar")["custom_id"]
+    cel.clicar(nome)
+    assert "Contar para a mesa" in cel.botoes
+    cel.clicar(nome)
+    assert "Contar para a mesa" in cel.botoes
+    assert cel.botao("Atualizar")["custom_id"] != nome  # tocar de novo, na tela nova, ainda busca
+
+
 # --- ajuda e pausa ---------------------------------------------------------------------------
 def test_ajuda_explica_as_palavras_e_abre_a_regra(cel):  # noqa: F811
     cel.abrir().tocar("Ajuda")

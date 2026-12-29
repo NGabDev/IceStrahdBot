@@ -18,7 +18,8 @@ def descartar() -> None:
 
 
 class Lote:
-    def __init__(self, voltar):
+    def __init__(self, voltar, gravar=None):
+        self.gravar = gravar
         self.arquivos: dict[str, tuple] = {}  # caminho: (onde fica no disco, dados, versão de onde partiu)
         self.linhas: list[dict] = []  # do histórico
         self._voltar = voltar  # recarrega na memória o que está mesmo gravado
@@ -35,3 +36,9 @@ class Lote:
 
     def descartar(self) -> None:
         self.tirar()
+
+
+async def confirmar() -> None:
+    """Grava já o que este pedido mudou. Vem antes de falar com quem está de fora: canal do Discord, Ice5e."""
+    if (lote := atual()) and lote.gravar:
+        await lote.gravar(lote)
