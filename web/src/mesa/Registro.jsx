@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Botao, Campos, Grupo, pedir, semEmoji, Texto, useBusca, useMesa } from "./comum.jsx";
+import { Botao, Campos, Grupo, pedir, semEmoji, Texto, useBusca, useMesa, useRascunho } from "./comum.jsx";
 
 const SEM_DESTINO = new Set(["atualizar", "atualizar_todas", "link", "enviar", "vincular"]);
 const DICAS = { regra: "agarrar, caído, bola de fogo", monstro: "lobo, ou nd 1/4 morto-vivo" };
@@ -58,8 +58,8 @@ export function Historico() {
 
 function Consulta() {
   const { fazer } = useMesa();
-  const [onde, setOnde] = useState("regra");
-  const [texto, setTexto] = useState("");
+  const [onde, setOnde] = useRascunho("livro|onde", "regra");
+  const [texto, setTexto] = useRascunho("livro|busca", "");
   const [procura, setProcura] = useState("");
   const campo = useRef(null), lista = useRef(null);
   const [achados] = useBusca(procura, () => pedir("sugestoes", { filtros: { tipo: onde, q: texto } }), 120);

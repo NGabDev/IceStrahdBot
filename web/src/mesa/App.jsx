@@ -123,7 +123,7 @@ export default function App() {
   const vezAoAbrir = estado?.combate.vez;
   useEffect(() => { if (vezAoAbrir && !jaAbriu.current) agirCom(vezAoAbrir); if (estado) jaAbriu.current = true; }, [estado, vezAoAbrir, agirCom]); // página recarregada no meio da luta
   const aberto = estado?.combate.aberto;
-  useEffect(() => { if (aberto === false) { esquecerLuta(); setGolpes(null); } }, [aberto]);
+  useEffect(() => { if (aberto === false) { esquecerLuta(); setGolpes(null); setAlvo(null); setMudando(false); } }, [aberto]);
   /** Muda a vez e já põe no palco quem joga. */
   const passar = useCallback(async (passo) => {
     if (!await fazer("combate_vez", { passo }, { quieto: true })) return;

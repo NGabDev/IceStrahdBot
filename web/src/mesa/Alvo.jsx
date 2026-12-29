@@ -18,7 +18,7 @@ function Criatura({ nome, ver }) {
           {f.pv.map((p, k) => <button key={k} type="button" aria-pressed={k === n} onClick={() => setAlvoN(k)}><Vida pv={p} max={f.pv_maximo} numero={k + 1} />{f.marcas[k] && <small>{f.marcas[k]}</small>}</button>)}
         </div>
       )}
-      {ver ? <div className="md folha"><Texto>{f.texto}</Texto></div> : <Sofrer key={n} pv={f.pv[n] ?? 0} max={f.pv_maximo} tipos={estado.danos} lista={f.lista_condicoes} condicoes={f.condicoes[n] ?? {}} origens={f.origens} defesas={f.defesas}
+      {ver ? <div className="md folha"><Texto>{f.texto}</Texto></div> : <Sofrer key={n} id={`m:${nome}|${n}`} pv={f.pv[n] ?? 0} max={f.pv_maximo} tipos={estado.danos} lista={f.lista_condicoes} condicoes={f.condicoes[n] ?? {}} origens={f.origens} defesas={f.defesas}
         ferir={(partes, origem, falhou) => usar("monstro_dano", { quem: n, partes, origem }, "", falhou)}
         mudarPv={(v, falhou) => gravar({ pv: f.pv.map((p, k) => (k === n ? v : p)) }, falhou)}
         marcar={(condicao, nivel) => usar("monstro_condicao", { quem: n, condicao, nivel })} />}
@@ -37,7 +37,7 @@ function Jogador({ chave, nome, ver }) {
   return (
     <>
       {j.pv[0] === 0 && <Morte nome={nome} morte={j.morte} />}
-      {ver ? <FichaDoJogador f={estado.fichas.find((f) => f.chave === chave)} /> : <><Sofrer pv={j.pv[0]} max={j.pv[1]} tipos={estado.danos} lista={estado.condicoes} condicoes={j.condicoes}
+      {ver ? <FichaDoJogador f={estado.fichas.find((f) => f.chave === chave)} /> : <><Sofrer id={`j:${chave}`} pv={j.pv[0]} max={j.pv[1]} tipos={estado.danos} lista={estado.condicoes} condicoes={j.condicoes}
         ferir={(partes, _, falhou) => sofrer("jogador_dano", { partes }, { falhou })}
         mudarPv={(pv, falhou) => sofrer("jogador_editar", { pv }, { quieto: true, falhou })}
         marcar={(condicao, nivel) => sofrer("jogador_condicao", { condicao, nivel })} />

@@ -1,23 +1,23 @@
 import { useEffect, useState } from "react";
 import Magias, { useEscolhas } from "./Magias.jsx";
 import Pesa from "./Pesa.jsx";
-import { Abas, AtaqueDoTurno, Botao, Campos, ComCerteza, Grupo, pedir, sinal, Texto, useBusca, useMesa, useRascunho, VANTAGENS } from "./comum.jsx";
+import { Abas, AtaqueDoTurno, Botao, Campos, ComCerteza, Grupo, pedir, sinal, Texto, turnoDe, useBusca, useMesa, useRascunho, VANTAGENS } from "./comum.jsx";
 
 export const DE_FICHA = ["Conferência", "Ficha", "Itens", "Ajustes"]; // na área Fichas, longe da luta
 const ABAS = ["Ataques", "Magias", "Testes", "Ficha", "Mais"], MAIS = ["Itens", "Conferência", "Ajustes"]; // na luta, o que quase não se usa fica atrás de Mais
 
 function Rolar({ ficha, aba }) {
-  const { estado, fazer } = useMesa();
-  const [vantagem, setVantagem] = useState(0);
-  const [extra, setExtra] = useState("");
-  const [qual, setQual] = useState(0);
-  const [mais, setMais] = useState(0); // ataques além dos da ficha, só neste turno
-  const [dano, setDano] = useState("");
-  const [duas, setDuas] = useState(false);
-  const [outra, setOutra] = useState(false);
-  const [atributo, setAtributo] = useState("dexterity");
-  const total = ficha.ataques + mais, { rodada, vez } = estado.combate;
-  useEffect(() => { setQual(0); setMais(0); }, [ficha.chave, rodada, vez]);
+  const { estado, fazer } = useMesa(), { vez } = estado.combate;
+  const noTurno = (o_que) => `luta|${o_que}|${turnoDe(estado.combate)}|${ficha.chave}`; // tudo isto recomeça a cada turno
+  const [vantagem, setVantagem] = useRascunho(noTurno("vantagem"), 0);
+  const [extra, setExtra] = useRascunho(noTurno("extra"), "");
+  const [qual, setQual] = useRascunho(noTurno("qual"), 0);
+  const [mais, setMais] = useRascunho(noTurno("mais"), 0); // ataques além dos da ficha
+  const [dano, setDano] = useRascunho(noTurno("dano"), "");
+  const [duas, setDuas] = useRascunho(noTurno("duas"), false);
+  const [outra, setOutra] = useRascunho(noTurno("outra"), false);
+  const [atributo, setAtributo] = useRascunho(noTurno("atributo"), "dexterity");
+  const total = ficha.ataques + mais;
   // vantagem e extra valem para uma rolagem só: esquecer ligado estraga a próxima
   const rolar = async (comando, campos) => {
     const saiu = await fazer(comando, { vantagem, ...campos });
@@ -27,7 +27,7 @@ function Rolar({ ficha, aba }) {
   const doPersonagem = (comando, campos) => rolar(comando, { personagem: ficha.nome, extra, ...campos });
   const atacar = async (arma) => {
     const saiu = await rolar("ataque", { personagem: ficha.nome, arma, dano_extra: dano, acerto_extra: extra, duas_maos: duas, outra_mao: outra });
-    if (saiu) { setOutra(false); setQual((q) => Math.min(q + 1, total)); }
+    if (saiu) { setOutra(false); if (vez) setQual((q) => Math.min(q + 1, total)); }
   };
   const gastam = new Set(ficha.magias.lista.filter((m) => m.nivel && m.ataque === m.valor).map((m) => m.valor)); // estas pedem um espaço: só na aba Magias
   const armas = ficha.armas.filter((a) => !gastam.has(a.valor));
@@ -89,7 +89,7 @@ function Rolar({ ficha, aba }) {
 }
 
 function Itens({ ficha }) {
-  const [filtro, setFiltro] = useState("");
+  const [filtro, setFiltro] = useRascunho(`itens|${ficha.chave}`, "");
   const [achado] = useBusca(filtro, (q) => pedir("ficha", { filtros: { nome: ficha.chave, filtro: q } }));
   return (
     <>
@@ -118,7 +118,7 @@ export function Enviar() {
 
 function Ajustes({ f }) {
   const { fazer } = useMesa();
-  const [endereco, setEndereco] = useState("");
+  const [endereco, setEndereco] = useRascunho(`link|${f.chave}`, "");
   const [pessoa, setPessoa] = useState("");
   const [achadas] = useBusca(pessoa, (q) => pedir("sugestoes", { filtros: { tipo: "pessoa", q } }), 300);
   const guardarLink = async () => { if (endereco.trim() && await fazer("link", { personagem: f.nome, endereco })) setEndereco(""); };

@@ -159,6 +159,67 @@ const PARTES = {
     await clicar("3 lobos", ".duelo button");
     certo("um toque escolhe o alvo e mostra o resultado", await t.aVista(".golpe button"), await texto(".golpe"));
   },
+
+  async digitado() { // o que estava digitado continua lá depois de trocar de área, de alvo ou de quem age
+    await t.tela(1366, 768);
+    await comecar(UM);
+    await mirar("Vulto");
+    const sair = async (area) => { await clicar(area === "Sessão" ? "Fichas" : "Sessão", ".menu button"); await clicar(area, ".menu button"); await pausa(500); };
+    const confere = async (o_que, campos) => { const veio = {}; for (const id of Object.keys(campos)) veio[id] = await t.valor(id); certo(o_que, JSON.stringify(veio) === JSON.stringify(campos), JSON.stringify(veio)); };
+    const encher = async (campos) => { for (const [id, v] of Object.entries(campos)) await t.por(id, v); };
+    const luta = { "d-quanto": "9", "d-tipo": "fogo", "d-cond": "blinded", extra: "1d4" };
+    await encher(luta);
+    await clicar("Vantagem", ".lado-ator .grupo button");
+    await sair("Combate");
+    await confere("dano, tipo, condição e o que somar", luta);
+    certo("a vantagem marcada", await texto('.lado-ator .grupo [aria-pressed="true"]:not([aria-pressed="false"] ~ [aria-pressed="true"])') !== "" && await t.js(`[...document.querySelectorAll(".lado-ator .grupo [aria-pressed=true]")].some((b) => b.innerText === "Vantagem")`));
+    await mirar("Zé");
+    await confere("outro alvo começa limpo", { "d-quanto": "", "d-tipo": "", "d-cond": "" });
+    await mirar("Vulto");
+    await confere("voltar ao alvo traz o que era dele", { "d-quanto": "9", "d-tipo": "fogo" });
+    await clicar("Monstros e jogadores", ".faixa button");
+    await encher({ monstros: "4 goblins" });
+    await sair("Combate");
+    await confere("quem ia entrar na luta", { monstros: "4 goblins" });
+    await clicar("Monstros e jogadores", ".faixa button");
+    await clicar("Nada rolado", ".placar").catch(() => clicar("", ".placar"));
+    await encher({ busca: "agar" });
+    await sair("Combate");
+    await confere("a busca do livro", { busca: "agar" });
+    await clicar("Fechar", ".registro button");
+
+    await clicar("Monstros", ".menu button"); await pausa(500);
+    await encher({ "gr-nome": "Emboscada", "gr-quais": "3 lobos" });
+    await sair("Monstros");
+    await confere("o grupo pela metade", { "gr-nome": "Emboscada", "gr-quais": "3 lobos" });
+    await clicar("Criar monstro");
+    await encher({ "g-nome": "Colher Voadora", "g-texto": "pela metade" });
+    await sair("Monstros");
+    await confere("o monstro pela metade", { "g-nome": "Colher Voadora", "g-texto": "pela metade" });
+    await clicar("Cancelar"); await clicar("Criar monstro");
+    certo("cancelar joga fora", await t.valor("g-nome") === "" && (await t.valor("g-texto")).includes("**CA:**"), await t.valor("g-nome"));
+    await clicar("Cancelar");
+
+    await clicar("Sessão", ".menu button"); await clicar("Nova sessão");
+    await encher({ "l-novo": "trazer o mapa", "s-notas": "a ponte caiu" });
+    await sair("Sessão");
+    await confere("lembrete e anotações", { "l-novo": "trazer o mapa", "s-notas": "a ponte caiu" });
+    await pausa(1500);
+    const guardado = await t.js(`fetch("/api?rota=sessoes").then((r) => r.json()).then((d) => d.sessoes.at(-1).notas)`);
+    certo("e as anotações foram gravadas", guardado === "a ponte caiu", guardado);
+    await clicar("Itens", ".detalhe .abas button");
+    await encher({ "i-novo": "corda" });
+    await sair("Sessão");
+    await confere("o item pela metade, na mesma aba", { "i-novo": "corda" });
+
+    await clicar("Combate", ".menu button");
+    await clicar("Encerrar", ".fim"); await pausa(300); await clicar("Acabou", ".fim"); await pausa(500);
+    await clicar("Montar combate"); await mandar("monstro_adicionar", { quais: "Vulto = espectro" });
+    await clicar("Rolar iniciativa", ".preparar button"); await clicar("Começar o combate"); await mandar("combate_vez", { para: UM });
+    await t.js(`dispatchEvent(new Event("visibilitychange"))`); await pausa(500);
+    await mirar("Vulto");
+    await confere("a luta seguinte não herda nada", { "d-quanto": "", "d-tipo": "" });
+  },
 };
 
 try {

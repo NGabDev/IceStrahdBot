@@ -26,7 +26,9 @@ export async function pedir(rota, { filtros = {}, corpo } = {}) {
 /** O que está pela metade (texto digitado, aba, ataque do turno) espera aqui quando sai da tela, e volta junto com ela. Recarregar a página esvazia. */
 const rascunhos = new Map();
 export const turnoDe = (c) => `${c.rodada}|${c.vez}`;
+export const lerRascunho = (chave) => rascunhos.get(chave);
 export const porRascunho = (chave, valor) => rascunhos.set(chave, valor);
+export const largarRascunho = (chave) => rascunhos.delete(chave);
 /** O combate acabou: a próxima luta não herda nada. */
 export const esquecerLuta = () => { for (const k of [...rascunhos.keys()]) if (k.startsWith("luta|")) rascunhos.delete(k); };
 export const renomearRascunhos = (de, para) => { for (const [k, v] of [...rascunhos]) { const novo = k.split("|").map((p) => (p === de ? para : p)).join("|"); if (novo !== k) { rascunhos.delete(k); rascunhos.set(novo, v); } } };

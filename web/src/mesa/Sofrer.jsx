@@ -1,13 +1,13 @@
 import { useState } from "react";
-import { Botao, Gravavel } from "./comum.jsx";
+import { Botao, Gravavel, useRascunho } from "./comum.jsx";
 
-/** Dano, cura e condições de um só: monstro ou personagem. ferir, mudarPv e marcar devolvem null se não deu certo. */
-export default function Sofrer({ pv, max, tipos, lista, condicoes, ferir, mudarPv, marcar, origens, defesas = {} }) {
-  const [quanto, setQuanto] = useState("");
-  const [tipo, setTipo] = useState("");
-  const [origem, setOrigem] = useState("comum");
-  const [segundo, setSegundo] = useState(null); // { quanto, tipo } quando o golpe tem dois tipos
-  const [nova, setNova] = useState("");
+/** Dano, cura e condições de um só: monstro ou personagem. id diz de quem é o que está digitado. ferir, mudarPv e marcar devolvem null se não deu certo. */
+export default function Sofrer({ id, pv, max, tipos, lista, condicoes, ferir, mudarPv, marcar, origens, defesas = {} }) {
+  const [quanto, setQuanto] = useRascunho(`luta|quanto|${id}`, "");
+  const [tipo, setTipo] = useRascunho(`luta|tipo|${id}`, "");
+  const [origem, setOrigem] = useRascunho(`luta|veio|${id}`, "comum");
+  const [segundo, setSegundo] = useRascunho(`luta|segundo|${id}`, null); // { quanto, tipo } quando o golpe tem dois tipos
+  const [nova, setNova] = useRascunho(`luta|condicao|${id}`, "");
   const [falha, setFalha] = useState("");
   const parado = !max, temDefesa = Object.keys(defesas).length > 0;
   const golpear = async () => {
