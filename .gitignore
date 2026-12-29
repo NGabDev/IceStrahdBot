@@ -12,6 +12,7 @@ dados/links.json
 dados/combate.json
 dados/monstros_da_mesa.json
 dados/sessoes.json
+dados/sala.json
 testes/test_mesa_local.py
 banco/traducao/errata_oficial.txt
 node_modules/

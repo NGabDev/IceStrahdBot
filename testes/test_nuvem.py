@@ -23,7 +23,7 @@ TOKEN = "segredo-de-teste"
 class BancoFalso:
     """As mesmas regras do banco de verdade, na memória."""
     def __init__(self):
-        self.arquivos, self.linhas, self.leituras, self.toques, self.trava = {}, [], 0, {}, threading.Lock()
+        self.arquivos, self.linhas, self.leituras, self.toques, self.trava, self.quando = {}, [], 0, {}, threading.Lock(), {}
 
     def mudancas(self, versoes):
         self.leituras += 1
@@ -47,8 +47,12 @@ class BancoFalso:
         if any(atual[c] != v and not c.startswith("fichas/versoes/") for c, _, v in arquivos):
             return None
         self.arquivos |= {c: ((atual[c] or 0) + 1, t) for c, t, _ in arquivos}
+        self.quando |= dict.fromkeys((c for c, _, _ in arquivos), time.time())
         self.linhas += linhas
         return [self.arquivos[c][0] for c, _, _ in arquivos]
+
+    def idade(self, caminho):
+        return int(time.time() - self.quando.get(caminho, time.time()))
 
     def ler_historico(self, quantos, usuario, ficha, tipo):
         return [e for e in reversed(self.linhas) if (usuario is None or str(e["usuario"]) == str(usuario))
@@ -77,7 +81,7 @@ def mesa(monkeypatch, tmp_path):
     b.importar({"config.json": json.dumps({"guild_id": str(MESA)}),
                 "fichas/a.json": texto_da(f), "fichas/b.json": texto_da(g),
                 "dados/vinculos.json": json.dumps({str(JOGADORA): n(f.nome), str(OUTRO): n(g.nome)})}, [])
-    for nome in ("arquivo", "links", "sessoes", "combate", "historico", "endereco_do_painel"):
+    for nome in ("arquivo", "links", "sessoes", "sala", "combate", "historico", "endereco_do_painel", "codigo_da_sala", "codigo_vale"):
         monkeypatch.setattr(bot, nome, getattr(bot, nome))
     monkeypatch.setattr(Arquivo, "_gravar", staticmethod(Arquivo._gravar))
     m = nuvem.Mesa(b, tmp_path / "mesa", guild_id=0)

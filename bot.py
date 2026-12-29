@@ -27,6 +27,7 @@ from icebot.dados import ErroDeDado, Fita, rolar, rolar_d20
 from icebot.fichas import ATRIBUTOS, MAX_BYTES, PERICIAS, Arquivo, Conflito, ErroDeFicha, Ficha, com_sinal, inteiro, normalizar
 from icebot.historico import BRASILIA, TIPOS, Historico
 from icebot.monstros import Monstros, partes
+from icebot.sala import Sala
 from icebot.sessoes import Sessoes
 from icebot.regras import Regras, limpo
 
@@ -40,6 +41,7 @@ links = link.Links(RAIZ / "dados" / "links.json")  # link de dados de cada ficha
 combate = Combate(RAIZ / "dados" / "combate.json")
 monstros = Monstros(RAIZ / "dados" / "monstros.json", RAIZ / "dados" / "monstros_da_mesa.json")
 sessoes = Sessoes(RAIZ / "dados" / "sessoes.json")  # o caderno do Mestre: só o painel mexe
+sala = Sala(RAIZ / "dados" / "sala.json")  # o código da janelinha do Owlbear
 regras = Regras(*(RAIZ / "dados" / f"regras_{n}.json" for n in ("notion", "banco", "srd")))
 
 ESCOLHA_ATRIBUTO = [app_commands.Choice(name=v, value=k) for k, v in ATRIBUTOS.items()]
@@ -1185,6 +1187,30 @@ def endereco_do_painel() -> str:
 @grupo_mestre.command(name="painel", description="Abre a Mesa do Mestre no navegador. Só você vê o link")
 async def mestre_painel(it: discord.Interaction):
     await it.response.send_message(f"🖥️ **Mesa do Mestre:** {endereco_do_painel()}", ephemeral=True)
+
+
+def codigo_da_sala(novo: bool = False) -> str:
+    raise ErroDeFicha("O Owlbear conversa com o bot da internet. Este, ligado no computador, não tem código de sala.")
+
+
+def codigo_vale(codigo: str) -> bool:
+    return False  # quem faz e confere os códigos é icebot/nuvem.py
+
+
+def validade(codigo: str) -> str:
+    return datetime.fromtimestamp(int(codigo.split(".")[0]), BRASILIA).strftime("%d/%m/%Y")
+
+
+@grupo_mestre.command(name="owlbear", description="Código que liga a ordem do combate à sala do Owlbear. Só você vê")
+@app_commands.describe(trocar="Faz um código novo, e o antigo para de valer")
+async def mestre_owlbear(it: discord.Interaction, trocar: bool = False):
+    codigo = codigo_da_sala(trocar)
+    await it.response.send_message(
+        ("O código antigo parou de valer. " if trocar else "") + f"🗺️ **Código da sala do Owlbear**, vale até {validade(codigo)}:\n```\n{codigo}\n```\n"
+        "No Owlbear, abra **Ordem do combate** e cole. É uma vez só, e só você faz isso.\n"
+        "-# Ele mostra a ordem do combate e mais nada: não abre a Mesa. Para cancelar, use `/mestre owlbear` com **trocar**.", ephemeral=True)
+    if trocar:
+        anotar(it, "mestre", "Código do Owlbear trocado", "O antigo parou de valer.")
 
 
 @grupo_mestre.command(name="monstro", description="Ficha de um monstro do SRD 5.1 (2014). Só você vê")

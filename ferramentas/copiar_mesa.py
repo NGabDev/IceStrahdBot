@@ -15,7 +15,7 @@ ENDERECO = "https://ice-strahd-bot.vercel.app/api?copia"
 
 def juntar(raiz: Path, guild: str) -> dict:
     caminhos = [*sorted((raiz / "fichas").glob("*.json")), *sorted((raiz / "fichas/versoes").glob("*/*.json")),
-                *(p for n in ("vinculos", "links", "combate", "monstros_da_mesa", "sessoes") if (p := raiz / f"dados/{n}.json").exists())]
+                *(p for n in ("vinculos", "links", "combate", "monstros_da_mesa", "sessoes", "sala") if (p := raiz / f"dados/{n}.json").exists())]
     arquivos = {p.relative_to(raiz).as_posix(): p.read_text("utf-8") for p in caminhos}
     historico, arq = [], raiz / "dados/historico.jsonl"
     for linha in arq.read_text("utf-8", errors="replace").splitlines() if arq.exists() else ():

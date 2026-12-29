@@ -788,6 +788,7 @@ COMANDOS = {  # nome: (o que faz, {campo: (confere, obrigatório)})
     "enviar": (enviar, {"arquivo": texto(MAX_BYTES, True)}),
     "vincular": (vincular, {"personagem": NOME, "jogador": (lambda v: isinstance(v, str) and re.fullmatch(r"\d{1,20}", v, re.ASCII), True)}),
     "regra": (direto("cmd_regra"), {"busca": texto(200, True), "publico": LIGA}),
+    "owlbear": (direto("mestre_owlbear"), {"trocar": LIGA}),
     "monstro": (direto("mestre_monstro"), {"nome": texto(100, True)}),
 }
 
@@ -799,6 +800,7 @@ ONDE_FICA = {
     "ficha ver": "Ficha", "ficha analisar": "Conferência", "ficha atualizar": "Ajustes", "ficha link": "Ajustes", "inventario": "Itens",
     "mestre ver": "Ficha", "mestre analisar": "Conferência", "mestre fichas": "lista de personagens", "mestre link": "Ajustes",
     "mestre enviar": "Ajustes", "mestre vincular": "Ajustes", "mestre monstro": "Consulta", "mestre painel": "a própria tela",
+    "mestre owlbear": "Sessão, na aba Owlbear",
     "mestre historico": "Histórico",
     "regra": "Consulta", "regras": "Consulta", "historico": "Histórico", "ajuda": "a própria tela",
 }
@@ -976,6 +978,10 @@ def criar_app(b, cliente) -> web.Application:
     async def sessoes(_):
         return web.json_response(b.sessoes.tudo())
 
+    async def owlbear(_):
+        codigo = b.sala.codigo
+        return web.json_response({"codigo": codigo, "ate": b.validade(codigo)} if b.codigo_vale(codigo) else {"codigo": "", "ate": ""})
+
     async def comando(pedido):
         try:
             corpo = json.loads(await pedido.text())
@@ -1009,6 +1015,7 @@ def criar_app(b, cliente) -> web.Application:
     app.router.add_get("/api/monstros", monstros)
     app.router.add_get("/api/monstro_guardado", monstro_guardado)
     app.router.add_get("/api/sessoes", sessoes)
+    app.router.add_get("/api/owlbear", owlbear)
     app.router.add_get("/api/sugestoes", sugestoes)
     app.router.add_get("/api/historico", historico)
     app.router.add_post("/api/comando", comando)

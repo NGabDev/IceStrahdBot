@@ -82,6 +82,25 @@ def test_so_os_arquivos_com_nome_unico_ficam_guardados():
         assert cabecalhos(caminho) == SEGURANCA, caminho
 
 
+def test_so_a_pasta_do_owlbear_abre_dentro_do_owlbear():
+    """Uma letra errada aqui deixaria a Mesa do Mestre abrir dentro de outro site."""
+    aberta = SEGURANCA | {"Content-Security-Policy": SEGURANCA["Content-Security-Policy"].replace("frame-ancestors 'none'", "frame-ancestors https://www.owlbear.rodeo")}
+    for caminho in ("/owlbear/index.html", "/owlbear/manifest.json", "/owlbear/icone.svg", "/owlbear/"):
+        assert cabecalhos(caminho) == aberta, caminho
+    for caminho in ("/", "/index.html", "/mesa.html", "/api", "/api/index", "/owlbear", "/owlbear.html", "/owlbearx/index.html", "/Owlbear/index.html",
+                    "/x/owlbear/index.html", "/mesa.html/owlbear/"):
+        assert cabecalhos(caminho) == SEGURANCA, caminho
+    assert cabecalhos("/assets/owlbear-B968F16u.js")["Content-Security-Policy"] == SEGURANCA["Content-Security-Policy"]
+
+
+def test_as_duas_regras_de_seguranca_nunca_se_cruzam():
+    """Não está escrito em lugar nenhum qual vence quando duas regras dão o mesmo cabeçalho. Então todo endereço cai em uma, e só em uma."""
+    regras = [r["source"] for r in json.loads((RAIZ / "vercel.json").read_text("utf-8"))["headers"] if any(c["key"] == "Content-Security-Policy" for c in r["headers"])]
+    partes = ("", "owlbear", "owlbear/", "/", "a", ".html", "mesa", "api", "assets/", "?")
+    for caminho in {"/" + a + b + c for a in partes for b in partes for c in partes}:
+        assert sum(bool(re.fullmatch(r, caminho)) for r in regras) == 1, caminho
+
+
 def test_nome_dos_arquivos_da_pagina_continua_unico():
     """Nome fixo em /assets/ prenderia a versão velha no navegador por um ano."""
     assert "FileNames" not in (RAIZ / "web/vite.config.js").read_text("utf-8") and not (RAIZ / "web/public/assets").exists()

@@ -5,6 +5,7 @@ Uso: npm run build --prefix web; python testes/extras/nuvem_local.py [porta] [pa
 import json
 import mimetypes
 import os
+import re
 import sys
 import tempfile
 from http.server import ThreadingHTTPServer
@@ -21,7 +22,7 @@ from test_nuvem import BancoFalso  # noqa: E402
 
 PORTA = int(sys.argv[1]) if sys.argv[1:] else 47316
 DIST = Path(sys.argv[2]).resolve() if sys.argv[2:] else RAIZ / "web/dist"
-CABECALHOS = {c["key"]: c["value"] for c in json.loads((RAIZ / "vercel.json").read_text("utf-8"))["headers"][0]["headers"]}
+REGRAS = json.loads((RAIZ / "vercel.json").read_text("utf-8"))["headers"]
 
 
 class Local(handler):
@@ -34,7 +35,8 @@ class Local(handler):
             return self.mandar(404, {"erro": "Não existe."})
         corpo = arquivo.read_bytes()
         self.send_response(200)
-        for nome, valor in (CABECALHOS | {"Content-Type": mimetypes.guess_type(arquivo.name)[0], "Content-Length": str(len(corpo))}).items():
+        do_vercel = {c["key"]: c["value"] for r in REGRAS if re.fullmatch(r["source"], caminho) for c in r["headers"]}
+        for nome, valor in (do_vercel | {"Content-Type": mimetypes.guess_type(arquivo.name)[0], "Content-Length": str(len(corpo))}).items():
             self.send_header(nome, valor)
         self.end_headers()
         self.wfile.write(corpo)

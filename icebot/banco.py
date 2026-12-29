@@ -107,6 +107,11 @@ class Banco:
         return ("UPDATE arquivos SET conteudo = %s, versao = versao + 1, quando = now() "
                 "WHERE caminho = %s AND versao = %s RETURNING versao"), (texto, caminho, versao)
 
+    def idade(self, caminho: str) -> int:
+        """Há quantos segundos o arquivo mudou."""
+        linhas = self._usar("SELECT floor(extract(epoch FROM now() - quando))::int FROM arquivos WHERE caminho = %s", (caminho,), repetir=True)
+        return linhas[0][0] if linhas else 0
+
     def ler_historico(self, quantos: int, usuario, ficha: str, tipo: str) -> list[dict]:
         linhas = self._usar("SELECT linha FROM historico WHERE (%s = '' OR linha ->> 'usuario' = %s) AND (%s = '' OR linha ->> 'ficha' = %s) "
                             "AND (%s = '' OR linha ->> 'tipo' = %s) ORDER BY linha ->> 'quando' DESC, id DESC LIMIT %s",

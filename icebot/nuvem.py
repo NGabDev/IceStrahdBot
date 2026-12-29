@@ -30,6 +30,7 @@ from icebot.banco import TRAVA  # noqa: F401 (os testes imitam o banco com o mes
 from icebot.combate import Combate
 from icebot.fichas import Arquivo, Conflito, ErroDeFicha, NaoGravou
 from icebot.historico import BRASILIA, Historico
+from icebot.sala import Sala, publica
 from icebot.sessoes import Sessoes
 from icebot.link import Links
 from icebot.lote import Lote, atual
@@ -40,7 +41,7 @@ TELA_V2 = 32768  # sem este sinal, o Discord recusa a tela da /ficha
 PACIENCIA = 2.0  # segundos desde o pedido: o Discord desiste aos 3
 SEM_BANCO = {"type": 4, "data": {"content": "Não consegui abrir os dados da mesa agora. Tente de novo em instantes.", "flags": SO_QUEM_PEDIU}}
 CONFLITO = "Alguém mudou isso no mesmo instante. Tente de novo."
-CAMINHO = re.compile(r"config\.json|dados/(vinculos|links|combate|monstros_da_mesa|sessoes)\.json|fichas/(versoes/[a-z0-9_]+/)?[\w-]+\.json")
+CAMINHO = re.compile(r"config\.json|dados/(vinculos|links|combate|monstros_da_mesa|sessoes|sala)\.json|fichas/(versoes/[a-z0-9_]+/)?[\w-]+\.json")
 _estado = {"acordou_agora": True}
 
 
@@ -201,7 +202,7 @@ class Mesa:
         self.cliente.guild_id_da_mesa = guild_id
         self.arvore = bot.Arvore(self.cliente)
         bot.registrar(self.arvore)
-        bot.endereco_do_painel = link_da_mesa
+        bot.endereco_do_painel, bot.codigo_da_sala, bot.codigo_vale = link_da_mesa, codigo_da_sala, lambda codigo: vale("sala", codigo)
         # um laço só, como no bot do PC: dois pedidos na mesma cópia não se atropelam
         self.laco = asyncio.new_event_loop()
         threading.Thread(target=self.laco.run_forever, daemon=True).start()
@@ -239,6 +240,8 @@ class Mesa:
             bot.monstros.usar(dados / "monstros_da_mesa.json")
         if mudou("dados/sessoes.json"):
             bot.sessoes = Sessoes(dados / "sessoes.json")
+        if mudou("dados/sala.json"):
+            bot.sala = Sala(dados / "sala.json")
         if mudou("dados/links.json"):
             bot.links = Links(dados / "links.json")
         if mudou("dados/combate.json"):
@@ -380,6 +383,17 @@ class Mesa:
         except ErroDeFicha as erro:  # mudou algo depois de responder, e não gravou
             await bot.explicar_erro(it, erro)
 
+    # --- janelinha do Owlbear ---------------------------------------------------
+    def sala(self, codigo: str) -> dict | None:
+        return self._rodar(self._sala(codigo))
+
+    async def _sala(self, codigo: str) -> dict | None:
+        await self.sincronizar()
+        if not hmac.compare_digest(codigo.encode(), bot.sala.codigo.encode()):  # assinado pelo bot, mas já trocado
+            return None
+        idade = await asyncio.to_thread(self.banco.idade, "dados/combate.json")
+        return publica(bot.combate, bot.ordem_do_combate(), idade)
+
     # --- Mesa do Mestre, no navegador ------------------------------------------
     async def _conhecer_servidor(self) -> None:
         """Canais e permissões. No PC eles chegam pela conexão; aqui é preciso perguntar, de dez em dez minutos."""
@@ -471,8 +485,23 @@ def regra(numero: str) -> dict | None:
     return quadro(bot.painel_regra(f"#{int(numero)}"))
 
 
+# --- janelinha do Owlbear, só leitura ----------------------------------------------
+def ordem_da_sala(codigo: str) -> tuple[int, dict] | tuple[int, dict, dict]:
+    """O que está em icebot/sala.py, para quem tem o código. Falso, vencido ou trocado: a mesma resposta."""
+    try:
+        r = mesa().sala(codigo) if vale("sala", codigo) else None  # código falso não chega ao banco
+    except Exception as erro:  # a mensagem do erro pode trazer o endereço do banco
+        print("banco não abriu:", type(erro).__name__, flush=True)
+        return 503, {"erro": SEM_BANCO["data"]["content"]}
+    if r is None:
+        return 404, {"erro": "Sala não encontrada."}
+    # o Vercel guarda por 4 segundos: a mesa inteira olhando gasta uma consulta só. O navegador não guarda
+    return 200, r, {"Cache-Control": "max-age=0", "Vercel-CDN-Cache-Control": "max-age=4"}
+
+
 # --- entrada do Mestre -------------------------------------------------------------
-LEITURAS, SESSAO = {"sessoes", "estado", "geral", "monstros", "monstro_guardado", "ficha", "monstro", "sugestoes", "historico"}, 30 * 86400
+LEITURAS, SESSAO = {"sessoes", "estado", "geral", "monstros", "monstro_guardado", "ficha", "monstro", "sugestoes", "historico", "owlbear"}, 30 * 86400
+SALA = 180 * 86400
 
 
 def _selo(tipo: str, ate: str) -> str:
@@ -498,6 +527,19 @@ def link_da_mesa() -> str:
     # a chave vai depois do #, que o navegador não manda ao servidor: não fica em registro nenhum
     site = os.environ.get("VERCEL_PROJECT_PRODUCTION_URL", "ice-strahd-bot.vercel.app")
     return f"<https://{site}/mesa.html#chave={assinar('entrada', 300)}>\n-# O link vale 5 minutos e abre a mesa inteira: não passe adiante. Depois de entrar, o navegador fica lembrado por 30 dias."
+
+
+def codigo_da_sala(novo: bool = False) -> str:
+    """O código que liga a janelinha do Owlbear. Só vale o que está guardado: trocar cancela o antigo sem mexer no token do bot."""
+    atual, prazo = bot.sala.codigo, SALA
+    if vale("sala", atual):
+        if not novo:
+            return atual
+        # o prazo é o que torna um código diferente do outro: sempre maior, para um cancelado nunca voltar
+        prazo = max(SALA, int(atual.split(".")[0]) + 1 - int(time.time()))
+    codigo = assinar("sala", prazo)
+    bot.sala.guardar(codigo)
+    return codigo
 
 
 def _biscoito(valor: str, segundos: int) -> dict[str, str]:

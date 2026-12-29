@@ -1,4 +1,4 @@
-"""Porta de entrada no Vercel: o Discord faz POST /api, e a página faz GET /api."""
+"""Porta de entrada no Vercel: o Discord faz POST /api; a página de regras, a Mesa e a janelinha do Owlbear leem com GET /api."""
 import json
 import os
 import sys
@@ -29,6 +29,8 @@ class handler(BaseHTTPRequestHandler):
         q = self.filtros()
         if "rota" in q:
             return self.mandar(*nuvem.painel_do_mestre(self.headers, q.pop("rota"), q, None))
+        if "sala" in q:
+            return self.mandar(*nuvem.ordem_da_sala(q["sala"]))
         if "regra" in q:
             r = nuvem.regra(q["regra"])
             return self.mandar(200 if r else 404, r or {"erro": "Não encontrei essa regra."})
@@ -62,8 +64,7 @@ class handler(BaseHTTPRequestHandler):
         corpo = b"" if dados is None else json.dumps(dados, ensure_ascii=False).encode()
         self.send_response(codigo)
         self.send_header("Content-Type", "application/json; charset=utf-8")
-        self.send_header("Cache-Control", "no-store")
-        for nome, valor in (extras or {}).items():
+        for nome, valor in ({"Cache-Control": "no-store"} | (extras or {})).items():
             self.send_header(nome, valor)
         self.send_header("Content-Length", str(len(corpo)))
         self.end_headers()
