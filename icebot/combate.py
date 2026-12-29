@@ -237,10 +237,14 @@ class Combate:
         return {n: (min(restam.get(str(n), r), total), total) for n, (r, total) in da_ficha.items()}
 
     def mudar_espaco(self, chave: str, versao: str, nivel: int, restam: int, o_que: str) -> None:
+        self.mudar_espacos(chave, versao, {nivel: restam}, o_que)
+
+    def mudar_espacos(self, chave: str, versao: str, restam: dict[int, int], o_que: str) -> None:
+        """Vários níveis de uma vez: uma gravação e um passo no Desfazer."""
         antes = self.gastos.get(chave)
         self.desfazer = [*self.desfazer, [o_que, "*", {"gastos": chave, "antes": antes}]][-10:]
         niveis = antes["restam"] if antes and antes["versao"] == versao else {}
-        self.gastos[chave] = {"versao": versao, "restam": niveis | {str(nivel): restam}}
+        self.gastos[chave] = {"versao": versao, "restam": niveis | {str(n): r for n, r in restam.items()}}
         self.gravar()
 
     def descansar(self, quem: dict[str, dict]) -> None:

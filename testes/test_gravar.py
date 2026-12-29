@@ -175,3 +175,18 @@ def test_no_pc_o_disco_cheio_tambem_volta_atras(tmp_path, monkeypatch):
     assert c.gastos["a"]["restam"] == {"1": 1} and len(c.desfazer) == 1
 
 
+
+
+def test_recuperar_todos_grava_uma_vez_e_desfaz_num_passo(cel, mesa, idas):  # noqa: F811
+    def niveis(c):
+        maga(c)
+        c["magic"]["spellSlots"] = {f"level{i}": {"max": 2, "remaining": 0} for i in range(1, 6)}
+    trocar(mesa, niveis, quando="2026-12-22T10:00:00Z")
+    cel.abrir().tocar("Magias").tocar("Recuperar")
+    idas.clear()
+    cel.tocar("Todos")
+    assert [i for i in idas if i != "ler"] == [("gravar", ["dados/combate.json"], 0)]
+    chave = normalizar(mesa.f.nome)
+    assert restam(mesa)[chave]["restam"] == {str(n): 2 for n in range(1, 6)} and len(bot.combate.desfazer) == 1
+    bot.combate.voltar_atras()
+    assert chave not in bot.combate.gastos and "●●" not in cel.abrir().tocar("Magias").texto

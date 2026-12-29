@@ -704,9 +704,7 @@ async def devolver(t: Tela, alvo: str, _) -> tuple[str, list]:
     if qual == "t":
         if tinha != "-".join(str(r) for r, _ in espacos.values()):
             raise mudou
-        for n, (restam, total) in espacos.items():
-            if restam < total:
-                t.b.combate.mudar_espaco(t.chave, f.versao, n, total, f"descanso de {f.nome}")
+        t.b.combate.mudar_espacos(t.chave, f.versao, {n: total for n, (_, total) in espacos.items()}, f"descanso de {f.nome}")
         t.aviso = "🌙 Todos os espaços de magia voltaram."
         return "mag", []
     if n not in espacos or str(espacos[n][0]) != tinha or espacos[n][0] >= espacos[n][1]:
