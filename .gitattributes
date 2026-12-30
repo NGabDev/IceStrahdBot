@@ -1,0 +1,3 @@
+# Lido pelo contador de linguagens do GitHub (Linguist)
+*.jsx linguist-detectable
+web/package-lock.json linguist-generated
