@@ -163,6 +163,7 @@ Referências (só ideias, nenhum código copiado): dnd-battle-tracker, dnd-chara
 
 ## A janelinha do Owlbear (29/12/2026)
 
+- **Parar para economizar pode mentir.** Aos 10 minutos sem mudança a janelinha parava, e uma conversa no meio da luta deixava a rodada antiga na tela, dizendo "Nada mudou". O teste simulado conferia que ela parava, não o que a pessoa via depois. Só a sala de verdade mostrou. Agora ela olha a cada 20 segundos e só para com 2 horas sem sinal de vida. *Guarda:* `owlbear_ritmo.mjs` e `owlbear.mjs`.
 - **Resposta pública se monta campo a campo.** Copiar o estado e apagar o que é segredo deixa sair o campo que alguém criar amanhã. *Guarda:* `test_campo_novo_no_combate_nao_sai_sozinho`.
 - **Duas regras "que não se cruzam" se cruzavam.** No Vercel, `/owlbear/:arquivo*` também pega `/owlbear`, sem barra, e a outra regra pegava o mesmo endereço. Conferido com a biblioteca oficial `@vercel/routing-utils`; ficou `/owlbear/(.*)` e `/((?!owlbear/).*)`. *Guarda:* `test_as_duas_regras_de_seguranca_nunca_se_cruzam`.
 - **`frame-ancestors 'none'` num arquivo de `/assets/` não atrapalha o iframe:** só vale para a página. Conferido no Chrome, com os cabeçalhos de verdade.

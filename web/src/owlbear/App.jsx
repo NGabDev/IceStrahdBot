@@ -1,12 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useOwlbear } from "./obr.js";
-import { acharCodigo, consultar, esperar, haQuanto, PARADO, tamanho } from "./ritmo.js";
+import { acharCodigo, consultar, esperar, haQuanto, tamanho } from "./ritmo.js";
 
-const NADA = { situacao: "abrindo", dados: null, falhas: 0, quando: 0 }, FOLEGO = 4000;
+const NADA = { situacao: "abrindo", dados: null, falhas: 0, quando: 0, parou: false }, FOLEGO = 4000;
+const oQueConta = (dados) => JSON.stringify({ ...dados, mudou_ha: 0 });
 
 /** A ordem, relida no ritmo de ritmo.js. Parada, volta quando a pessoa abre a janelinha, volta para a aba ou passa o mouse. */
 function useOrdem(codigo, aberta) {
-  const [e, setE] = useState(NADA), atual = useRef(NADA), relogio = useRef(0), vez = useRef(0), indo = useRef(false), ultima = useRef(0);
+  const [e, setE] = useState(NADA), atual = useRef(NADA), relogio = useRef(0), vez = useRef(0), indo = useRef(false), ultima = useRef(0), sinal = useRef(0);
   const parar = () => { clearTimeout(relogio.current); relogio.current = 0; };
   const ler = useCallback(async () => {
     const minha = ++vez.current;
@@ -19,8 +20,10 @@ function useOrdem(codigo, aberta) {
     const antes = atual.current;
     atual.current = r.situacao === "falhou" ? { ...antes, situacao: "falhou", falhas: antes.falhas + 1 }
       : { situacao: r.situacao, dados: r.dados ?? null, falhas: 0, quando: ultima.current };
+    if (oQueConta(antes.dados) !== oQueConta(atual.current.dados)) sinal.current = ultima.current;
+    const daqui = esperar(atual.current, !document.hidden, ultima.current - sinal.current);
+    atual.current.parou = daqui === null;
     setE(atual.current);
-    const daqui = esperar(atual.current, !document.hidden);
     if (daqui !== null) relogio.current = setTimeout(ler, daqui);
   }, [codigo]);
   useEffect(() => {
@@ -32,6 +35,7 @@ function useOrdem(codigo, aberta) {
     if (!codigo || !aberta) return;
     const olhar = () => {
       if (document.hidden) return parar();
+      sinal.current = Date.now();
       if (indo.current || atual.current.situacao === "codigo") return;
       const falta = FOLEGO - (Date.now() - ultima.current); // passar o mouse várias vezes não vira uma enxurrada de pedidos
       if (falta <= 0) ler();
@@ -47,7 +51,7 @@ function useOrdem(codigo, aberta) {
       indo.current = false;
     };
   }, [codigo, aberta, ler]);
-  return [e, ler];
+  return [e, () => { sinal.current = Date.now(); ler(); }];
 }
 
 const Quadro = ({ cor, titulo, children, desenho }) => (
@@ -121,7 +125,7 @@ function Faz({ quando }) {
 
 export default function App() {
   const { estado, mestre, codigo, aberta, ligar } = useOwlbear();
-  const [{ situacao, dados, quando }, ler] = useOrdem(estado === "pronto" ? codigo : "", aberta);
+  const [{ situacao, dados, quando, parou }, ler] = useOrdem(estado === "pronto" ? codigo : "", aberta);
   if (estado === "fora") return <Quadro cor="papel" titulo="Abra pelo Owlbear"><p>Esta página é uma janelinha do Owlbear Rodeo. Entre na sala do jogo e toque no botão <b>Ordem do combate</b>.</p></Quadro>;
   if (estado === "mudo") return <Quadro cor="papel" titulo="O Owlbear não respondeu"><p>Feche esta janelinha e abra de novo. Se não adiantar, recarregue a página da sala.</p></Quadro>;
   if (estado === "esperando") return <Quadro cor="escuro" titulo="Abrindo…" />;
@@ -141,5 +145,5 @@ export default function App() {
     </Quadro>;
   }
   return <Luta dados={dados} aviso={semConexao ? <div className="tira aviso"><p role="status"><b>Sem conexão.</b> Última atualização <Faz quando={quando} />.</p>{tentar}</div>
-    : dados.mudou_ha > PARADO ? <div className="tira"><p role="status"><b>Pausado.</b> Nada mudou há mais de 10 minutos.</p>{tentar}</div> : null} />;
+    : parou ? <div className="tira"><p role="status"><b>Pausado.</b> Nada mudou há muito tempo.</p>{tentar}</div> : null} />;
 }

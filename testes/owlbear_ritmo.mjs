@@ -7,10 +7,16 @@ const aberto = (mudou_ha = 3) => ({ situacao: "ok", falhas: 0, dados: { aberto: 
 // combate aberto e à vista: de cinco em cinco segundos
 assert.equal(esperar(aberto(), true), 5000);
 assert.equal(esperar(aberto(600), true), 5000);
-// o que gastaria o mês do banco grátis: escondida, luta fechada, luta esquecida ou código que não vale
+// conversa comprida no meio da luta, ou luta que ainda não começou: olha mais devagar, mas não para
+const fechado = { situacao: "ok", falhas: 0, dados: { aberto: false } }, HORA = 3600e3;
+assert.equal(esperar(aberto(601), true), 20000);
+assert.equal(esperar(aberto(5000), true, 2 * HORA), 20000);
+assert.equal(esperar(fechado, true, HORA), 20000);
+// o que gastaria o mês do banco grátis: escondida, duas horas sem sinal de vida ou código que não vale
 assert.equal(esperar(aberto(), false), null);
-assert.equal(esperar(aberto(601), true), null);
-assert.equal(esperar({ situacao: "ok", falhas: 0, dados: { aberto: false } }, true), null);
+assert.equal(esperar(aberto(9000), true, 2 * HORA + 1), null);
+assert.equal(esperar(fechado, true, 2 * HORA + 1), null);
+assert.equal(esperar(aberto(3), true, 3 * HORA), 5000); // alguém mexeu agora mesmo
 assert.equal(esperar({ situacao: "codigo", falhas: 0, dados: null }, true), null);
 // sem conexão: 5, 10, 20 e 60 segundos, e fica em 60
 assert.deepEqual([1, 2, 3, 4, 5, 99].map((falhas) => esperar({ situacao: "falhou", falhas, dados: aberto().dados }, true)), [5000, 10000, 20000, 60000, 60000, 60000]);

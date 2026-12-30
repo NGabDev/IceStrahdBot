@@ -27,7 +27,7 @@ O código também sai no Discord, com `/mestre owlbear`: só você vê a respost
 | Iniciativa rolada | A ordem | O mesmo |
 | Combate | Quem joga, em letra grande; "Depois: Fulano"; a rodada; a ordem | O mesmo |
 
-A janelinha se atualiza a cada 5 segundos. Sem combate, ou com 10 minutos sem nada mudar, ela para, para não gastar o banco grátis. **Para acordar, basta passar o mouse nela**, tocar em **Atualizar** ou fechar e abrir.
+A janelinha se atualiza a cada 5 segundos. Sem combate, ou com 10 minutos sem nada mudar, ela olha a cada 20 segundos. Só para depois de 2 horas sem nada mudar e sem ninguém passar o mouse, para não gastar o banco grátis. **Para acordar, basta passar o mouse nela**, tocar em **Atualizar** ou fechar e abrir.
 
 ## O que nunca aparece
 

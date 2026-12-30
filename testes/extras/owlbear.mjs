@@ -148,8 +148,21 @@ certo("janelinha fechada não pergunta", await pedidosEm(7000) === 0);
 for (const q of ["mestre", "jogador"]) await js(`mostrar(${J(q)}, true)`);
 await pausa(1000);
 certo("reaberta, volta na hora", await pedidosEm(6000) >= 2);
+// os 20 segundos do ritmo devagar viram 4, só aqui: o número de verdade é conferido em owlbear_ritmo.mjs
+for (const q of ["mestre", "jogador"]) await js("{ const marcar = window.setTimeout.bind(window); window.setTimeout = (f, ms) => marcar(f, ms === 20000 ? 4000 : ms); }", dentro[q]);
 rede.idade = 700;
-certo("dez minutos sem mudança: pausa", await espere("jogador", "Pausado") && await espere("mestre", "Pausado"));
+await pausa(6000);
+certo("dez minutos sem mudança: não diz que parou", !(await texto("jogador")).includes("Pausado"));
+const devagar = await pedidosEm(8500);
+certo("e continua perguntando, devagar", devagar >= 3 && devagar <= 5, devagar);
+rede.idade = null;
+await mandar("combate_vez", { passo: -1 });
+certo("a vez muda sozinha depois da conversa comprida", await espere("jogador", `Rodada 1 ${nomes[3]}`, 6000));
+await mandar("combate_vez", { passo: 1 });
+certo("e daí em diante volta aos 5 segundos", await espere("jogador", `Rodada 1 ${nomes[4]}`, 10000));
+rede.idade = 9000;
+for (const q of ["mestre", "jogador"]) await js("{ const agora = Date.now; Date.now = () => agora() + 3 * 3600e3; }", dentro[q]);
+certo("duas horas sem sinal de vida: pausa", await espere("jogador", "Pausado") && await espere("mestre", "Pausado"));
 await fotografar("jogador", "pausado");
 certo("e não pergunta mais", await pedidosEm(7000) === 0);
 rede.idade = null;
@@ -192,7 +205,8 @@ for (const [qual, foto] of [["Cavaleira", "nome_de_60_letras"], ["Desassossegad"
 // --- fim
 await mandar("combate_encerrar");
 certo("combate encerrado", await espere("jogador", "Nenhum combate agora") && await espere("mestre", "Nenhum combate agora"));
-certo("e para de perguntar", await pedidosEm(7000) === 0);
+const depois = await pedidosEm(8500);
+certo("e continua olhando devagar, para achar o próximo combate", depois >= 3 && depois <= 5, depois);
 rede.caida = true;
 await js("telas.jogador.f.src += ''");
 certo("aberta sem conexão, diz isso", await espere("jogador", "Sem conexão Continuo tentando"));
