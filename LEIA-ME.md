@@ -1,4 +1,6 @@
-# IceStrahdBot
+# IceStrahdBot: manual completo
+
+Para conhecer o projeto e instalar, comece pelo [README](README.md).
 
 Bot de Discord para mesas de D&D 5e (2014) que usam fichas do Ice5e. Ele rola dados com os bônus da ficha, confere a ficha, mostra o inventário e consulta regras. Não tem nenhuma informação da campanha.
 
