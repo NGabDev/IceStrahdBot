@@ -11,10 +11,16 @@ Feito em 28/12/2026 com o próprio IceStrahdBot. **Passou:** o limite do Discord
 O tempo do Discord conta desde que ele criou o pedido. Foi uma medida só dormindo no Discord e três na página.
 
 ## Como está montado
-- Projeto `ice-strahd-bot` no Vercel, plano Hobby. Ramo de produção: `teste-vercel`. Região `iad1`.
+- Projeto `ice-strahd-bot` no Vercel, plano Hobby. Ramo de produção: `main`. Região `iad1`.
 - Variáveis: `DISCORD_PUBLIC_KEY`, `DISCORD_TOKEN` e as do banco Neon. Só o Mestre coloca tokens.
 - No Discord, **Interactions Endpoint URL** aponta para `https://ice-strahd-bot.vercel.app/api`.
 - Os comandos já estavam registrados pelo bot do PC. A página pública não registra nada, de propósito.
+
+## Ramos
+- `main`: o que está no ar. Cada envio publica o site.
+- `develop`: onde as mudanças se juntam e são testadas.
+- Ramo de trabalho: sai do `develop`, volta para ele e é apagado.
+- O ramo `teste-vercel`, citado em anotações antigas, virou o `main` em 29/12/2026.
 
 ## Voltar para o bot do PC
 Apague o **Interactions Endpoint URL** no Discord Developer Portal, salve e ligue o bot no PC.
